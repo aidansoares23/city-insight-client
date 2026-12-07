@@ -1,5 +1,6 @@
 import axios from "axios";
 import { setApiStatus } from "@/state/apiStatus";
+import { createServerWake, GATEWAY_STATUSES } from "@/services/serverWake";
 
 const api = axios.create({
   baseURL: "/api",
@@ -7,123 +8,85 @@ const api = axios.create({
   withCredentials: true,
 });
 
-/** Returns a promise that resolves after `ms` milliseconds. */
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+// CSRF-lite header required by the backend for state-changing requests.
+api.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
 
-let wakeInFlight = null;
+/** Shared wake-up controller for the Render free-tier backend (see serverWake.js). */
+export const serverWake = createServerWake({
+  healthUrl: "/api/health",
+  setStatus: setApiStatus,
+});
 
-/** GETs `{baseURL}/health` directly via `fetch` (bypasses the axios interceptor). Throws if not ok. */
-async function rawHealthCheck(baseURL) {
-  const url = `${baseURL.replace(/\/$/, "")}/health`;
-  const res = await fetch(url, { method: "GET" });
-  if (!res.ok) throw new Error(`health status ${res.status}`);
-  return true;
+const IDEMPOTENT_METHODS = new Set(["get", "head", "options", "put", "delete"]);
+
+/** True if an axios error means the server never answered (asleep, booting, or unreachable). */
+function looksLikeColdStart(err) {
+  if (axios.isCancel(err) || err.code === "ERR_CANCELED") return false;
+  const status = err.response?.status;
+  return !status || GATEWAY_STATUSES.has(status);
 }
 
 /**
- * Polls the health endpoint with exponential back-off until the server responds
- * or `maxWaitMs` elapses. Updates global API status throughout.
- * Deduplicates concurrent calls — only one wake attempt runs at a time.
- * @returns {Promise<boolean>} `true` if the server came up, `false` if it timed out.
+ * Whether a failed request is safe to send again after the server wakes.
+ * Idempotent methods always are. POST/PATCH only when we know the request never
+ * reached the app (gateway error or connection failure) — never after a timeout,
+ * because a slow-but-awake server may already have processed it (e.g. an AI query).
  */
-async function wakeServer({ maxWaitMs = 60000 } = {}) {
-  if (wakeInFlight) return wakeInFlight;
-
-  const baseURL = api.defaults.baseURL;
-  const start = Date.now();
-
-  wakeInFlight = (async () => {
-    setApiStatus({
-      status: "waking",
-      message: "Reconnecting to server…",
-    });
-
-    let delay = 1000;
-
-    while (Date.now() - start < maxWaitMs) {
-      try {
-        await rawHealthCheck(baseURL);
-        setApiStatus({ status: "ok", message: "" });
-        return true;
-      } catch {
-        await sleep(delay);
-        delay = Math.min(Math.round(delay * 1.7), 8000);
-        setApiStatus({ status: "waking", message: "Still reconnecting…" });
-      }
-    }
-
-    setApiStatus({
-      status: "down",
-      message: "Couldn't reach the server. Please refresh and try again.",
-    });
-
-    return false;
-  })();
-
-  try {
-    return await wakeInFlight;
-  } finally {
-    wakeInFlight = null;
-  }
+function canRetry(config, err) {
+  const method = String(config?.method || "get").toLowerCase();
+  if (IDEMPOTENT_METHODS.has(method)) return true;
+  if (GATEWAY_STATUSES.has(err.response?.status)) return true;
+  return !err.response && err.code !== "ECONNABORTED";
 }
 
-/** Returns true if an axios error looks like a cold-start / service-unavailable condition. */
-function looksLikeColdStart(err) {
-  const code = err.code;
-  const status = err.response?.status;
-  return code === "ECONNABORTED" || status === 502 || status === 503 || !status;
-}
-
-// CSRF-lite header required by backend for all requests
-api.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
+// Requests wait for an in-flight wake instead of each timing out separately.
+api.interceptors.request.use(async (config) => {
+  await serverWake.beforeRequest();
+  return config;
+});
 
 let rateLimitTimer = null;
 
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    serverWake.markContact();
+    return res;
+  },
   async (error) => {
     const original = error.config;
 
-    if (error.response?.status === 429) {
-      const retryAfter = parseInt(error.response.headers["retry-after"] || "60", 10);
-      setApiStatus({
-        status: "rate-limited",
-        message: `Too many requests. Please wait ${retryAfter} seconds before trying again.`,
-      });
-      clearTimeout(rateLimitTimer);
-      rateLimitTimer = setTimeout(() => {
-        setApiStatus({ status: "ok", message: "" });
-        rateLimitTimer = null;
-      }, retryAfter * 1000);
-      return Promise.reject(error);
-    }
-
     if (!looksLikeColdStart(error)) {
+      // The server answered (even if with an error), so it's awake.
+      if (error.response) serverWake.markContact();
+
+      if (error.response?.status === 429) {
+        const retryAfter = parseInt(error.response.headers["retry-after"] || "60", 10);
+        setApiStatus({
+          status: "rate-limited",
+          message: `Too many requests. Please wait ${retryAfter} seconds before trying again.`,
+        });
+        clearTimeout(rateLimitTimer);
+        rateLimitTimer = setTimeout(() => {
+          setApiStatus({ status: "ok", message: "" });
+          rateLimitTimer = null;
+        }, retryAfter * 1000);
+      }
       return Promise.reject(error);
     }
 
-    if (!original || original._retry) {
-      setApiStatus({
-        status: "down",
-        message: "Couldn't reach the server. Please refresh and try again.",
-      });
+    const ok = await serverWake.ensureAwake({ force: true });
+    if (!ok || !original || original._wakeRetried || !canRetry(original, error)) {
       return Promise.reject(error);
     }
 
-    original._retry = true;
-
-    const ok = await wakeServer({ maxWaitMs: 60000 });
-    if (!ok) return Promise.reject(error);
-
+    original._wakeRetried = true;
     return api(original);
   },
 );
 
-/** Manually triggers a server wake-up attempt (e.g. from a "Retry" button). */
-export async function retryWakeNow() {
-  return wakeServer({ maxWaitMs: 60000 });
+/** Manually re-checks the server (e.g. from the "Try again" button). Resolves true if it's up. */
+export function retryWakeNow() {
+  return serverWake.ensureAwake({ force: true });
 }
 
 export default api;
