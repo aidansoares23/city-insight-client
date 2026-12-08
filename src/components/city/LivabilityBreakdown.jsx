@@ -1,17 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import api from "@/services/api";
+import { FALLBACK_NORMS, toCalculatorNorms } from "@/lib/livabilityNorms";
 import { Star, Shield, DollarSign, Wind, Info } from "lucide-react";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
 import { cn } from "@/utils/utils";
-
-// The real ranges across all cities, from livability_config/norms (recomputed 2026-12-08).
-// Rerunning `ci livability --all` can shift these; update them when it does.
-const NORMS = {
-  review: { min: 4.0, max: 7.4 },          // average overall review (1–10)
-  safety: { min: 0,   max: 9.2 },          // safety score (0–10)
-  rent:   { min: 1323, max: 3146 },        // median monthly rent in USD
-  aqi:    { min: 6,   max: 71 },           // EPA Air Quality Index
-};
 
 const WEIGHTS = { review: 0.45, safety: 0.30, rent: 0.15, aqi: 0.10 };
 
@@ -30,7 +23,23 @@ function rangeScoreInverted(value, min, max) {
   return Math.max(0, Math.min(100, ((max - value) / (max - min)) * 100));
 }
 
-function computeLivability({ review, safety, rent, aqi }) {
+/** The live ranges, starting from the fallback until they load. */
+function useLivabilityNorms() {
+  const [norms, setNorms] = useState(FALLBACK_NORMS);
+  useEffect(() => {
+    let active = true;
+    api
+      .get("/livability/norms")
+      .then(({ data }) => active && data?.norms && setNorms(toCalculatorNorms(data.norms)))
+      .catch(() => {}); // the fallback is close enough for a demo
+    return () => {
+      active = false;
+    };
+  }, []);
+  return norms;
+}
+
+function computeLivability({ review, safety, rent, aqi }, NORMS) {
   const signals = [
     { score: rangeScore(review, NORMS.review.min, NORMS.review.max),         weight: WEIGHTS.review },
     { score: rangeScore(safety, NORMS.safety.min, NORMS.safety.max),         weight: WEIGHTS.safety },
@@ -182,6 +191,7 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
 // ---------------------------------------------------------------------------
 
 export default function LivabilityBreakdown() {
+  const NORMS = useLivabilityNorms();
   const [review, setReview] = useState(DEFAULTS.review);
   const [safety, setSafety] = useState(DEFAULTS.safety);
   const [rent,   setRent]   = useState(DEFAULTS.rent);
@@ -191,7 +201,7 @@ export default function LivabilityBreakdown() {
   const safetyScore = rangeScore(safety, NORMS.safety.min, NORMS.safety.max);
   const rentScore   = rangeScoreInverted(rent, NORMS.rent.min, NORMS.rent.max);
   const aqiScore    = rangeScoreInverted(aqi,  NORMS.aqi.min,  NORMS.aqi.max);
-  const livability  = computeLivability({ review, safety, rent, aqi });
+  const livability  = computeLivability({ review, safety, rent, aqi }, NORMS);
 
   return (
     <div className="rounded-3xl border border-line bg-white p-5 sm:p-8">
