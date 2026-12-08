@@ -9,7 +9,7 @@ import { cn } from "@/utils/utils";
 const NORMS = {
   review: { min: 4.0, max: 7.4 },          // average overall review (1–10)
   safety: { min: 0,   max: 9.2 },          // safety score (0–10)
-  rent:   { min: 1323, max: 3400 },        // median monthly rent in USD
+  rent:   { min: 1323, max: 3146 },        // median monthly rent in USD
   aqi:    { min: 6,   max: 71 },           // EPA Air Quality Index
 };
 
