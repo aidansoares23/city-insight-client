@@ -29,7 +29,7 @@ A React SPA for exploring and comparing California cities using objective metric
 - **Favorites** — authenticated users can save cities to a personal favorites list, accessible from the account page
 - **Compare cities** — pick 2–4 cities side by side; see a radar chart and metric table with per-category winner highlighting; shareable via URL query params (`?a=slug&b=slug`)
 - **City Match** — weighted preference quiz; adjust sliders for safety, affordability, walkability, cleanliness, and environment (0–10); server returns ranked top matches with a match percentage
-- **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen to reopen or delete; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
+- **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen (reopen or delete) and in a "Past chats" menu inside a conversation; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
 - **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
 - **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v2 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
@@ -119,7 +119,8 @@ src/
 ├── components/
 │   ├── admin/                # AdminOverview, AdminReviews, AdminData, AdminUsers + shared parts
 │   ├── ask/
-│   │   └── PastChats.jsx     # Past conversations list (open / delete)
+│   │   ├── PastChats.jsx     # Past conversations list on the start screen (open / delete)
+│   └── PastChatsMenu.jsx # "Past chats" menu in the conversation header
 │   ├── layout/
 │   │   ├── ApiOverlay.jsx    # Server wake-up / error overlay
 │   │   ├── BrandMark.jsx     # Logo (pin + skyline + rising bars) with wordmark

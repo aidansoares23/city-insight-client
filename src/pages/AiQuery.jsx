@@ -12,6 +12,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { Button } from "@/components/ui/Button.jsx";
 import CityImage from "@/components/city/CityImage";
 import PastChats from "@/components/ask/PastChats";
+import PastChatsMenu from "@/components/ask/PastChatsMenu";
 import { cn } from "@/utils/utils";
 import {
   ArrowUp,
@@ -635,10 +636,20 @@ export default function AiQuery() {
       <div className="mx-auto w-full max-w-2xl flex-1">
         <div className="flex items-center justify-between pb-4">
           <h1 className="text-lg font-semibold text-ink">Ask</h1>
-          <Button variant="ghost" size="sm" onClick={newConversation}>
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            New conversation
-          </Button>
+          <div className="flex items-center gap-1">
+            <PastChatsMenu
+              sessions={pastChats}
+              currentId={sessionId}
+              onOpen={(id) => {
+                abortRef.current?.abort();
+                openSession(id).then(loadPastChats);
+              }}
+            />
+            <Button variant="ghost" size="sm" onClick={newConversation}>
+              <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+              New conversation
+            </Button>
+          </div>
         </div>
 
         <div className="space-y-8 pb-6">
