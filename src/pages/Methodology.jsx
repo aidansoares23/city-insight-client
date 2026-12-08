@@ -9,18 +9,18 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The four livability signals. Weights mirror computeLivabilityV1 on the server. */
+/** The four livability signals. Weights mirror computeLivabilityV1 (v2 formula) on the server. */
 const SIGNALS = [
-  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews." },
+  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews. With only a few reviews, it’s pulled toward the site-wide average, so one or two ratings can’t decide a score." },
   { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
-  { name: "Rent", weight: 15, color: "#7fb2d3", detail: "Median rent. Lower rent earns more points." },
+  { name: "Rent", weight: 15, color: "#7fb2d3", detail: "Half the median rent itself, half rent as a share of what locals earn. Lower earns more points." },
   { name: "Air quality", weight: 10, color: "#b0d6ee", detail: "Air quality index. Cleaner air earns more points." },
 ];
 
 const SOURCES = [
   {
     name: "U.S. Census Bureau",
-    gives: "Population and median rent (ACS 5-year estimates, tables B01003 and B25064).",
+    gives: "Population, median rent and median household income (ACS 5-year estimates, tables B01003, B25064 and B19013).",
     href: "https://www.census.gov/programs-surveys/acs",
   },
   {
@@ -196,7 +196,7 @@ export default function Methodology() {
         <Section
           id="calculator"
           title="Try it yourself"
-          intro="Move the sliders to see how each signal moves the score. The calculator uses typical ranges; real scores use the actual best and worst cities."
+          intro="Move the sliders to see how each signal moves the score. It uses the same ranges as the real scores: the best and worst values across every city we cover."
         >
           <LivabilityBreakdown />
         </Section>
@@ -230,8 +230,8 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
             </Metric>
 
             <Metric name="Typical rent" scale="$ per month">
-              The Census median gross rent: half of rentals cost more, half cost less. It’s also the rent signal
-              in livability.
+              The Census median gross rent: half of rentals cost more, half cost less. In livability it counts
+              twice over: once as rent, and once as a share of the city’s median household income.
             </Metric>
 
             <Metric
