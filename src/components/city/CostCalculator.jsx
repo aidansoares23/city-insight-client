@@ -42,37 +42,37 @@ export default function CostCalculator({ cities }) {
 
   if (citiesWithRent.length < 2) {
     return (
-      <p className="text-sm text-slate-500 italic">
+      <p className="text-sm text-slate-500">
         Rent data is required for at least two cities to calculate moving costs.
       </p>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Controls */}
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-1">
-          <label className="text-xs font-medium text-slate-600">Your current salary</label>
+          <label className="text-sm text-slate-500">Your current salary</label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
             <input
               type="number"
               min={0}
               step={1000}
               value={salary}
               onChange={(e) => setSalary(Math.max(0, parseInt(e.target.value) || 0))}
-              className="rounded-lg border border-slate-400 bg-white pl-7 pr-3 py-2 text-sm text-slate-900 w-36 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))]"
+              className="h-10 w-40 rounded-full border border-line bg-white pl-8 pr-4 text-sm tabular-nums text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-medium text-slate-600">Currently living in</label>
+          <label className="text-sm text-slate-500">Currently living in</label>
           <select
             value={originIdx}
             onChange={(e) => setOriginIdx(Number(e.target.value))}
-            className="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))]"
+            className="h-10 rounded-full border border-line bg-white px-4 text-sm text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
           >
             {cities.map((c, i) => (
               <option key={c.slug} value={i} disabled={costsByCityIdx[i] == null}>
@@ -84,15 +84,15 @@ export default function CostCalculator({ cities }) {
       </div>
 
       {/* Cost breakdown table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-400">
+      <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-slate-400 bg-slate-50">
+          <thead className="border-b border-line">
             <tr>
-              <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Monthly expense
+              <th className="py-3 pr-4 text-left font-normal text-slate-500">
+                Per month
               </th>
               {cities.map((c) => (
-                <th key={c.slug} className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <th key={c.slug} className="py-3 pl-4 text-right font-semibold text-ink">
                   {c.data?.city?.name ?? c.slug}
                 </th>
               ))}
@@ -100,24 +100,24 @@ export default function CostCalculator({ cities }) {
           </thead>
           <tbody>
             {COST_ROWS.map(({ key, label }) => (
-              <tr key={key} className="border-b border-slate-100 last:border-0">
-                <td className="px-4 py-2.5 text-slate-600">{label}</td>
+              <tr key={key} className="border-b border-line/70">
+                <td className="py-2.5 pr-4 text-slate-600">{label}</td>
                 {cities.map((_, i) => {
                   const costs = costsByCityIdx[i];
                   return (
-                    <td key={i} className="px-4 py-2.5 text-right tabular-nums text-slate-900">
+                    <td key={i} className="py-2.5 pl-4 text-right tabular-nums text-ink">
                       {costs ? fmtMoney(costs[key]) : "N/A"}
                     </td>
                   );
                 })}
               </tr>
             ))}
-            <tr className="border-t-2 border-slate-400 bg-slate-50 font-semibold">
-              <td className="px-4 py-2.5 text-slate-900">Total / month</td>
+            <tr className="font-semibold">
+              <td className="py-3 pr-4 text-ink">Total</td>
               {cities.map((_, i) => {
                 const costs = costsByCityIdx[i];
                 return (
-                  <td key={i} className="px-4 py-2.5 text-right tabular-nums text-slate-900">
+                  <td key={i} className="py-3 pl-4 text-right text-base tabular-nums text-ink">
                     {costs ? fmtMoney(costs.total) : "N/A"}
                   </td>
                 );
@@ -129,20 +129,21 @@ export default function CostCalculator({ cities }) {
 
       {/* Equivalent salary row */}
       {originCosts && (
-        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))] px-4 py-3 space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[hsl(var(--primary-foreground))]">Equivalent salary to maintain your lifestyle</p>
-          <div className="flex flex-wrap gap-4">
+        <div className="space-y-3 rounded-3xl bg-canvas px-5 py-5 sm:px-6">
+          <p className="eyebrow">Salary you’d need for the same lifestyle</p>
+          <div className="flex flex-wrap gap-x-10 gap-y-4">
             {cities.map((c, i) => {
               if (i === originIdx || !costsByCityIdx[i]) return null;
               const equiv = Math.round((salary * costsByCityIdx[i].total) / originCosts.total);
               const diff = equiv - salary;
-              const sign = diff >= 0 ? "+" : "";
               return (
                 <div key={c.slug}>
-                  <p className="text-sm font-semibold text-slate-900">{c.data?.city?.name ?? c.slug}</p>
-                  <p className="text-lg font-bold text-[hsl(var(--foreground))] tabular-nums">{fmtMoney(equiv)}</p>
-                  <p className={`text-xs tabular-nums ${diff > 0 ? "text-[hsl(var(--score-bad))]" : "text-[hsl(var(--score-good))]"}`}>
-                    {sign}{fmtMoney(Math.abs(diff))} vs. your current salary
+                  <p className="text-sm text-slate-600">{c.data?.city?.name ?? c.slug}</p>
+                  <p className="text-2xl font-semibold tabular-nums text-ink">{fmtMoney(equiv)}</p>
+                  <p className="text-xs tabular-nums text-slate-500">
+                    {diff === 0
+                      ? "Same as your current salary"
+                      : `${fmtMoney(Math.abs(diff))} ${diff > 0 ? "more" : "less"} than now`}
                   </p>
                 </div>
               );
