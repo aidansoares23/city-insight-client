@@ -32,6 +32,20 @@ describe("filterAndSort", () => {
     expect(filterAndSort(cities, "san", "safety").map((c) => c.slug)).toEqual(["san-diego-ca", "san-jose-ca"]);
   });
 
+  it("offers both directions: highest rent first, Z to A", () => {
+    const list = [
+      { name: "Alpha", medianRent: 1500 },
+      { name: "Bravo", medianRent: 2500 },
+      { name: "Charlie", medianRent: null },
+    ];
+    expect(filterAndSort(list, "", "rent_desc").map((c) => c.name)).toEqual(["Bravo", "Alpha", "Charlie"]);
+    expect(filterAndSort(list, "", "name_desc").map((c) => c.name)).toEqual(["Charlie", "Bravo", "Alpha"]);
+  });
+
+  it("reverse sorts lead with the same fact", () => {
+    expect(factLine({ safetyScore: 4.2, medianRent: 1300 }, "safety_asc")).toMatch(/^Safety 4\.2\/10/);
+  });
+
   it("falls back to A to Z for an unknown sort", () => {
     expect(filterAndSort(cities, "", "nope")[0].name).toBe("Chico");
   });

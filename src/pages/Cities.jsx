@@ -8,7 +8,7 @@ import PageHero from "@/components/layout/PageHero";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { fetchAllCities } from "@/lib/cities";
 import { cn } from "@/utils/utils";
-import { SORTS, filterAndSort } from "@/lib/browse";
+import { SORT_GROUPS, filterAndSort } from "@/lib/browse";
 
 /** Placeholder tiles while the list loads (same shape as the real ones). */
 function TileSkeletons({ count = 8 }) {
@@ -124,10 +124,14 @@ export default function Cities() {
                 onChange={(e) => updateParam("sort", e.target.value, "name")}
                 className="h-10 rounded-full border border-line bg-white px-4 text-sm text-ink outline-none transition focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
               >
-                {SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
+                {SORT_GROUPS.map((group) => (
+                  <optgroup key={group.name} label={group.name}>
+                    {group.sorts.map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </label>

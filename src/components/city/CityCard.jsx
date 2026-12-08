@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { factParts } from "@/lib/browse";
+import { factParts, isLivabilitySort } from "@/lib/browse";
 import CityImage from "@/components/city/CityImage";
 import { cn } from "@/utils/utils";
 
@@ -26,7 +26,7 @@ export default function CityCard({ city, className, eager = false, sort = "name"
     : null;
   const pill = showLivability && score != null;
   // The pill already shows livability, so don't lead the fact line with it too.
-  const { lead, rest } = factParts(city, pill && sort === "livability" ? "name" : sort);
+  const { lead, rest } = factParts(city, pill && isLivabilitySort(sort) ? "name" : sort);
 
   return (
     <Link
