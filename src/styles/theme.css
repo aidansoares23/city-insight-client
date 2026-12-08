@@ -214,3 +214,21 @@ h1, h2, h3 {
   [class*="home-enter-"] { animation: none !important; }
   .home-pin { animation: none !important; opacity: 0.35 !important; }
 }
+
+/* Ask: a soft cursor after the text while an answer is being written. */
+@keyframes askCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.ask-caret > :not(ul, ol, div, table):last-child::after,
+.ask-caret > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  border-radius: 2px;
+  background: hsl(201 50% 52%);
+  animation: askCaret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-caret > *::after, .ask-caret li::after { animation: none !important; }
+}

@@ -1,0 +1,95 @@
+import { serverWake } from "@/services/api";
+
+/**
+ * Splits a stream of text chunks into lines of JSON (NDJSON) and calls `onLine`
+ * with each parsed object. Chunks can end mid-line, so the tail is kept until
+ * the next chunk (or `flush`). Lines that aren't valid JSON are skipped.
+ */
+export function createNdjsonParser(onLine) {
+  let buffer = "";
+  const emit = (line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    try {
+      onLine(JSON.parse(trimmed));
+    } catch {
+      // Ignore a malformed line rather than failing the whole answer.
+    }
+  };
+  return {
+    push(chunk) {
+      buffer += chunk;
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+      lines.forEach(emit);
+    },
+    flush() {
+      emit(buffer);
+      buffer = "";
+    },
+  };
+}
+
+/** An error from Ask with the server's status, code and a message meant for people. */
+export class AskError extends Error {
+  constructor(message, { status = 0, code = null } = {}) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+/**
+ * Sends one Ask question and streams the reply.
+ *
+ * `onEvent` receives {type:"status"|"text"|"reset"} events while the answer is
+ * worked out. Resolves with the final payload ({response, cities, compare,
+ * sessionId, remainingToday}); rejects with AskError, or an AbortError when
+ * `signal` stops it. Works with a server that only replies with JSON too.
+ */
+export async function streamAsk({ query, sessionId, onEvent = () => {}, signal }) {
+  await serverWake.beforeRequest();
+
+  const res = await fetch("/api/ai/query", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/x-ndjson, application/json",
+      "X-Requested-With": "XMLHttpRequest",
+    },
+    body: JSON.stringify({ query, sessionId }),
+    signal,
+  });
+  serverWake.markContact();
+
+  const type = res.headers.get("content-type") || "";
+  if (!res.ok) {
+    const body = type.includes("application/json") ? await res.json().catch(() => null) : null;
+    throw new AskError(body?.error?.message || body?.message || "", { status: res.status, code: body?.error?.code });
+  }
+  if (!type.includes("application/x-ndjson") || !res.body) {
+    return res.json();
+  }
+
+  let done = null;
+  let failure = null;
+  const parser = createNdjsonParser((event) => {
+    if (event.type === "done") done = event;
+    else if (event.type === "error") failure = event;
+    else onEvent(event);
+  });
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  for (;;) {
+    const { value, done: finished } = await reader.read();
+    if (finished) break;
+    parser.push(decoder.decode(value, { stream: true }));
+  }
+  parser.flush();
+
+  if (failure) throw new AskError(failure.message || "", { status: 500, code: failure.code });
+  if (!done) throw new AskError("", { status: 0, code: "INCOMPLETE" });
+  return done;
+}
