@@ -15,13 +15,8 @@ export const CHART_COLORS = [
   "hsl(146 24% 47%)", // --chart-4: sage
 ];
 
-/** Perception-vs-reality chart pair: subjective (primary) / objective (muted) */
-export const COLOR_SUBJECTIVE = CHART_COLORS[1];
-export const COLOR_OBJECTIVE  = "hsl(198 23% 55%)"; // mid-lightness --muted-foreground hue
-
 /** PolarGrid and tooltip border — matches --border */
 export const CHART_GRID_COLOR    = "hsl(208 22% 90%)";
 
-/** Axis tick fill colors */
-export const CHART_TICK_NORMAL   = "hsl(208 16% 42%)"; // --muted-foreground
-export const CHART_TICK_MUTED    = "hsl(198 23% 60%)"; // lighter variant for de-emphasised labels
+/** Axis tick fill color — matches --muted-foreground */
+export const CHART_TICK_NORMAL   = "hsl(208 16% 42%)";

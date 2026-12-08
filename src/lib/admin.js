@@ -1,4 +1,5 @@
 import api from "@/services/api";
+import { errorText as apiErrorText } from "@/lib/errors";
 
 export { timeAgo } from "@/lib/datetime";
 
@@ -40,7 +41,7 @@ export function describeChange({ field, before, after }) {
   return { label: METRIC_LABELS[field] || field, before: fmt(before), after: fmt(after) };
 }
 
-/** A friendly message from an API error. */
+/** A message from an API error; admins also see the raw client-side error (e.g. "Network Error"). */
 export function errorText(err, fallback = "Something went wrong.") {
-  return err?.response?.data?.error?.message || err?.message || fallback;
+  return apiErrorText(err, err?.message || fallback);
 }

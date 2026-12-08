@@ -66,7 +66,7 @@ export default function Terms() {
 
         <Section id="data" title="About the data">
           <p>
-            City Insight brings together public data (U.S. Census, FBI Crime Data Explorer, OpenAQ, Foursquare)
+            City Insight brings together public data (U.S. Census, FBI Crime Data Explorer, OpenAQ, OpenStreetMap)
             and reviews from residents. Some text is written by AI: the overview on each city page and the
             answers in Ask. AI text can be wrong, so treat it as a starting point.
           </p>

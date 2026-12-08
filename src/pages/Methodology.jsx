@@ -9,7 +9,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The four livability signals. Weights mirror computeLivabilityV1 (v3 formula) on the server. */
+/** The four livability signals. Weights mirror computeLivabilityFromNorms (v3 formula) on the server. */
 const SIGNALS = [
   { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). With only a few reviews it’s pulled toward the site-wide average, so one or two ratings can’t decide a score. Cities nobody has reviewed yet are scored on the other three." },
   { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
@@ -34,9 +34,9 @@ const SOURCES = [
     href: "https://openaq.org/",
   },
   {
-    name: "Foursquare",
-    gives: "Things to do: attractions, restaurants, outdoors and nightlife. Not used in any score.",
-    href: "https://foursquare.com/",
+    name: "OpenStreetMap",
+    gives: "Things to do: attractions, restaurants, outdoors and nightlife, © OpenStreetMap contributors (ODbL). Not used in any score.",
+    href: "https://www.openstreetmap.org/copyright",
   },
   {
     name: "Claude (Anthropic)",

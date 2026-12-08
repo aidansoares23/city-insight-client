@@ -1,6 +1,6 @@
 /**
  * The livability calculator's math, mirroring the server's v3 formula
- * (server: src/utils/cityStats.js, computeLivabilityV1).
+ * (server: src/utils/cityStats.js, computeLivabilityFromNorms).
  */
 
 // The ranges every score is measured against. The server refreshes them daily and the

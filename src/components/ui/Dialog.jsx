@@ -11,10 +11,6 @@ function Dialog({ ...props }) {
 }
 
 /** Element that opens the dialog when activated. */
-function DialogTrigger({ ...props }) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
-}
-
 /** Renders dialog content into a portal outside the current DOM subtree. */
 function DialogPortal({ ...props }) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
@@ -211,5 +207,4 @@ export {
   DialogOverlay,
   DialogPortal,
   DialogTitle,
-  DialogTrigger,
 };

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot } from "radix-ui";
 import { cn } from "@/utils/utils";
 
 const buttonVariants = cva(
@@ -61,7 +61,7 @@ const buttonVariants = cva(
 
 /** Flexible button with CVA-driven variants (`primary`, `secondary`, `soft`, `danger`, `ghost`) and sizes; use `asChild` to render as another element via Radix Slot. */
 function Button({ className, variant, size, asChild = false, ...props }) {
-  const Comp = asChild ? Slot : "button";
+  const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp
       data-slot="button"
