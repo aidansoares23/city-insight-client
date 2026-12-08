@@ -168,7 +168,7 @@ export default function Cities() {
             {loading ? (
               <TileSkeletons />
             ) : (
-              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} />)
+              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} showLivability />)
             )}
           </div>
         </>

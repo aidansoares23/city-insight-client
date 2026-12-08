@@ -4,18 +4,19 @@ import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
 import { cn } from "@/utils/utils";
 
-// Representative dataset norms used for the interactive demo.
-// These approximate the real min/max values in our database.
+// The real ranges across all cities, from livability_config/norms (recomputed 2026-12-08).
+// Rerunning `ci livability --all` can shift these; update them when it does.
 const NORMS = {
-  review: { min: 3.5, max: 9.0 },         // average review score (0–10)
-  safety: { min: 2.5, max: 9.5 },         // safety score (0–10)
-  rent:   { min: 900,  max: 3800 },        // monthly rent in USD
-  aqi:    { min: 10,  max: 180 },          // EPA Air Quality Index
+  review: { min: 4.0, max: 7.4 },          // average overall review (1–10)
+  safety: { min: 0,   max: 9.2 },          // safety score (0–10)
+  rent:   { min: 1323, max: 3400 },        // median monthly rent in USD
+  aqi:    { min: 6,   max: 71 },           // EPA Air Quality Index
 };
 
 const WEIGHTS = { review: 0.45, safety: 0.30, rent: 0.15, aqi: 0.10 };
 
-const DEFAULTS = { review: 7.0, safety: 7.0, rent: 1800, aqi: 50 };
+// A typical city: the median of each signal.
+const DEFAULTS = { review: 5.6, safety: 7.6, rent: 2100, aqi: 32 };
 
 // Scoring math — mirrors the server-side V1 algorithm
 
