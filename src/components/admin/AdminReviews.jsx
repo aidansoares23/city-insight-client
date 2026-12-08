@@ -1,0 +1,210 @@
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
+import { adminApi, errorText, timeAgo } from "@/lib/admin";
+import { fetchAllCities } from "@/lib/cities";
+import { fmtDateTime } from "@/lib/datetime";
+import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
+import { Loading } from "@/components/ui/Loading.jsx";
+import { Notice, Panel, RowButton } from "./AdminParts";
+import { selectClass } from "./adminStyles";
+
+function ReviewRow({ review, actions }) {
+  const overall = review.ratings?.overall;
+  return (
+    <li className="py-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-2 text-sm">
+            <Link to={`/cities/${review.cityId}`} className="font-medium text-ink hover:underline">
+              {review.cityName}
+            </Link>
+            {overall != null && <span className="tabular-nums text-slate-500">{overall}/10</span>}
+            <span className="text-slate-400" title={fmtDateTime(review.createdAt)}>
+              {timeAgo(review.createdAt)}
+              {review.isEdited ? " · edited" : ""}
+            </span>
+          </div>
+          <div className="mt-0.5 text-xs text-slate-500">
+            {review.author ? (
+              <>
+                {review.author.name || "No name"}
+                {review.author.email ? ` · ${review.author.email}` : ""}
+                {review.author.suspended ? " · suspended" : ""}
+              </>
+            ) : (
+              <span title={review.userId}>Seeded or deleted account</span>
+            )}
+            {review.hiddenAt ? ` · hidden ${timeAgo(review.hiddenAt)}` : ""}
+          </div>
+        </div>
+        <div className="flex shrink-0 gap-2">{actions}</div>
+      </div>
+      {review.comment ? (
+        <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{review.comment}</p>
+      ) : (
+        <p className="mt-2 text-sm italic text-slate-400">Ratings only, no comment.</p>
+      )}
+    </li>
+  );
+}
+
+export default function AdminReviews() {
+  const [cities, setCities] = useState([]);
+  const [q, setQ] = useState("");
+  const [cityId, setCityId] = useState("");
+  const [data, setData] = useState({ reviews: [], hidden: [] });
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState("");
+  const [notice, setNotice] = useState({ kind: "ok", text: "" });
+  const [confirm, setConfirm] = useState(null);
+
+  useEffect(() => {
+    fetchAllCities()
+      .then((list) => setCities([...list].sort((a, b) => String(a.name).localeCompare(String(b.name)))))
+      .catch(() => {});
+  }, []);
+
+  const load = useCallback(async (params) => {
+    setLoading(true);
+    try {
+      setData(await adminApi.reviews(params));
+    } catch (err) {
+      setNotice({ kind: "error", text: errorText(err, "Couldn't load reviews.") });
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load({ cityId, q: "" });
+    setQ("");
+  }, [cityId, load]);
+
+  async function act(id, fn, done) {
+    setBusy(id);
+    setNotice({ kind: "ok", text: "" });
+    try {
+      await fn();
+      setNotice({ kind: "ok", text: done });
+      await load({ cityId, q });
+    } catch (err) {
+      setNotice({ kind: "error", text: errorText(err) });
+    } finally {
+      setBusy("");
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <form
+        className="flex flex-wrap gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          load({ cityId, q });
+        }}
+      >
+        <label className="relative min-w-[16rem] flex-1">
+          <span className="sr-only">Search reviews</span>
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search comments, cities or authors"
+            className={`${selectClass} w-full pl-10`}
+          />
+        </label>
+        <label>
+          <span className="sr-only">City</span>
+          <select value={cityId} onChange={(e) => setCityId(e.target.value)} className={selectClass}>
+            <option value="">All cities</option>
+            {cities.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="h-10 rounded-full bg-ink px-5 text-sm font-medium text-white">
+          Search
+        </button>
+      </form>
+
+      <Notice kind={notice.kind}>{notice.text}</Notice>
+
+      <Panel
+        title={cityId || q ? "Matching reviews" : "Newest reviews"}
+        note="Hiding takes a review off the site and out of the scores, and keeps a copy you can restore."
+      >
+        {loading ? (
+          <Loading />
+        ) : data.reviews.length ? (
+          <ul className="divide-y divide-line/70">
+            {data.reviews.map((r) => (
+              <ReviewRow
+                key={r.id}
+                review={r}
+                actions={
+                  <>
+                    <RowButton
+                      disabled={busy === r.id}
+                      onClick={() => act(r.id, () => adminApi.hideReview(r.id), "Review hidden. The city's scores are updated.")}
+                    >
+                      Hide
+                    </RowButton>
+                    <RowButton tone="danger" disabled={busy === r.id} onClick={() => setConfirm({ review: r })}>
+                      Delete
+                    </RowButton>
+                  </>
+                }
+              />
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-slate-500">No reviews match.</p>
+        )}
+      </Panel>
+
+      <Panel title="Hidden reviews" note="Off the site. Restore puts one back as it was.">
+        {data.hidden.length ? (
+          <ul className="divide-y divide-line/70">
+            {data.hidden.map((r) => (
+              <ReviewRow
+                key={r.id}
+                review={r}
+                actions={
+                  <>
+                    <RowButton
+                      disabled={busy === r.id}
+                      onClick={() => act(r.id, () => adminApi.unhideReview(r.id), "Review restored.")}
+                    >
+                      Restore
+                    </RowButton>
+                    <RowButton tone="danger" disabled={busy === r.id} onClick={() => setConfirm({ review: r })}>
+                      Delete
+                    </RowButton>
+                  </>
+                }
+              />
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-slate-500">None.</p>
+        )}
+      </Panel>
+
+      <ConfirmDialog
+        open={!!confirm}
+        onOpenChange={(open) => !open && setConfirm(null)}
+        title="Delete this review for good?"
+        description={`It comes off ${confirm?.review?.cityName ?? "the city"} and out of its scores, and can't be restored.`}
+        confirmLabel="Delete"
+        onConfirm={() => {
+          const r = confirm.review;
+          setConfirm(null);
+          act(r.id, () => adminApi.deleteReview(r.id), "Review deleted.");
+        }}
+      />
+    </div>
+  );
+}

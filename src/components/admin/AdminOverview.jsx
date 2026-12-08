@@ -1,0 +1,183 @@
+import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { adminApi, errorText, fmtUsd, timeAgo } from "@/lib/admin";
+import { fmtDateTime } from "@/lib/datetime";
+import { Loading } from "@/components/ui/Loading.jsx";
+import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
+import { DayBars, Panel, RowButton, Stat } from "./AdminParts";
+
+const ACTION_LABELS = {
+  "review.hide": "Hid a review",
+  "review.unhide": "Restored a review",
+  "review.delete": "Deleted a review",
+  "data.livability": "Rescored every city",
+  "data.resync.census": "Re-synced Census data",
+  "data.resync.fbi": "Re-synced FBI data",
+  "user.quota_reset": "Reset an Ask quota",
+  "user.suspend": "Suspended a user",
+  "user.unsuspend": "Unsuspended a user",
+};
+
+/** Over this, a data source is worth a look. */
+const STALE_DAYS = 120;
+const isStale = (iso) => Number.isFinite(Date.parse(iso ?? "")) && Date.now() - Date.parse(iso) > STALE_DAYS * 864e5;
+
+export default function AdminOverview() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  async function load() {
+    setLoading(true);
+    setError("");
+    try {
+      setData(await adminApi.overview());
+    } catch (err) {
+      setError(errorText(err, "Couldn't load the overview."));
+    } finally {
+      setLoading(false);
+    }
+  }
+  useEffect(() => {
+    load();
+  }, []);
+
+  if (loading && !data) return <Loading />;
+  if (error && !data) return <ErrorMessage message={error} />;
+  if (!data) return null;
+
+  const { totals, perDay, aiSpend, freshness, recentErrors, recentActions } = data;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex justify-end">
+        <RowButton onClick={load} disabled={loading} className="inline-flex items-center gap-1.5">
+          <RefreshCw className={loading ? "h-3.5 w-3.5 animate-spin" : "h-3.5 w-3.5"} />
+          Refresh
+        </RowButton>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat label="Users" value={totals.users.toLocaleString()} />
+        <Stat
+          label="Reviews"
+          value={totals.reviews.toLocaleString()}
+          hint={totals.hiddenReviews ? `${totals.hiddenReviews} hidden` : null}
+        />
+        <Stat label="Ask questions" value={totals.asks.toLocaleString()} />
+        <Stat
+          label={`AI spend, last ${aiSpend.days} days`}
+          value={fmtUsd(aiSpend.costUsd)}
+          hint={
+            aiSpend.trackedSince
+              ? `${fmtUsd(aiSpend.todayUsd)} today · tracked since ${aiSpend.trackedSince}`
+              : "Tracking starts with the next AI call"
+          }
+        />
+      </div>
+
+      <Panel title="Activity" note="Per day, last two weeks (UTC).">
+        <div className="grid gap-6 md:grid-cols-3">
+          <DayBars label="New users" days={perDay.users} />
+          <DayBars label="Reviews" days={perDay.reviews} />
+          <DayBars label="Ask questions" days={perDay.asks} />
+        </div>
+      </Panel>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Panel title="Data freshness" note="When each source last updated our cities.">
+          <ul className="divide-y divide-line/70 text-sm">
+            <li className="flex items-baseline justify-between gap-4 py-2.5">
+              <span className="text-slate-700">Livability ranges</span>
+              <span className="text-slate-500">{timeAgo(freshness.livabilityNorms) || "never"}</span>
+            </li>
+            {freshness.sources.map((s) => (
+              <li key={s.key} className="flex items-baseline justify-between gap-4 py-2.5">
+                <span className="text-slate-700">
+                  {s.label}
+                  <span className="block text-xs text-slate-400">{s.cities} cities</span>
+                </span>
+                <span className={isStale(s.oldest) ? "text-right text-amber-700" : "text-right text-slate-500"}>
+                  {s.newest ? timeAgo(s.newest) : "never"}
+                  {s.oldest && s.oldest !== s.newest && timeAgo(s.oldest) !== timeAgo(s.newest) && (
+                    <span className="block text-xs">oldest {timeAgo(s.oldest)}</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+
+        <Panel title="AI usage" note={`Last ${aiSpend.days} days. Estimated from list prices.`}>
+          {aiSpend.calls ? (
+            <dl className="grid grid-cols-2 gap-y-3 text-sm">
+              <dt className="text-slate-500">Model calls</dt>
+              <dd className="text-right tabular-nums text-ink">{aiSpend.calls.toLocaleString()}</dd>
+              <dt className="text-slate-500">Tokens in / out</dt>
+              <dd className="text-right tabular-nums text-ink">
+                {aiSpend.inputTokens.toLocaleString()} / {aiSpend.outputTokens.toLocaleString()}
+              </dd>
+              {Object.entries(aiSpend.byFeature).map(([feature, v]) => (
+                <div key={feature} className="contents">
+                  <dt className="capitalize text-slate-500">{feature === "ask" ? "Ask" : feature === "summary" ? "City summaries" : feature}</dt>
+                  <dd className="text-right tabular-nums text-ink">
+                    {v.calls.toLocaleString()} calls · {fmtUsd(v.costUsd)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="text-sm text-slate-500">No AI calls recorded yet.</p>
+          )}
+        </Panel>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Panel title="Recent server errors" note="The last 20 (5xx only).">
+          {recentErrors.length ? (
+            <ul className="divide-y divide-line/70 text-sm">
+              {recentErrors.map((e) => (
+                <li key={e.id} className="py-2.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate font-medium text-ink">
+                      {e.status} {e.method} {e.path}
+                    </span>
+                    <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(e.at)}>
+                      {timeAgo(e.at)}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-2 text-slate-500">
+                    {e.code}: {e.message}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-slate-500">No server errors recorded.</p>
+          )}
+        </Panel>
+
+        <Panel title="Recent admin actions">
+          {recentActions.length ? (
+            <ul className="divide-y divide-line/70 text-sm">
+              {recentActions.map((a) => (
+                <li key={a.id} className="flex items-baseline justify-between gap-3 py-2.5">
+                  <span className="text-slate-700">
+                    {ACTION_LABELS[a.action] || a.action}
+                    {a.details?.cityId && <span className="text-slate-400"> · {a.details.cityId}</span>}
+                    {a.action.startsWith("data.resync") && <span className="text-slate-400"> · {a.target}</span>}
+                  </span>
+                  <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(a.at)}>
+                    {timeAgo(a.at)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-slate-500">Nothing yet.</p>
+          )}
+        </Panel>
+      </div>
+    </div>
+  );
+}

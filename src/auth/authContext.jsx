@@ -27,7 +27,9 @@ export function AuthProvider({ children }) {
   async function refreshSessionUser() {
     try {
       const response = await api.get("/me");
-      const userFromServer = response.data?.user ?? null;
+      const rawUser = response.data?.user ?? null;
+      // isAdmin only shows the admin link; the server checks every admin request itself.
+      const userFromServer = rawUser ? { ...rawUser, isAdmin: response.data?.isAdmin === true } : null;
 
       if (!didUnmountRef.current) setSessionUser(userFromServer);
       return userFromServer;
