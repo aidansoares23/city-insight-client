@@ -67,7 +67,7 @@ export default function ReactionBar({
               "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5 sm:py-1",
               isActive
                 ? ACTIVE_STYLE[type]
-                : "border-slate-400 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-400",
+                : "border-line bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300",
               disabled && "cursor-not-allowed opacity-60",
             )}
             aria-pressed={isActive}

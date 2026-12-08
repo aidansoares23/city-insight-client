@@ -5,16 +5,9 @@ import { Button } from "@/components/ui/Button.jsx";
 
 import { fmtDateTime, fmtDate } from "@/lib/datetime";
 
-import {
-  Pencil,
-  MapPin,
-  Trash2,
-  Shield,
-  DollarSign,
-  PersonStanding,
-  Sparkles,
-} from "lucide-react";
+import { Pencil, MapPin, Trash2 } from "lucide-react";
 import ReactionBar from "@/components/reviews/ReactionBar";
+import CityImage from "@/components/city/CityImage";
 import {
   RATING_KEYS,
   RATING_LABELS,
@@ -76,7 +69,7 @@ function CommentBlock({ text, clampChars = 200 }) {
 
   return (
     <div className="space-y-1.5">
-      <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700">
+      <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-700">
         {shown}
       </p>
       {isLong && (
@@ -92,59 +85,24 @@ function CommentBlock({ text, clampChars = 200 }) {
   );
 }
 
-const CATEGORY_ICONS = {
-  safety: Shield,
-  affordability: DollarSign,
-  walkability: PersonStanding,
-  cleanliness: Sparkles,
-};
-
-function CategoryChips({ ratings }) {
+/** The four category scores as one quiet line, each with a small tone dot. */
+function CategoryLine({ ratings }) {
   const items = RATING_KEYS.map((key) => {
     const rating = clampRating10(ratings?.[key]);
-    const tone = scoreColor(rating ?? null);
-    return {
-      key,
-      label: RATING_LABELS[key] ?? key,
-      rating,
-      halo: tone.halo,
-      bar: tone.bar,
-    };
-  });
+    return { key, label: RATING_LABELS[key] ?? key, rating, dot: scoreColor(rating ?? null).bar };
+  }).filter((item) => item.rating != null);
+
+  if (!items.length) return null;
 
   return (
-    <div className="grid grid-cols-2 gap-1.5 md:grid-cols-4">
-      {items.map(({ key, label, rating, halo, bar }) => {
-        const Icon = CATEGORY_ICONS[key];
-        return (
-          <div
-            key={key}
-            className={cn(
-              "flex items-center gap-1.5 overflow-hidden rounded-lg border bg-white px-2.5 py-1.5",
-              halo,
-            )}
-          >
-            {Icon && <Icon className="h-4 w-4 shrink-0 text-slate-400" />}
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-medium text-slate-500">
-                  {label}
-                </span>
-                <span className="shrink-0 text-sm font-bold tabular-nums text-slate-900">
-                  {rating ?? "—"}
-                </span>
-              </div>
-              <div className="h-1 w-full overflow-hidden rounded-full bg-slate-100">
-                <div
-                  className={cn("h-full rounded-full", bar)}
-                  style={{ width: rating != null ? `${rating * 10}%` : "0%" }}
-                />
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+      {items.map(({ key, label, rating, dot }) => (
+        <li key={key} className="inline-flex items-center gap-1.5">
+          <span className={cn("h-1.5 w-1.5 rounded-full", dot)} aria-hidden="true" />
+          {label} <span className="font-semibold tabular-nums text-ink">{rating}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -194,9 +152,75 @@ export default function ReviewCard({
     variant === "account" ? null : initialsFromName(displayTitle);
   const isAnon = displayTitle === "Anonymous";
 
+  // Your own reviews on the account page: a city picture, no box, quiet actions.
+  if (variant === "account") {
+    return (
+      <article className="flex gap-4 py-6 sm:gap-6">
+        {citySlug ? (
+          <Link
+            to={`/cities/${citySlug}`}
+            className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-sky-wash sm:h-24 sm:w-32"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            <CityImage slug={citySlug} name="" />
+          </Link>
+        ) : null}
+        <div className="min-w-0 flex-1 space-y-2.5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              {citySlug ? (
+                <Link
+                  to={`/cities/${citySlug}`}
+                  className="block truncate font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 hover:underline"
+                >
+                  {cityText}
+                </Link>
+              ) : (
+                <span className="block font-semibold text-ink">{displayTitle}</span>
+              )}
+              <TimestampLine createdAtIso={createdAtIso} updatedAtIso={updatedAtIso} isEdited={isEdited} />
+            </div>
+            {roundedScore != null && (
+              <span className="shrink-0 text-sm text-slate-500">
+                <span className="text-lg font-semibold tabular-nums text-ink">{roundedScore}</span>/10
+              </span>
+            )}
+          </div>
+          {review?.comment?.trim() ? <CommentBlock text={review.comment} clampChars={280} /> : null}
+          <CategoryLine ratings={review?.ratings} />
+          {(editTo || canDelete) && (
+            <div className="flex items-center gap-1 pt-1 -ml-2.5">
+              {editTo && (
+                <Link
+                  to={editTo}
+                  state={editState}
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm text-slate-600 transition-colors hover:bg-canvas hover:text-ink"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  Edit
+                </Link>
+              )}
+              {canDelete && (
+                <button
+                  type="button"
+                  onClick={onDelete}
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Delete
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <div className="rounded-lg border border-slate-300 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="px-5 py-4 space-y-3">
+    <article className="rounded-2xl border border-line bg-white">
+      <div className="space-y-3 px-5 py-5 sm:px-6">
         {/* ── Header: avatar + author/city + timestamp + overall score ── */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -206,11 +230,11 @@ export default function ReviewCard({
                 <MapPin className="h-4 w-4 text-slate-400" />
               </span>
             ) : isAnon ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-400 select-none">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-wash text-xs font-semibold text-sky-deep select-none">
                 ?
               </span>
             ) : (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-[13px] font-bold text-white select-none shadow-sm">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white select-none">
                 {initials}
               </span>
             )}
@@ -250,39 +274,23 @@ export default function ReviewCard({
             </div>
           </div>
 
-          {/* Overall score badge */}
-          <div
-            className={cn(
-              "shrink-0 inline-flex items-baseline gap-0.5 rounded-lg border px-2.5 py-1",
-              tone.badge,
-            )}
-          >
-            <span className="text-lg font-bold tabular-nums leading-none text-slate-900">
-              {roundedScore ?? "—"}
-            </span>
-            <span className="text-[10px] font-medium text-slate-400">/10</span>
-            {label && (
-              <span
-                className={cn(
-                  "ml-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                  tone.pill,
-                )}
-              >
-                {label}
-              </span>
-            )}
-          </div>
+          {/* Overall score */}
+          {roundedScore != null && (
+            <div className="shrink-0 text-right">
+              <span className="text-lg font-semibold tabular-nums leading-none text-ink">{roundedScore}</span>
+              <span className="text-xs text-slate-400">/10</span>
+              {label && <div className={cn("mt-0.5 text-[11px] font-medium", tone.text)}>{label}</div>}
+            </div>
+          )}
         </div>
 
-        {/* ── Category chips ── */}
-        <CategoryChips ratings={review?.ratings} />
-
-        {/* ── Comment ── */}
-        <CommentBlock text={review?.comment} clampChars={200} />
+        {/* ── Comment, then the category scores ── */}
+        <CommentBlock text={review?.comment} clampChars={280} />
+        <CategoryLine ratings={review?.ratings} />
 
         {/* ── Footer: reactions + actions ── */}
         {(reactions !== null || editTo || canDelete) && (
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <div className="flex items-center justify-between gap-2 border-t border-line/70 pt-3">
             <div className="min-w-0">
               {variant !== "account" && reactions !== null && (
                 <ReactionBar
@@ -328,6 +336,6 @@ export default function ReviewCard({
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }

@@ -64,7 +64,7 @@ function CompareRow({ label, user, objective, polarity = "higher_is_better" }) {
   }
 
   return (
-    <div className="rounded-lg border border-slate-400 bg-white p-4">
+    <div className="rounded-lg border border-line bg-white p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="text-sm font-semibold text-slate-900">{label}</div>
       </div>

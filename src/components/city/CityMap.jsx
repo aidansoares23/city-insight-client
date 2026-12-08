@@ -1,3 +1,5 @@
+import "leaflet/dist/leaflet.css";
+import "@/lib/leafletIcon";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 
 /** Opens the given coordinates in Google Maps in a new tab. */
@@ -12,8 +14,8 @@ export default function CityMap({ cityName, state, lat, lng, zoom = 11 }) {
   if (!hasCoords) return null;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-white shadow-xl">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+    <div className="overflow-hidden bg-white">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <div className="min-w-0">
           <div className="truncate text-sm font-semibold text-foreground">
             {cityName}
@@ -27,13 +29,13 @@ export default function CityMap({ cityName, state, lat, lng, zoom = 11 }) {
         <button
           type="button"
           onClick={() => openInGoogleMaps(lat, lng)}
-          className="shrink-0 rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-medium text-foreground/70 hover:border-foreground/30 hover:text-foreground"
+          className="shrink-0 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-canvas"
         >
           Open in Maps
         </button>
       </div>
 
-      <div className="relative z-0 h-[300px] w-full">
+      <div className="relative z-0 h-[360px] w-full">
         <MapContainer
           className="z-0"
           center={[lat, lng]}

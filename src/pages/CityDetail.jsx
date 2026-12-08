@@ -6,7 +6,6 @@ import api from "@/services/api";
 import { useAuth } from "@/auth/authContext";
 
 import { Button } from "@/components/ui/Button.jsx";
-import { Badge } from "@/components/ui/Badge.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -16,21 +15,14 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
 import CityMap from "@/components/city/CityMap";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
+import CityImage, { PhotoCredit } from "@/components/city/CityImage";
+import { getCityPhotos } from "@/lib/city-photos";
 import {
-  MapPin,
-  Compass,
   ExternalLink,
   Sparkles,
-  Wind,
-  BarChart3,
-  DollarSign,
-  Info,
   MessageCircle,
-  Shield,
-  Star,
-  User as UserIcon,
-  Users,
   ChevronLeft,
+  GitCompareArrows,
 } from "lucide-react";
 
 import {
@@ -39,6 +31,7 @@ import {
   toOutOf10,
   clamp01,
   safeNumOrNull,
+  stripSummaryHeader,
 } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { fmtDateTime } from "@/lib/datetime";
@@ -50,7 +43,6 @@ import {
 import { upsertReaction, deleteReaction } from "@/lib/reactions";
 import { fetchMyFavorites, addFavorite, removeFavorite } from "@/lib/favorites";
 import FavoriteButton from "@/components/city/FavoriteButton";
-import { GitCompareArrows } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -122,29 +114,42 @@ function mergeReactionsIntoState(prevState, reviews) {
 // Sub-components
 // ---------------------------------------------------------------------------
 
-/** Summary metric tile showing an icon, title, large value, and a subtitle note. */
-function MetricCard({ title, icon: Icon, value, subtitle }) {
+/** One figure in the "numbers" row: label, big value, a short note. */
+function Figure({ label, value, note }) {
   return (
-    <div className="rounded-lg border border-slate-400 bg-white px-4 py-4 shadow-sm min-w-0">
-      <div className="flex items-center gap-3">
-        {Icon ? (
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
-            <Icon className="h-4 w-4" />
-          </span>
-        ) : null}
-        <div className="text-sm font-medium text-slate-600">{title}</div>
-      </div>
-
-      <div className="mt-3 text-xl font-semibold text-slate-900 tabular-nums sm:text-3xl truncate">
+    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink sm:text-[28px]">
         {value}
-      </div>
-
-      <div className="mt-1 text-xs text-slate-500">{subtitle}</div>
+      </dd>
+      {note ? <dd className="mt-1 text-xs text-slate-500">{note}</dd> : null}
     </div>
   );
 }
 
-/** Horizontal rating bar row with label, progress bar, and numeric score. */
+/** Section wrapper for the city page: anchor id, heading, optional aside, content. No box. */
+function Section({ id, title, subtitle, aside, children, className = "" }) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`scroll-mt-24 ${className}`}
+    >
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
+            {title}
+          </h2>
+          {subtitle ? <p className="mt-1 text-slate-500">{subtitle}</p> : null}
+        </div>
+        {aside ? <div className="shrink-0">{aside}</div> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** Locals' rating next to the objective data for one category. */
 function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
   const safeValue = safeNumOrNull(value);
   const safeObjective = safeNumOrNull(objective);
@@ -154,75 +159,60 @@ function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
 
   const canCompare = safeValue != null && safeObjective != null;
   const gap = canCompare ? safeValue - safeObjective : null;
-  const absGap = gap == null ? null : Math.abs(gap);
-  const isClose = absGap != null && absGap < 0.4;
+  const isClose = gap != null && Math.abs(gap) < 0.4;
 
-  function getGapMessage() {
-    if (!canCompare || isClose) return null;
-    const peopleRateHigher = gap > 0;
-    if (polarity === "higher_is_better") {
-      return peopleRateHigher
-        ? "Locals rate this higher than the data."
-        : "Locals rate this lower than the data.";
-    }
-    return peopleRateHigher
-      ? "Locals rate this lower than the data."
-      : "Locals rate this higher than the data.";
+  let gapMsg = null;
+  if (canCompare && !isClose) {
+    const localsHigher = polarity === "higher_is_better" ? gap > 0 : gap < 0;
+    gapMsg = localsHigher
+      ? "Locals rate it higher than the data"
+      : "Locals rate it lower than the data";
   }
 
-  const gapMsg = getGapMessage();
-  const gapPositive =
-    canCompare &&
-    !isClose &&
-    ((polarity === "higher_is_better" && gap > 0) ||
-      (polarity === "higher_is_worse" && gap < 0));
-
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-slate-600">{label}</span>
-        {gapMsg && (
-          <span
-            className={`text-xs font-medium ${gapPositive ? "text-emerald-600" : "text-rose-500"}`}
-          >
-            {gapMsg}
-          </span>
-        )}
-      </div>
-      {/* People say bar */}
+    <div className="grid grid-cols-[7rem_1fr] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[9rem_1fr]">
+      <span className="text-sm font-medium text-ink">{label}</span>
       <div className="flex items-center gap-3">
-        <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-100">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full bg-[hsl(var(--primary))] transition-[width] duration-300"
+            className="h-full rounded-full bg-sky-deep transition-[width] duration-500"
             style={{
               width: `${fillPercent}%`,
-              opacity: safeValue == null ? 0.25 : 1,
+              opacity: safeValue == null ? 0.25 : 0.85,
             }}
           />
         </div>
-        <span className="w-10 text-right text-sm font-semibold tabular-nums text-slate-900">
-          {safeValue == null ? "N/A" : safeValue.toFixed(1)}
+        <span className="w-9 text-right text-sm font-semibold tabular-nums text-ink">
+          {safeValue == null ? "–" : safeValue.toFixed(1)}
         </span>
       </div>
-      {/* Objective data bar (gray) */}
       {safeObjective != null && (
-        <div className="flex items-center gap-3">
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">
-            <div
-              className="h-full bg-slate-400 transition-[width] duration-300"
-              style={{ width: `${objectiveFillPercent}%` }}
-            />
+        <>
+          <span />
+          <div className="flex items-center gap-3">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-slate-300 transition-[width] duration-500"
+                style={{ width: `${objectiveFillPercent}%` }}
+              />
+            </div>
+            <span className="w-9 text-right text-xs tabular-nums text-slate-400">
+              {safeObjective.toFixed(1)}
+            </span>
           </div>
-          <span className="w-10 text-right text-sm tabular-nums text-slate-400">
-            {safeObjective.toFixed(1)}
-          </span>
-        </div>
+        </>
+      )}
+      {gapMsg && (
+        <>
+          <span />
+          <span className="text-xs text-slate-500">{gapMsg}</span>
+        </>
       )}
     </div>
   );
 }
 
-/** Single attraction card showing name, category badge, rating, and address. */
+/** Single place in "Things to do": name, category, rating, address. */
 function AttractionCard({ place }) {
   const primaryCategory = place.categories?.[0] ?? null;
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -230,38 +220,88 @@ function AttractionCard({ place }) {
   )}`;
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-slate-400 bg-white p-4 shadow-sm">
-      <div className="flex items-start justify-between gap-2">
-        <span className="leading-snug text-sm font-semibold text-slate-900">
+    <a
+      href={googleMapsSearchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-slate-300 hover:bg-canvas"
+    >
+      <div className="min-w-0">
+        <p className="truncate text-[15px] font-medium text-ink">
           {place.name}
-        </span>
-        <a
-          href={googleMapsSearchUrl}
+        </p>
+        <p className="mt-0.5 truncate text-xs text-slate-500">
+          {[
+            primaryCategory,
+            place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        {place.address ? (
+          <p className="mt-1 line-clamp-1 text-xs text-slate-400">
+            {place.address}
+          </p>
+        ) : null}
+      </div>
+      <ExternalLink
+        className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-slate-500"
+        aria-label={`Open ${place.name} in Google Maps`}
+      />
+    </a>
+  );
+}
+
+/** The one place the livability score lives: number, word, and how it's made. */
+function LivabilityPanel({ score, reviewCount }) {
+  const out10 = toOutOf10(score);
+  const display = score != null ? Math.round(Number(score)) : null;
+  const label = scoreLabel(out10);
+  const tone = scoreColor(out10);
+
+  return (
+    <div className="self-start rounded-3xl bg-canvas p-6">
+      <p className="eyebrow">Livability</p>
+      {display != null ? (
+        <div className="mt-3 flex items-baseline gap-1.5">
+          <span className="text-5xl font-semibold tabular-nums text-ink">
+            {display}
+          </span>
+          <span className="text-base text-slate-400">/100</span>
+          {label && (
+            <span
+              className={`ml-2 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pill}`}
+            >
+              {label}
+            </span>
+          )}
+        </div>
+      ) : (
+        <p className="mt-3 text-lg text-slate-500">Not scored yet</p>
+      )}
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white">
+        <div
+          className="h-full rounded-full bg-ink/80"
+          style={{
+            width: `${display != null ? clamp01(display / 100) * 100 : 0}%`,
+          }}
+        />
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-slate-500">
+        A blend of safety, rent, air quality and{" "}
+        {reviewCount > 0
+          ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
+          : "resident reviews"}
+        .{" "}
+        <Link
+          to="/methodology#scores"
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-slate-400 hover:text-slate-600"
-          aria-label={`Search ${place.name} on Google Maps`}
+          className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
         >
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        {primaryCategory ? (
-          <Badge variant="secondary" className="text-xs">
-            {primaryCategory}
-          </Badge>
-        ) : null}
-        {place.rating != null ? (
-          <span className="text-xs tabular-nums text-slate-500">
-            {place.rating.toFixed(1)}/10
-          </span>
-        ) : null}
-      </div>
-
-      {place.address ? (
-        <p className="line-clamp-1 text-xs text-slate-500">{place.address}</p>
-      ) : null}
+          How it’s scored
+        </Link>
+      </p>
     </div>
   );
 }
@@ -683,7 +723,15 @@ export default function CityDetail() {
   // Render
   // ---------------------------------------------------------------------------
 
-  if (isCityLoading) return <Loading />;
+  if (isCityLoading) {
+    return (
+      <div aria-busy="true" aria-label="Loading city">
+        <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
+        <div className="mt-4 aspect-[4/3] animate-pulse rounded-3xl bg-sky-wash/70 sm:aspect-[21/9]" />
+        <div className="mt-6 h-10 w-64 animate-pulse rounded-full bg-slate-100" />
+      </div>
+    );
+  }
 
   if (cityLoadError) {
     return <ErrorMessage message={cityLoadError} />;
@@ -696,24 +744,48 @@ export default function CityDetail() {
   const cityLat = safeNumOrNull(city.lat);
   const cityLng = safeNumOrNull(city.lng);
   const { label: aqiLabel, color: aqiColor } = aqiCategory(metrics?.aqiValue);
+  const livabilityScore = cityData?.livability?.score ?? stats?.livabilityScore;
+  const reviewCount = Number(stats?.count ?? 0);
+  const hasGallery = getCityPhotos(slug).length > 0;
+  const fromCompare = location.state?.from === "compare";
+  // Hide "Things to do" entirely once we know a city has no places at all.
+  const hasPlaces =
+    isAttractionsLoading ||
+    ATTRACTION_CATEGORIES.some(
+      (c) => (attractions?.categories?.[c.key]?.length ?? 0) > 0,
+    );
 
-  // Action button shown in the "Your Review" section header
+  // Action shown in the reviews header
   let myReviewAction = null;
   if (myReviewState === "signed_out") {
-    myReviewAction = <Button onClick={goLoginAndReturn}>Sign in</Button>;
-  } else if (myReviewState === "no_review") {
     myReviewAction = (
-      <Button onClick={() => navigate(`/cities/${slug}/review`)}>
-        Write review
+      <Button variant="secondary" onClick={goLoginAndReturn}>
+        Sign in to review
       </Button>
     );
-  } else if (myReviewState === "has_review") {
-    // Empty div preserves header layout while edit/delete controls live inside the card
-    myReviewAction = <div />;
+  } else if (myReviewState === "no_review") {
+    myReviewAction = (
+      <Button
+        variant="primary"
+        onClick={() => navigate(`/cities/${slug}/review`)}
+      >
+        Write a review
+      </Button>
+    );
   }
 
+  const navItems = [
+    { href: "#overview", label: "Overview" },
+    { href: "#numbers", label: "Numbers" },
+    { href: "#locals", label: "Locals vs data" },
+    ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
+    { href: "#location", label: "Map" },
+    ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
+    { href: "#reviews", label: "Reviews" },
+  ];
+
   return (
-    <div className="animate-in space-y-4 fade-in slide-in-from-bottom-2 duration-300">
+    <div className="animate-in fade-in duration-300">
       <ConfirmDialog
         open={isConfirmDeleteOpen}
         onOpenChange={setIsConfirmDeleteOpen}
@@ -723,277 +795,191 @@ export default function CityDetail() {
         onConfirm={executeDelete}
       />
 
-      {/* Hero */}
-      <div>
-        {/* Back link / breadcrumb */}
-        <div className="mb-2">
-          <Link
-            to={location.state?.from === "compare" ? "/compare" : "/cities"}
-            className="group inline-flex items-center gap-1 text-s font-medium text-slate-400 no-underline transition-colors hover:text-slate-900"
-          >
-            <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-            {location.state?.from === "compare" ? "Compare" : "All Cities"}
-          </Link>
+      <Link
+        to={fromCompare ? "/compare" : "/cities"}
+        className="group inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition-colors hover:text-ink"
+      >
+        <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+        {fromCompare ? "Compare" : "All cities"}
+      </Link>
+
+      {/* Banner */}
+      <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-3xl bg-sky-wash sm:aspect-[21/9]">
+        <CityImage
+          slug={slug}
+          name={`${city.name}, ${city.state}`}
+          size="large"
+          eager
+        />
+      </div>
+      <PhotoCredit slug={slug} className="mt-2 text-right" />
+
+      {/* Title row */}
+      <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+            {city.name}
+            {city.state && (
+              <span className="ml-2 text-2xl font-medium text-slate-400 sm:text-3xl">
+                {city.state}
+              </span>
+            )}
+          </h1>
+          {city.tagline ? (
+            <p className="mt-2 max-w-2xl text-lg text-slate-500">
+              {city.tagline}
+            </p>
+          ) : null}
         </div>
-
-        {/* Hero identity row */}
-        {(() => {
-          const rawLivScore =
-            cityData?.livability?.score ?? stats?.livabilityScore;
-          const livScore = toOutOf10(rawLivScore);
-          const displayLivScore =
-            rawLivScore != null ? Math.round(Number(rawLivScore)) : null;
-          const tone = scoreColor(livScore);
-          const label = scoreLabel(livScore);
-          return (
-            <div>
-              {/* Name + state */}
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <h1 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-                  {city.name}
-                </h1>
-                {city.state && (
-                  <span className="text-xl font-medium text-slate-400 sm:text-2xl">
-                    {city.state}
-                  </span>
-                )}
-              </div>
-
-              {/* Actions: livability card + buttons */}
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div
-                  className="inline-flex w-fit items-center gap-2 rounded-xl border bg-white px-3 py-2 shadow"
-                  style={{
-                    borderColor: `hsl(var(${livScore == null ? "--score-neutral" : livScore >= 7 ? "--score-good" : livScore >= 4 ? "--score-ok" : "--score-bad"}))`,
-                  }}
-                >
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                    Livability
-                  </span>
-                  {displayLivScore != null ? (
-                    <div className="flex items-baseline gap-0.5">
-                      <span className="text-lg font-bold tabular-nums text-slate-900">
-                        {displayLivScore}
-                      </span>
-                      <span className="text-xs font-medium text-slate-400">
-                        /100
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="text-sm font-semibold text-slate-400">
-                      N/A
-                    </span>
-                  )}
-                  {label && (
-                    <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tone.pill}`}
-                    >
-                      {label}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2">
-                  <FavoriteButton
-                    isFavorited={isFavorited}
-                    loading={isFavoriteLoading}
-                    onToggle={toggleFavorite}
-                    variant="secondary"
-                    size="sm"
-                  />
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="group"
-                    asChild
-                  >
-                    <Link to={`/compare?a=${slug}`}>
-                      <GitCompareArrows className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                      Compare
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          );
-        })()}
+        <div className="flex shrink-0 items-center gap-2">
+          <FavoriteButton
+            isFavorited={isFavorited}
+            loading={isFavoriteLoading}
+            onToggle={toggleFavorite}
+            variant="secondary"
+          />
+          <Button variant="secondary" asChild>
+            <Link to={`/compare?a=${slug}`}>
+              <GitCompareArrows className="h-4 w-4" />
+              Compare
+            </Link>
+          </Button>
+        </div>
       </div>
 
-      <PageNav
-        items={[
-          { href: "#snapshot", label: "City Snapshot" },
-          { href: "#metrics", label: "At a Glance" },
-          { href: "#radar", label: "Ratings & Insights" },
-          { href: "#photos", label: "Photos" },
-          { href: "#location", label: "Location" },
-          { href: "#things-to-do", label: "Things To Do" },
-          { href: "#your-review", label: "Your Review" },
-          { href: "#reviews", label: "Reviews" },
-        ]}
-        label="Jump to:"
-      />
+      <div className="mt-8">
+        <PageNav items={navItems} label="" />
+      </div>
 
-      <div
-        id="snapshot"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-slate-500" />
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            City Snapshot
-          </h2>
-        </div>
-        <div className="mt-3">
-          {isSummaryLoading ? (
-            <div className="space-y-2.5">
-              <div className="h-3.5 w-full animate-pulse rounded-full bg-slate-100" />
-              <div className="h-3.5 w-5/6 animate-pulse rounded-full bg-slate-100" />
-              <div className="h-3.5 w-4/6 animate-pulse rounded-full bg-slate-100" />
-            </div>
-          ) : summaryError ? (
-            <p className="text-sm italic text-slate-400">
-              Snapshot failed to load.
-            </p>
-          ) : summary?.summary ? (
+      <div className="space-y-20">
+        {/* Overview: AI snapshot + the livability score */}
+        <Section id="overview" title="Overview">
+          <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
             <div>
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ children }) => (
-                    <p className="mb-2 text-sm italic leading-relaxed text-slate-600 last:mb-0">
-                      {children}
-                    </p>
-                  ),
-                  strong: ({ children }) => (
-                    <strong className="not-italic font-semibold text-slate-900">
-                      {children}
-                    </strong>
-                  ),
-                  ul: ({ children }) => (
-                    <ul className="mb-2 ml-4 list-disc space-y-0.5 text-sm italic text-slate-600">
-                      {children}
-                    </ul>
-                  ),
-                  li: ({ children }) => (
-                    <li className="leading-relaxed">{children}</li>
-                  ),
-                }}
-              >
-                {summary.summary}
-              </ReactMarkdown>
-
-              {summary.generatedAt ? (
-                <p className="mt-2 text-xs text-slate-400">
-                  Generated by AI ·{" "}
-                  {new Date(summary.generatedAt).toLocaleDateString()}
+              {isSummaryLoading ? (
+                <div className="space-y-3">
+                  <div className="h-4 w-full animate-pulse rounded-full bg-slate-100" />
+                  <div className="h-4 w-11/12 animate-pulse rounded-full bg-slate-100" />
+                  <div className="h-4 w-4/6 animate-pulse rounded-full bg-slate-100" />
+                </div>
+              ) : summaryError ? (
+                <p className="text-slate-500">
+                  The overview didn’t load. The numbers below are still up to
+                  date.
                 </p>
-              ) : null}
+              ) : summary?.summary ? (
+                <div>
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      p: ({ children }) => (
+                        <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
+                          {children}
+                        </p>
+                      ),
+                      strong: ({ children }) => (
+                        <strong className="font-semibold text-ink">
+                          {children}
+                        </strong>
+                      ),
+                      ul: ({ children }) => (
+                        <ul className="mb-4 ml-5 list-disc space-y-1 text-[17px] leading-[1.75] text-slate-700">
+                          {children}
+                        </ul>
+                      ),
+                      li: ({ children }) => <li>{children}</li>,
+                    }}
+                  >
+                    {stripSummaryHeader(summary.summary, city.name)}
+                  </ReactMarkdown>
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Written by AI from the numbers and reviews on this page
+                    {summary.generatedAt
+                      ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
+                      : ""}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-slate-500">
+                  An overview for this city isn’t ready yet.
+                </p>
+              )}
             </div>
-          ) : (
-            <p className="text-sm italic text-slate-400">
-              AI snapshot not yet available for this city.
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div
-        id="metrics"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-slate-500" />
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                At a Glance
-              </h2>
-            </div>
-            <p className="mt-1 text-sm text-slate-500">
-              Key facts and figures about this city.
-            </p>
-          </div>
-          <div className="group relative sm:shrink-0">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => navigate("/methodology")}
-            >
-              <Info className="h-4 w-4 shrink-0 text-slate-400" />
-              <span>How we calculate this</span>
-            </Button>
-            <div className="pointer-events-none absolute right-0 top-11 z-20 w-64 rounded-md border border-slate-400 bg-white px-3 py-2 text-xs text-slate-600 shadow-md opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              Learn where this data comes from and how it's calculated.
-            </div>
-          </div>
-        </div>
-        <div className="mt-3">
-          <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
-            <MetricCard
-              title="Safety Score"
-              icon={Shield}
-              value={fmtOutOf10(metrics?.safetyScore)}
-              subtitle="based on crime data"
+            <LivabilityPanel
+              score={livabilityScore}
+              reviewCount={reviewCount}
             />
-            <MetricCard
-              title="Typical Rent"
-              icon={DollarSign}
+          </div>
+        </Section>
+
+        {/* Numbers */}
+        <Section
+          id="numbers"
+          title="The numbers"
+          subtitle={`Updated ${fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}`}
+          aside={
+            <Link
+              to="/methodology#metrics"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+            >
+              Where these come from
+            </Link>
+          }
+        >
+          <dl className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+            <Figure
+              label="Safety"
+              value={fmtOutOf10(metrics?.safetyScore)}
+              note="From crime data"
+            />
+            <Figure
+              label="Typical rent"
               value={
                 metrics?.medianRent != null
                   ? fmtMoney(metrics.medianRent)
                   : "N/A"
               }
-              subtitle="median monthly rent"
+              note="Median, per month"
             />
-            <MetricCard
-              title="Population"
-              icon={Users}
+            <Figure
+              label="Population"
               value={
                 metrics?.population != null
                   ? Number(metrics.population).toLocaleString()
                   : "N/A"
               }
-              subtitle="latest estimate"
+              note="Latest estimate"
             />
-            <MetricCard
-              title="Air Quality"
-              icon={Wind}
+            <Figure
+              label="Air quality"
               value={
                 metrics?.aqiValue != null ? `${metrics.aqiValue} AQI` : "N/A"
               }
-              subtitle={
+              note={
                 metrics?.aqiValue != null ? (
                   <span className={aqiColor}>{aqiLabel}</span>
                 ) : (
-                  "no data yet"
+                  "No data yet"
                 )
               }
             />
-          </div>
+          </dl>
+        </Section>
 
-          <div className="mt-3 text-xs text-slate-500">
-            Data last updated{" "}
-            {fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}
-          </div>
-        </div>
-      </div>
-
-      <div
-        id="radar"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div>
-          <div className="flex items-center gap-2">
-            <Star className="h-5 w-5 text-slate-500" />
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-              Ratings & Insights
-            </h2>
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            Resident scores compared to objective city data.
-          </p>
-        </div>
-        <div className="mt-3">
-          <div className="space-y-4">
+        {/* Locals vs data */}
+        <Section
+          id="locals"
+          title="Locals vs. the data"
+          subtitle={
+            reviewCount > 0
+              ? `How ${reviewCount} ${reviewCount === 1 ? "resident rates" : "residents rate"} the city, next to the measured numbers.`
+              : "No resident ratings yet. Be the first to add one."
+          }
+        >
+          <div className="max-w-3xl space-y-5">
             <RatingRow
               label="Safety"
               value={avgRatings?.safety}
@@ -1003,193 +989,139 @@ export default function CityDetail() {
               label="Affordability"
               value={avgRatings?.affordability}
               objective={metrics?.costScore}
-              polarity="higher_is_better"
             />
             <RatingRow label="Walkability" value={avgRatings?.walkability} />
             <RatingRow label="Cleanliness" value={avgRatings?.cleanliness} />
             <RatingRow label="Overall" value={avgRatings?.overall} />
             {(metrics?.safetyScore != null || metrics?.costScore != null) && (
-              <div className="flex items-center gap-3 pt-1 text-xs text-slate-400">
+              <div className="flex items-center gap-5 pt-1 text-xs text-slate-500">
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2 w-4 rounded-full bg-[hsl(var(--primary))]" />
-                  People say
+                  <span className="inline-block h-2 w-5 rounded-full bg-sky-deep/85" />
+                  Locals say
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2 w-4 rounded-full bg-slate-400" />
-                  Data
+                  <span className="inline-block h-1.5 w-5 rounded-full bg-slate-300" />
+                  Measured
                 </span>
               </div>
             )}
-            {stats?.count != null && stats.count > 0 ? (
-              <p className="text-xs text-slate-400">
-                Based on {stats.count}{" "}
-                {stats.count === 1 ? "review" : "reviews"}
-              </p>
+          </div>
+        </Section>
+
+        {hasGallery && (
+          <section id="photos" className="scroll-mt-24">
+            <CityPhotoGallery slug={slug} />
+          </section>
+        )}
+
+        {/* Map */}
+        <Section id="location" title="Where it is">
+          {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
+            <div className="overflow-hidden rounded-3xl border border-line">
+              <CityMap
+                cityName={city.name}
+                state={city.state}
+                lat={cityLat}
+                lng={cityLng}
+              />
+            </div>
+          ) : (
+            <p className="text-slate-500">
+              We don’t have a map location for this city yet.
+            </p>
+          )}
+        </Section>
+
+        {/* Things to do */}
+        {hasPlaces && (
+          <Section
+            id="things-to-do"
+            title="Things to do"
+            subtitle="Popular spots nearby, from Foursquare."
+          >
+            <div className="mb-5 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white p-0.5">
+              {ATTRACTION_CATEGORIES.map((category) => (
+                <button
+                  key={category.key}
+                  type="button"
+                  aria-pressed={activeAttractionCategory === category.key}
+                  onClick={() => setActiveAttractionCategory(category.key)}
+                  className={
+                    activeAttractionCategory === category.key
+                      ? "h-9 rounded-full bg-ink px-4 text-sm font-medium text-white"
+                      : "h-9 rounded-full px-4 text-sm font-medium text-slate-600 hover:text-ink"
+                  }
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+
+            {isAttractionsLoading ? (
+              <Loading label="Loading places…" />
+            ) : (
+              (() => {
+                const activePlaces =
+                  attractions?.categories?.[activeAttractionCategory] ?? [];
+                return activePlaces.length === 0 ? (
+                  <p className="text-slate-500">Nothing here yet.</p>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {activePlaces.map((place) => (
+                      <AttractionCard
+                        key={place.fsqId ?? place.name}
+                        place={place}
+                      />
+                    ))}
+                  </div>
+                );
+              })()
+            )}
+          </Section>
+        )}
+
+        {/* Reviews (yours first) */}
+        <Section
+          id="reviews"
+          title="What people say"
+          subtitle={
+            reviewCount > 0
+              ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`
+              : "No reviews yet."
+          }
+          aside={myReviewAction}
+        >
+          <div id="your-review" className="scroll-mt-24">
+            {myReviewState === "review_loading" ? (
+              <Loading label="Loading your review…" />
+            ) : myReviewState === "has_review" ? (
+              <div className="mb-6">
+                <p className="eyebrow mb-2">Your review</p>
+                <ReviewCard
+                  review={myReview}
+                  variant="list"
+                  title="You"
+                  editTo={`/cities/${slug}/review`}
+                  onDelete={openDeleteConfirm}
+                />
+              </div>
             ) : null}
           </div>
-        </div>
-      </div>
 
-      <div
-        id="photos"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <CityPhotoGallery slug={slug} />
-      </div>
-
-      <div
-        id="location"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-slate-500" />
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-              Location
-            </h2>
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            Where this city is on the map.
-          </p>
-        </div>
-        <div className="mt-3">
-          {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-            <CityMap
-              cityName={city.name}
-              state={city.state}
-              lat={cityLat}
-              lng={cityLng}
-            />
-          ) : (
-            <div className="text-sm text-slate-600">
-              Map coming soon (missing latitude/longitude for this city).
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div
-        id="things-to-do"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div className="flex items-center gap-2">
-          <Compass className="h-5 w-5 text-slate-500" />
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Things To Do
-          </h2>
-        </div>
-        <p className="mt-1 text-sm text-slate-500">
-          Popular spots nearby sourced from Foursquare.
-        </p>
-        <div className="mt-3">
-          <div className="mb-4 flex flex-wrap gap-2">
-            {ATTRACTION_CATEGORIES.map((category) => (
-              <Button
-                key={category.key}
-                variant={
-                  activeAttractionCategory === category.key
-                    ? "secondary"
-                    : "ghost"
-                }
-                size="sm"
-                onClick={() => setActiveAttractionCategory(category.key)}
-              >
-                {category.label}
-              </Button>
-            ))}
-          </div>
-
-          {isAttractionsLoading ? (
-            <Loading label="Loading attractions…" />
-          ) : (
-            (() => {
-              const activePlaces =
-                attractions?.categories?.[activeAttractionCategory] ?? [];
-
-              return activePlaces.length === 0 ? (
-                <div className="text-sm text-slate-600">
-                  No attractions data available yet.
-                </div>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {activePlaces.map((place) => (
-                    <AttractionCard
-                      key={place.fsqId ?? place.name}
-                      place={place}
-                    />
-                  ))}
-                </div>
-              );
-            })()
-          )}
-        </div>
-      </div>
-
-      <div
-        id="your-review"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <UserIcon className="h-5 w-5 text-slate-500" />
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                Your Review
-              </h2>
-            </div>
-            <p className="mt-1 text-sm text-slate-500">
-              Your ratings and comment for this city.
-            </p>
-          </div>
-          {myReviewAction}
-        </div>
-        <div className="mt-3">
-          {myReviewState === "auth_loading" ? (
-            <Loading label="Checking sign-in…" />
-          ) : myReviewState === "signed_out" ? (
-            <div className="text-sm text-slate-600">
-              Sign in to leave a review for this city.
-            </div>
-          ) : myReviewState === "review_loading" ? (
-            <Loading label="Loading your review…" />
-          ) : myReviewState === "no_review" ? (
-            <div className="text-sm text-slate-600">
-              You haven't reviewed this city yet.
-            </div>
-          ) : (
-            <ReviewCard
-              review={myReview}
-              variant="list"
-              title="You"
-              editTo={`/cities/${slug}/review`}
-              onDelete={openDeleteConfirm}
-            />
-          )}
-        </div>
-      </div>
-
-      <div
-        id="reviews"
-        className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-5 py-4"
-      >
-        <div className="flex items-center gap-2">
-          <MessageCircle className="h-5 w-5 text-slate-500" />
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Reviews
-          </h2>
-        </div>
-        <p className="mt-1 text-sm text-slate-500">
-          Public reviews for this city.
-        </p>
-        <div className="mt-3">
           {isPublicLoading ? <Loading label="Loading reviews…" /> : null}
-
           {reviewsError ? <ErrorMessage message={reviewsError} /> : null}
 
           {!isPublicLoading &&
           !reviewsError &&
           publicReviewsExcludingMine.length === 0 ? (
-            <div className="text-sm text-slate-600">No reviews yet.</div>
+            <div className="rounded-3xl bg-canvas px-6 py-10 text-center">
+              <MessageCircle className="mx-auto h-6 w-6 text-slate-300" />
+              <p className="mt-2 text-slate-600">
+                {hasMyReview
+                  ? "No one else has reviewed this city yet."
+                  : "No one has reviewed this city yet."}
+              </p>
+            </div>
           ) : !reviewsError ? (
             <div className="grid gap-4">
               {publicReviewsExcludingMine.map((review, idx) => {
@@ -1220,16 +1152,18 @@ export default function CityDetail() {
             </div>
           ) : null}
 
-          <div className="pt-4">
-            {nextPageCursor ? (
-              <Button onClick={loadMore} variant="secondary" size="default">
-                {isLoadingMore ? <Loading /> : "Load more"}
+          {nextPageCursor ? (
+            <div className="pt-6">
+              <Button
+                onClick={loadMore}
+                variant="secondary"
+                disabled={isLoadingMore}
+              >
+                {isLoadingMore ? "Loading…" : "Show more reviews"}
               </Button>
-            ) : publicReviewsExcludingMine.length > 0 ? (
-              <div className="text-xs text-slate-500">No more reviews.</div>
-            ) : null}
-          </div>
-        </div>
+            </div>
+          ) : null}
+        </Section>
       </div>
     </div>
   );
