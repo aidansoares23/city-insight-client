@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/layout/Layout";
 import { useApiStatus } from "./hooks/useApiStatus";
 import ApiOverlay from "./components/layout/ApiOverlay";
+import { retryWakeNow } from "./services/api";
 import { useAuth } from "./auth/authContext";
 import { Loading } from "./components/ui/Loading.jsx";
 
@@ -40,16 +41,20 @@ function RequireAuth({ children }) {
   );
 }
 
+/** "Try again" on the down notice: re-check, and reload so pages refetch their data. */
+async function retryAndReload() {
+  if (await retryWakeNow()) window.location.reload();
+}
+
 export default function App() {
   const { status, message } = useApiStatus();
 
   return (
     <div>
       <ApiOverlay
-        show={status === "waking"}
-        title="Getting things ready…"
-        message="We're having trouble reaching the server. Hang tight while we reconnect — this usually takes just a moment."
-        hint="Still stuck? Try refreshing the page."
+        show={status === "waking" || status === "down"}
+        variant={status === "down" ? "down" : "waking"}
+        onRetry={retryAndReload}
       />
 
       {status === "rate-limited" && (

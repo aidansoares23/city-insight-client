@@ -5,6 +5,11 @@ import App from "./App";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider } from "./auth/authContext";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
+import { serverWake } from "./services/api";
+
+// Start waking the API right away, on every route, before React renders.
+// The free Render backend sleeps when idle; this gives it a head start.
+serverWake.start();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <ErrorBoundary>
