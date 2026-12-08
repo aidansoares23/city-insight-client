@@ -61,6 +61,7 @@ export function derivedOverall(ratings, keys = RATING_KEYS) {
  *   pill   – filled pill (CityCard livability badge)
  *   badge  – light badge with border (ReviewCard overall block)
  *   bar    – solid fill for progress bars
+ *   text   – coloured text for a short label
  */
 export function scoreColor(outOf10) {
   if (outOf10 == null) {
@@ -69,6 +70,7 @@ export function scoreColor(outOf10) {
       badge: "bg-[hsl(var(--score-neutral-subtle))] text-[hsl(var(--score-neutral))] border-[hsl(var(--score-neutral-subtle))]",
       bar:   "bg-[hsl(var(--score-neutral))]",
       halo:  "border-[hsl(var(--score-neutral))]",
+      text:  "text-[hsl(var(--score-neutral))]",
     };
   }
   if (outOf10 >= 7) {
@@ -77,6 +79,7 @@ export function scoreColor(outOf10) {
       badge: "bg-[hsl(var(--score-good-subtle))] text-[hsl(var(--score-good))] border-[hsl(var(--score-good-subtle))]",
       bar:   "bg-[hsl(var(--score-good))]",
       halo:  "border-[hsl(var(--score-good))]",
+      text:  "text-[hsl(var(--score-good))]",
     };
   }
   if (outOf10 >= 4) {
@@ -85,6 +88,7 @@ export function scoreColor(outOf10) {
       badge: "bg-[hsl(var(--score-ok-subtle))] text-[hsl(var(--score-ok))] border-[hsl(var(--score-ok-subtle))]",
       bar:   "bg-[hsl(var(--score-ok))]",
       halo:  "border-[hsl(var(--score-ok))]",
+      text:  "text-[hsl(var(--score-ok))]",
     };
   }
   return {
@@ -92,6 +96,7 @@ export function scoreColor(outOf10) {
     badge: "bg-[hsl(var(--score-bad-subtle))] text-[hsl(var(--score-bad))] border-[hsl(var(--score-bad-subtle))]",
     bar:   "bg-[hsl(var(--score-bad))]",
     halo:  "border-[hsl(var(--score-bad))]",
+    text:  "text-[hsl(var(--score-bad))]",
   };
 }
 

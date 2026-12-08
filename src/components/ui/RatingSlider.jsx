@@ -49,7 +49,7 @@ export function RatingSlider({
                 "rounded-lg py-1.5 text-sm font-semibold transition-colors sm:flex-1",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[hsl(var(--primary))]",
                 selected
-                  ? "bg-[hsl(var(--primary))] text-white shadow-sm"
+                  ? "bg-ink text-white shadow-sm"
                   : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900",
               )}
             >

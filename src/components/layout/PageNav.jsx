@@ -43,7 +43,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
   return (
     <nav
       aria-label="Page sections"
-      className="sticky top-8 sm:top-4 z-10 flex items-center gap-0.5 overflow-x-auto rounded-xl border border-slate-200 bg-[hsl(var(--muted))]/85 px-2 py-1.5 mb-8 shadow-md scrollbar-none backdrop-blur-xl"
+      className="sticky top-3 z-10 mb-8 flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/85 px-1.5 py-1.5 shadow-sm shadow-slate-900/5 scrollbar-none backdrop-blur-xl"
     >
       {backLink && (
         <>
@@ -68,9 +68,11 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
           <div className="mx-0.5 h-4 w-px shrink-0 bg-slate-200" />
         </>
       )}
-      <span className="mr-1 shrink-0 text-xs font-medium text-slate-400 select-none">
-        {label}
-      </span>
+      {label ? (
+        <span className="ml-2 mr-1 shrink-0 text-xs font-medium text-slate-400 select-none">
+          {label}
+        </span>
+      ) : null}
       {items.map(({ href, label }) => {
         const id = href.replace("#", "");
         const isActive = active === id;
@@ -79,10 +81,10 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
             key={href}
             href={href}
             className={[
-              "shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-150",
+              "shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150",
               isActive
-                ? "bg-[hsl(var(--primary))] text-slate-900 shadow-sm scale-[1.02]"
-                : "text-slate-600 hover:bg-[hsl(var(--secondary))] hover:text-slate-900 hover:scale-[1.02]",
+                ? "bg-ink text-white"
+                : "text-slate-600 hover:bg-canvas hover:text-ink",
             ].join(" ")}
           >
             {label}

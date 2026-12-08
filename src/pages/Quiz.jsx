@@ -5,68 +5,35 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import PageHero from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
-import CityCard from "@/components/city/CityCard";
-import SectionCard from "@/components/layout/SectionCard";
-import {
-  Sliders,
-  Trophy,
-  ArrowRight,
-  ArrowLeft,
-  GitCompareArrows,
-  SlidersHorizontal,
-  RotateCcw,
-} from "lucide-react";
+import CityImage from "@/components/city/CityImage";
+import { ArrowRight, ArrowLeft, GitCompareArrows, RotateCcw } from "lucide-react";
+import { fmtMoney } from "@/lib/format";
 import { cn } from "@/utils/utils";
 
 const CRITERIA = [
-  {
-    key: "safety",
-    label: "Safety",
-    statement: "Living in a safe neighborhood is important to me.",
-    description: "Low crime, secure neighborhoods",
-  },
-  {
-    key: "affordability",
-    label: "Affordability",
-    statement: "Low cost of living and rent is important to me.",
-    description: "Low rent and cost of living",
-  },
-  {
-    key: "walkability",
-    label: "Walkability",
-    statement: "Being able to get around on foot is important to me.",
-    description: "Easy to get around on foot",
-  },
-  {
-    key: "cleanliness",
-    label: "Cleanliness",
-    statement: "Clean streets and public spaces are important to me.",
-    description: "Clean streets and public spaces",
-  },
-  {
-    key: "environment",
-    label: "Environment",
-    statement: "Clean air and low pollution are important to me.",
-    description: "Clean air and low pollution",
-  },
+  { key: "safety", label: "Safety", statement: "Living in a safe neighborhood is important to me." },
+  { key: "affordability", label: "Affordability", statement: "Low rent and cost of living are important to me." },
+  { key: "walkability", label: "Walkability", statement: "Being able to get around on foot is important to me." },
+  { key: "cleanliness", label: "Cleanliness", statement: "Clean streets and public spaces are important to me." },
+  { key: "environment", label: "Clean air", statement: "Clean air and low pollution are important to me." },
 ];
 
 const LIKERT_OPTIONS = [
-  { value: 0, label: "Strongly\nDisagree" },
+  { value: 0, label: "Strongly disagree" },
   { value: 2.5, label: "Disagree" },
   { value: 5, label: "Neutral" },
   { value: 7.5, label: "Agree" },
-  { value: 10, label: "Strongly\nAgree" },
+  { value: 10, label: "Strongly agree" },
 ];
 
 const SIZE_OPTIONS = [
   { key: "any", label: "Any size", sub: "No preference" },
   { key: "small", label: "Small city", sub: "Under 200K people" },
-  { key: "medium", label: "Mid-size city", sub: "200K – 750K people" },
+  { key: "medium", label: "Mid-size city", sub: "200K to 750K people" },
   { key: "large", label: "Major metro", sub: "750K+ people" },
 ];
 
-const TOTAL_STEPS = CRITERIA.length + 1; // 5 sliders + city size step
+const TOTAL_STEPS = CRITERIA.length + 1; // 5 statements + city size
 
 const DEFAULT_WEIGHTS = {
   safety: 7.5,
@@ -75,6 +42,90 @@ const DEFAULT_WEIGHTS = {
   cleanliness: 7.5,
   environment: 7.5,
 };
+
+/** Score fields the recommend API returns, by criterion (clean air has none). */
+const SCORE_LABELS = {
+  safety: "Safety",
+  affordability: "Affordability",
+  walkability: "Walkability",
+  cleanliness: "Cleanliness",
+};
+
+/**
+ * "Safety 9.1 · Affordability 6.2": the city's values on the two things the
+ * person cared about most (on a tie, the city's stronger ones), so a match
+ * explains itself.
+ */
+function whyLine(city, weights) {
+  return Object.keys(SCORE_LABELS)
+    .filter((k) => city.scores?.[k] != null)
+    .sort((a, b) => weights[b] - weights[a] || city.scores[b] - city.scores[a])
+    .slice(0, 2)
+    .map((k) => `${SCORE_LABELS[k]} ${Number(city.scores[k]).toFixed(1)}`)
+    .join(" · ");
+}
+
+/** Six short segments; filled up to the current step. */
+function Progress({ current }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="flex flex-1 gap-1.5" aria-hidden="true">
+        {Array.from({ length: TOTAL_STEPS }, (_, i) => (
+          <span
+            key={i}
+            className={cn("h-1 flex-1 rounded-full transition-colors", i < current ? "bg-ink" : "bg-slate-200")}
+          />
+        ))}
+      </div>
+      <span className="text-xs tabular-nums text-slate-500">
+        {current} of {TOTAL_STEPS}
+      </span>
+    </div>
+  );
+}
+
+/** The question frame shared by every step. */
+function Step({ current, eyebrow, title, children, onBack, onNext, nextLabel = "Next" }) {
+  return (
+    <div className="mx-auto max-w-2xl pt-6">
+      <Progress current={current} />
+      <p className="eyebrow mt-10">{eyebrow}</p>
+      <h2 className="mt-2 text-2xl font-semibold leading-snug text-ink sm:text-3xl">{title}</h2>
+      <div className="mt-8">{children}</div>
+      <div className="mt-10 flex items-center justify-between">
+        {onBack ? (
+          <Button variant="ghost" onClick={onBack}>
+            <ArrowLeft className="mr-1.5 h-4 w-4" />
+            Back
+          </Button>
+        ) : (
+          <span />
+        )}
+        <Button variant="primary" size="lg" onClick={onNext}>
+          {nextLabel} <ArrowRight className="ml-1.5 h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** A selectable choice: white with a line border, ink when chosen. */
+function Choice({ selected, onClick, children, className }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={cn(
+        "rounded-2xl border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2",
+        selected ? "border-ink bg-ink text-white" : "border-line bg-white text-slate-600 hover:border-slate-300 hover:text-ink",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function Quiz() {
   usePageTitle("City Match");
@@ -88,8 +139,6 @@ export default function Quiz() {
 
   const currentCriterion = CRITERIA[questionIndex];
   const isLastQuestion = questionIndex === CRITERIA.length - 1;
-  const progressPct = ((questionIndex + 1) / TOTAL_STEPS) * 100;
-  const sizeProgressPct = (TOTAL_STEPS / TOTAL_STEPS) * 100;
 
   function setWeight(key, val) {
     setWeights((prev) => ({ ...prev, [key]: val }));
@@ -151,263 +200,169 @@ export default function Quiz() {
           .join("&")}`
       : null;
 
+  const [best, ...others] = results;
+
   return (
-    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
-      <PageHero
-        title="City Match"
-        description="Tell us what matters most to you — we'll match you with the cities that fit your lifestyle."
-      />
+    <div className="animate-in fade-in duration-300">
+      {step !== "results" && (
+        <PageHero
+          title="City Match"
+          description="Six quick questions about what matters to you, and we’ll suggest cities that fit."
+        />
+      )}
 
-      {/* Quiz: one question at a time */}
       {step === "quiz" && (
-        <div className="max-w-2xl mx-auto w-full">
-          <SectionCard icon={Sliders} title="What matters most to you?">
-            <div>
-              {/* Progress bar */}
-              <div className="mb-4">
-                <div className="flex items-center justify-between mb-1.5 text-xs text-slate-500">
-                  <span>
-                    Question {questionIndex + 1} of {TOTAL_STEPS}
-                  </span>
-                  <span>{Math.round(progressPct)}%</span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-[hsl(var(--primary))] transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
-              </div>
-              <ErrorMessage message={error} className="mb-4" />
-
-              {/* Current question */}
-              <div className="py-2">
-                <p className="text-xl font-semibold text-slate-900 mb-1">
-                  {currentCriterion.label}
-                </p>
-                <p className="text-sm text-slate-500 mb-6">
-                  {currentCriterion.statement}
-                </p>
-                <div className="flex gap-2">
-                  {LIKERT_OPTIONS.map((opt) => {
-                    const selected =
-                      weights[currentCriterion.key] === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() =>
-                          setWeight(currentCriterion.key, opt.value)
-                        }
-                        aria-pressed={selected}
-                        className={cn(
-                          "flex-1 rounded-xl border-2 px-1 py-3 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[hsl(var(--primary))]",
-                          selected
-                            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-white shadow-sm"
-                            : "border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-900",
-                        )}
-                      >
-                        {opt.label.split("\n").map((line, i) => (
-                          <span key={i} className="block">
-                            {line}
-                          </span>
-                        ))}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Navigation */}
-              <div className="mt-4 flex items-center justify-between">
-                <div>
-                  {questionIndex > 0 && (
-                    <Button variant="outline" onClick={handleBack}>
-                      <ArrowLeft className="mr-1.5 h-4 w-4" />
-                      Back
-                    </Button>
-                  )}
-                </div>
-                <Button onClick={handleNext}>
-                  {isLastQuestion ? (
-                    <>
-                      Find my city <ArrowRight className="ml-1.5 h-4 w-4" />
-                    </>
-                  ) : (
-                    <>
-                      Next <ArrowRight className="ml-1.5 h-4 w-4" />
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-          </SectionCard>
-        </div>
-      )}
-
-      {/* City size step */}
-      {step === "size" && (
-        <div className="max-w-2xl mx-auto w-full">
-          <SectionCard icon={Sliders} title="What size city do you prefer?">
-            <div>
-              {/* Progress bar */}
-              <div className="mb-4">
-                <div className="flex items-center justify-between mb-1.5 text-xs text-slate-500">
-                  <span>
-                    Question {TOTAL_STEPS} of {TOTAL_STEPS}
-                  </span>
-                  <span>{Math.round(sizeProgressPct)}%</span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-[hsl(var(--primary))] transition-all duration-300"
-                    style={{ width: `${sizeProgressPct}%` }}
-                  />
-                </div>
-              </div>
-
-              <p className="text-sm text-slate-500 mb-4">
-                We'll prioritize cities that match your preference for urban
-                scale.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3">
-                {SIZE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.key}
-                    onClick={() => setSizePreference(opt.key)}
-                    className={cn(
-                      "rounded-xl border-2 px-4 py-3 text-left transition-colors",
-                      sizePreference === opt.key
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/.08)]"
-                        : "border-slate-400 bg-white hover:border-slate-400",
-                    )}
-                  >
-                    <p
-                      className={cn(
-                        "text-sm font-semibold",
-                        sizePreference === opt.key
-                          ? "text-[hsl(var(--primary))]"
-                          : "text-slate-900",
-                      )}
-                    >
-                      {opt.label}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-0.5">{opt.sub}</p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center justify-between">
-                <Button variant="outline" onClick={handleBackFromSize}>
-                  <ArrowLeft className="mr-1.5 h-4 w-4" />
-                  Back
-                </Button>
-                <Button onClick={handleSubmit}>
-                  Find my city <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </SectionCard>
-        </div>
-      )}
-
-      {/* Loading */}
-      {step === "loading" && (
-        <div className="max-w-2xl mx-auto w-full">
-          <SectionCard icon={Sliders} title="Finding your best matches…">
-            <div className="space-y-3 py-4">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full animate-pulse bg-slate-100" />
-                  <div className="flex-1 space-y-1.5">
-                    <div className="h-3 w-1/3 animate-pulse rounded-full bg-slate-100" />
-                    <div className="h-2 w-full animate-pulse rounded-full bg-slate-100" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </SectionCard>
-        </div>
-      )}
-
-      {/* Results */}
-      {step === "results" && results.length > 0 && (
-        <SectionCard
-          icon={Trophy}
-          title="Your top matches"
-          subtitle="Based on your preferences"
+        <Step
+          current={questionIndex + 1}
+          eyebrow={currentCriterion.label}
+          title={currentCriterion.statement}
+          onBack={questionIndex > 0 ? handleBack : null}
+          onNext={handleNext}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {results.map((city) => (
-              <div key={city.slug} className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 px-0.5">
-                  <span
-                    className={cn(
-                      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
-                      city.rank === 1
-                        ? "bg-amber-400 text-white"
-                        : city.rank === 2
-                          ? "bg-slate-400 text-white"
-                          : city.rank === 3
-                            ? "bg-orange-400 text-white"
-                            : "bg-slate-300 text-slate-600",
-                    )}
-                  >
-                    {city.rank}
-                  </span>
-                  <div className="flex-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className="h-full rounded-full bg-[hsl(var(--primary))] transition-all duration-500"
-                      style={{ width: `${city.matchPct}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-semibold text-slate-500 tabular-nums">
-                    {city.matchPct}% match
-                  </span>
-                </div>
-                <CityCard
-                  city={{
-                    slug: city.slug,
-                    name: city.name,
-                    state: city.state,
-                    livabilityScore: city.scores?.livability,
-                    safetyScore: city.scores?.safety,
-                    medianRent: city.medianRent,
-                    population: city.population,
-                    reviewCount: city.reviewCount,
-                  }}
-                />
-              </div>
+          <ErrorMessage message={error} className="mb-6" />
+          <div className="grid gap-2 sm:grid-cols-5" role="group" aria-label={currentCriterion.statement}>
+            {LIKERT_OPTIONS.map((opt) => (
+              <Choice
+                key={opt.value}
+                selected={weights[currentCriterion.key] === opt.value}
+                onClick={() => setWeight(currentCriterion.key, opt.value)}
+                className="text-left sm:px-2 sm:py-4 sm:text-center sm:leading-tight"
+              >
+                {opt.label}
+              </Choice>
             ))}
           </div>
+        </Step>
+      )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={handleAdjust}>
-                <SlidersHorizontal className="h-3.5 w-3.5 mr-1.5" />
-                Adjust preferences
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleReset}
-                className="text-slate-500"
-              >
-                <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
-                Start over
-              </Button>
+      {step === "size" && (
+        <Step
+          current={TOTAL_STEPS}
+          eyebrow="City size"
+          title="How big a place do you want?"
+          onBack={handleBackFromSize}
+          onNext={handleSubmit}
+          nextLabel="See my matches"
+        >
+          <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="City size">
+            {SIZE_OPTIONS.map((opt) => {
+              const selected = sizePreference === opt.key;
+              return (
+                <Choice
+                  key={opt.key}
+                  selected={selected}
+                  onClick={() => setSizePreference(opt.key)}
+                  className="px-5 py-4 text-left"
+                >
+                  <span className="block text-base font-semibold">{opt.label}</span>
+                  <span className={cn("mt-0.5 block text-sm font-normal", selected ? "text-white/70" : "text-slate-500")}>
+                    {opt.sub}
+                  </span>
+                </Choice>
+              );
+            })}
+          </div>
+        </Step>
+      )}
+
+      {step === "loading" && (
+        <div aria-busy="true" aria-label="Finding your matches">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100" />
+            <div className="space-y-4 self-center">
+              <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
+              <div className="h-10 w-2/3 animate-pulse rounded-full bg-slate-100" />
+              <div className="h-4 w-1/2 animate-pulse rounded-full bg-slate-100" />
             </div>
+          </div>
+        </div>
+      )}
+
+      {step === "results" && (
+        <div>
+          <PageHero title="Your matches" description="Cities that fit what you told us, best fit first." />
+
+          {results.length === 0 ? (
+            <p className="rounded-2xl bg-canvas px-5 py-6 text-[15px] text-slate-600">
+              No cities matched that combination. Try a different city size.
+            </p>
+          ) : (
+            <>
+              {/* Best fit */}
+              <Link
+                to={`/cities/${best.slug}`}
+                className="group grid items-center gap-6 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4 md:grid-cols-2 md:gap-10"
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-sky-wash">
+                  <CityImage slug={best.slug} name={best.name} eager className="tile-photo" />
+                </div>
+                <div>
+                  <p className="eyebrow">Best fit</p>
+                  <h2 className="mt-2 text-3xl font-semibold text-ink underline-offset-8 decoration-sky-soft decoration-2 group-hover:underline sm:text-4xl">
+                    {best.name}
+                    <span className="ml-2 text-xl font-normal text-slate-500">{best.state}</span>
+                  </h2>
+                  <p className="mt-3 text-lg text-sky-deep">{best.matchPct}% match</p>
+                  <p className="mt-4 text-[15px] text-slate-600">
+                    {[whyLine(best, weights), best.medianRent != null ? `${fmtMoney(best.medianRent)}/mo rent` : null]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-ink">
+                    See {best.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* The rest */}
+              {others.length > 0 && (
+                <div className="mt-16">
+                  <h2 className="text-2xl font-semibold text-ink">Also worth a look</h2>
+                  <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+                    {others.map((city) => (
+                      <li key={city.slug}>
+                        <Link
+                          to={`/cities/${city.slug}`}
+                          className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4"
+                        >
+                          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
+                            <CityImage slug={city.slug} name={city.name} className="tile-photo" />
+                          </div>
+                          <div className="px-1 pt-3">
+                            <p className="truncate font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
+                              {city.name}
+                              <span className="ml-1.5 text-sm font-normal text-slate-500">{city.state}</span>
+                            </p>
+                            <p className="mt-0.5 text-sm text-sky-deep">{city.matchPct}% match</p>
+                            <p className="mt-0.5 hidden truncate text-sm text-slate-500 sm:block">{whyLine(city, weights)}</p>
+                          </div>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="mt-16 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             {compareLink && (
-              <Button variant="secondary" size="sm" asChild>
+              <Button variant="primary" asChild>
                 <Link to={compareLink}>
-                  <GitCompareArrows className="h-3.5 w-3.5 mr-1.5" />
-                  Compare top 3
+                  <GitCompareArrows className="mr-1.5 h-4 w-4" />
+                  Compare the top 3
                 </Link>
               </Button>
             )}
+            <Button variant="secondary" onClick={handleAdjust}>
+              Change my answers
+            </Button>
+            <Button variant="ghost" onClick={handleReset}>
+              <RotateCcw className="mr-1.5 h-4 w-4" />
+              Start over
+            </Button>
           </div>
-        </SectionCard>
+        </div>
       )}
     </div>
   );

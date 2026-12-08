@@ -53,7 +53,7 @@ export default function CityPhotoGallery({ slug }) {
       contentClassName="p-0 flex-1"
     >
       <div
-        className="relative overflow-hidden h-full min-h-[260px]"
+        className="relative h-full min-h-[320px] overflow-hidden rounded-2xl"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >

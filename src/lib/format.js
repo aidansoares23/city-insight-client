@@ -58,3 +58,20 @@ export function initialsFromUser(user) {
   const initials = (first + last).toUpperCase();
   return initials || "U";
 }
+
+/**
+ * Drops a leading header line from an AI summary when it only restates the city
+ * ("San Francisco, CA" or "City Snapshot: Chico, CA"), since the page already shows it.
+ */
+export function stripSummaryHeader(text, cityName) {
+  if (typeof text !== "string") return "";
+  const lines = text.split("\n");
+  const first = (lines[0] || "").replace(/[#*_]/g, "").trim();
+  const restates =
+    lines.length > 1 &&
+    first.length > 0 &&
+    first.length <= 60 &&
+    !/[.!?]$/.test(first) &&
+    (!cityName || first.toLowerCase().includes(String(cityName).toLowerCase()));
+  return restates ? lines.slice(1).join("\n").trim() : text.trim();
+}

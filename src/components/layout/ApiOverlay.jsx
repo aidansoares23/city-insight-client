@@ -76,16 +76,16 @@ export default function ApiOverlay({ show, variant = "waking", onRetry }) {
       <div className="absolute inset-0 bg-slate-950/20 backdrop-blur-sm" />
 
       <div className="relative w-full max-w-xl">
-        <div className="relative overflow-hidden rounded-3xl border border-slate-400/80 bg-white/80 p-7 shadow-sm backdrop-blur sm:p-9">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-white/80 p-7 shadow-sm backdrop-blur sm:p-9">
           <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-white/50" />
 
           <div className="relative flex gap-5">
-            <div className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-400 bg-white/80 shadow-sm">
+            <div className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-white/80 shadow-sm">
               <Icon className={`h-5 w-5 text-slate-600 ${isDown ? "" : "animate-spin motion-reduce:animate-none"}`} />
             </div>
 
             <div className="min-w-0 space-y-3">
-              <div className="inline-flex items-center rounded-full border border-slate-400 bg-white/70 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm">
+              <div className="inline-flex items-center rounded-full border border-line bg-white/70 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm">
                 {copy.pill}
               </div>
 

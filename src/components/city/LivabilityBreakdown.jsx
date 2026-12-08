@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Star, Shield, DollarSign, Wind, TrendingUp, Info } from "lucide-react";
-import SectionCard from "@/components/layout/SectionCard";
+import { Star, Shield, DollarSign, Wind, Info } from "lucide-react";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
 import { cn } from "@/utils/utils";
@@ -43,13 +42,6 @@ function computeLivability({ review, safety, rent, aqi }) {
   return Math.round(signals.reduce((sum, s) => sum + s.score * (s.weight / totalWeight), 0));
 }
 
-function arcStroke(score10) {
-  if (score10 == null) return "hsl(var(--score-neutral))";
-  if (score10 >= 7) return "hsl(var(--score-good))";
-  if (score10 >= 4) return "hsl(var(--score-ok))";
-  return "hsl(var(--score-bad))";
-}
-
 function ScoreRing({ score100 }) {
   const r = 72;
   const circumference = 2 * Math.PI * r;
@@ -69,14 +61,14 @@ function ScoreRing({ score100 }) {
           cx="100" cy="100" r={r}
           fill="none"
           stroke="hsl(var(--muted))"
-          strokeWidth="20"
+          strokeWidth="14"
           strokeLinecap="round"
         />
         <circle
           cx="100" cy="100" r={r}
           fill="none"
-          stroke={arcStroke(score10)}
-          strokeWidth="20"
+          stroke="hsl(var(--ink))"
+          strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={`${circumference * pct} ${circumference * (1 - pct)}`}
           style={{ transition: "stroke-dasharray 0.35s ease" }}
@@ -85,12 +77,12 @@ function ScoreRing({ score100 }) {
       <div className="relative z-10 flex flex-col items-center gap-0.5 text-center">
         {score100 != null ? (
           <>
-            <span className="text-5xl font-bold leading-none tabular-nums text-slate-900">
+            <span className="text-5xl font-semibold leading-none tabular-nums text-ink">
               {Math.round(score100)}
             </span>
             <span className="text-sm font-medium text-slate-400">/100</span>
             {label && (
-              <span className={cn("mt-2 rounded-full px-2.5 py-1 text-xs font-semibold", tone.pill)}>
+              <span className={cn("mt-2 text-xs font-semibold", tone.text)}>
                 {label}
               </span>
             )}
@@ -116,27 +108,19 @@ function FactorBar({ icon: Icon, name, weight, normalizedScore, rawLabel }) {
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", tone.pill)}>
-            <Icon className="h-3.5 w-3.5" />
-          </span>
-          <span className="truncate text-sm font-semibold text-slate-900">{name}</span>
+          <Icon className="h-4 w-4 shrink-0 text-sky-deep" />
+          <span className="truncate text-sm font-medium text-ink">{name}</span>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          {label && (
-            <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", tone.pill)}>
-              {label}
-            </span>
-          )}
-          <span className="rounded-full bg-[hsl(var(--muted))] px-2 py-0.5 text-xs font-semibold text-slate-500 tabular-nums">
-            {weight}%
-          </span>
+          {label && <span className={cn("text-xs font-medium", tone.text)}>{label}</span>}
+          <span className="text-xs tabular-nums text-slate-400">· {weight}%</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 pl-10">
+      <div className="flex items-center gap-3 pl-6">
         <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-[hsl(var(--muted))]">
           <div
-            className={cn("absolute inset-y-0 left-0 rounded-full", tone.bar)}
+            className="absolute inset-y-0 left-0 rounded-full bg-sky-deep/85"
             style={{ width: `${normalizedScore ?? 0}%`, transition: "width 0.35s ease" }}
           />
         </div>
@@ -159,20 +143,18 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
     <div className="space-y-1.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
-            <Icon className="h-3.5 w-3.5" />
-          </span>
+          <Icon className="mt-0.5 h-4 w-4 shrink-0 self-start text-sky-deep" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900">{label}</p>
+            <p className="text-sm font-medium text-ink">{label}</p>
             <p className="text-xs text-slate-500">{description}</p>
           </div>
         </div>
-        <span className="shrink-0 rounded-full bg-[hsl(var(--muted))] px-2.5 py-0.5 text-xs font-bold tabular-nums text-slate-900">
+        <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
           {formatValue(value)}
         </span>
       </div>
 
-      <div className="pl-10">
+      <div className="pl-6">
         <input
           type="range"
           min={min}
@@ -180,9 +162,9 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="h-1.5 w-full cursor-pointer appearance-none rounded-full outline-none"
+          className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[hsl(var(--ink))] outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ink [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink"
           style={{
-            background: `linear-gradient(to right, hsl(var(--primary)) ${pct}%, hsl(var(--muted)) ${pct}%)`,
+            background: `linear-gradient(to right, hsl(var(--sky-deep)) ${pct}%, hsl(var(--border)) ${pct}%)`,
           }}
         />
         <div className="mt-1 flex justify-between text-[10px] text-slate-400">
@@ -211,11 +193,7 @@ export default function LivabilityBreakdown() {
   const livability  = computeLivability({ review, safety, rent, aqi });
 
   return (
-    <SectionCard
-      icon={TrendingUp}
-      title="Try it yourself"
-      subtitle="Adjust the sliders to see how each factor shapes the livability score in real time."
-    >
+    <div className="rounded-3xl border border-line bg-white p-5 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
         {/* Left: sliders */}
         <div className="space-y-6">
@@ -282,15 +260,14 @@ export default function LivabilityBreakdown() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-start gap-2 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">
+      <div className="mt-6 flex items-start gap-2 border-t border-line/70 pt-4 text-xs leading-relaxed text-slate-500">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
         <span>
           This calculator uses representative dataset norms. Real scores compare
-          each city to the actual min and max values in our database, refreshed
-          weekly. If a city is missing data for a factor, that weight is
+          each city to the actual min and max values across every city we cover. If a city is missing data for a factor, that weight is
           redistributed across the remaining signals automatically.
         </span>
       </div>
-    </SectionCard>
+    </div>
   );
 }
