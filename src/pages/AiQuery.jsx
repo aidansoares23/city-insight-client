@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button.jsx";
 import CityImage from "@/components/city/CityImage";
 import PastChats from "@/components/ask/PastChats";
 import PastChatsMenu from "@/components/ask/PastChatsMenu";
+import { withSupportRef } from "@/lib/supportRef";
 import { cn } from "@/utils/utils";
 import {
   ArrowUp,
@@ -509,9 +510,9 @@ export default function AiQuery() {
       }
 
       setMessages((prev) => (prev.at(-1)?.role === "assistant" ? prev.slice(0, -1) : prev));
-      const { status = 0, code = null, message = "" } = err ?? {};
+      const { status = 0, code = null, message = "", requestId = null } = err ?? {};
       if (code === "DAILY_AI_LIMIT") setRemainingToday(0);
-      setError(
+      const text =
         code === "DAILY_AI_LIMIT" || code === "AI_UNAVAILABLE" || code === "AI_DISABLED"
           ? message
           : status === 429
@@ -520,8 +521,9 @@ export default function AiQuery() {
               ? "Your sign-in has expired. Please sign in again."
               : status >= 400 && status < 500 && message
                 ? message
-                : "Something went wrong on our end. Please try again.",
-      );
+                : "Something went wrong on our end. Please try again.";
+      // Server failures show a short ref so a bug report can point at the request.
+      setError(status >= 500 ? withSupportRef(text, requestId) : text);
       if (code !== "DAILY_AI_LIMIT" && status !== 401) setFailedQuery(q);
     } finally {
       abortRef.current = null;
