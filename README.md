@@ -22,17 +22,17 @@ A React SPA for exploring and comparing California cities using objective metric
 
 ## What it does
 
-- **Browse cities** — view California cities with livability scores; search by name and sort by livability, safety, rent, review count, or name; toggle between grid and map views
+- **Browse cities** — photo cards for every California city (Wikimedia Commons photos, credited; a drawn skyline where there is none) with a livability pill; search by name; 12 sorts grouped by livability, safety, rent, reviews and name; toggle between photos and a map
 - **City detail pages** — objective metrics (safety score, median rent, population), an interactive Leaflet map, paginated user reviews with averages, a photo gallery, a moving cost calculator, and a perception-vs-reality chart comparing community sentiment to public data
 - **Write reviews** — authenticated users rate cities 1–10 across safety, affordability, walkability, and cleanliness; an overall score is derived automatically
 - **Review reactions** — authenticated users can react to reviews as `helpful`, `agree`, or `disagree`; reactions update optimistically with rollback on error
 - **Favorites** — authenticated users can save cities to a personal favorites list, accessible from the account page
 - **Compare cities** — pick 2–4 cities side by side; see a radar chart and metric table with per-category winner highlighting; shareable via URL query params (`?a=slug&b=slug`)
 - **City Match** — weighted preference quiz; adjust sliders for safety, affordability, walkability, cleanliness, and environment (0–10); server returns ranked top matches with a match percentage
-- **Ask AI** — natural-language queries against the city database (e.g. "Which city is the safest?"); multi-turn conversation with session persistence; responses include AI markdown rendering, referenced-city chips, and a compare shortcut link; requires `VITE_AI_ENABLED=true`; unauthenticated users see an in-page sign-in prompt rather than a redirect
+- **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen to reopen or delete; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
 - **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
-- **Methodology page** — transparent, step-by-step explanation of how every score is calculated
+- **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v2 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
 - **Admin** (`/admin`, allowlisted accounts only) — site overview with activity, AI spend and data freshness; review moderation (hide, restore, delete); dry-run-first livability recompute and Census/FBI re-sync for one city; users with Ask usage, quota reset and suspension
 
 ---
@@ -65,7 +65,9 @@ src/
 ├── auth/
 │   └── authContext.jsx       # AuthContext + useAuth hook (Google login, session bootstrap)
 ├── services/
-│   └── api.js                # Axios instance, CSRF header, cold-start retry logic
+│   ├── api.js                # Axios instance, CSRF header, waits for a waking server
+│   ├── askStream.js          # Streams Ask answers (NDJSON over fetch) + tests
+│   └── serverWake.js         # Wakes / keeps the Render server awake (+ tests)
 ├── state/
 │   └── apiStatus.jsx         # Global API status atom (ok / waking / down / rate-limited)
 ├── hooks/
@@ -73,17 +75,21 @@ src/
 │   ├── useApiStatus.jsx      # Subscribes to API status state
 │   └── usePageTitle.jsx      # Sets document.title per page
 ├── lib/
+│   ├── admin.js              # Admin API calls + formatting helpers (+ tests)
+│   ├── browse.js             # Explore sorts/groups, search suggestions, featured picks (+ tests)
 │   ├── chartColors.js        # Recharts color constants (matches --chart-* theme tokens)
 │   ├── cities.js             # prettyCityFromSlug, fetchAllCities
 │   ├── cities.test.js
-│   ├── city-photos.js        # City photo gallery helpers
+│   ├── city-photos.js        # Photo manifest + Commons credits for every city photo
 │   ├── cost-estimates.js     # National average monthly cost constants for moving calculator
-│   ├── datetime.js           # Date formatting (toDate, fmtDate, fmtDateTime)
+│   ├── datetime.js           # Date formatting (toDate, fmtDate, fmtDateTime, timeAgo)
 │   ├── datetime.test.js
 │   ├── favorites.js          # fetchMyFavorites, addFavorite, removeFavorite
 │   ├── format.js             # Number/money/score formatters (fmtMoney, fmtNum, toOutOf10, …)
 │   ├── format.test.js
+│   ├── floating-pins.js      # Decorative map pins for the home page
 │   ├── leafletIcon.js        # Leaflet default marker icon fix for Vite
+│   ├── livabilityNorms.js    # Calculator math mirroring the server's v2 livability formula (+ tests)
 │   ├── me.js                 # updateMyProfile (PATCH /me)
 │   ├── ratings.js            # Rating utilities (clampRating10, derivedOverall, scoreColor, scoreLabel)
 │   ├── ratings.test.js
@@ -101,7 +107,8 @@ src/
 │   ├── Account.jsx           # User profile, review management, favorites, account deletion (protected)
 │   ├── Compare.jsx           # Side-by-side city comparison (2–4 cities, radar + table)
 │   ├── Quiz.jsx              # City Match — weighted preference matcher
-│   ├── AiQuery.jsx           # AI natural-language chat interface (protected)
+│   ├── AiQuery.jsx           # Ask: streaming chat, starters, past chats
+│   ├── Admin.jsx             # Admin tabs (overview, reviews, data, users); admins only
 │   ├── Login.jsx             # Google sign-in page
 │   ├── Methodology.jsx       # How scores are calculated
 │   ├── NotFound.jsx          # 404
@@ -110,8 +117,12 @@ src/
 ├── utils/
 │   └── utils.js              # cn() helper (clsx + tailwind-merge)
 ├── components/
+│   ├── admin/                # AdminOverview, AdminReviews, AdminData, AdminUsers + shared parts
+│   ├── ask/
+│   │   └── PastChats.jsx     # Past conversations list (open / delete)
 │   ├── layout/
 │   │   ├── ApiOverlay.jsx    # Server wake-up / error overlay
+│   │   ├── BrandMark.jsx     # Logo (pin + skyline + rising bars) with wordmark
 │   │   ├── ErrorBoundary.jsx # React error boundary
 │   │   ├── Footer.jsx        # Site footer with nav links (privacy, terms)
 │   │   ├── Layout.jsx        # Main layout wrapper (navbar + outlet + footer)
@@ -120,16 +131,20 @@ src/
 │   │   ├── PageNav.jsx       # Scroll-spy section navigator
 │   │   └── SectionCard.jsx   # Wrapper card for page sections
 │   ├── city/
-│   │   ├── CityCard.jsx          # City grid card (score, safety, rent, reviews)
+│   │   ├── CityCard.jsx          # Photo card with livability pill and one fact line
 │   │   ├── CityMap.jsx           # Leaflet single-city map
 │   │   ├── CityPhotoGallery.jsx  # City photo gallery
 │   │   ├── CityRadarChart.jsx    # Recharts radar chart (multiple cities, used in Compare)
 │   │   ├── CitiesMap.jsx         # Leaflet multi-city map with markers
+│   │   ├── CityArt.jsx           # Drawn skyline for cities without a photo
+│   │   ├── CityImage.jsx         # A city's photo, or its CityArt
+│   │   ├── CitySearch.jsx        # Search box with city suggestions
 │   │   ├── CostCalculator.jsx    # Moving cost estimate calculator
 │   │   ├── FavoriteButton.jsx    # Heart/favorite toggle button
 │   │   ├── InsightsRadarChart.jsx # Radar chart variant used on city detail page
-│   │   ├── LivabilityBreakdown.jsx # Per-signal livability score breakdown with icons
-│   │   └── PerceptionVsRealityChart.jsx # Community sentiment vs. public data chart
+│   │   ├── LivabilityBreakdown.jsx # Interactive livability calculator (live ranges)
+│   │   ├── PerceptionVsRealityChart.jsx # Community sentiment vs. public data chart
+│   │   └── PhotoCredits.jsx      # Attribution list for every city photo
 │   ├── reviews/
 │   │   ├── ReactionBar.jsx   # Reaction buttons (helpful / agree / disagree) with counts
 │   │   └── ReviewCard.jsx    # Review display with scores, comment, reaction bar
@@ -207,9 +222,10 @@ npm run preview    # serve the production build locally
 | `/cities/:slug/review` | ReviewEditor | Required | Create or edit a review for this city                      |
 | `/compare`             | Compare      | —        | Side-by-side comparison of 2–4 cities                      |
 | `/quiz`                | Quiz         | —        | City Match — weighted preference matcher                   |
-| `/ask`                 | AiQuery      | — (page gate) | AI natural-language chat (requires `VITE_AI_ENABLED=true`); unauthenticated users see an in-page sign-in prompt |
+| `/ask`                 | AiQuery      | — (page gate) | Ask (hidden if `VITE_AI_ENABLED=false`); signed-out users see an in-page sign-in prompt |
 | `/login`               | Login        | —        | Google OAuth sign-in                                       |
 | `/account`             | Account      | Required | Profile, reviews, favorites, account deletion              |
+| `/admin`               | Admin        | Required + admin | Site overview, review moderation, data tools, users (server enforces `ADMIN_EMAILS`) |
 | `/methodology`         | Methodology  | —        | Data sources and scoring formulas                          |
 | `/privacy`             | PrivacyPolicy | —       | Privacy policy                                             |
 | `/terms`               | Terms        | —        | Terms of service                                           |
@@ -224,25 +240,26 @@ Protected routes redirect unauthenticated users to `/login` with a `returnTo` va
 1. User clicks **Continue with Google** — Google returns an ID token to the browser.
 2. Frontend POSTs the token to `POST /api/auth/login`.
 3. Backend verifies the token and sets an **httpOnly session cookie** (`ci_session`, 7-day expiry).
-4. Frontend calls `GET /api/me` to load the user record.
+4. Frontend calls `GET /api/me` to load the user record (plus `isAdmin`, which only decides whether the Admin link shows).
 5. All subsequent requests include the cookie automatically (`withCredentials: true`).
 6. Logging out calls `POST /api/auth/logout`, clearing the server-side session.
 
 State-changing requests (POST/PUT/PATCH/DELETE) also send an `X-Requested-With: XMLHttpRequest` header as a lightweight CSRF guard.
 
-Protected routes (`/account`, `/cities/:slug/review`) redirect unauthenticated users to `/login` with a `returnTo` value in router state, so users land back where they started after signing in. (`/ask` handles auth inline and shows a sign-in prompt rather than redirecting.)
+Protected routes (`/account`, `/admin`, `/cities/:slug/review`) redirect unauthenticated users to `/login` with a `returnTo` value in router state, so users land back where they started after signing in. (`/ask` handles auth inline and shows a sign-in prompt rather than redirecting.)
 
 ---
 
 ## Cold-start handling
 
-The backend runs on a free-tier host that sleeps when idle. The Axios response interceptor in `src/services/api.js` detects cold-start failures (502, 503, or connection timeout) and sets the global API status to one of `"ok"` | `"waking"` | `"down"` | `"rate-limited"`. On a cold start it:
+The backend runs on Render's free tier, which sleeps after about 15 idle minutes and takes 30–60 s to boot. `src/services/serverWake.js` handles it:
 
-1. Sets the global API status to `"waking"` — the `ApiOverlay` component shows a "Waking up City Insight backend…" message to the user.
-2. Starts polling `GET /health` with exponential backoff (max 60 s).
-3. Automatically retries the original request once the server responds.
+1. Pings `GET /api/health` as soon as the app loads, so the server starts booting while the page renders.
+2. API requests wait for an in-flight wake instead of each timing out (the axios interceptor in `src/services/api.js`).
+3. The "waking" overlay appears only when something is actually waiting, after a short grace period, so a warm server never flashes it. If waking fails, a "down" notice offers **Try again**.
+4. Re-checks when the tab becomes visible after a long break, and sends a light heartbeat while the tab is visible.
 
-Rate-limit responses (429) are also handled: an alert is shown and auto-clears after the `Retry-After` window.
+Rate-limit responses (429) show an alert that clears after the `Retry-After` window.
 
 ---
 
@@ -253,7 +270,7 @@ npm run test        # run Vitest in watch mode
 npm run test:run    # run once and exit
 ```
 
-Unit tests live alongside the files they cover in `src/lib/`. They cover utility functions such as rating clamping and averaging (`ratings.test.js`), number and money formatters (`format.test.js`), date helpers (`datetime.test.js`), safe redirect validation (`routing.test.js`), city slug parsing (`cities.test.js`), and input sanitization (`sanitize.test.js`).
+Unit tests live next to the files they cover in `src/lib/` and `src/services/`: ratings, formatters, dates, safe redirects, city slugs, input sanitization, Explore sorting and search (`browse.test.js`), the livability calculator math (`livabilityNorms.test.js`), admin formatting (`admin.test.js`), Ask streaming (`askStream.test.js`) and server wake-up (`serverWake.test.js`). CI runs them on every pull request.
 
 ---
 

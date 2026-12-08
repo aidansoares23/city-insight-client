@@ -1,5 +1,7 @@
 import api from "@/services/api";
 
+export { timeAgo } from "@/lib/datetime";
+
 /** Admin API calls. The server checks the ADMIN_EMAILS allowlist on every one. */
 export const adminApi = {
   overview: () => api.get("/admin/overview").then((r) => r.data),
@@ -14,26 +16,6 @@ export const adminApi = {
   suspend: (uid, suspended) =>
     api.post(`/admin/users/${encodeURIComponent(uid)}/suspend`, { suspended }).then((r) => r.data),
 };
-
-/** "just now", "5 min ago", "3 hours ago", "12 days ago", "4 months ago"; "" if unknown. */
-export function timeAgo(iso, now = Date.now()) {
-  const t = Date.parse(iso ?? "");
-  if (!Number.isFinite(t)) return "";
-  const s = Math.max(0, Math.round((now - t) / 1000));
-  if (s < 60) return "just now";
-  const units = [
-    [60, "min", 60],
-    [3600, "hour", 24],
-    [86400, "day", 30],
-    [2592000, "month", 12],
-    [31536000, "year", Infinity],
-  ];
-  for (const [size, name, max] of units) {
-    const n = Math.floor(s / size);
-    if (n < max) return `${n} ${name}${n === 1 || name === "min" ? "" : "s"} ago`;
-  }
-  return "";
-}
 
 /** Dollars for small AI amounts: "$0", "<$0.01", "$0.43", "$12.50". */
 export function fmtUsd(n) {

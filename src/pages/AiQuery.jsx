@@ -11,6 +11,7 @@ import { useAuth } from "@/auth/authContext";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Button } from "@/components/ui/Button.jsx";
 import CityImage from "@/components/city/CityImage";
+import PastChats from "@/components/ask/PastChats";
 import { cn } from "@/utils/utils";
 import {
   ArrowUp,
@@ -346,6 +347,7 @@ export default function AiQuery() {
   const [remainingToday, setRemainingToday] = useState(null);
   const [backendEnabled, setBackendEnabled] = useState(true);
   const [cities, setCities] = useState([]);
+  const [pastChats, setPastChats] = useState([]);
 
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
@@ -362,11 +364,22 @@ export default function AiQuery() {
       .catch(() => {});
   }, []);
 
-  // Restore an earlier conversation from this tab.
-  useEffect(() => {
-    if (!sessionId) return;
+  const loadPastChats = useCallback(() => {
     api
-      .get(`/ai/session/${sessionId}`)
+      .get("/ai/sessions")
+      .then((res) => setPastChats(Array.isArray(res.data?.sessions) ? res.data.sessions : []))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (user) loadPastChats();
+  }, [user, loadPastChats]);
+
+  /** Loads a saved conversation into the page so you can keep going. */
+  const openSession = useCallback((id, { quiet = false } = {}) => {
+    if (!id) return Promise.resolve();
+    return api
+      .get(`/ai/session/${id}`)
       .then((res) => {
         const restored = (res.data?.messages || [])
           .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -382,14 +395,35 @@ export default function AiQuery() {
                   compare: Array.isArray(m.compare) ? m.compare : null,
                 },
           );
-        if (restored.length > 0) setMessages(restored);
+        if (restored.length === 0) return;
+        setMessages(restored);
+        setSessionId(id);
+        setError("");
+        setFailedQuery(null);
+        sessionStorage.setItem(SESSION_STORAGE_KEY, id);
+        followRef.current = true;
       })
       .catch(() => {
         sessionStorage.removeItem(SESSION_STORAGE_KEY);
         setSessionId(null);
+        if (!quiet) setError("That chat couldn’t be opened. It may have been deleted.");
       });
+  }, []);
+
+  // Restore this tab's conversation after a reload.
+  useEffect(() => {
+    if (sessionId) openSession(sessionId, { quiet: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  async function deletePastChat(id) {
+    setPastChats((prev) => prev.filter((s) => s.sessionId !== id));
+    try {
+      await api.delete(`/ai/session/${id}`);
+    } catch {
+      loadPastChats(); // put it back if the delete didn't go through
+    }
+  }
 
   // Follow the answer as it grows, unless you've scrolled up to read.
   useEffect(() => {
@@ -512,6 +546,7 @@ export default function AiQuery() {
     setError("");
     setFailedQuery(null);
     sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    loadPastChats(); // the chat you just left is now a past chat
     inputRef.current?.focus();
   }
 
@@ -578,6 +613,12 @@ export default function AiQuery() {
               <StarterCard key={s.text} starter={s} onPick={(text) => backendEnabled && send(text)} />
             ))}
           </div>
+
+          <PastChats
+            sessions={pastChats}
+            onOpen={(id) => openSession(id)}
+            onDelete={deletePastChat}
+          />
 
           <p className="mt-8 text-xs leading-relaxed text-slate-400">
             Answers are written by AI (Claude) from City Insight’s data and can be wrong. You can ask 50 questions a
