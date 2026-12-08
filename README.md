@@ -30,7 +30,7 @@ A React SPA for exploring and comparing California cities using objective metric
 - **Compare cities** — pick 2–4 cities side by side; see a radar chart and metric table with per-category winner highlighting; shareable via URL query params (`?a=slug&b=slug`)
 - **City Match** — weighted preference quiz; adjust sliders for safety, affordability, walkability, cleanliness, and environment (0–10); server returns ranked top matches with a match percentage
 - **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen (reopen or delete) and in a "Past chats" menu inside a conversation; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
-- **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; option to delete your account entirely
+- **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; sign out on every device at once; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
 - **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v2 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
 - **Admin** (`/admin`, allowlisted accounts only) — site overview with activity, AI spend and data freshness; review moderation (hide, restore, delete); dry-run-first livability recompute and Census/FBI re-sync for one city; users with Ask usage, quota reset and suspension
@@ -98,13 +98,14 @@ src/
 │   ├── routing.js            # safeReturnTo — open-redirect prevention
 │   ├── routing.test.js
 │   ├── sanitize.js           # Strips ASCII control characters (mirrors backend AI input sanitization)
+│   ├── supportRef.js         # Adds a short "ref" (from the request id) to server-error messages (+ tests)
 │   └── sanitize.test.js
 ├── pages/
 │   ├── Home.jsx              # Landing page
 │   ├── Cities.jsx            # City list with search and grid/map toggle
 │   ├── CityDetail.jsx        # Full city page (metrics, map, reviews, attractions, favorites)
 │   ├── ReviewEditor.jsx      # Create / edit a review (protected)
-│   ├── Account.jsx           # User profile, review management, favorites, account deletion (protected)
+│   ├── Account.jsx           # User profile, review management, favorites, sign out everywhere, account deletion (protected)
 │   ├── Compare.jsx           # Side-by-side city comparison (2–4 cities, radar + table)
 │   ├── Quiz.jsx              # City Match — weighted preference matcher
 │   ├── AiQuery.jsx           # Ask: streaming chat, starters, past chats
@@ -225,7 +226,7 @@ npm run preview    # serve the production build locally
 | `/quiz`                | Quiz         | —        | City Match — weighted preference matcher                   |
 | `/ask`                 | AiQuery      | — (page gate) | Ask (hidden if `VITE_AI_ENABLED=false`); signed-out users see an in-page sign-in prompt |
 | `/login`               | Login        | —        | Google OAuth sign-in                                       |
-| `/account`             | Account      | Required | Profile, reviews, favorites, account deletion              |
+| `/account`             | Account      | Required | Profile, reviews, favorites, sign out everywhere, account deletion |
 | `/admin`               | Admin        | Required + admin | Site overview, review moderation, data tools, users (server enforces `ADMIN_EMAILS`) |
 | `/methodology`         | Methodology  | —        | Data sources and scoring formulas                          |
 | `/privacy`             | PrivacyPolicy | —       | Privacy policy                                             |
@@ -271,7 +272,9 @@ npm run test        # run Vitest in watch mode
 npm run test:run    # run once and exit
 ```
 
-Unit tests live next to the files they cover in `src/lib/` and `src/services/`: ratings, formatters, dates, safe redirects, city slugs, input sanitization, Explore sorting and search (`browse.test.js`), the livability calculator math (`livabilityNorms.test.js`), admin formatting (`admin.test.js`), Ask streaming (`askStream.test.js`) and server wake-up (`serverWake.test.js`). CI runs them on every pull request.
+Unit tests live next to the files they cover in `src/lib/` and `src/services/`: ratings, formatters, dates, safe redirects, city slugs, input sanitization, Explore sorting and search (`browse.test.js`), the livability calculator math (`livabilityNorms.test.js`), admin formatting (`admin.test.js`), Ask streaming (`askStream.test.js`), server wake-up (`serverWake.test.js`) and error refs (`supportRef.test.js`): 153 tests in 12 files.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests and a production build on every push and pull request to `main`. Vercel also builds a preview for each pull request.
 
 ---
 

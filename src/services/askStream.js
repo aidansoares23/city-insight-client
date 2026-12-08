@@ -32,10 +32,11 @@ export function createNdjsonParser(onLine) {
 
 /** An error from Ask with the server's status, code and a message meant for people. */
 export class AskError extends Error {
-  constructor(message, { status = 0, code = null } = {}) {
+  constructor(message, { status = 0, code = null, requestId = null } = {}) {
     super(message);
     this.status = status;
     this.code = code;
+    this.requestId = requestId;
   }
 }
 
@@ -66,7 +67,11 @@ export async function streamAsk({ query, sessionId, onEvent = () => {}, signal }
   const type = res.headers.get("content-type") || "";
   if (!res.ok) {
     const body = type.includes("application/json") ? await res.json().catch(() => null) : null;
-    throw new AskError(body?.error?.message || body?.message || "", { status: res.status, code: body?.error?.code });
+    throw new AskError(body?.error?.message || body?.message || "", {
+      status: res.status,
+      code: body?.error?.code,
+      requestId: body?.error?.requestId ?? res.headers.get("x-request-id"),
+    });
   }
   if (!type.includes("application/x-ndjson") || !res.body) {
     return res.json();
@@ -89,7 +94,9 @@ export async function streamAsk({ query, sessionId, onEvent = () => {}, signal }
   }
   parser.flush();
 
-  if (failure) throw new AskError(failure.message || "", { status: 500, code: failure.code });
+  if (failure) {
+    throw new AskError(failure.message || "", { status: 500, code: failure.code, requestId: failure.requestId });
+  }
   if (!done) throw new AskError("", { status: 0, code: "INCOMPLETE" });
   return done;
 }

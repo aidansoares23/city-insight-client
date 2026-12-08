@@ -11,7 +11,7 @@ import CityImage from "@/components/city/CityImage";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
-import { Pencil, Trash2, Heart, Check } from "lucide-react";
+import { Pencil, Trash2, Heart, Check, LogOut } from "lucide-react";
 
 import { fmtDate, fmtDateTime } from "@/lib/datetime";
 import { initialsFromUser } from "@/lib/format";
@@ -86,7 +86,7 @@ function TileSkeletons() {
 
 /** User account page showing profile info, review list with edit/delete, and an account-deletion option. */
 export default function Account() {
-  const { user, loading: authLoading, logout, refreshSessionUser } = useAuth();
+  const { user, loading: authLoading, logout, logoutEverywhere, refreshSessionUser } = useAuth();
 
   const [myReviews, setMyReviews] = useState([]);
   const [isReviewsLoading, setIsReviewsLoading] = useState(false);
@@ -94,6 +94,7 @@ export default function Account() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [pendingDeleteSlug, setPendingDeleteSlug] = useState(null);
   const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
+  const [signOutAllOpen, setSignOutAllOpen] = useState(false);
 
   const [myFavorites, setMyFavorites] = useState([]);
   const [isFavoritesLoading, setIsFavoritesLoading] = useState(false);
@@ -254,6 +255,15 @@ export default function Account() {
     }
   }, [logout]);
 
+  const onConfirmSignOutAll = useCallback(async () => {
+    try {
+      await logoutEverywhere();
+    } catch (e) {
+      console.error(e);
+      setError("Couldn’t sign out of your other devices. Please try again.");
+    }
+  }, [logoutEverywhere]);
+
   const onUnfavorite = useCallback(async (citySlug) => {
     if (!citySlug) return;
     setUnfavoriteLoadingSlug(citySlug);
@@ -341,6 +351,14 @@ export default function Account() {
         description="This cannot be undone."
         confirmLabel="Delete"
         onConfirm={onConfirmDelete}
+      />
+      <ConfirmDialog
+        open={signOutAllOpen}
+        onOpenChange={setSignOutAllOpen}
+        title="Sign out everywhere?"
+        description="This signs you out on every device and browser, including this one. You can sign back in with Google any time."
+        confirmLabel="Sign out everywhere"
+        onConfirm={onConfirmSignOutAll}
       />
       <ConfirmDialog
         open={deleteAccountOpen}
@@ -563,7 +581,19 @@ export default function Account() {
               <SettingRow label="Account created" value={fmtDateTime(createdAt)} />
               <SettingRow label="Last sign-in" value={fmtDateTime(lastSignIn)} />
             </dl>
-            <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-rose-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div>
+                <h3 className="font-semibold text-ink">Sign out everywhere</h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  Ends your session on every device, in case you signed in somewhere you shouldn’t stay signed in.
+                </p>
+              </div>
+              <Button variant="secondary" onClick={() => setSignOutAllOpen(true)} className="shrink-0">
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign out everywhere
+              </Button>
+            </div>
+            <div className="mt-4 flex flex-col gap-4 rounded-3xl border border-rose-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
                 <h3 className="font-semibold text-ink">Delete your account</h3>
                 <p className="mt-1 text-sm text-slate-500">

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { setApiStatus } from "@/state/apiStatus";
 import { createServerWake, GATEWAY_STATUSES } from "@/services/serverWake";
+import { addRefToAxiosError } from "@/lib/supportRef";
 
 const api = axios.create({
   baseURL: "/api",
@@ -58,6 +59,8 @@ api.interceptors.response.use(
     if (!looksLikeColdStart(error)) {
       // The server answered (even if with an error), so it's awake.
       if (error.response) serverWake.markContact();
+      // Server failures get a short "ref" from the request id, for bug reports.
+      addRefToAxiosError(error);
 
       if (error.response?.status === 429) {
         const retryAfter = parseInt(error.response.headers["retry-after"] || "60", 10);

@@ -76,12 +76,19 @@ export function AuthProvider({ children }) {
     }
   }
 
+  /** Ends every session for this account (all devices), including this one. */
+  async function logoutEverywhere() {
+    await api.post("/auth/logout-all");
+    if (!didUnmountRef.current) setSessionUser(null);
+  }
+
   const authValue = useMemo(
     () => ({
       user: sessionUser,
       loading: isBootstrapping,
       loginWithGoogleIdToken,
       logout,
+      logoutEverywhere,
       refreshSessionUser,
     }),
     [sessionUser, isBootstrapping],
