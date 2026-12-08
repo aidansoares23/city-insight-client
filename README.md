@@ -32,7 +32,7 @@ A React SPA for exploring and comparing California cities using objective metric
 - **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen (reopen or delete) and in a "Past chats" menu inside a conversation; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
 - **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; sign out on every device at once; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
-- **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v2 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
+- **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v3 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
 - **Admin** (`/admin`, allowlisted accounts only) — site overview with activity, AI spend and data freshness; review moderation (hide, restore, delete); dry-run-first livability recompute and Census/FBI re-sync for one city; users with Ask usage, quota reset and suspension
 
 ---
@@ -89,7 +89,7 @@ src/
 │   ├── format.test.js
 │   ├── floating-pins.js      # Decorative map pins for the home page
 │   ├── leafletIcon.js        # Leaflet default marker icon fix for Vite
-│   ├── livabilityNorms.js    # Calculator math mirroring the server's v2 livability formula (+ tests)
+│   ├── livabilityNorms.js    # Calculator math mirroring the server's v3 livability formula (+ tests)
 │   ├── me.js                 # updateMyProfile (PATCH /me)
 │   ├── ratings.js            # Rating utilities (clampRating10, derivedOverall, scoreColor, scoreLabel)
 │   ├── ratings.test.js

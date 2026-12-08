@@ -6,8 +6,8 @@ import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
 import { cn } from "@/utils/utils";
 
-// A typical city: the median of each signal (2026-12-08).
-const DEFAULTS = { review: 5.6, reviews: 10, safety: 7.6, rent: 2100, income: 97000, aqi: 32 };
+// A typical city: the median of each public signal (2026-12-08), with a few good reviews.
+const DEFAULTS = { review: 7, reviews: 3, safety: 7.6, rent: 2100, income: 97000, aqi: 32 };
 
 /** The live ranges, starting from the fallback until they load. */
 function useLivabilityNorms() {
@@ -265,9 +265,11 @@ export default function LivabilityBreakdown() {
       <div className="mt-6 flex items-start gap-2 border-t border-line/70 pt-4 text-xs leading-relaxed text-slate-500">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
         <span>
-          Each factor is compared with the lowest and highest values across every city we cover, refreshed
-          daily. Affordability is half the rent itself and half rent as a share of local income. If a city
-          is missing a factor, its weight is spread across the rest.
+          Safety, rent and air quality are compared with the lowest and highest values across every city we
+          cover, refreshed daily. The resident rating is scored on its own 1–10 scale, after few-review
+          ratings are pulled toward the site average. Affordability is half the rent itself and half rent as
+          a share of local income. If a city is missing a factor (like reviews), its weight is spread
+          across the rest.
         </span>
       </div>
     </div>
