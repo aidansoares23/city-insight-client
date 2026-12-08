@@ -6,6 +6,8 @@
  */
 export function stripControlChars(value) {
   if (typeof value !== "string") return "";
+  // Matching control characters is the point here, so the lint rule doesn't apply.
+  // eslint-disable-next-line no-control-regex
   return value.replace(/[\x00-\x1F\x7F]/g, "");
 }
 
