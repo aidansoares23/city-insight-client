@@ -44,6 +44,7 @@ import { upsertReaction, deleteReaction } from "@/lib/reactions";
 import { fetchMyFavorites, addFavorite, removeFavorite } from "@/lib/favorites";
 import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
+import PageSection from "@/components/layout/PageSection";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -128,27 +129,6 @@ function Figure({ label, value, note }) {
   );
 }
 
-/** Section wrapper for the city page: anchor id, heading, optional aside, content. No box. */
-function Section({ id, title, subtitle, aside, children, className = "" }) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={`scroll-mt-24 ${className}`}
-    >
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-            {title}
-          </h2>
-          {subtitle ? <p className="mt-1 text-slate-500">{subtitle}</p> : null}
-        </div>
-        {aside ? <div className="shrink-0">{aside}</div> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 /** Locals' rating next to the objective data for one category. */
 function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
@@ -854,7 +834,7 @@ export default function CityDetail() {
 
       <div className="space-y-20">
         {/* Overview: AI snapshot + the livability score */}
-        <Section id="overview" title="Overview">
+        <PageSection bodyClassName="mt-5" id="overview" title="Overview">
           <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
             <div>
               {isSummaryLoading ? (
@@ -913,10 +893,10 @@ export default function CityDetail() {
               reviewCount={reviewCount}
             />
           </div>
-        </Section>
+        </PageSection>
 
         {/* Numbers */}
-        <Section
+        <PageSection bodyClassName="mt-5"
           id="numbers"
           title="The numbers"
           subtitle={`Updated ${fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}`}
@@ -969,10 +949,10 @@ export default function CityDetail() {
               }
             />
           </dl>
-        </Section>
+        </PageSection>
 
         {/* Locals vs data */}
-        <Section
+        <PageSection bodyClassName="mt-5"
           id="locals"
           title="Locals vs. the data"
           subtitle={
@@ -1008,7 +988,7 @@ export default function CityDetail() {
               </div>
             )}
           </div>
-        </Section>
+        </PageSection>
 
         {hasGallery && (
           <section id="photos" className="scroll-mt-24">
@@ -1017,7 +997,7 @@ export default function CityDetail() {
         )}
 
         {/* Map */}
-        <Section id="location" title="Where it is">
+        <PageSection bodyClassName="mt-5" id="location" title="Where it is">
           {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
             <div className="overflow-hidden rounded-3xl border border-line">
               <CityMap
@@ -1032,11 +1012,11 @@ export default function CityDetail() {
               We don’t have a map location for this city yet.
             </p>
           )}
-        </Section>
+        </PageSection>
 
         {/* Things to do */}
         {hasPlaces && (
-          <Section
+          <PageSection bodyClassName="mt-5"
             id="things-to-do"
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
@@ -1079,11 +1059,11 @@ export default function CityDetail() {
                 );
               })()
             )}
-          </Section>
+          </PageSection>
         )}
 
         {/* Reviews (yours first) */}
-        <Section
+        <PageSection bodyClassName="mt-5"
           id="reviews"
           title="What people say"
           subtitle={
@@ -1165,7 +1145,7 @@ export default function CityDetail() {
               </Button>
             </div>
           ) : null}
-        </Section>
+        </PageSection>
       </div>
     </div>
   );

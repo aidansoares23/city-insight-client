@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fmtMoney, fmtNum, clamp01, safeNumOrNull, toOutOf10, initialsFromUser, stripSummaryHeader } from "./format";
+import { fmtMoney, fmtNum, clamp01, safeNumOrNull, toOutOf10, initialsFromUser, initialsFromName, stripSummaryHeader } from "./format";
 
 describe("fmtMoney", () => {
   it("formats a number with $ and locale separators", () => {
@@ -114,5 +114,16 @@ describe("stripSummaryHeader", () => {
 
   it("keeps single-paragraph summaries untouched", () => {
     expect(stripSummaryHeader("Fresno has sunshine and low rent.", "Fresno")).toBe("Fresno has sunshine and low rent.");
+  });
+});
+
+describe("initialsFromName", () => {
+  it("uses first and last word", () => {
+    expect(initialsFromName("Jane Q Doe")).toBe("JD");
+    expect(initialsFromName("  cher ")).toBe("C");
+  });
+  it("falls back when blank", () => {
+    expect(initialsFromName("   ")).toBe("?");
+    expect(initialsFromName(null, "U")).toBe("U");
   });
 });

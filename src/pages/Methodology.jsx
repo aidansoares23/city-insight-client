@@ -6,6 +6,7 @@ import LivabilityBreakdown from "@/components/city/LivabilityBreakdown";
 import PhotoCredits from "@/components/city/PhotoCredits";
 import { Button } from "@/components/ui/Button.jsx";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import PageSection from "@/components/layout/PageSection";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
@@ -52,17 +53,6 @@ const SOURCES = [
 // ─── Pieces ────────────────────────────────────────────────────────────────
 
 /** Calm page section: anchor, heading, optional intro, content. */
-function Section({ id, title, intro, children }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-        {title}
-      </h2>
-      {intro ? <p className="mt-2 max-w-2xl leading-relaxed text-slate-500">{intro}</p> : null}
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
 
 /** A short titled statement for "the short version". */
 function Fact({ title, children }) {
@@ -159,7 +149,7 @@ export default function Methodology() {
       />
 
       <div className="space-y-20">
-        <Section id="glance" title="The short version">
+        <PageSection id="glance" title="The short version">
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
             <Fact title="Two kinds of information">
               Measured numbers (rent, crime, air, population) from public datasets, next to ratings from
@@ -179,12 +169,12 @@ export default function Methodology() {
               spreads its weight across the rest.
             </Fact>
           </div>
-        </Section>
+        </PageSection>
 
-        <Section
+        <PageSection
           id="scores"
           title="How the livability score works"
-          intro="Four signals, each scored 0–100, then blended with these weights. Safety, rent and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
+          subtitle="Four signals, each scored 0–100, then blended with these weights. Safety, rent and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
         >
           <WeightStrip />
           <p className="mt-8 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-4 text-sm leading-relaxed text-slate-700">
@@ -192,17 +182,17 @@ export default function Methodology() {
             Crime data lags by at least a year and Census data by up to five, and reviews come from whoever
             chose to write one. Use City Insight as a starting point, not a final verdict.
           </p>
-        </Section>
+        </PageSection>
 
-        <Section
+        <PageSection
           id="calculator"
           title="Try it yourself"
-          intro="Move the sliders to see how each signal moves the score. It uses the same math and ranges as the real scores, loaded live."
+          subtitle="Move the sliders to see how each signal moves the score. It uses the same math and ranges as the real scores, loaded live."
         >
           <LivabilityBreakdown />
-        </Section>
+        </PageSection>
 
-        <Section id="metrics" title="What each number means">
+        <PageSection id="metrics" title="What each number means">
           <div className="border-b border-line">
             <Metric
               name="Safety"
@@ -274,9 +264,9 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
               gets one review per city; writing again replaces the old one.
             </Metric>
           </div>
-        </Section>
+        </PageSection>
 
-        <Section id="sources" title="Where the data comes from">
+        <PageSection id="sources" title="Where the data comes from">
           <ul className="divide-y divide-line border-y border-line">
             {SOURCES.map((source) => (
               <li key={source.name} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
@@ -303,7 +293,7 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
               Privacy policy
             </Link>
           </p>
-        </Section>
+        </PageSection>
 
         <PhotoCredits />
 

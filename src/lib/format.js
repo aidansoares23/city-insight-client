@@ -49,14 +49,17 @@ export function fmtPop(value) {
   return n.toLocaleString();
 }
 
-/** Extracts 1–2 uppercase initials from a user's displayName or email for avatar fallback; returns `"U"` if empty. */
-export function initialsFromUser(user) {
-  const name = user?.displayName || user?.email || "";
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+/** First and last initials of a name ("Jane Q Doe" -> "JD"), or `fallback` when blank. */
+export function initialsFromName(name, fallback = "?") {
+  const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
   const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? parts[parts.length - 1]?.[0] : "";
-  const initials = (first + last).toUpperCase();
-  return initials || "U";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase() || fallback;
+}
+
+/** Avatar initials from a user's displayName, else email; `"U"` if both are empty. */
+export function initialsFromUser(user) {
+  return initialsFromName(user?.displayName || user?.email, "U");
 }
 
 /**

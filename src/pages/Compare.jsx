@@ -16,6 +16,7 @@ import { Search, X, Plus, Check } from "lucide-react";
 import { fmtMoney, safeNumOrNull } from "@/lib/format";
 import { cn } from "@/utils/utils";
 import { matchCities } from "@/lib/browse";
+import PageSection from "@/components/layout/PageSection";
 
 const PARAM_KEYS = ["a", "b", "c", "d"];
 const MAX_CITIES = 4;
@@ -199,15 +200,6 @@ function findWinner(values, dir = "higher") {
 }
 
 /** Calm results section heading. */
-function Section({ title, subtitle, children }) {
-  return (
-    <section>
-      <h2 className="text-2xl font-semibold text-ink">{title}</h2>
-      {subtitle ? <p className="mt-1 text-slate-500">{subtitle}</p> : null}
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
 
 export default function Compare() {
   usePageTitle("Compare");
@@ -544,7 +536,7 @@ export default function Compare() {
       {canShowResults && (
         <div className="mt-16 space-y-20">
           {/* Side by side */}
-          <Section title="Side by side" subtitle="A check marks the best of the group on each line.">
+          <PageSection title="Side by side" subtitle="A check marks the best of the group on each line.">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[20rem] text-sm">
                 <thead>
@@ -606,22 +598,22 @@ export default function Compare() {
                 ))}
               </table>
             </div>
-          </Section>
+          </PageSection>
 
           {/* Shape */}
-          <Section title="How residents rate them" subtitle="Each line is a city; further out is better.">
+          <PageSection title="How residents rate them" subtitle="Each line is a city; further out is better.">
             <div className="rounded-3xl bg-canvas p-4 sm:p-6">
               <CityRadarChart cities={radarCities} height={340} />
             </div>
-          </Section>
+          </PageSection>
 
           {/* Money */}
-          <Section
+          <PageSection
             title="What it might cost"
             subtitle="A rough monthly budget for each city, scaled from its median rent."
           >
             <CostCalculator cities={loadedCities} />
-          </Section>
+          </PageSection>
         </div>
       )}
     </div>

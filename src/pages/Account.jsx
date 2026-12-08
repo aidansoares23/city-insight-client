@@ -22,6 +22,7 @@ import { updateMyProfile } from "@/lib/me";
 import { sanitizeDisplayName } from "@/lib/sanitize";
 import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
 import { errorText } from "@/lib/errors";
+import PageSection from "@/components/layout/PageSection";
 
 /** One quiet label/value line in Settings. */
 function SettingRow({ label, value }) {
@@ -54,19 +55,6 @@ function Avatar({ user }) {
 }
 
 /** Calm section: heading, optional control on the right, content. */
-function Section({ id, title, action, children }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-          {title}
-        </h2>
-        {action}
-      </div>
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
 
 function Empty({ children }) {
   return <p className="rounded-2xl bg-canvas px-5 py-6 text-[15px] text-slate-600">{children}</p>;
@@ -452,7 +440,7 @@ export default function Account() {
 
         <div className="mt-4 space-y-20">
           {/* Saved cities */}
-          <Section id="saved" title="Saved cities">
+          <PageSection id="saved" title="Saved cities">
             {isFavoritesLoading ? <TileSkeletons /> : null}
             {favoritesError ? <ErrorMessage message={favoritesError} /> : null}
             {!isFavoritesLoading && !favoritesError && myFavorites.length === 0 ? (
@@ -494,13 +482,13 @@ export default function Account() {
                 })}
               </ul>
             ) : null}
-          </Section>
+          </PageSection>
 
           {/* Reviews */}
-          <Section
+          <PageSection
             id="reviews"
             title="Your reviews"
-            action={
+            aside={
               !isReviewsLoading && myReviews.length > 1 ? (
                 <label className="flex items-center gap-2 text-sm text-slate-500">
                   Sort
@@ -572,10 +560,10 @@ export default function Account() {
                 })}
               </div>
             ) : null}
-          </Section>
+          </PageSection>
 
           {/* Settings */}
-          <Section id="settings" title="Settings">
+          <PageSection id="settings" title="Settings">
             <dl className="divide-y divide-line border-y border-line text-[15px]">
               <SettingRow label="Email" value={user.email || "N/A"} />
               <SettingRow label="Signed in with" value="Google" />
@@ -606,7 +594,7 @@ export default function Account() {
                 Delete account
               </Button>
             </div>
-          </Section>
+          </PageSection>
         </div>
       </div>
     </>

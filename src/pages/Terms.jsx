@@ -1,18 +1,9 @@
 import { Link } from "react-router-dom";
 import PageHero from "@/components/layout/PageHero";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import PageSection from "@/components/layout/PageSection";
 
 /** Calm terms section: anchor, heading, body. */
-function Section({ id, title, children }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-        {title}
-      </h2>
-      <div className="mt-5 max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">{children}</div>
-    </section>
-  );
-}
 
 const linkClass = "text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
@@ -34,7 +25,7 @@ export default function Terms() {
       />
 
       <div className="space-y-16">
-        <Section id="use" title="Using the site">
+        <PageSection prose id="use" title="Using the site">
           <p>Use City Insight lawfully and in good faith. Please don’t:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>Post false, misleading or defamatory reviews.</li>
@@ -43,9 +34,9 @@ export default function Terms() {
             <li>Use it in a way that breaks the law or someone else’s rights.</li>
           </ul>
           <p>We may remove content or suspend accounts that break these terms.</p>
-        </Section>
+        </PageSection>
 
-        <Section id="content" title="Your reviews">
+        <PageSection prose id="content" title="Your reviews">
           <p>
             You own the reviews and comments you write. By posting one, you let City Insight show it on the site,
             free of charge and without exclusivity.
@@ -62,9 +53,9 @@ export default function Terms() {
             </Link>{" "}
             for what we keep and how to delete your account.
           </p>
-        </Section>
+        </PageSection>
 
-        <Section id="data" title="About the data">
+        <PageSection prose id="data" title="About the data">
           <p>
             City Insight brings together public data (U.S. Census, FBI Crime Data Explorer, OpenAQ, OpenStreetMap)
             and reviews from residents. Some text is written by AI: the overview on each city page and the
@@ -82,9 +73,9 @@ export default function Terms() {
             Don’t rely on City Insight alone for housing, moving or money decisions. Check official, current
             sources first.
           </p>
-        </Section>
+        </PageSection>
 
-        <Section id="disclaimer" title="Disclaimer">
+        <PageSection prose id="disclaimer" title="Disclaimer">
           <div className="space-y-3 rounded-3xl bg-canvas px-5 py-5 sm:px-6">
             <p>
               City Insight is provided <span className="font-medium text-ink">as is</span>, with no promise that
@@ -96,7 +87,7 @@ export default function Terms() {
               City Insight.
             </p>
           </div>
-        </Section>
+        </PageSection>
       </div>
     </div>
   );
