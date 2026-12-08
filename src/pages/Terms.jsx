@@ -1,124 +1,103 @@
+import { Link } from "react-router-dom";
 import PageHero from "@/components/layout/PageHero";
-import SectionCard from "@/components/layout/SectionCard";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { FileText, AlertTriangle, UserCircle, RefreshCcw } from "lucide-react";
+
+/** Calm terms section: anchor, heading, body. */
+function Section({ id, title, children }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
+      <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
+        {title}
+      </h2>
+      <div className="mt-5 max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">{children}</div>
+    </section>
+  );
+}
+
+const linkClass = "text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
 export default function Terms() {
   usePageTitle("Terms of Use");
 
   return (
-    <div className="space-y-6">
+    <div className="animate-in fade-in duration-300">
       <PageHero
-        title="Terms of Use"
-        description="Last updated April 8, 2026. By using City Insight you agree to these terms. This is a student project for educational purposes — please use it accordingly."
+        title="Terms of use"
+        description="Last updated December 7, 2026. By using City Insight you agree to these terms. It’s a student project built for learning, so please use it that way."
         nav={[
-          { href: "#use", label: "Acceptable use" },
-          { href: "#content", label: "Your content" },
-          { href: "#data", label: "Data accuracy" },
+          { href: "#use", label: "Using the site" },
+          { href: "#content", label: "Your reviews" },
+          { href: "#data", label: "About the data" },
           { href: "#disclaimer", label: "Disclaimer" },
         ]}
+        navLabel=""
       />
 
-      <div id="use" className="scroll-mt-32" />
-      <SectionCard
-        title="Acceptable use"
-        icon={UserCircle}
-        subtitle="What you may and may not do on City Insight."
-      >
-        <div className="space-y-3 text-sm leading-relaxed text-slate-600">
-          <p>You agree to use City Insight only for lawful purposes. You may not:</p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>Submit false, misleading, or defamatory reviews.</li>
-            <li>
-              Create multiple accounts to circumvent the one-review-per-city
-              rule or otherwise manipulate scores.
-            </li>
-            <li>
-              Attempt to scrape, reverse-engineer, or overload any part of the
-              service.
-            </li>
-            <li>
-              Use the service in any way that violates applicable law or the
-              rights of others.
-            </li>
+      <div className="space-y-16">
+        <Section id="use" title="Using the site">
+          <p>Use City Insight lawfully and in good faith. Please don’t:</p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>Post false, misleading or defamatory reviews.</li>
+            <li>Make extra accounts to get around one review per city or to push scores around.</li>
+            <li>Scrape, reverse-engineer or overload any part of the service.</li>
+            <li>Use it in a way that breaks the law or someone else’s rights.</li>
           </ul>
-          <p>
-            We reserve the right to remove content or suspend accounts that
-            violate these terms.
-          </p>
-        </div>
-      </SectionCard>
+          <p>We may remove content or suspend accounts that break these terms.</p>
+        </Section>
 
-      <div id="content" className="scroll-mt-32" />
-      <SectionCard
-        title="Your content"
-        icon={FileText}
-        subtitle="Ownership and display of reviews you submit."
-      >
-        <div className="space-y-3 text-sm leading-relaxed text-slate-600">
+        <Section id="content" title="Your reviews">
           <p>
-            You retain ownership of any reviews and written notes you submit.
-            By submitting content, you grant City Insight a non-exclusive,
-            royalty-free license to display that content on the platform.
+            You own the reviews and comments you write. By posting one, you let City Insight show it on the site,
+            free of charge and without exclusivity.
           </p>
           <p>
-            Reviews are displayed publicly alongside your Google display name
-            and profile photo. Do not include sensitive personal information in
-            review text.
+            Reviews appear on city pages without your name or photo. Even so, please keep personal details out
+            of what you write.
           </p>
           <p>
-            You may edit or delete your reviews at any time. Deleted content is
-            removed from public display immediately, though brief propagation
-            delays may occur.
+            You can edit or delete your reviews whenever you like, and deleted reviews disappear from the site
+            straight away. See the{" "}
+            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              privacy policy
+            </Link>{" "}
+            for what we keep and how to delete your account.
           </p>
-        </div>
-      </SectionCard>
+        </Section>
 
-      <div id="data" className="scroll-mt-32" />
-      <SectionCard
-        title="Data accuracy"
-        icon={RefreshCcw}
-        subtitle="Limitations of the information we provide."
-      >
-        <div className="space-y-3 text-sm leading-relaxed text-slate-600">
+        <Section id="data" title="About the data">
           <p>
-            City Insight aggregates data from public sources (U.S. Census, FBI
-            Crime Data Explorer, OpenAQ) and community reviews. This data is
-            provided for informational and educational purposes only.
+            City Insight brings together public data (U.S. Census, FBI Crime Data Explorer, OpenAQ, Foursquare)
+            and reviews from residents. Some text is written by AI: the overview on each city page and the
+            answers in Ask. AI text can be wrong, so treat it as a starting point.
           </p>
           <p>
-            Public dataset values may lag by one to five years. Community
-            reviews reflect individual opinions. Scores and rankings change as
-            new data is ingested.
+            Public data can be one to five years old, reviews are individual opinions, and scores change as new
+            data and reviews come in.{" "}
+            <Link to="/methodology" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              How it works
+            </Link>{" "}
+            explains where each number comes from.
           </p>
           <p>
-            Do not rely solely on City Insight when making housing, relocation,
-            or financial decisions. Always verify information through official
-            and up-to-date sources.
+            Don’t rely on City Insight alone for housing, moving or money decisions. Check official, current
+            sources first.
           </p>
-        </div>
-      </SectionCard>
+        </Section>
 
-      <div id="disclaimer" className="scroll-mt-32" />
-      <SectionCard
-        title="Disclaimer"
-        icon={AlertTriangle}
-        subtitle="No warranties — this is a student project."
-      >
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-relaxed text-amber-800">
-          <p>
-            City Insight is provided <strong>as-is</strong>, without any
-            warranty of accuracy, completeness, or fitness for a particular
-            purpose. The project team makes no guarantees about uptime,
-            data correctness, or continued availability of the service.
-          </p>
-          <p className="mt-3">
-            To the fullest extent permitted by law, the project team is not
-            liable for any damages arising from your use of or reliance on
-            information provided by City Insight.
-          </p>
-        </div>
-      </SectionCard>
+        <Section id="disclaimer" title="Disclaimer">
+          <div className="space-y-3 rounded-3xl bg-canvas px-5 py-5 sm:px-6">
+            <p>
+              City Insight is provided <span className="font-medium text-ink">as is</span>, with no promise that
+              it’s accurate, complete or fit for any particular purpose. The project team makes no guarantees
+              about uptime, data correctness or how long the service will stay online.
+            </p>
+            <p>
+              As far as the law allows, the project team isn’t liable for any damage from using or relying on
+              City Insight.
+            </p>
+          </div>
+        </Section>
+      </div>
     </div>
   );
 }
