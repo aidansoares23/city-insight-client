@@ -6,59 +6,80 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import PageHero from "@/components/layout/PageHero";
+import PageNav from "@/components/layout/PageNav";
+import CityImage from "@/components/city/CityImage";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
-import {
-  Pencil,
-  ShieldCheck,
-  Mail,
-  Calendar,
-  Trash2,
-  Heart,
-  Check,
-  X,
-} from "lucide-react";
+import { Pencil, Trash2, Heart, Check } from "lucide-react";
 
-import { fmtDateTime } from "@/lib/datetime";
+import { fmtDate, fmtDateTime } from "@/lib/datetime";
 import { initialsFromUser } from "@/lib/format";
 import { prettyCityFromSlug } from "@/lib/cities";
 import { fetchMyReviews, deleteMyReview, deleteMyAccount } from "@/lib/reviews";
 import { fetchMyFavorites, removeFavorite } from "@/lib/favorites";
 import { updateMyProfile } from "@/lib/me";
 import { sanitizeDisplayName } from "@/lib/sanitize";
-import { RATING_KEYS, scoreColor, derivedOverall } from "@/lib/ratings";
+import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
 
-/** Labelled info row with an icon for displaying user profile fields. */
-function InfoRow({ icon: Icon, label, value }) {
+/** One quiet label/value line in Settings. */
+function SettingRow({ label, value }) {
   return (
-    <div className="grid grid-cols-[20px_1fr] items-start gap-3 text-sm">
-      <Icon className="mt-0.5 h-4 w-4 text-slate-400" />
-      <div className="min-w-0">
-        <div className="font-semibold text-slate-900">{label}</div>
-        <div className="truncate text-slate-500">{value}</div>
-      </div>
+    <div className="grid gap-1 py-3.5 sm:grid-cols-[12rem_1fr] sm:gap-6">
+      <dt className="text-slate-500">{label}</dt>
+      <dd className="min-w-0 truncate text-ink">{value}</dd>
     </div>
   );
 }
 
-/** Renders the user's profile picture, or a fallback initials circle if no picture is set. */
+/** Profile picture, or initials when there is none. */
 function Avatar({ user }) {
   const src = user?.picture;
   if (src) {
     return (
       <img
         src={src}
-        alt="Profile"
-        className="h-12 w-12 rounded-full border border-slate-400 object-cover"
+        alt=""
+        referrerPolicy="no-referrer"
+        className="h-20 w-20 shrink-0 rounded-full object-cover ring-4 ring-sky-wash"
       />
     );
   }
-
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-400 bg-white text-sm font-semibold text-slate-900">
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-sky-wash text-2xl font-semibold text-ink">
       {initialsFromUser(user)}
+    </div>
+  );
+}
+
+/** Calm section: heading, optional control on the right, content. */
+function Section({ id, title, action, children }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
+          {title}
+        </h2>
+        {action}
+      </div>
+      <div className="mt-6">{children}</div>
+    </section>
+  );
+}
+
+function Empty({ children }) {
+  return <p className="rounded-2xl bg-canvas px-5 py-6 text-[15px] text-slate-600">{children}</p>;
+}
+
+function TileSkeletons() {
+  return (
+    <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i}>
+          <div className="aspect-[4/3] animate-pulse rounded-2xl bg-slate-100" />
+          <div className="mt-3 h-4 w-2/3 animate-pulse rounded-full bg-slate-100" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -297,7 +318,12 @@ export default function Account() {
   if (authLoading) return <Loading />;
 
   if (!user) {
-    return <div className="text-sm text-slate-600">Please sign in.</div>;
+    return (
+      <div className="mx-auto max-w-md py-16 text-center">
+        <h1 className="text-3xl font-semibold text-ink">Sign in to see your account</h1>
+        <p className="mt-3 text-slate-500">Your saved cities and reviews live here.</p>
+      </div>
+    );
   }
 
   // Support either user shape:
@@ -326,340 +352,230 @@ export default function Account() {
         requireConfirmText="delete my account"
       />
 
-      <PageHero
-        title="Account"
-        description="Manage your profile and reviews."
-        nav={[
-          { href: "#profile", label: "Profile" },
-          { href: "#reviews", label: "Reviews" },
-          { href: "#favorites", label: "Favorites" },
-        ]}
-      />
-
-      <div className="min-w-0 space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
-        <div
-          id="profile"
-          className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-3 py-4 sm:px-5"
-        >
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Profile
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Your account details and activity snapshot.
-          </p>
-          <div className="mt-3">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex min-w-0 items-start gap-4">
-                <div className="shrink-0">
-                  <Avatar user={user} />
+      <div className="min-w-0 animate-in fade-in duration-300">
+        {/* Profile header */}
+        <header id="profile" className="scroll-mt-24 flex flex-col gap-6 pt-2 sm:flex-row sm:items-center">
+          <Avatar user={user} />
+          <div className="min-w-0 flex-1">
+            {editingName ? (
+              <div className="max-w-md space-y-2">
+                <label htmlFor="display-name" className="text-sm text-slate-500">
+                  Display name
+                </label>
+                <input
+                  id="display-name"
+                  ref={nameInputRef}
+                  type="text"
+                  value={nameValue}
+                  onChange={(e) => {
+                    setNameValue(e.target.value);
+                    setNameError("");
+                  }}
+                  onKeyDown={handleNameKeyDown}
+                  maxLength={50}
+                  disabled={nameSaving}
+                  className="h-11 w-full rounded-full border border-line bg-white px-4 text-lg font-semibold text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash disabled:opacity-50"
+                />
+                <div className="flex items-center gap-2">
+                  <Button size="sm" onClick={commitNameEdit} disabled={nameSaving}>
+                    <Check className="mr-1.5 h-4 w-4" />
+                    {nameSaving ? "Saving…" : "Save"}
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={cancelNameEdit} disabled={nameSaving}>
+                    Cancel
+                  </Button>
                 </div>
-
-                <div className="min-w-0">
-                  {/* Inline display name editor */}
-                  {editingName ? (
-                    <div className="space-y-1.5">
-                      <div className="flex flex-col gap-2">
-                        <input
-                          ref={nameInputRef}
-                          type="text"
-                          value={nameValue}
-                          onChange={(e) => {
-                            setNameValue(e.target.value);
-                            setNameError("");
-                          }}
-                          onKeyDown={handleNameKeyDown}
-                          maxLength={50}
-                          disabled={nameSaving}
-                          className="w-full rounded-md border border-slate-400 px-2 py-1 text-base font-semibold text-slate-900 outline-none focus:border-[hsl(var(--ring))] focus:ring-2 focus:ring-[hsl(var(--ring))]/30 disabled:opacity-50"
-                        />
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={commitNameEdit}
-                            disabled={nameSaving}
-                            aria-label="Save name"
-                            className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                            Save
-                          </button>
-                          <button
-                            type="button"
-                            onClick={cancelNameEdit}
-                            disabled={nameSaving}
-                            aria-label="Cancel"
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-400 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                      {nameError && (
-                        <p className="text-xs text-rose-600">{nameError}</p>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <div className="truncate text-base font-semibold text-slate-900">
-                        {user.displayName || "Unnamed user"}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={startEditName}
-                        aria-label="Edit display name"
-                        className="shrink-0 inline-flex items-center gap-1 rounded-md border border-slate-400 bg-white px-2 py-0.5 text-xs font-medium text-slate-500 shadow-sm hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 transition-colors"
-                      >
-                        <Pencil className="h-3 w-3" />
-                        Edit
-                      </button>
-                    </div>
-                  )}
-                  <div className="truncate text-sm text-slate-600">
-                    {user.email || "N/A"}
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-900">
-                      {citiesReviewed}{" "}
-                      {citiesReviewed === 1 ? "city" : "cities"} reviewed
-                    </span>
-                  </div>
-                </div>
+                {nameError && <p className="text-sm text-rose-600">{nameError}</p>}
               </div>
-
-              <div className="grid w-full gap-3 sm:max-w-sm">
-                <InfoRow
-                  icon={Mail}
-                  label="Email"
-                  value={user.email || "N/A"}
-                />
-                <InfoRow
-                  icon={ShieldCheck}
-                  label="Email verified"
-                  value={user.emailVerified ? "Yes" : "No"}
-                />
-                <InfoRow
-                  icon={Calendar}
-                  label="Created"
-                  value={fmtDateTime(createdAt)}
-                />
-                <InfoRow
-                  icon={Calendar}
-                  label="Last sign-in"
-                  value={fmtDateTime(lastSignIn)}
-                />
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 className="truncate text-3xl font-semibold text-ink sm:text-4xl">
+                  {user.displayName || "Your account"}
+                </h1>
+                <button
+                  type="button"
+                  onClick={startEditName}
+                  aria-label="Edit display name"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm text-slate-500 transition-colors hover:bg-canvas hover:text-ink"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  Edit
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Stats — shown only once reviews are loaded and at least one exists */}
-        {!isReviewsLoading && reviewStats ? (
-          <div className="rounded-lg border border-slate-400 bg-white px-3 py-4 sm:px-5">
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-              Your Stats
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Average ratings you've given across all {reviewStats.total}{" "}
-              {reviewStats.total === 1 ? "review" : "reviews"}.
+            )}
+            <p className="mt-1 truncate text-slate-500">{user.email || ""}</p>
+            <p className="mt-3 text-sm text-slate-500">
+              {citiesReviewed > 0
+                ? `${citiesReviewed} ${citiesReviewed === 1 ? "city" : "cities"} reviewed`
+                : "No reviews yet"}
+              {myFavorites.length > 0
+                ? ` · ${myFavorites.length} saved`
+                : ""}
+              {createdAt ? ` · Joined ${fmtDate(createdAt)}` : ""}
             </p>
-            <div className="mt-3">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {RATING_KEYS.map((key) => {
-                  const avg = reviewStats.avgs[key];
-                  const rounded =
-                    avg != null ? Math.round(avg * 10) / 10 : null;
-                  const { bar: barClass } = scoreColor(rounded);
-                  return (
-                    <div
-                      key={key}
-                      className="flex flex-col gap-2 rounded-lg border border-slate-400 bg-slate-50 px-4 py-3"
-                    >
-                      <div className="text-xs font-semibold capitalize text-slate-500">
-                        {key}
-                      </div>
-                      <div className="text-2xl font-bold tabular-nums text-slate-900">
-                        {rounded ?? "N/A"}
-                        <span className="text-sm font-normal text-slate-400">
-                          /10
-                        </span>
-                      </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-200">
-                        <div
-                          className={`h-full rounded-full ${barClass}`}
-                          style={{ width: `${((rounded ?? 0) / 10) * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              {reviewStats.mostRecent ? (
-                <p className="mt-4 text-xs text-slate-500">
-                  Most recent review:{" "}
-                  <span className="font-medium text-slate-900">
-                    {fmtDateTime(reviewStats.mostRecent)}
-                  </span>
-                </p>
-              ) : null}
-            </div>
           </div>
-        ) : null}
+        </header>
 
-        <div
-          id="reviews"
-          className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-3 py-4 sm:px-5"
-        >
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Your Reviews
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            View, edit, and delete all of your reviews.
-          </p>
-          <div className="mt-3">
-            {isReviewsLoading ? <Loading label="Loading reviews…" /> : null}
+        <p className="mt-6 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
+          Your name and photo stay here. Reviews show up on city pages without them.
+        </p>
 
-            {error ? <ErrorMessage message={error} /> : null}
-
-            {!isReviewsLoading && !error && myReviews.length === 0 ? (
-              <div className="text-sm text-slate-500">
-                No reviews yet. Leave a city review and it'll show up here.
-              </div>
-            ) : null}
-
-            {!isReviewsLoading && !error && myReviews.length > 0 ? (
-              <div className="space-y-3">
-                {myReviews.length > 1 ? (
-                  <div className="flex items-center justify-end gap-2">
-                    <label
-                      htmlFor="review-sort"
-                      className="text-xs font-medium text-slate-500"
-                    >
-                      Sort by
-                    </label>
-                    <select
-                      id="review-sort"
-                      value={reviewSort}
-                      onChange={(e) => setReviewSort(e.target.value)}
-                      className="rounded-md border border-slate-400 bg-white px-2 py-1 text-xs font-medium text-slate-600 outline-none focus:border-[hsl(var(--ring))] focus:ring-2 focus:ring-[hsl(var(--ring))]/30"
-                    >
-                      <option value="newest">Newest first</option>
-                      <option value="oldest">Oldest first</option>
-                      <option value="city">City A–Z</option>
-                      <option value="highest">Highest rated</option>
-                      <option value="lowest">Lowest rated</option>
-                    </select>
-                  </div>
-                ) : null}
-
-                <div className="grid grid-cols-1 gap-4">
-                  {sortedReviews.map((review, index) => {
-                    const citySlug = review?.cityId || "unknown-city";
-                    const key =
-                      review?.id ||
-                      `${citySlug}__${review?.updatedAt ?? review?.updatedAtIso ?? review?.createdAt ?? review?.createdAtIso ?? index}`;
-
-                    const cityLabel =
-                      review?.cityName ||
-                      review?.cityLabel ||
-                      prettyCityFromSlug(citySlug);
-
-                    return (
-                      <ReviewCard
-                        key={key}
-                        review={review}
-                        variant="account"
-                        title="You"
-                        showCity
-                        cityLabel={cityLabel}
-                        editTo={`/cities/${citySlug}/review`}
-                        editState={{ returnTo: "/account" }}
-                        onDelete={() => onDeleteReview(citySlug)}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            ) : null}
-          </div>
+        <div className="mt-8">
+          <PageNav
+            label=""
+            items={[
+              { href: "#saved", label: "Saved cities" },
+              { href: "#reviews", label: "Your reviews" },
+              { href: "#settings", label: "Settings" },
+            ]}
+          />
         </div>
 
-        <div
-          id="favorites"
-          className="scroll-mt-28 rounded-lg border border-slate-400 bg-white px-3 py-4 sm:px-5"
-        >
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Favorite Cities
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Cities you've saved for easy access.
-          </p>
-          <div className="mt-3">
-            {isFavoritesLoading ? <Loading label="Loading favorites…" /> : null}
-
+        <div className="mt-4 space-y-20">
+          {/* Saved cities */}
+          <Section id="saved" title="Saved cities">
+            {isFavoritesLoading ? <TileSkeletons /> : null}
             {favoritesError ? <ErrorMessage message={favoritesError} /> : null}
-
-            {!isFavoritesLoading &&
-            !favoritesError &&
-            myFavorites.length === 0 ? (
-              <div className="text-sm text-slate-500">
-                No favorites yet. Favorite a city on its detail page and it'll
-                appear here.
-              </div>
+            {!isFavoritesLoading && !favoritesError && myFavorites.length === 0 ? (
+              <Empty>
+                Tap the heart on any city page to keep it here.{" "}
+                <Link to="/cities" className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4">
+                  Explore cities
+                </Link>
+              </Empty>
             ) : null}
-
-            {!isFavoritesLoading &&
-            !favoritesError &&
-            myFavorites.length > 0 ? (
-              <div className="space-y-2">
+            {!isFavoritesLoading && !favoritesError && myFavorites.length > 0 ? (
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
                 {myFavorites.map((fav) => {
                   const slug = fav.cityId;
                   const label = prettyCityFromSlug(slug);
                   const isRemoving = unfavoriteLoadingSlug === slug;
                   return (
-                    <div
-                      key={slug}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-slate-400 bg-slate-50 px-4 py-3"
-                    >
-                      <Link
-                        to={`/cities/${slug}`}
-                        className="min-w-0 truncate text-sm font-semibold text-slate-900 underline-offset-2 hover:underline"
-                      >
-                        {label}
+                    <li key={slug} className="group relative">
+                      <Link to={`/cities/${slug}`} className="block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4">
+                        <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
+                          <CityImage slug={slug} name={label} className="tile-photo" />
+                        </div>
+                        <p className="truncate px-1 pt-3 font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
+                          {label}
+                        </p>
                       </Link>
                       <button
+                        type="button"
                         onClick={() => onUnfavorite(slug)}
                         disabled={isRemoving}
-                        aria-label={`Remove ${label} from favorites`}
-                        className="shrink-0 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:pointer-events-none disabled:opacity-50"
+                        aria-label={`Remove ${label} from saved cities`}
+                        title="Remove"
+                        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:bg-white disabled:opacity-50"
                       >
-                        <Heart className="h-3.5 w-3.5 fill-rose-400 text-rose-400" />
-                        {isRemoving ? "Removing…" : "Unfavorite"}
+                        <Heart className="h-4 w-4 fill-rose-400 text-rose-400" />
                       </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+          </Section>
+
+          {/* Reviews */}
+          <Section
+            id="reviews"
+            title="Your reviews"
+            action={
+              !isReviewsLoading && myReviews.length > 1 ? (
+                <label className="flex items-center gap-2 text-sm text-slate-500">
+                  Sort
+                  <select
+                    value={reviewSort}
+                    onChange={(e) => setReviewSort(e.target.value)}
+                    className="h-9 rounded-full border border-line bg-white px-3 text-sm text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+                  >
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="city">City A–Z</option>
+                    <option value="highest">Highest rated</option>
+                    <option value="lowest">Lowest rated</option>
+                  </select>
+                </label>
+              ) : null
+            }
+          >
+            {isReviewsLoading ? <Loading label="Loading reviews…" /> : null}
+            {error ? <ErrorMessage message={error} /> : null}
+
+            {!isReviewsLoading && !error && myReviews.length === 0 ? (
+              <Empty>
+                You haven’t reviewed a city yet. Lived somewhere we cover? Open its page and add yours.
+              </Empty>
+            ) : null}
+
+            {!isReviewsLoading && !error && reviewStats ? (
+              <dl className="mb-10 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+                {RATING_KEYS.map((key) => {
+                  const avg = reviewStats.avgs[key];
+                  return (
+                    <div key={key}>
+                      <dt className="text-sm capitalize text-slate-500">{key}</dt>
+                      <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+                        {avg != null ? (Math.round(avg * 10) / 10).toFixed(1) : "N/A"}
+                      </dd>
                     </div>
+                  );
+                })}
+                <p className="col-span-full -mt-1 text-xs text-slate-400">
+                  Your average across {reviewStats.total} {reviewStats.total === 1 ? "review" : "reviews"}, out of 10.
+                </p>
+              </dl>
+            ) : null}
+
+            {!isReviewsLoading && !error && myReviews.length > 0 ? (
+              <div className="divide-y divide-line border-y border-line">
+                {sortedReviews.map((review, index) => {
+                  const citySlug = review?.cityId || "unknown-city";
+                  const key =
+                    review?.id ||
+                    `${citySlug}__${review?.updatedAt ?? review?.updatedAtIso ?? review?.createdAt ?? review?.createdAtIso ?? index}`;
+                  const cityLabel =
+                    review?.cityName || review?.cityLabel || prettyCityFromSlug(citySlug);
+                  return (
+                    <ReviewCard
+                      key={key}
+                      review={review}
+                      variant="account"
+                      title="You"
+                      showCity
+                      cityLabel={cityLabel}
+                      editTo={`/cities/${citySlug}/review`}
+                      editState={{ returnTo: "/account" }}
+                      onDelete={() => onDeleteReview(citySlug)}
+                    />
                   );
                 })}
               </div>
             ) : null}
-          </div>
-        </div>
+          </Section>
 
-        <div className="rounded-lg border border-slate-400 bg-white px-3 py-4 sm:px-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <div className="text-base font-semibold text-slate-900">
-                Delete Your Account
+          {/* Settings */}
+          <Section id="settings" title="Settings">
+            <dl className="divide-y divide-line border-y border-line text-[15px]">
+              <SettingRow label="Email" value={user.email || "N/A"} />
+              <SettingRow label="Signed in with" value="Google" />
+              <SettingRow label="Account created" value={fmtDateTime(createdAt)} />
+              <SettingRow label="Last sign-in" value={fmtDateTime(lastSignIn)} />
+            </dl>
+            <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-rose-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div>
+                <h3 className="font-semibold text-ink">Delete your account</h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  Removes your profile, reviews, saved cities and Ask history for good.
+                </p>
               </div>
-              <div className="mt-1 text-sm text-slate-500">
-                Permanently delete your account and associated data.
-              </div>
+              <Button variant="danger" onClick={() => setDeleteAccountOpen(true)} className="shrink-0">
+                <Trash2 className="mr-2 h-4 w-4" />
+                Delete account
+              </Button>
             </div>
-            <Button variant="danger" onClick={() => setDeleteAccountOpen(true)}>
-              <Trash2 className="mr-2 h-4 w-4" />
-              Delete account
-            </Button>
-          </div>
+          </Section>
         </div>
       </div>
     </>

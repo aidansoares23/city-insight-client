@@ -7,12 +7,10 @@ import { Loading } from "@/components/ui/Loading.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { RatingSlider } from "@/components/ui/RatingSlider.jsx";
-import SectionCard from "@/components/layout/SectionCard";
-import PageHero from "@/components/layout/PageHero";
+import CityImage from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { cn } from "@/utils/utils";
 
-import { Save, Star, Trash2, X } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { safeReturnTo } from "@/lib/routing";
 import { prettyCityFromSlug } from "@/lib/cities";
@@ -23,15 +21,14 @@ import {
   derivedOverall,
   makeEmptyReviewForm,
   normalizeReviewToForm,
-  scoreColor,
 } from "@/lib/ratings";
 import { fetchMyReview, upsertMyReview, deleteMyReview } from "@/lib/reviews";
 
 const RATING_DESCRIPTIONS = {
-  safety: "How safe did you feel day-to-day?",
-  affordability: "Cost of living, dining & activities",
-  walkability: "Transit, bikeability & foot traffic",
-  cleanliness: "Maintenance, air quality & upkeep",
+  safety: "How safe did you feel day to day?",
+  affordability: "Rent, groceries, eating out.",
+  walkability: "Getting around on foot, bike or transit.",
+  cleanliness: "Streets, parks and upkeep.",
 };
 
 const COMMENT_MAX = 800;
@@ -190,11 +187,10 @@ export default function ReviewEditor() {
   }
 
   const overallScore = derivedOverall(form.ratings);
-  const overallColors = scoreColor(overallScore);
   const isBusy = isSaving || isDeleting;
 
   return (
-    <div className="flex flex-col gap-2 animate-in fade-in slide-in-from-bottom-2 duration-300">
+    <div className="animate-in fade-in duration-300">
       <ConfirmDialog
         open={confirmDeleteOpen}
         onOpenChange={setConfirmDeleteOpen}
@@ -204,42 +200,31 @@ export default function ReviewEditor() {
         onConfirm={executeDelete}
       />
 
-      <PageHero
-        className="pt-1 pb-1"
-        title={mode === "edit" ? "Edit Review" : "Write a Review"}
-        description={
-          mode === "edit"
-            ? `Update your review of ${cityLabel}.`
-            : `Share your honest experience living in or visiting ${cityLabel}.`
-        }
-      />
+      <div className="grid gap-10 pt-2 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+        {/* The city, so you know what you're reviewing */}
+        <aside className="lg:sticky lg:top-6 lg:self-start">
+          <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-sky-wash">
+            <CityImage slug={slug} name={cityLabel} eager />
+          </div>
+          <p className="eyebrow mt-6">{mode === "edit" ? "Editing your review" : "Your review"}</p>
+          <h1 className="mt-1 text-3xl font-semibold text-ink sm:text-4xl">{cityLabel}</h1>
+          <p className="mt-4 text-sm leading-relaxed text-slate-500">
+            Reviews appear on the city page without your name or photo. One review per city; saving again
+            replaces it.
+          </p>
+        </aside>
 
-      {error ? <ErrorMessage message={error} /> : null}
-
-      <form onSubmit={onSubmit} className="flex flex-col gap-2 mt-0">
-        <SectionCard
-          icon={Star}
-          title="Rate Your Experience"
-          subtitle="Rate each category and share your thoughts."
-          action={
-            <div
-              className={cn(
-                "inline-flex items-baseline gap-1 rounded-lg border px-3 py-1.5",
-                overallColors.badge,
-              )}
-            >
-              <span className="text-2xl font-bold tabular-nums leading-none">
-                {overallScore}
-              </span>
-              <span className="text-xs font-medium opacity-50">/10</span>
-              <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide opacity-60">
-                Overall
-              </span>
+        <form onSubmit={onSubmit} className="min-w-0">
+          {error ? (
+            <div className="mb-6">
+              <ErrorMessage message={error} />
             </div>
-          }
-        >
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+          ) : null}
+
+          <fieldset>
+            <legend className="text-2xl font-semibold text-ink">How was it?</legend>
+            <p className="mt-1 text-slate-500">1 is poor, 10 is excellent.</p>
+            <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {RATING_KEYS.map((key) => (
                 <RatingSlider
                   key={key}
@@ -254,69 +239,52 @@ export default function ReviewEditor() {
                 />
               ))}
             </div>
+            <p className="mt-8 text-sm text-slate-500">
+              Overall <span className="ml-1 text-lg font-semibold tabular-nums text-ink">{overallScore}</span>
+              <span className="text-slate-400">/10</span>
+              <span className="ml-2 text-slate-400">· the average of the four</span>
+            </p>
+          </fieldset>
 
-            <div className="h-px bg-slate-100" />
-
-            <div className="space-y-1.5">
-              <div className="flex items-baseline justify-between">
-                <label className="text-sm font-semibold text-slate-900">
-                  Additional Comments{" "}
-                  <span className="font-normal text-slate-400">(Optional)</span>
-                </label>
-                <span className="text-xs tabular-nums text-slate-400">
-                  {form.comment.length}&thinsp;/&thinsp;{COMMENT_MAX}
-                </span>
-              </div>
-              <textarea
-                className="w-full resize-y rounded-lg border border-slate-400 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 focus:border-[hsl(var(--ring))] focus:bg-white focus:ring-2 focus:ring-[hsl(var(--ring))]/30"
-                value={form.comment}
-                onChange={(e) => setComment(e.target.value)}
-                rows={2}
-                placeholder="What stood out most? Any tips for someone considering a visit or move?"
-                maxLength={COMMENT_MAX}
-              />
+          <div className="mt-12">
+            <div className="flex items-baseline justify-between gap-4">
+              <label htmlFor="review-comment" className="text-2xl font-semibold text-ink">
+                Anything to add?
+              </label>
+              <span className="text-xs tabular-nums text-slate-400">
+                {form.comment.length}&thinsp;/&thinsp;{COMMENT_MAX}
+              </span>
             </div>
+            <p className="mt-1 text-slate-500">Optional. What would you tell a friend thinking of moving there?</p>
+            <textarea
+              id="review-comment"
+              className="mt-4 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+              value={form.comment}
+              onChange={(e) => setComment(e.target.value)}
+              rows={5}
+              placeholder="The farmers market on Saturdays is the best thing about living here…"
+              maxLength={COMMENT_MAX}
+            />
+          </div>
 
-            <div className="h-px bg-slate-100" />
-
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <div className="flex gap-2">
-                <Button type="submit" variant="primary" disabled={isBusy}>
-                  <Save />
-                  {isSaving
-                    ? "Saving…"
-                    : mode === "edit"
-                      ? "Save changes"
-                      : "Submit review"}
-                </Button>
-
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => navigate(returnTo)}
-                  disabled={isBusy}
-                >
-                  <X />
-                  Cancel
-                </Button>
-              </div>
-
-              {mode === "edit" ? (
-                <Button
-                  type="button"
-                  variant="danger"
-                  onClick={onDelete}
-                  disabled={isBusy}
-                  className="w-full sm:ml-auto sm:w-auto"
-                >
-                  <Trash2 />
-                  {isDeleting ? "Deleting…" : "Delete review"}
-                </Button>
-              ) : null}
+          <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
+            {mode === "edit" ? (
+              <Button type="button" variant="ghost" onClick={onDelete} disabled={isBusy} className="text-rose-600 hover:bg-rose-50 hover:text-rose-700">
+                <Trash2 />
+                {isDeleting ? "Deleting…" : "Delete review"}
+              </Button>
+            ) : null}
+            <div className="flex gap-2 sm:ml-auto">
+              <Button type="button" variant="ghost" onClick={() => navigate(returnTo)} disabled={isBusy}>
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary" size="lg" disabled={isBusy}>
+                {isSaving ? "Saving…" : mode === "edit" ? "Save changes" : "Post review"}
+              </Button>
             </div>
           </div>
-        </SectionCard>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }
