@@ -33,6 +33,7 @@ A React SPA for exploring and comparing California cities using objective metric
 - **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
 - **Methodology page** — transparent, step-by-step explanation of how every score is calculated
+- **Admin** (`/admin`, allowlisted accounts only) — site overview with activity, AI spend and data freshness; review moderation (hide, restore, delete); dry-run-first livability recompute and Census/FBI re-sync for one city; users with Ask usage, quota reset and suspension
 
 ---
 

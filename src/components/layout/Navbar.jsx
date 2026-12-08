@@ -4,7 +4,7 @@ import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/Button.jsx";
 import BrandMark from "@/components/layout/BrandMark";
 import { initialsFromUser } from "@/lib/format";
-import { Menu, X, UserCircle, LogOut } from "lucide-react";
+import { Menu, X, UserCircle, LogOut, ShieldCheck } from "lucide-react";
 import { cn } from "@/utils/utils";
 
 const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
@@ -92,6 +92,19 @@ function AvatarMenu({ user, logout }) {
             <UserCircle className="h-4 w-4 text-slate-400" />
             My account
           </button>
+          {user?.isAdmin && (
+            <button
+              type="button"
+              className={itemClass}
+              onClick={() => {
+                setOpen(false);
+                navigate("/admin");
+              }}
+            >
+              <ShieldCheck className="h-4 w-4 text-slate-400" />
+              Admin
+            </button>
+          )}
           <button
             type="button"
             className={itemClass}
@@ -201,6 +214,11 @@ export default function Navbar() {
               <NavLink to="/account" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
                 My account
               </NavLink>
+              {user.isAdmin && (
+                <NavLink to="/admin" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
+                  Admin
+                </NavLink>
+              )}
               <button
                 type="button"
                 onClick={() => {
