@@ -126,6 +126,10 @@ const COMMONS_CREDITS = {
   "west-covina-ca": { artist: "ASDFGH", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:West_Covina_Civic_Center.jpg" },
   "west-sacramento-ca": { artist: "Griffin5 (en.wikipedia)", license: "Public domain", licenseUrl: null, source: "https://commons.wikimedia.org/wiki/File:Sacramento-river-bank-pyramid-20.4.jpg" },
   "whittier-ca": { artist: "Northwalker", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:Greenleaf_Street_in_Whittier_California.jpg" },
+  "carson-ca": { artist: "Dave Proffer", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", source: "https://commons.wikimedia.org/wiki/File:Goodyear_blimp_Spirit_of_America_returning_to_its_base_(4361893820).jpg" },
+  "el-cajon-ca": { artist: "Socalg\u0153tz", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:Mother_Goose_Parade_2017_El_Cajon_California_Lady_Liberty_and_Carriage.jpg" },
+  "hawthorne-ca": { artist: "Spynoodle", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", source: "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg" },
+  "south-gate-ca": { artist: "Thomson200", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:South_Gate,_California_City_Hall_Nov_2026.jpg" },
 };
 
 const LEAD_OVERRIDES = {
