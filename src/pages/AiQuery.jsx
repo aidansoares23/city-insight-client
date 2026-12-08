@@ -15,6 +15,8 @@ import PastChats from "@/components/ask/PastChats";
 import PastChatsMenu from "@/components/ask/PastChatsMenu";
 import { withSupportRef } from "@/lib/supportRef";
 import { cn } from "@/utils/utils";
+import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
+import { ASK_SESSION_KEY } from "@/lib/askSession";
 import {
   ArrowUp,
   Check,
@@ -32,7 +34,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-const SESSION_STORAGE_KEY = "ci_ai_session_id";
+const SESSION_STORAGE_KEY = ASK_SESSION_KEY;
 const MAX_QUERY = 1000;
 
 /**
@@ -63,6 +65,7 @@ function nearBottom(el) {
 }
 
 const MARKDOWN = {
+  ...SAFE_MARKDOWN,
   p: ({ children }) => <p className="mb-4 text-[15px] leading-relaxed text-slate-700 last:mb-0">{children}</p>,
   strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
   ul: ({ children }) => <ul className="mb-4 ml-5 list-disc space-y-1.5 text-[15px] text-slate-700">{children}</ul>,

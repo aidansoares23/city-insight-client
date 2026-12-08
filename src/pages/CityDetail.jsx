@@ -43,6 +43,7 @@ import {
 import { upsertReaction, deleteReaction } from "@/lib/reactions";
 import { fetchMyFavorites, addFavorite, removeFavorite } from "@/lib/favorites";
 import FavoriteButton from "@/components/city/FavoriteButton";
+import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -872,6 +873,7 @@ export default function CityDetail() {
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={{
+                      ...SAFE_MARKDOWN,
                       p: ({ children }) => (
                         <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
                           {children}
