@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import api from "../services/api";
+import { clearAskSession } from "@/lib/askSession";
 
 const AuthContext = createContext(null);
 
@@ -72,6 +73,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/auth/logout");
     } finally {
+      clearAskSession();
       if (!didUnmountRef.current) setSessionUser(null);
     }
   }
@@ -79,6 +81,7 @@ export function AuthProvider({ children }) {
   /** Ends every session for this account (all devices), including this one. */
   async function logoutEverywhere() {
     await api.post("/auth/logout-all");
+    clearAskSession();
     if (!didUnmountRef.current) setSessionUser(null);
   }
 
