@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fmtMoney, fmtNum, clamp01, safeNumOrNull, toOutOf10, initialsFromUser } from "./format";
+import { fmtMoney, fmtNum, clamp01, safeNumOrNull, toOutOf10, initialsFromUser, stripSummaryHeader } from "./format";
 
 describe("fmtMoney", () => {
   it("formats a number with $ and locale separators", () => {
@@ -99,5 +99,20 @@ describe("initialsFromUser", () => {
   it("returns U for null or empty user", () => {
     expect(initialsFromUser(null)).toBe("U");
     expect(initialsFromUser({})).toBe("U");
+  });
+});
+
+describe("stripSummaryHeader", () => {
+  it("drops a first line that just names the city", () => {
+    expect(stripSummaryHeader("San Francisco, CA\nSF is foggy.", "San Francisco")).toBe("SF is foggy.");
+    expect(stripSummaryHeader("**City Snapshot: Chico, CA**\nChico is calm.", "Chico")).toBe("Chico is calm.");
+  });
+
+  it("keeps a first line that is a real sentence", () => {
+    expect(stripSummaryHeader("Chico is calm.\nMore.", "Chico")).toBe("Chico is calm.\nMore.");
+  });
+
+  it("keeps single-paragraph summaries untouched", () => {
+    expect(stripSummaryHeader("Fresno has sunshine and low rent.", "Fresno")).toBe("Fresno has sunshine and low rent.");
   });
 });

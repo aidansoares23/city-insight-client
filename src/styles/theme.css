@@ -4,6 +4,17 @@
 @theme {
   --font-sans: "Inter", sans-serif;
 }
+
+/* Brand colors as Tailwind utilities: bg-ink, text-ink, text-ink-soft, bg-canvas, text-sky-deep, bg-sky-soft */
+@theme inline {
+  --color-ink: hsl(var(--ink));
+  --color-ink-soft: hsl(var(--ink-soft));
+  --color-canvas: hsl(var(--canvas));
+  --color-sky-deep: hsl(var(--sky-deep));
+  --color-sky-soft: hsl(var(--primary));
+  --color-sky-wash: hsl(var(--secondary));
+  --color-line: hsl(var(--border));
+}
 @plugin "@tailwindcss/typography";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -12,64 +23,76 @@
 
 html, body {
   font-family: "Inter", sans-serif;
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
 
 /* =========================
    City Insight Theme Tokens
    ========================= */
 :root {
+  /* Palette comes from the logo (public/city-insight-logo.png):
+     navy ink (pin + skyline) and the soft sky blues of the rising bars. */
+
   /* Base */
   --background: 0 0% 100%;
-  --foreground: 222 47% 11%; /* slate-900 */
+  --foreground: 210 33% 17%; /* ink */
+  --canvas: 206 33% 98%; /* page wash behind white surfaces */
 
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 210 33% 17%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 210 33% 17%;
 
-  /* Brand */
-  /* #8FD9FB */
-  /* --primary: 199 93% 77%; */
-  /* --primary: #7dd3fc; */
-  /* --primary: #ea252f; */
-  --primary: 199 97% 74%;
-  --primary-foreground: 222 47% 11%; /* slate-900 */
+  /* Ink: primary actions, headings, the brand wordmark */
+  --ink: 210 33% 20%; /* #223446, logo navy */
+  --ink-soft: 208 26% 34%; /* #40576d, logo skyline */
 
-  /* Support */
-  /* soft tint derived from #99B8C7 */
-  /* --secondary: 200 29% 92%; */
-  --secondary: 199 92% 84%;
-  --secondary-foreground: 222 47% 11%;
+  /* Sky: selected states, highlights, accents (logo bars) */
+  --primary: 203 62% 80%; /* #b0d6ee */
+  --primary-foreground: 210 33% 17%;
 
-  --muted: 200 29% 95%;
-  --muted-foreground: 198 23% 31%; /* #3D5661 */
+  --secondary: 203 60% 92%;
+  --secondary-foreground: 210 33% 17%;
 
-  --accent: 200 29% 94%;
-  --accent-foreground: 200 92% 10%;
+  --sky-deep: 203 55% 42%; /* links + icons on white, AA contrast */
 
-  --border: 200 29% 88%;
-  --input: 200 29% 88%;
-  --ring: 199 93% 77%; /* match primary */
+  --muted: 206 33% 97%;
+  --muted-foreground: 208 16% 42%;
 
-  --destructive: 0 84% 60%;
+  --accent: 206 33% 95%;
+  --accent-foreground: 210 33% 17%;
+
+  --border: 208 22% 90%;
+  --input: 208 20% 84%;
+  --ring: 203 55% 60%;
+
+  --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 98%;
 
-  /* Score / rating tier colors */
-  --score-good: 142 72% 45%;        /* emerald — ≥7/10 */
-  --score-good-subtle: 142 76% 92%; /* emerald-100 tint */
-  --score-ok: 38 92% 50%;           /* amber — ≥4/10 */
-  --score-ok-subtle: 45 93% 87%;    /* amber-100 tint */
-  --score-bad: 0 84% 60%;           /* rose — <4/10 (same as --destructive) */
-  --score-bad-subtle: 356 100% 94%; /* rose-100 tint */
-  --score-neutral: 215 16% 47%;     /* slate-500 — no data */
-  --score-neutral-subtle: 210 17% 93%; /* slate-100 tint */
+  /* Score / rating tier colors (muted so numbers inform without shouting) */
+  --score-good: 152 52% 38%;
+  --score-good-subtle: 150 45% 93%;
+  --score-ok: 36 80% 46%;
+  --score-ok-subtle: 42 85% 91%;
+  --score-bad: 0 65% 52%;
+  --score-bad-subtle: 0 75% 95%;
+  --score-neutral: 210 12% 50%;
+  --score-neutral-subtle: 210 20% 94%;
 
   /* Chart / multi-city colors (used in CityRadarChart, Compare) */
-  --chart-1: 199 97% 55%; /* primary blue */
-  --chart-2: 0 84% 60%;   /* rose/red */
-  --chart-3: 142 72% 45%; /* green */
-  --chart-4: 38 92% 50%;  /* amber */
+  --chart-1: 210 33% 20%; /* navy */
+  --chart-2: 201 50% 52%; /* sky */
+  --chart-3: 18 52% 55%; /* terracotta */
+  --chart-4: 146 24% 47%; /* sage */
+
+  --radius-card: 1rem;
 }
 
 /* Optional dark theme (we can tune later) */
@@ -163,3 +186,31 @@ html, body {
 .home-enter-4 { animation: homeEnter 0.5s ease-out 0.29s both; }
 .home-enter-5 { animation: homeEnter 0.5s ease-out 0.33s both; }
 .home-enter-6 { animation: homeEnter 0.5s ease-out 0.37s both; }
+
+/* ---------------------------------------------------------------
+   Overhaul helpers
+   --------------------------------------------------------------- */
+
+/* Section heading eyebrow used on calm pages. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Photo tiles: slow, gentle zoom on hover. */
+.tile-photo {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .tile-photo {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-photo,
+  .group:hover .tile-photo { transition: none; transform: none; }
+  [class*="home-enter-"] { animation: none !important; }
+  .home-pin { animation: none !important; opacity: 0.35 !important; }
+}

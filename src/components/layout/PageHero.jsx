@@ -26,11 +26,11 @@ export default function PageHero({
 }) {
   return (
     <>
-      <div className={cn("pt-3 pb-3", className)}>
+      <div className={cn("pb-4", className)}>
         {/* Title row: name + inline actions left, score/aside right */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-            <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
+            <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{title}</h1>
             {actions ? (
               <div className="flex shrink-0 items-center gap-2">{actions}</div>
             ) : null}
@@ -48,7 +48,7 @@ export default function PageHero({
 
         {/* Description — full width, tighter */}
         {description ? (
-          <p className="mt-1 max-w-3xl text-base text-slate-500">
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
             {description}
           </p>
         ) : null}

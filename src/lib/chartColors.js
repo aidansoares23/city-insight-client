@@ -9,19 +9,19 @@
 
 /** Multi-city comparison colors, matching --chart-1 … --chart-4 */
 export const CHART_COLORS = [
-  "hsl(199 97% 55%)", // --chart-1: primary blue
-  "hsl(0 84% 60%)",   // --chart-2: rose/red
-  "hsl(142 72% 45%)", // --chart-3: green
-  "hsl(38 92% 50%)",  // --chart-4: amber
+  "hsl(210 33% 20%)", // --chart-1: logo navy
+  "hsl(201 50% 52%)", // --chart-2: logo sky, deepened
+  "hsl(18 52% 55%)",  // --chart-3: terracotta
+  "hsl(146 24% 47%)", // --chart-4: sage
 ];
 
 /** Perception-vs-reality chart pair: subjective (primary) / objective (muted) */
-export const COLOR_SUBJECTIVE = CHART_COLORS[0];
+export const COLOR_SUBJECTIVE = CHART_COLORS[1];
 export const COLOR_OBJECTIVE  = "hsl(198 23% 55%)"; // mid-lightness --muted-foreground hue
 
-/** PolarGrid and tooltip border — matches --border: 200 29% 88% */
-export const CHART_GRID_COLOR    = "hsl(200 29% 88%)";
+/** PolarGrid and tooltip border — matches --border */
+export const CHART_GRID_COLOR    = "hsl(208 22% 90%)";
 
 /** Axis tick fill colors */
-export const CHART_TICK_NORMAL   = "hsl(198 23% 31%)"; // --muted-foreground
+export const CHART_TICK_NORMAL   = "hsl(208 16% 42%)"; // --muted-foreground
 export const CHART_TICK_MUTED    = "hsl(198 23% 60%)"; // lighter variant for de-emphasised labels
