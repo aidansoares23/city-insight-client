@@ -11,8 +11,8 @@ describe("toCalculatorNorms", () => {
       aqiValue: { min: 5, max: 70 },
       reviewPrior: { mean: 5.5, weight: 5 },
     });
+    // reviewOverall is ignored: ratings are scored on their own 1–10 scale.
     expect(norms).toEqual({
-      review: { min: 4, max: 7 },
       safety: { min: 1, max: 9 },
       rent: { min: 1200, max: 3000 },
       rentShare: { min: 0.2, max: 0.35 },
@@ -23,7 +23,6 @@ describe("toCalculatorNorms", () => {
 
   it("keeps the fallback for a missing or empty range (e.g. an older server)", () => {
     const norms = toCalculatorNorms({ reviewOverall: null, aqiValue: { min: 5, max: 5 } });
-    expect(norms.review).toEqual(FALLBACK_NORMS.review);
     expect(norms.aqi).toEqual(FALLBACK_NORMS.aqi);
     expect(norms.rentShare).toEqual(FALLBACK_NORMS.rentShare);
     expect(norms.prior).toEqual(FALLBACK_NORMS.prior);
@@ -44,6 +43,14 @@ describe("scoreCity", () => {
     const few = scoreCity({ ...typical, review: 8, reviews: 1 }, FALLBACK_NORMS).reviewScore;
     const many = scoreCity({ ...typical, review: 8, reviews: 200 }, FALLBACK_NORMS).reviewScore;
     expect(few).toBeLessThan(many);
+  });
+
+  it("scores ratings on the 1–10 scale like the server's v3 (1 review of 8 → 59)", () => {
+    const prior = { mean: 6, weight: 5 };
+    const { reviewScore } = scoreCity({ ...typical, review: 8, reviews: 1 }, { ...FALLBACK_NORMS, prior });
+    expect(Math.round(reviewScore)).toBe(59);
+    expect(scoreCity({ ...typical, review: 10, reviews: 1000 }, FALLBACK_NORMS).reviewScore).toBeGreaterThan(99);
+    expect(scoreCity({ ...typical, review: 1, reviews: 1000 }, FALLBACK_NORMS).reviewScore).toBeLessThan(1);
   });
 
   it("the same rent is more affordable where incomes are higher", () => {

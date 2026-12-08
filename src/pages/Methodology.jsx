@@ -9,9 +9,9 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The four livability signals. Weights mirror computeLivabilityV1 (v2 formula) on the server. */
+/** The four livability signals. Weights mirror computeLivabilityV1 (v3 formula) on the server. */
 const SIGNALS = [
-  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews. With only a few reviews, it’s pulled toward the site-wide average, so one or two ratings can’t decide a score." },
+  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). With only a few reviews it’s pulled toward the site-wide average, so one or two ratings can’t decide a score. Cities nobody has reviewed yet are scored on the other three." },
   { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
   { name: "Rent", weight: 15, color: "#7fb2d3", detail: "Half the median rent itself, half rent as a share of what locals earn. Lower earns more points." },
   { name: "Air quality", weight: 10, color: "#b0d6ee", detail: "Air quality index. Cleaner air earns more points." },
@@ -166,8 +166,9 @@ export default function Methodology() {
               residents. City pages show both side by side so you can see where they agree.
             </Fact>
             <Fact title="One livability score">
-              The two are blended into a single 0–100 score. It compares each city with the others we cover, so
-              it means “better or worse than the rest,” not “good or bad” in absolute terms.
+              The two are blended into a single 0–100 score. The public numbers compare each city with the
+              others we cover, so the score means “better or worse than the rest,” not “good or bad” in
+              absolute terms.
             </Fact>
             <Fact title="How fresh it is">
               Resident ratings and livability update the moment a review is added, edited or removed. Public
@@ -183,7 +184,7 @@ export default function Methodology() {
         <Section
           id="scores"
           title="How the livability score works"
-          intro="Four signals, each scored 0–100 against every other city (best city gets 100, worst gets 0), then blended with these weights."
+          intro="Four signals, each scored 0–100, then blended with these weights. Safety, rent and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
         >
           <WeightStrip />
           <p className="mt-8 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-4 text-sm leading-relaxed text-slate-700">
@@ -196,7 +197,7 @@ export default function Methodology() {
         <Section
           id="calculator"
           title="Try it yourself"
-          intro="Move the sliders to see how each signal moves the score. It uses the same ranges as the real scores: the best and worst values across every city we cover."
+          intro="Move the sliders to see how each signal moves the score. It uses the same math and ranges as the real scores, loaded live."
         >
           <LivabilityBreakdown />
         </Section>
