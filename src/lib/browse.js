@@ -39,16 +39,35 @@ function byNumber(field, direction) {
 
 const byName = (a, b) => String(a.name || "").localeCompare(String(b.name || ""));
 
-/** Sort choices, in the order shown. A–Z first: browsing, not ranking. */
+/**
+ * Sort choices, grouped as shown in the menu. A–Z first: browsing, not ranking.
+ * Values are kept short and stable because they live in shared URLs.
+ */
 export const SORTS = [
-  { value: "name", label: "A to Z", compare: byName },
-  { value: "rent", label: "Lowest rent", compare: byNumber("medianRent", "asc") },
-  { value: "safety", label: "Safest", compare: byNumber("safetyScore", "desc") },
-  { value: "livability", label: "Highest livability", compare: byNumber("livabilityScore", "desc") },
-  { value: "reviews", label: "Most reviewed", compare: byNumber("reviewCount", "desc") },
-  { value: "population_desc", label: "Biggest", compare: byNumber("population", "desc") },
-  { value: "population_asc", label: "Smallest", compare: byNumber("population", "asc") },
+  { value: "name", group: "Name", label: "A to Z", compare: byName },
+  { value: "name_desc", group: "Name", label: "Z to A", compare: (a, b) => byName(b, a) },
+  { value: "livability", group: "Livability", label: "Highest livability", compare: byNumber("livabilityScore", "desc") },
+  { value: "livability_asc", group: "Livability", label: "Lowest livability", compare: byNumber("livabilityScore", "asc") },
+  { value: "safety", group: "Safety", label: "Safest", compare: byNumber("safetyScore", "desc") },
+  { value: "safety_asc", group: "Safety", label: "Least safe", compare: byNumber("safetyScore", "asc") },
+  { value: "rent", group: "Rent", label: "Lowest rent", compare: byNumber("medianRent", "asc") },
+  { value: "rent_desc", group: "Rent", label: "Highest rent", compare: byNumber("medianRent", "desc") },
+  { value: "population_desc", group: "Size", label: "Biggest", compare: byNumber("population", "desc") },
+  { value: "population_asc", group: "Size", label: "Smallest", compare: byNumber("population", "asc") },
+  { value: "reviews", group: "Reviews", label: "Most reviewed", compare: byNumber("reviewCount", "desc") },
+  { value: "reviews_asc", group: "Reviews", label: "Fewest reviews", compare: byNumber("reviewCount", "asc") },
 ];
+
+/** SORTS grouped for an <optgroup> menu, in order. */
+export const SORT_GROUPS = SORTS.reduce((groups, sort) => {
+  const last = groups.at(-1);
+  if (last?.name === sort.group) last.sorts.push(sort);
+  else groups.push({ name: sort.group, sorts: [sort] });
+  return groups;
+}, []);
+
+/** Whether a sort orders by livability (either direction). */
+export const isLivabilitySort = (sort) => sort === "livability" || sort === "livability_asc";
 
 const rentFact = (c) => (toNum(c.medianRent) != null ? `${fmtMoney(c.medianRent)}/mo` : null);
 const popFact = (c) => (toNum(c.population) != null ? `${fmtPop(c.population)} people` : null);
@@ -61,6 +80,10 @@ const SORT_FACTS = {
     return n === 0 ? "No reviews yet" : `${n} ${n === 1 ? "review" : "reviews"}`;
   },
 };
+// The reverse directions lead with the same fact.
+SORT_FACTS.safety_asc = SORT_FACTS.safety;
+SORT_FACTS.livability_asc = SORT_FACTS.livability;
+SORT_FACTS.reviews_asc = SORT_FACTS.reviews;
 
 /**
  * The one line of facts under a tile. When Explore is sorted by something

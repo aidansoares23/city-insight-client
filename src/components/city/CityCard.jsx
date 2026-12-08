@@ -1,16 +1,32 @@
 import { Link } from "react-router-dom";
-import { factParts } from "@/lib/browse";
+import { factParts, isLivabilitySort } from "@/lib/browse";
 import CityImage from "@/components/city/CityImage";
 import { cn } from "@/utils/utils";
 
+/** The livability score as a small frosted pill over the photo. */
+function LivabilityPill({ score }) {
+  return (
+    <span className="absolute left-2.5 top-2.5 inline-flex items-baseline gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm tabular-nums">
+      <span className="font-medium text-slate-500">Livability</span>
+      {score}
+    </span>
+  );
+}
+
 /**
  * Browse tile for a city: a picture, the name, and one line of facts.
- * Scores live on the city page; a tile only shows one when Explore is sorted by it.
+ * With `showLivability` (Explore), the score sits on the photo; otherwise a tile
+ * only shows a score when Explore is sorted by it.
  */
-export default function CityCard({ city, className, eager = false, sort = "name" }) {
+export default function CityCard({ city, className, eager = false, sort = "name", showLivability = false }) {
   const slug = city?.slug || "";
   const name = city?.name || "Unknown city";
-  const { lead, rest } = factParts(city, sort);
+  const score = Number.isFinite(Number(city?.livabilityScore)) && city?.livabilityScore != null
+    ? Math.round(Number(city.livabilityScore))
+    : null;
+  const pill = showLivability && score != null;
+  // The pill already shows livability, so don't lead the fact line with it too.
+  const { lead, rest } = factParts(city, pill && isLivabilitySort(sort) ? "name" : sort);
 
   return (
     <Link
@@ -24,6 +40,7 @@ export default function CityCard({ city, className, eager = false, sort = "name"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
         <CityImage slug={slug} name={name} eager={eager} className="tile-photo" />
+        {pill && <LivabilityPill score={score} />}
       </div>
       <div className="px-1 pt-3">
         <div className="flex items-baseline gap-1.5">
