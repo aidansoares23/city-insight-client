@@ -2,7 +2,7 @@ import { prettyCityFromSlug } from "@/lib/cities";
 
 /**
  * Validates a return-to URL, allowing only internal relative app routes.
- * Rejects non-strings, absolute URLs, and protocol-relative URLs (`//`)
+ * Rejects non-strings, absolute URLs, protocol-relative URLs (`//`) and backslashes
  * to prevent open-redirect attacks via router state.
  * @param {unknown} value
  * @returns {string|null}
@@ -11,6 +11,8 @@ export function safeReturnTo(value) {
   if (typeof value !== "string") return null;
   if (!value.startsWith("/")) return null;
   if (value.startsWith("//")) return null;
+  // Browsers read "/\evil.com" as "//evil.com".
+  if (value.includes("\\")) return null;
   return value;
 }
 

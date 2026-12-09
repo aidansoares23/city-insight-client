@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api from "@/services/api";
+import { apiPath } from "@/lib/apiPath";
 
 const EMPTY = { data: null, error: "", loading: false };
 const PENDING = { data: null, error: "", loading: true };
@@ -19,7 +20,7 @@ export function useCityDetailsList(slugs) {
     const wanted = [...new Set(key.split(",").filter(Boolean))].filter((s) => !loaded.current.has(s));
     for (const slug of wanted) {
       setBySlug((prev) => ({ ...prev, [slug]: PENDING }));
-      api.get(`/cities/${slug}/details`).then(
+      api.get(apiPath`/cities/${slug}/details`).then(
         (res) => {
           if (!active) return;
           loaded.current.add(slug);

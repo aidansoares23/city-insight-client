@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { safeReturnTo } from "@/lib/routing";
 
 /**
  * Element overrides for ReactMarkdown when the text was written by the AI (Ask answers,
@@ -20,5 +21,5 @@ export const SAFE_MARKDOWN = {
 
 /** A same-site path like "/cities/fresno-ca" (not "//host" or a URL with a scheme). */
 export function isInternalPath(href) {
-  return typeof href === "string" && href.startsWith("/") && !href.startsWith("//") && !href.includes("\\");
+  return safeReturnTo(href) !== null;
 }

@@ -1,0 +1,4143 @@
+{
+ "leads": {
+  "alhambra-ca": {
+   "artist": "Jey0h",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alhambra,_CA.jpg"
+  },
+  "anaheim-ca": {
+   "artist": "RightCowLeftCoast",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:SoCal_White_Elephant_meetup_2019_-_3.jpg"
+  },
+  "antioch-ca": {
+   "artist": "Mliu92",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rivertown_District,_Antioch_(mercantile_building.jpg"
+  },
+  "bakersfield-ca": {
+   "artist": "Bobak Ha'Eri",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2009-0726-CA-Bakersfield-FoxTheater.jpg"
+  },
+  "berkeley-ca": {
+   "artist": "Firstcultural",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:UC-Berkeley-006-VLSB-downtown-Berkeley.jpg"
+  },
+  "buena-park-ca": {
+   "artist": "ParkThoughts",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sierra_Sidewinder.jpg"
+  },
+  "burbank-ca": {
+   "artist": "Chris English",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Burbank,_CA,_a_1930%27s_Street,_2010_-_panoramio.jpg"
+  },
+  "camarillo-ca": {
+   "artist": "Frantik (en.wikipedia)",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CamarilloCalifornia.jpg"
+  },
+  "carlsbad-ca": {
+   "artist": "catlin.wolfard",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Carlsbad,_CA_-_panoramio_(3).jpg"
+  },
+  "carson-ca": {
+   "artist": "Jengod",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bixby_Marshland_boardwalk_in_dry_season.jpg"
+  },
+  "chico-ca": {
+   "artist": "Frank Schulenburg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bidwell_Mansion,_May_2021.jpg"
+  },
+  "chula-vista-ca": {
+   "artist": "Ryuch",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trees_in_Chula_Vista_Bayfront_Park.jpg"
+  },
+  "citrus-heights-ca": {
+   "artist": "J.smith (en.wikipedia)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Citrus_Heights_-_City_Hall.jpg"
+  },
+  "clovis-ca": {
+   "artist": "Aaron T Harris",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Old_Town_Clovis,_California,_Pollasky_Ave,_2026.jpg"
+  },
+  "compton-ca": {
+   "artist": "Vanesser III",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dominguez_Rancho_Adobe_Museum_(cropped).jpg"
+  },
+  "concord-ca": {
+   "artist": "InSapphoWeTrust",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Todos_Santos_Plaza,_Concord_(6031123880).jpg"
+  },
+  "corona-ca": {
+   "artist": "JERRYE & ROY KLOTZ, M.D.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CORONA_HIGH_SCHOOL,_RIVERSIDE_COUNTY,_CA.jpg"
+  },
+  "costa-mesa-ca": {
+   "artist": "pelle68",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Diego_Sep%C3%BAlveda_Adobe_2013-11-02_17-26-03.jpg"
+  },
+  "daly-city-ca": {
+   "artist": "Amy Maloon",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Daily_City_Beach_-_panoramio.jpg"
+  },
+  "downey-ca": {
+   "artist": "Josh Lim (Sky Harbor)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bob%27s_Big_Boy_Broiler_(Downey,_California),_April_2023.jpg"
+  },
+  "el-cajon-ca": {
+   "artist": "Socalgœtz",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mother_Goose_Parade_2017_El_Cajon_California_Lady_Liberty_and_Carriage.jpg"
+  },
+  "elk-grove-ca": {
+   "artist": "EG-Richard (en.wikipedia)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:OldTownElkGrove.jpg"
+  },
+  "escondido-ca": {
+   "artist": "Mark Skovorodko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mark_Skovorodko_Photography_-_Escondido_Historic_District_Neighborhood_Afternoon.jpg"
+  },
+  "fairfield-ca": {
+   "artist": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fairfield_Arch_-_April_2023_-_Sarah_Stierch_01_(cropped).jpg"
+  },
+  "folsom-ca": {
+   "artist": "Michael Hicks",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Folsom_Hotel_(10612263994).jpg"
+  },
+  "fontana-ca": {
+   "artist": "Ftr745",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:MVNC.JPG"
+  },
+  "fremont-ca": {
+   "artist": "sfbaywalk",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Quarry_Lakes_(5003082542).jpg"
+  },
+  "fresno-ca": {
+   "artist": "koala5060",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pink_everywhere_-_panoramio.jpg"
+  },
+  "fullerton-ca": {
+   "artist": "Traveler100",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:DewellaApartments01_(cropped).jpg"
+  },
+  "garden-grove-ca": {
+   "artist": "Natureluv7",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Historic_Main_Street.jpg"
+  },
+  "glendale-ca": {
+   "artist": "Unknown",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Glendale_California_From_Forest_Lawn.jpg"
+  },
+  "hawthorne-ca": {
+   "artist": "Spynoodle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg"
+  },
+  "hayward-ca": {
+   "artist": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Dry_Creek_Pioneer_Regional_Park.jpg"
+  },
+  "hemet-ca": {
+   "artist": "Thomas",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Hemet_-_Harvard_St_at_Florida_Ave_-_Sunrise.jpg"
+  },
+  "hesperia-ca": {
+   "artist": "Eric Shalov",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hesperia_and_the_California_Aqueduct_from_the_air.jpg"
+  },
+  "huntington-beach-ca": {
+   "artist": "own picture Renhau (R. Haupt)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Huntington-Beach_(1).jpg"
+  },
+  "indio-ca": {
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:College_of_the_Desert.jpg"
+  },
+  "inglewood-ca": {
+   "artist": "Ken Lund",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Inglewood,_California_(14331081570).jpg"
+  },
+  "irvine-ca": {
+   "artist": "User:Timothy Gu",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:North_Lake,_Woodbridge,_Irvine,_CA_2012.jpg"
+  },
+  "jurupa-valley-ca": {
+   "artist": "Scottthezombie",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mount_Jurupa.jpg"
+  },
+  "lakewood-ca": {
+   "artist": "Puddles eyes",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Neighborhood_in_Lakewood_California.jpg"
+  },
+  "lancaster-ca": {
+   "artist": "Boris D",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:California_Poppies1.jpg"
+  },
+  "livermore-ca": {
+   "artist": "LPS.1",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Livermore_California.jpg"
+  },
+  "long-beach-ca": {
+   "artist": "Nandaro",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown,_Long_Beach_from_Queen_Mary_(Dusk).JPG"
+  },
+  "los-angeles-ca": {
+   "artist": "Austin Lee censor",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_and_city_architecture_in_sepia_sun_glare_(Unsplash).jpg"
+  },
+  "menifee-ca": {
+   "artist": "Z3lvs",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Menifee_Hills_-_May_2024.jpg"
+  },
+  "mission-viejo-ca": {
+   "artist": "Wikpe44",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Snow_at_Lake_Mission_Viejo_005.jpg"
+  },
+  "modesto-ca": {
+   "artist": "Carl Skaggs",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Modesto_Arch_(cropped).JPG"
+  },
+  "moreno-valley-ca": {
+   "artist": "peter boy12qq12",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Moreno_Valley,_CA,_USA_-_panoramio_(7).jpg"
+  },
+  "murrieta-ca": {
+   "artist": "Z3lvs",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Palomar_Mountain_from_Falcons_View_Park.jpg"
+  },
+  "newport-beach-ca": {
+   "artist": "Herson Rodriguez hero",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:People_enjoying_Newport_Beach_(Unsplash).jpg"
+  },
+  "norwalk-ca": {
+   "artist": "Northwalker",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Hermosillo_Park_view,_Norwalk,_California.jpg"
+  },
+  "oakland-ca": {
+   "artist": "AliceChAragon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Merrit._Oakland,_Ca_(cropped).jpg"
+  },
+  "oceanside-ca": {
+   "artist": "Scotwriter21",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oceanside_SW01_(cropped).jpg"
+  },
+  "ontario-ca": {
+   "artist": "Rockero (en.wikipedia)",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Ontario_City_Library05apr2006_(cropped).jpg"
+  },
+  "orange-ca": {
+   "artist": "Jon Zich",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Orange_Circle_Antique_Shopping_District-18.jpg"
+  },
+  "oxnard-ca": {
+   "artist": "Niceley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Silver-Strand-Beach-California.jpg"
+  },
+  "palmdale-ca": {
+   "artist": "G-BDXH",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Palmdale,_CA.jpg"
+  },
+  "pasadena-ca": {
+   "artist": "David Wakely",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_David_Wakely_(cropped).jpg"
+  },
+  "petaluma-ca": {
+   "artist": "jimpp",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:D_Street_Bridge_Petaluma,_CA_-_panoramio.jpg"
+  },
+  "pomona-ca": {
+   "artist": "Victorrocha",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cal_Poly_Library_Entrance.jpg"
+  },
+  "rancho-cucamonga-ca": {
+   "artist": "Cheryl",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cucamonga_Peak_122608.jpg"
+  },
+  "redding-ca": {
+   "artist": "King of Hearts",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sundial_Bridge_Redding_November_2019_002_(cropped).jpg"
+  },
+  "redlands-ca": {
+   "artist": "Don Graham",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chapel,_U_or_R,_Redlands,_CA_2-14_(24956331101)_(cropped).jpg"
+  },
+  "rialto-ca": {
+   "artist": "Socafalcon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rialto_Depot.jpg"
+  },
+  "richmond-ca": {
+   "artist": "Pokebanana",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:221107_Brickyard_Marina_70.jpg"
+  },
+  "riverside-ca": {
+   "artist": "Z3lvs",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Riverside_skyline_from_Mount_Rubidoux,_California.jpg"
+  },
+  "rocklin-ca": {
+   "artist": "T71024",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg"
+  },
+  "rosemead-ca": {
+   "artist": "Sony 1992",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:San_Gabriel_Valley_CA_20201114_(106).jpg"
+  },
+  "roseville-ca": {
+   "artist": "YankeeSpirit",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Carnegie_Museum_Exterior_2014.08.23.jpg"
+  },
+  "sacramento-ca": {
+   "artist": "Quintin Soloviev",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sacramento,_CA_skyline_(cropped2).jpg"
+  },
+  "salinas-ca": {
+   "artist": "Naotake Murayama",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Main_Street,_Salinas.jpg"
+  },
+  "san-bernardino-ca": {
+   "artist": "Amerique",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pfau_Library.JPG"
+  },
+  "san-diego-ca": {
+   "artist": "Visitor7",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaslamp_Quarter,_San_Diego-1.jpg"
+  },
+  "san-francisco-ca": {
+   "artist": "Christian Mehlführer, User:Chmehl",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge_BakerBeach_MC.jpg"
+  },
+  "san-jose-ca": {
+   "artist": "XAtsukex",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_san_jose_south_market_st.jpg"
+  },
+  "san-leandro-ca": {
+   "artist": "Sanfranman59",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Casa_Peralta_(San_Leandro,_CA).JPG"
+  },
+  "san-luis-obispo-ca": {
+   "artist": "Rennett Stowe",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mission_San_Luis_Obispo_(cropped).jpg"
+  },
+  "san-marcos-ca": {
+   "artist": "Taylorj661",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:SanMarcos.jpg"
+  },
+  "san-mateo-ca": {
+   "artist": "Alfred Twu",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Coyote_Point_Marina_and_Golf-Course,_San_Mateo_County.jpg"
+  },
+  "santa-ana-ca": {
+   "artist": "Charlie Nguyen",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Santa_Ana_Station_(cropped).jpg"
+  },
+  "santa-barbara-ca": {
+   "artist": "dconvertini",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Santa_Barbara,_California,_USA19.jpg"
+  },
+  "santa-clara-ca": {
+   "artist": "JaGa",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mission_Santa_Clara.jpg"
+  },
+  "santa-clarita-ca": {
+   "artist": "Jkinsocal",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Santa_Clarita_Overlook.jpg"
+  },
+  "santa-maria-ca": {
+   "artist": "Motohide Miwa",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pinot_Noir_wine_fields_in_Santa_Maria,_CA_-_Flickr_-_Moto@Club4AG.jpg"
+  },
+  "santa-monica-ca": {
+   "artist": "Pixzen",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Waiting_For_The_Man_(155801769).jpeg"
+  },
+  "santa-rosa-ca": {
+   "artist": "Frank Schulenburg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fountaingrove_Round_Barn.jpg"
+  },
+  "simi-valley-ca": {
+   "artist": "TOLocal",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bard_Lake.jpg"
+  },
+  "south-gate-ca": {
+   "artist": "Thomson200",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:South_Gate,_California_City_Hall_Nov_2026.jpg"
+  },
+  "south-san-francisco-ca": {
+   "artist": "Coolcaesar at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Southsanfrancisco.jpg"
+  },
+  "stockton-ca": {
+   "artist": "LPS.1",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Stockton_California_(cropped).jpg"
+  },
+  "sunnyvale-ca": {
+   "artist": "The Sands of Time 0",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Historic_Murphy_Avenue,_Sunnyvale_(May_2025)_(cropped).jpg"
+  },
+  "temecula-ca": {
+   "artist": "Thank You (22 Millions+) views",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Temecula_City_Hall_(9671262878).jpg"
+  },
+  "thousand-oaks-ca": {
+   "artist": "Niceley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mount-Clef-Ridge-Wildwood-Thousand-Oaks-Mountclef.jpg"
+  },
+  "torrance-ca": {
+   "artist": "Bobak Ha'Eri",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2010-1101-FernAveSchool_(cropped).jpg"
+  },
+  "vacaville-ca": {
+   "artist": "UncleVinny",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nut_Tree_824_-_panoramio.jpg"
+  },
+  "vallejo-ca": {
+   "artist": "Quintin Soloviev",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vallejo,_California.jpg"
+  },
+  "ventura-ca": {
+   "artist": "Konrad Hädener",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ventura_(17199695335).jpg"
+  },
+  "victorville-ca": {
+   "artist": "Thomas",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spring_Valley_Lake,_Victor_Valley,_California.jpg"
+  },
+  "visalia-ca": {
+   "artist": "Bobak Ha'Eri",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2009-0725-CA-Visalia-PO.jpg"
+  },
+  "vista-ca": {
+   "artist": "Unknown",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Vista_Gateway.jpg"
+  },
+  "west-covina-ca": {
+   "artist": "ASDFGH",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:West_Covina_Civic_Center.jpg"
+  },
+  "west-sacramento-ca": {
+   "artist": "Griffin5 (en.wikipedia)",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Sacramento-river-bank-pyramid-20.4.jpg"
+  },
+  "westminster-ca": {
+   "artist": "DHN",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Asian_Garden_Mall_facade.jpg"
+  },
+  "whittier-ca": {
+   "artist": "Northwalker",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Greenleaf_Street_in_Whittier_California.jpg"
+  }
+ },
+ "galleries": {
+  "alhambra-ca": [
+   {
+    "src": "/city-photos/alhambra-ca/g1.webp",
+    "credit": {
+     "artist": "peter boy12qq12",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alhambra,_CA,_USA_-_panoramio_(96).jpg"
+    }
+   }
+  ],
+  "anaheim-ca": [
+   {
+    "src": "/city-photos/anaheim-ca/g1.webp",
+    "credit": {
+     "artist": "RightCowLeftCoast",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SoCal_White_Elephant_2019_-_8.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/anaheim-ca/g2.webp",
+    "credit": {
+     "artist": "Sony 1992",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_County_CA_20220710_(45).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/anaheim-ca/g3.webp",
+    "credit": {
+     "artist": "mtungate",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:AnaheimPanorama.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/anaheim-ca/g4.webp",
+    "credit": {
+     "artist": "Sony 1992",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_County_CA_20220710_(283446).jpg"
+    }
+   }
+  ],
+  "antioch-ca": [
+   {
+    "src": "/city-photos/antioch-ca/g1.webp",
+    "credit": {
+     "artist": "Mliu92",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rivertown_District,_Antioch_(lumber_building).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/antioch-ca/g2.webp",
+    "credit": {
+     "artist": "Masrur Odinaev",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Contra_Loma_Regional_Park_-_panoramio_(2).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/antioch-ca/g3.webp",
+    "credit": {
+     "artist": "Michael Rivera",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Canal_Park,_Antioch.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/antioch-ca/g4.webp",
+    "credit": {
+     "artist": "Mliu92",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Antioch_Marina,_West_side_by_shore.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/antioch-ca/g5.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Black_Diamond_Mines_Regional_Preserve_-_panoramio_(3).jpg"
+    }
+   }
+  ],
+  "bakersfield-ca": [
+   {
+    "src": "/city-photos/bakersfield-ca/g1.webp",
+    "credit": {
+     "artist": "EazyDee107",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:MillCreekBakersfieldPath.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/bakersfield-ca/g2.webp",
+    "credit": {
+     "artist": "LittleT889",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hart_Memorial_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/bakersfield-ca/g3.webp",
+    "credit": {
+     "artist": "Mx. Granger",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Silver_Creek_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/bakersfield-ca/g4.webp",
+    "credit": {
+     "artist": "Bobak Ha'Eri",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2009-0726-CA-Bakersfield-GarcesCircle_(cropped).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/bakersfield-ca/g5.webp",
+    "credit": {
+     "artist": "Robert Bejil",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kern_County_Fair_009_(3988359129).jpg"
+    }
+   }
+  ],
+  "berkeley-ca": [
+   {
+    "src": "/city-photos/berkeley-ca/g1.webp",
+    "credit": {
+     "artist": "Joe Parks",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dusk_in_the_Berkeley_Hills_-_Flickr_-_Joe_Parks.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/berkeley-ca/g2.webp",
+    "credit": {
+     "artist": "Antoine Taveneaux",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sanfranciscobayarea1.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/berkeley-ca/g3.webp",
+    "credit": {
+     "artist": "Sharon Hahn Darlin",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Berkeley,_California_(January_26,_2014)_Brazil_Cafe.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/berkeley-ca/g4.webp",
+    "credit": {
+     "artist": "mliu92",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cal,_Oxford_Circle.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/berkeley-ca/g5.webp",
+    "credit": {
+     "artist": "John Rusk",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:J20160623-0020%E2%80%94Bench,_Redwood_Section%E2%80%94RPBG_(27967795441).jpg"
+    }
+   }
+  ],
+  "buena-park-ca": [
+   {
+    "src": "/city-photos/buena-park-ca/g1.webp",
+    "credit": {
+     "artist": "Sony 1992",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_County_CA_20210304_(48).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/buena-park-ca/g2.webp",
+    "credit": {
+     "artist": "Davefoc",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:ClarkParkTrail_2411.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/buena-park-ca/g3.webp",
+    "credit": {
+     "artist": "Davefoc",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:ClarkRegionalParkCamelHill_2258.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/buena-park-ca/g4.webp",
+    "credit": {
+     "artist": "METRO96",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Knotts_Boardwalk.jpg"
+    }
+   }
+  ],
+  "burbank-ca": [
+   {
+    "src": "/city-photos/burbank-ca/g1.webp",
+    "credit": {
+     "artist": "Downtowngal",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Forest_Lawn_and_Verdugo_Mountains.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/burbank-ca/g2.webp",
+    "credit": {
+     "artist": "Alexis Doine",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:George_Izay_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/burbank-ca/g3.webp",
+    "credit": {
+     "artist": "Downtowngal",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mount_Lee_from_the_north.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/burbank-ca/g4.webp",
+    "credit": {
+     "artist": "Junkyardsparkle",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Vintage_shop_magnolia_park_burbank.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/burbank-ca/g5.webp",
+    "credit": {
+     "artist": "Chris English",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Burbank,_CA,_a_1930%27s_House,_2010_-_panoramio.jpg"
+    }
+   }
+  ],
+  "camarillo-ca": [
+   {
+    "src": "/city-photos/camarillo-ca/g1.webp",
+    "credit": {
+     "artist": "CBeli001",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:CSUCI_Ventura_Street.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/camarillo-ca/g2.webp",
+    "credit": {
+     "artist": "Bazzy11",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Camarillo-seen-from-Conejo-Grade-Newbury-Park.jpg"
+    }
+   }
+  ],
+  "carlsbad-ca": [
+   {
+    "src": "/city-photos/carlsbad-ca/g1.webp",
+    "credit": {
+     "artist": "catlin.wolfard",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Carlsbad,_CA_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/carlsbad-ca/g2.webp",
+    "credit": {
+     "artist": "Visitor7",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tower_33_on_Carlsbad_State_Beach,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/carlsbad-ca/g3.webp",
+    "credit": {
+     "artist": "FASTILY",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Flower_Fields_at_Carlsbad_Ranch_8_2019-04-16.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/carlsbad-ca/g4.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Path_along_Agua_Hedionda_Lagoon,_Carlsbad,_California_2.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/carlsbad-ca/g5.webp",
+    "credit": {
+     "artist": "Jeremy Thompson",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Galacticoaster_(Legoland_California)_1.jpg"
+    }
+   }
+  ],
+  "carson-ca": [
+   {
+    "src": "/city-photos/carson-ca/g1.webp",
+    "credit": {
+     "artist": "Michael Barera",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Home_Depot_Center_campus_July_2007.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/carson-ca/g2.webp",
+    "credit": {
+     "artist": "beglib",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Golf_in_Carson_-_panoramio.jpg"
+    }
+   }
+  ],
+  "chico-ca": [
+   {
+    "src": "/city-photos/chico-ca/g1.webp",
+    "credit": {
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chico,_W._3rd_and_Main_(2024)-L1005763.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chico-ca/g2.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chico,_CA,_USA_-_panoramio_(5).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chico-ca/g3.webp",
+    "credit": {
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bidwell_Park_%E2%80%93_Monkey_Face_(2026)-104A6060.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chico-ca/g4.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chico_City_Plaza_-_Chico,_CA_USA_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chico-ca/g5.webp",
+    "credit": {
+     "artist": "Daderot",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:201_Broadway_Street_-_Chico,_California_-_DSC03037.JPG"
+    }
+   }
+  ],
+  "chula-vista-ca": [
+   {
+    "src": "/city-photos/chula-vista-ca/g1.webp",
+    "credit": {
+     "artist": "Felipe Valduga",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Marina_Park_-_Chula_Vista.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chula-vista-ca/g2.webp",
+    "credit": {
+     "artist": "Antony-22",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_Chula_Vista_2019b.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chula-vista-ca/g3.webp",
+    "credit": {
+     "artist": "Roman Eugeniusz",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Eastlake_Vistas,_Chula_Vista,_CA,_USA_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chula-vista-ca/g4.webp",
+    "credit": {
+     "artist": "Antony-22",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hyde_Friendship_Park_Chula_Vista_2019.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/chula-vista-ca/g5.webp",
+    "credit": {
+     "artist": "Issac I Navarro",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Vogue_building.jpg"
+    }
+   }
+  ],
+  "clovis-ca": [
+   {
+    "src": "/city-photos/clovis-ca/g1.webp",
+    "credit": {
+     "artist": "Aaron T Harris",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Clovis_Old_Town_Clock.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/clovis-ca/g2.webp",
+    "credit": {
+     "artist": "Aaron T Harris",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Clovis_Old_Town_Pollasky_Ave_1.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/clovis-ca/g3.webp",
+    "credit": {
+     "artist": "Krzysztof Ziarnek, Kenraiz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Clovis_Botanical_Garden_kz4.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/clovis-ca/g4.webp",
+    "credit": {
+     "artist": "RichardHarrison",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Building_in_Downtown_Clovis_California.jpg"
+    }
+   }
+  ],
+  "concord-ca": [
+   {
+    "src": "/city-photos/concord-ca/g1.webp",
+    "credit": {
+     "artist": "Geraoma",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Todos_Santos_Plaza_(Concord,_California)_Dec_2009.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/concord-ca/g2.webp",
+    "credit": {
+     "artist": "Mister Chunch",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mount_Diablo_3_22_26.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/concord-ca/g3.webp",
+    "credit": {
+     "artist": "Marthlu ParkerV",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Concord,_Downtown_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/concord-ca/g4.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Concord,_CA,_USA_-_panoramio_(5).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/concord-ca/g5.webp",
+    "credit": {
+     "artist": "Junglebunny925",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Don_Salvio_Pacheco_Adobe_1.JPG"
+    }
+   }
+  ],
+  "costa-mesa-ca": [
+   {
+    "src": "/city-photos/costa-mesa-ca/g1.webp",
+    "credit": {
+     "artist": "Eric Polk",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:OC_Fair_2024.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/costa-mesa-ca/g2.webp",
+    "credit": {
+     "artist": "Elia Scudiero",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Postcard_from_California_-_OC_Fair.jpg"
+    }
+   }
+  ],
+  "daly-city-ca": [
+   {
+    "src": "/city-photos/daly-city-ca/g1.webp",
+    "credit": {
+     "artist": "Clyde Charles Brown",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palisades_Park,_Daly_City,_California,_US.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/daly-city-ca/g2.webp",
+    "credit": {
+     "artist": "Thiumy",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mussel_Rock_City_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/daly-city-ca/g3.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fog_over_Daly_City,_September_2018.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/daly-city-ca/g4.webp",
+    "credit": {
+     "artist": "Clyde Charles Brown",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gellert_Park,_Daly_City,_California,_US.jpg"
+    }
+   }
+  ],
+  "elk-grove-ca": [
+   {
+    "src": "/city-photos/elk-grove-ca/g1.webp",
+    "credit": {
+     "artist": "SarahStierch",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Elk_Grove_Historic_District_-_Sarah_Stierch_-_2.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/elk-grove-ca/g2.webp",
+    "credit": {
+     "artist": "SarahS tierch",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Elk_Grove_Historic_District_-_Sarah_Stierch_-_1.jpg"
+    }
+   }
+  ],
+  "escondido-ca": [
+   {
+    "src": "/city-photos/escondido-ca/g1.webp",
+    "credit": {
+     "artist": "Mark Skovorodko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mark_Skovorodko_Photography_-_Kit_Carson_Park_Escondido.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/escondido-ca/g2.webp",
+    "credit": {
+     "artist": "Downtowngal",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Fe_train_station,_Grape_Day_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/escondido-ca/g3.webp",
+    "credit": {
+     "artist": "Alan Islas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dixon_lake_January_2020.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/escondido-ca/g4.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:West_View_from_a_Hill_in_Escondido,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/escondido-ca/g5.webp",
+    "credit": {
+     "artist": "Anechka2003",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Thomas_House_in_Escondido,_CA.JPG"
+    }
+   }
+  ],
+  "fairfield-ca": [
+   {
+    "src": "/city-photos/fairfield-ca/g1.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fairfield_Linear_Park,_May_2019.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/fairfield-ca/g2.webp",
+    "credit": {
+     "artist": "Killamator",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:PatwinoParkOverlook.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fairfield-ca/g3.webp",
+    "credit": {
+     "artist": "Missvain",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_Fairfield_-_April_2023_-_Sarah_Stierch.jpg"
+    }
+   }
+  ],
+  "folsom-ca": [
+   {
+    "src": "/city-photos/folsom-ca/g1.webp",
+    "credit": {
+     "artist": "The Oaked Ridge",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Folsom,_California_-_Sutter_Street_2015.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/folsom-ca/g2.webp",
+    "credit": {
+     "artist": "Andy “AJ” Jennings",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_Nimbus_-_Mid_Day_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/folsom-ca/g3.webp",
+    "credit": {
+     "artist": "Vajrapanee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Rail_Road_Depot,_Folsom,_Calif._II.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/folsom-ca/g4.webp",
+    "credit": {
+     "artist": "Sharon Mollerus",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Folsom_Hills,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/folsom-ca/g5.webp",
+    "credit": {
+     "artist": "Heather Ashby",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Path_Through_Trees_(137432601).jpeg"
+    }
+   }
+  ],
+  "fontana-ca": [
+   {
+    "src": "/city-photos/fontana-ca/g1.webp",
+    "credit": {
+     "artist": "en:User:JWut89LA",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fontana_California_Overview.JPG"
+    }
+   }
+  ],
+  "fremont-ca": [
+   {
+    "src": "/city-photos/fremont-ca/g1.webp",
+    "credit": {
+     "artist": "King of Hearts",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mission_San_Jose_April_2011_001.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fremont-ca/g2.webp",
+    "credit": {
+     "artist": "bluesbby",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Overlooking_Fremont,_CA_(7442691964).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fremont-ca/g3.webp",
+    "credit": {
+     "artist": "J Doll",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cassie_Catching_Up_(140437181).jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/fremont-ca/g4.webp",
+    "credit": {
+     "artist": "Bohao Zhao",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:National_Wildlife_Refuge_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fremont-ca/g5.webp",
+    "credit": {
+     "artist": "J Doll",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fremont,_California_(143319713).jpg"
+    }
+   }
+  ],
+  "fresno-ca": [
+   {
+    "src": "/city-photos/fresno-ca/g1.webp",
+    "credit": {
+     "artist": "DoulosBen",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fresno_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fresno-ca/g2.webp",
+    "credit": {
+     "artist": "Nweil",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Peerless_Building_2022.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fresno-ca/g3.webp",
+    "credit": {
+     "artist": "koala5060",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Down_the_street_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fresno-ca/g4.webp",
+    "credit": {
+     "artist": "Meeshbaxter",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:H._H._Brix_Mansion_2.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/fresno-ca/g5.webp",
+    "credit": {
+     "artist": "Qymekkam",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtownfresno.jpg"
+    }
+   }
+  ],
+  "fullerton-ca": [
+   {
+    "src": "/city-photos/fullerton-ca/g1.webp",
+    "credit": {
+     "artist": "Bandit.Masked",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:444_N_Brookdale_Pl_-_Fullerton.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fullerton-ca/g2.webp",
+    "credit": {
+     "artist": "Coyote783",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Cliffs_in_Coyote_Hills,_Fullerton,_CA,_seen_from_Ralph_B._Clark_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/fullerton-ca/g3.webp",
+    "credit": {
+     "artist": "Traveler100",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:FarmersMerchantsBankFullerton01c.jpg"
+    }
+   }
+  ],
+  "garden-grove-ca": [
+   {
+    "src": "/city-photos/garden-grove-ca/g1.webp",
+    "credit": {
+     "artist": "Ischa1 at Dutch Wikipedia",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Fotovandecrystalcathedralbeginseptember2009.JPG"
+    }
+   }
+  ],
+  "glendale-ca": [
+   {
+    "src": "/city-photos/glendale-ca/g1.webp",
+    "credit": {
+     "artist": "Benoît Prieur",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:North_Artsakh_Avenue_(July_2023).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/glendale-ca/g2.webp",
+    "credit": {
+     "artist": "Busition",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Americana_at_Brand_fountain.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/glendale-ca/g3.webp",
+    "credit": {
+     "artist": "Joe Mabel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shoseian_Japanese_Tea_House_and_Friendship_Garden,_Glendale,_California_02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/glendale-ca/g4.webp",
+    "credit": {
+     "artist": "Alexis Doine",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Stanford_House_(Glendale,_California).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/glendale-ca/g5.webp",
+    "credit": {
+     "artist": "DWmFrancis",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand_Central_Air_Terminal_West_Side_01_November_2015.jpg"
+    }
+   }
+  ],
+  "hayward-ca": [
+   {
+    "src": "/city-photos/hayward-ca/g1.webp",
+    "credit": {
+     "artist": "Lauraat",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Francisco_Bay_Trail_in_Hayward_Regional_Shoreline.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/hayward-ca/g2.webp",
+    "credit": {
+     "artist": "Yougen Zhu",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hayward,_CA,_USA_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/hayward-ca/g3.webp",
+    "credit": {
+     "artist": "A.kumar.er",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Meek_Mansion.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/hayward-ca/g4.webp",
+    "credit": {
+     "artist": "Lights and freedom",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Avenue.jpg"
+    }
+   }
+  ],
+  "hemet-ca": [
+   {
+    "src": "/city-photos/hemet-ca/g1.webp",
+    "credit": {
+     "artist": "Seauton",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_jacinto_4_from_hemet.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/hemet-ca/g2.webp",
+    "credit": {
+     "artist": "Rob.Bertholf",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Desert_Wildflower_Super_Bloom_-_33356333052.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/hemet-ca/g3.webp",
+    "credit": {
+     "artist": "w:en:Jstroudr (talk | contribs)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Looking_North_on_Harvard,_Downtown.jpg"
+    }
+   }
+  ],
+  "huntington-beach-ca": [
+   {
+    "src": "/city-photos/huntington-beach-ca/g1.webp",
+    "credit": {
+     "artist": "Don Ramey Logan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:HB_Pier_Photo_Don_Ramey_Logan.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/huntington-beach-ca/g2.webp",
+    "credit": {
+     "artist": "Roman Eugeniusz",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_County,_CA,_USA_-_panoramio_(3).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/huntington-beach-ca/g3.webp",
+    "credit": {
+     "artist": "Henrique Pinto",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Huntington_Beach_Pier_(32246442480).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/huntington-beach-ca/g4.webp",
+    "credit": {
+     "artist": "ZacharyCrespin",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Huntington-7570.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/huntington-beach-ca/g5.webp",
+    "credit": {
+     "artist": "Jeff Turner",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Huntington_Beach_Pier_at_Sunrise_(2014).jpg"
+    }
+   }
+  ],
+  "indio-ca": [
+   {
+    "src": "/city-photos/indio-ca/g1.webp",
+    "credit": {
+     "artist": "David Jones",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Coachella_2015_ferris_wheel_from_field.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/indio-ca/g2.webp",
+    "credit": {
+     "artist": "Visitor7",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shields_Date_Garden.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/indio-ca/g3.webp",
+    "credit": {
+     "artist": "Wallace Parry",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Golf_Course_in_Indio,_CA_-_panoramio.jpg"
+    }
+   }
+  ],
+  "irvine-ca": [
+   {
+    "src": "/city-photos/irvine-ca/g1.webp",
+    "credit": {
+     "artist": "Ganeshk",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:OC_Great_Park_Balloon_Ride_070714.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/irvine-ca/g2.webp",
+    "credit": {
+     "artist": "John Salatas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_in_william_mason_park_irvine_california_2.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/irvine-ca/g3.webp",
+    "credit": {
+     "artist": "André Regius",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:El_Camino_Real,_Irvine,_CA,_USA_-_panoramio_(1).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/irvine-ca/g4.webp",
+    "credit": {
+     "artist": "Victor Wang",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Deserthill_Jpg_(137503335).jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/irvine-ca/g5.webp",
+    "credit": {
+     "artist": "Fluffy89502",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:University_Drive_(Irvine).jpg"
+    }
+   }
+  ],
+  "jurupa-valley-ca": [
+   {
+    "src": "/city-photos/jurupa-valley-ca/g1.webp",
+    "credit": {
+     "artist": "Scottthezombie",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jurupa_Mountains_scenery.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/jurupa-valley-ca/g2.webp",
+    "credit": {
+     "artist": "Scottthezombie",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mount_Jurupa.jpg"
+    }
+   }
+  ],
+  "lancaster-ca": [
+   {
+    "src": "/city-photos/lancaster-ca/g1.webp",
+    "credit": {
+     "artist": "Demi Lucas",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Sandy_Path_(146827377).jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/lancaster-ca/g2.webp",
+    "credit": {
+     "artist": "ChuckThePhotographer",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lancaster,_California_desert.jpg"
+    }
+   }
+  ],
+  "livermore-ca": [
+   {
+    "src": "/city-photos/livermore-ca/g1.webp",
+    "credit": {
+     "artist": "SelfieCity",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_del_Valle.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/livermore-ca/g2.webp",
+    "credit": {
+     "artist": "Agne27",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Livermore_AVA_vineyard.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/livermore-ca/g3.webp",
+    "credit": {
+     "artist": "Jay Huang",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rolling_Hills_-_Flickr_-_Jaykhuang.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/livermore-ca/g4.webp",
+    "credit": {
+     "artist": "Dm91 (talk)",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:LivermoreFarmersMarket.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/livermore-ca/g5.webp",
+    "credit": {
+     "artist": "Jay Huang",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vineyard_Spring_Sunrise_-_Flickr_-_Jaykhuang.jpg"
+    }
+   }
+  ],
+  "long-beach-ca": [
+   {
+    "src": "/city-photos/long-beach-ca/g1.webp",
+    "credit": {
+     "artist": "garrett parker garrettpsystems",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Beach_chilling_(Unsplash).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/long-beach-ca/g2.webp",
+    "credit": {
+     "artist": "Tracie Hall",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Colorado_Lagoon_May_2021_02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/long-beach-ca/g3.webp",
+    "credit": {
+     "artist": "John Salatas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Long_beach_california.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/long-beach-ca/g4.webp",
+    "credit": {
+     "artist": "Geographer (en.wikipedia)",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_Long_Beach.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/long-beach-ca/g5.webp",
+    "credit": {
+     "artist": "Don Ramey Logan",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alamitos_Bay_and_San_Gabriel_River_by_Don_Ramey_Logan.jpg"
+    }
+   }
+  ],
+  "los-angeles-ca": [
+   {
+    "src": "/city-photos/los-angeles-ca/g1.webp",
+    "credit": {
+     "artist": "Jeremy Bishop tidesinourveins",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_at_night_(Unsplash).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/los-angeles-ca/g2.webp",
+    "credit": {
+     "artist": "Jeremy Bishop tidesinourveins",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:A_second_glance_(Unsplash).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/los-angeles-ca/g3.webp",
+    "credit": {
+     "artist": "Zachary Staines antibodies",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Jet_Lag_Mountain_(Unsplash).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/los-angeles-ca/g4.webp",
+    "credit": {
+     "artist": "Jeremy Bishop tidesinourveins",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Unsplash_LA_(Unsplash_DVgSOznWH_M).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/los-angeles-ca/g5.webp",
+    "credit": {
+     "artist": "Clotee Pridgen Alloc…",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:LA_Chinatown_2011_-_panoramio_(15).jpg"
+    }
+   }
+  ],
+  "menifee-ca": [
+   {
+    "src": "/city-photos/menifee-ca/g1.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Heritage_Lake_Sports_Park_with_Double_Butte_Mountain_in_Background.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/menifee-ca/g2.webp",
+    "credit": {
+     "artist": "Seauton",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Menifee_salt_creek_5_west_view.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/menifee-ca/g3.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Keller_Road_-_French_Valley,_Menifee,_etc._3.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/menifee-ca/g4.webp",
+    "credit": {
+     "artist": "Seauton",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cherry_hills_golf_1_pond_18th_2.jpg"
+    }
+   }
+  ],
+  "mission-viejo-ca": [
+   {
+    "src": "/city-photos/mission-viejo-ca/g1.webp",
+    "credit": {
+     "artist": "Steeezo",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:LakeMissionViejo_2008-12-18_3264x2448.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/mission-viejo-ca/g2.webp",
+    "credit": {
+     "artist": "Steve Riggins",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mission_Viejo_Country_Club,_June_2013_-_panoramio.jpg"
+    }
+   }
+  ],
+  "modesto-ca": [
+   {
+    "src": "/city-photos/modesto-ca/g1.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Modesto_Transportation_Center,_May_2022.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/modesto-ca/g2.webp",
+    "credit": {
+     "artist": "William Hoffknecht",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wood_House_Modesto.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/modesto-ca/g3.webp",
+    "credit": {
+     "artist": "Ray Rogers",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Breakaway_from_Cancer_walk_in_downtown_Modesto_(34998811016).jpg"
+    }
+   }
+  ],
+  "moreno-valley-ca": [
+   {
+    "src": "/city-photos/moreno-valley-ca/g1.webp",
+    "credit": {
+     "artist": "Tyler",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hidden_Springs,_Moreno_Valley.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/moreno-valley-ca/g2.webp",
+    "credit": {
+     "artist": "Summit Hopper",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:08_Looking_East_From_Lake_Perris_Beach.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/moreno-valley-ca/g3.webp",
+    "credit": {
+     "artist": "Livingdead90",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%27M%27_from_RCC_(cropped).JPG"
+    }
+   }
+  ],
+  "murrieta-ca": [
+   {
+    "src": "/city-photos/murrieta-ca/g1.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Warm_Springs_Park_and_Preserve_View_from_Park_Summit.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/murrieta-ca/g2.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Looking_towards_Temecula_from_Falcons_View_Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/murrieta-ca/g3.webp",
+    "credit": {
+     "artist": "Penguin314",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Murrieta_Hogbacks_from_their_east_side.jpg"
+    }
+   }
+  ],
+  "newport-beach-ca": [
+   {
+    "src": "/city-photos/newport-beach-ca/g1.webp",
+    "credit": {
+     "artist": "Pumaphotog",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Newport_Beach_Views_02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/newport-beach-ca/g2.webp",
+    "credit": {
+     "artist": "Don Ramey Logan",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Newport_Beach_over_the_Newport_Jetty_by_Don_Ramey_Logan.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/newport-beach-ca/g3.webp",
+    "credit": {
+     "artist": "NorbertNagel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Beach_-_01.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/newport-beach-ca/g4.webp",
+    "credit": {
+     "artist": "Richard N Horne",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_Trail.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/newport-beach-ca/g5.webp",
+    "credit": {
+     "artist": "Austin Neill arstyy",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Looking_off_into_the_sea_(Unsplash).jpg"
+    }
+   }
+  ],
+  "norwalk-ca": [
+   {
+    "src": "/city-photos/norwalk-ca/g1.webp",
+    "credit": {
+     "artist": "Northwalker",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Holifield_park_view_towards_southeast,_Norwalk,_California.jpg"
+    }
+   }
+  ],
+  "oakland-ca": [
+   {
+    "src": "/city-photos/oakland-ca/g1.webp",
+    "credit": {
+     "artist": "Dllu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Eastern_Span_of_the_San_Francisco-Oakland_Bay_Bridge_at_night,_seen_from_Yerba_Buena_Island.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oakland-ca/g2.webp",
+    "credit": {
+     "artist": "Daniel Ramirez",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand_Lake_Theater_at_night_(49271555211).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oakland-ca/g3.webp",
+    "credit": {
+     "artist": "Mx. Granger",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:401_Lee_Street.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oakland-ca/g4.webp",
+    "credit": {
+     "artist": "Joe Parks",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dusk_in_the_Oakland_Hills_-_Flickr_-_Joe_Parks.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oakland-ca/g5.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cleveland_Cascade,_August_2020.JPG"
+    }
+   }
+  ],
+  "oceanside-ca": [
+   {
+    "src": "/city-photos/oceanside-ca/g1.webp",
+    "credit": {
+     "artist": "Roc1233",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Oceanside,_California_Beach.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oceanside-ca/g2.webp",
+    "credit": {
+     "artist": "JAFactsDude",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Oceanside_Pier_Sunset.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oceanside-ca/g3.webp",
+    "credit": {
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mission_San_Luis_Rey_de_Francia_03.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oceanside-ca/g4.webp",
+    "credit": {
+     "artist": "Tgormanbrown",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Oceanside,_California_01.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oceanside-ca/g5.webp",
+    "credit": {
+     "artist": "Visitor7",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Weenie_Roast_on_the_Beach.jpg"
+    }
+   }
+  ],
+  "orange-ca": [
+   {
+    "src": "/city-photos/orange-ca/g1.webp",
+    "credit": {
+     "artist": "Jeaniac",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fountain_at_the_Orange_Circle.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/orange-ca/g2.webp",
+    "credit": {
+     "artist": "JERRYE & ROY KLOTZ, M.D.",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:THE_PLAZA_HISTORIC_DISTRICT,_ORANGE_ORANGE_COUNTY_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/orange-ca/g3.webp",
+    "credit": {
+     "artist": "Adam Jones",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Architecture_with_Street_Signs_-_Orange_-_California_-_USA_(6773602122).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/orange-ca/g4.webp",
+    "credit": {
+     "artist": "Sewageboy",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_Theatre_side.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/orange-ca/g5.webp",
+    "credit": {
+     "artist": "Jacob Montgomery",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santiago_Oaks_-_panoramio.jpg"
+    }
+   }
+  ],
+  "oxnard-ca": [
+   {
+    "src": "/city-photos/oxnard-ca/g1.webp",
+    "credit": {
+     "artist": "Fettlemap",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Strawberry_field.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oxnard-ca/g2.webp",
+    "credit": {
+     "artist": "Sergei Gussev",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hollywood,_Oxnard,_CA_93035,_USA_-_panoramio_-_Sergei_Gussev.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oxnard-ca/g3.webp",
+    "credit": {
+     "artist": "Mikeiamunion21",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Moqueca_View_of_the_Harbor,_Oxnard_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oxnard-ca/g4.webp",
+    "credit": {
+     "artist": "Mountain Mike Johans…",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Happy_Hour_-_panoramio_(4).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/oxnard-ca/g5.webp",
+    "credit": {
+     "artist": "Clotee Pridgen Alloc…",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_Oxnard_California_-_panoramio.jpg"
+    }
+   }
+  ],
+  "palmdale-ca": [
+   {
+    "src": "/city-photos/palmdale-ca/g1.webp",
+    "credit": {
+     "artist": "Rennett Stowe",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palmdale_California_(4066633751).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/palmdale-ca/g2.webp",
+    "credit": {
+     "artist": "Rennett Stowe",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Antelope_Valley,_California_(3576309055).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/palmdale-ca/g3.webp",
+    "credit": {
+     "artist": "Pedro Xing",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Palmdale_Transportation_Center_2135_02.JPG"
+    }
+   }
+  ],
+  "pasadena-ca": [
+   {
+    "src": "/city-photos/pasadena-ca/g1.webp",
+    "credit": {
+     "artist": "Levi Clancy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Arroyo_Seco_in_Pasadena,_California_09.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/pasadena-ca/g2.webp",
+    "credit": {
+     "artist": "Antony-22",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pasadena_from_Mount_Wilson_2019.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/pasadena-ca/g3.webp",
+    "credit": {
+     "artist": "Johnwayne Stroud",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Pasadena_National_Historic_Place_Pasadena_Auditorium_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/pasadena-ca/g4.webp",
+    "credit": {
+     "artist": "Ken Lund",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Neighborhood_Surrounding_Richard_H._Chambers_United_States_Court_of_Appeals,_Pasadena,_California_(14331233669).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/pasadena-ca/g5.webp",
+    "credit": {
+     "artist": "Clyde Charles Brown",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pasadena_Memorial_Park,_Pasadena,_California,_US.jpg"
+    }
+   }
+  ],
+  "petaluma-ca": [
+   {
+    "src": "/city-photos/petaluma-ca/g1.webp",
+    "credit": {
+     "artist": "Marthlu ParkerV",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Petaluma,_CA,_USA_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/petaluma-ca/g2.webp",
+    "credit": {
+     "artist": "Colin Marquardt, Colin Marquardt",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Petaluma_CA_Church_(cropped).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/petaluma-ca/g3.webp",
+    "credit": {
+     "artist": "jimpp",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Petaluma%27s_Choice_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/petaluma-ca/g4.webp",
+    "credit": {
+     "artist": "Sanfranman59",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Philip_Sweed_House,_301_Keokuk_St.,_Petaluma,_CA_5-31-2010_6-36-13_PM.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/petaluma-ca/g5.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Petaluma_Arts_Center,_December_2019.JPG"
+    }
+   }
+  ],
+  "pomona-ca": [
+   {
+    "src": "/city-photos/pomona-ca/g1.webp",
+    "credit": {
+     "artist": "Los Angeles",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edison_Historic_District,_Pomona.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/pomona-ca/g2.webp",
+    "credit": {
+     "artist": "Lure Photography",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ymca_building_pomona-1.jpg"
+    }
+   }
+  ],
+  "rancho-cucamonga-ca": [
+   {
+    "src": "/city-photos/rancho-cucamonga-ca/g1.webp",
+    "credit": {
+     "artist": "Cheryl",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cucamonga_Peak_122608.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/rancho-cucamonga-ca/g2.webp",
+    "credit": {
+     "artist": "Ian D. Keating",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Central_Park,_Rancho_Cucamonga,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/rancho-cucamonga-ca/g3.webp",
+    "credit": {
+     "artist": "Jordan W.",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Guasti_Gardens_plaza,_Victoria_Gardens_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/rancho-cucamonga-ca/g4.webp",
+    "credit": {
+     "artist": "Ron Reiring",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cucamonga_Peak1.jpg"
+    }
+   }
+  ],
+  "redding-ca": [
+   {
+    "src": "/city-photos/redding-ca/g1.webp",
+    "credit": {
+     "artist": "A Guy Named Nyal",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Way_Down_Upon_The_Sacramento_River....._-_Flickr_-_A_Guy_Named_Nyal.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redding-ca/g2.webp",
+    "credit": {
+     "artist": "blmcalifornia",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Sac_River_Rail_Trail_(45034773961).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redding-ca/g3.webp",
+    "credit": {
+     "artist": "Tony Webster",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Redding,_California_6959156824_o.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redding-ca/g4.webp",
+    "credit": {
+     "artist": "Jonmallard",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:LIMScafeReddingCA_02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redding-ca/g5.webp",
+    "credit": {
+     "artist": "Chad K",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sundial_Bridge_at_Turtle_Bay_(cropped).jpg"
+    }
+   }
+  ],
+  "redlands-ca": [
+   {
+    "src": "/city-photos/redlands-ca/g1.webp",
+    "credit": {
+     "artist": "Don Graham",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Happy_Labor_Day_America_2016_(29399394091).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redlands-ca/g2.webp",
+    "credit": {
+     "artist": "Bruceherwig",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beverly_Ranch.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redlands-ca/g3.webp",
+    "credit": {
+     "artist": "Oleknutlee",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Kimberly_Crest_House_and_Gardens.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redlands-ca/g4.webp",
+    "credit": {
+     "artist": "Jordan W.",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Caprice_Cafe_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redlands-ca/g5.webp",
+    "credit": {
+     "artist": "Kurt Minard",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Redlands_Train_Depot_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/redlands-ca/g6.webp",
+    "credit": {
+     "artist": "Aaron Albrecht",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Endless_Grove_(24426343).jpeg"
+    }
+   }
+  ],
+  "richmond-ca": [
+   {
+    "src": "/city-photos/richmond-ca/g1.webp",
+    "credit": {
+     "artist": "nick fullerton from 'Vallejo, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Point_Richmond_houses_(4589842386).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/richmond-ca/g2.webp",
+    "credit": {
+     "artist": "Aandeginini",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Meeker_Slough.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/richmond-ca/g3.webp",
+    "credit": {
+     "artist": "Ligocsicnarf89",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Richmond_from_Kensington,_CA_(2025).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/richmond-ca/g4.webp",
+    "credit": {
+     "artist": "cultivar413",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:150320_489_Richmond_-_Harbour_Way_at_Macdonald_Ave,_recent_infrastructure_project.jpg"
+    }
+   }
+  ],
+  "riverside-ca": [
+   {
+    "src": "/city-photos/riverside-ca/g1.webp",
+    "credit": {
+     "artist": "Qwerty510 (en.wikipedia)",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:RiversideCA_VictoriaAve.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/riverside-ca/g2.webp",
+    "credit": {
+     "artist": "Seauton",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fairmount_park_4_boathouse_across_lake.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/riverside-ca/g3.webp",
+    "credit": {
+     "artist": "Seauton",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fairmount_park_8_lake_evans_bridge.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/riverside-ca/g4.webp",
+    "credit": {
+     "artist": "Ian D. Keating",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:California_Citrus_%26_Palm_(27998209364).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/riverside-ca/g5.webp",
+    "credit": {
+     "artist": "Bent Corydon",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Historic_Ymca_aka_life_arts_building.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/riverside-ca/g6.webp",
+    "credit": {
+     "artist": "inkknife_2000 (7.5 million views +)",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Citrus_Museum_5-31-14_(In_Explore)_(16284921246).jpg"
+    }
+   }
+  ],
+  "rocklin-ca": [
+   {
+    "src": "/city-photos/rocklin-ca/g1.webp",
+    "credit": {
+     "artist": "TheAriAlvarez",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Trees_in_Autumn.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/rocklin-ca/g2.webp",
+    "credit": {
+     "artist": "T71024",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:California_Granite_Company_quarry_2014.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/rocklin-ca/g3.webp",
+    "credit": {
+     "artist": "Chris English",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:View_SW_to_Sacramento,_2013_-_panoramio.jpg"
+    }
+   }
+  ],
+  "rosemead-ca": [
+   {
+    "src": "/city-photos/rosemead-ca/g1.webp",
+    "credit": {
+     "artist": "Cromagnom",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rio_Hondo_at_Rosemead.jpg"
+    }
+   }
+  ],
+  "roseville-ca": [
+   {
+    "src": "/city-photos/roseville-ca/g1.webp",
+    "credit": {
+     "artist": "Noah_Loverbear",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vernon_Street_Arch_In_Downtown_Roseville_Ca._-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/roseville-ca/g2.webp",
+    "credit": {
+     "artist": "Noah_Loverbear",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tower_Theater_Downtown_Roseville_Ca._-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/roseville-ca/g3.webp",
+    "credit": {
+     "artist": "ray_explores",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Maidu_Regional_Park_January_2016_(24596725055).jpg"
+    }
+   }
+  ],
+  "sacramento-ca": [
+   {
+    "src": "/city-photos/sacramento-ca/g1.webp",
+    "credit": {
+     "artist": "Coolcaesar",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "source": "https://commons.wikimedia.org/wiki/File:Californiastatecapitol.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sacramento-ca/g2.webp",
+    "credit": {
+     "artist": "micadew",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Delta_King.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sacramento-ca/g3.webp",
+    "credit": {
+     "artist": "Sydchrismom",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nighttime_Tower_Bridge_Sacramento_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sacramento-ca/g4.webp",
+    "credit": {
+     "artist": "micadew",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:K_Street_(51719048898).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sacramento-ca/g5.webp",
+    "credit": {
+     "artist": "J.smith",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sacramento_skyline_from_the_river_(cropped).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sacramento-ca/g6.webp",
+    "credit": {
+     "artist": "Noah_Loverbear",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sacramento_California_Skyline_-_panoramio_(1).jpg"
+    }
+   }
+  ],
+  "salinas-ca": [
+   {
+    "src": "/city-photos/salinas-ca/g1.webp",
+    "credit": {
+     "artist": "Ken Lund",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Historic_Main_Street,_Salinas,_California_(13407890615).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/salinas-ca/g2.webp",
+    "credit": {
+     "artist": "Agarre16",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Main_Street_Salinas_City_Center_1.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/salinas-ca/g3.webp",
+    "credit": {
+     "artist": "Agarre16",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Main_Street_Salinas_Midblock.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/salinas-ca/g4.webp",
+    "credit": {
+     "artist": "McGhiever",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Monterey_Co_Jail.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/salinas-ca/g5.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SP_caboose_726_at_MSVRR,_October_2021.jpg"
+    }
+   }
+  ],
+  "san-bernardino-ca": [
+   {
+    "src": "/city-photos/san-bernardino-ca/g1.webp",
+    "credit": {
+     "artist": "Johnwayne Stroud",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Landmark_and_Landscape_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-bernardino-ca/g2.webp",
+    "credit": {
+     "artist": "Farragutful",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_the_Rosary_Cathedral_-_San_Bernardino,_California_09.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-bernardino-ca/g3.webp",
+    "credit": {
+     "artist": "Amerique",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:CinemaStar_Theater.JPG"
+    }
+   }
+  ],
+  "san-diego-ca": [
+   {
+    "src": "/city-photos/san-diego-ca/g1.webp",
+    "credit": {
+     "artist": "Redideo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Diego_Bay_from_Coronado_Bridge.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-diego-ca/g2.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Residential_street_palms_overlooking_San_Diego_Bay_and_skyline,_Point_Loma,_San_Diego,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-diego-ca/g3.webp",
+    "credit": {
+     "artist": "Los Paseos",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edge_Cases_(43948852782).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-diego-ca/g4.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Coastal_bluff_scrub_overlooking_Pacific_and_winding_road,_Point_Loma,_San_Diego,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-diego-ca/g5.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_San_Diego_street_corner_from_a_balcony_after_rain,_San_Diego,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-diego-ca/g6.webp",
+    "credit": {
+     "artist": "Cbl62 (talk)",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:McGurck_Block.jpg"
+    }
+   }
+  ],
+  "san-francisco-ca": [
+   {
+    "src": "/city-photos/san-francisco-ca/g1.webp",
+    "credit": {
+     "artist": "(Digon3).",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Francisco_at_Sunset.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-francisco-ca/g2.webp",
+    "credit": {
+     "artist": "Sebastian Garcia thirtyonelights",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Sebastian_Garcia_2017_(Unsplash).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-francisco-ca/g3.webp",
+    "credit": {
+     "artist": "Steven Lek",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pier_39_San_Francisco_2019_2.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-francisco-ca/g4.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lombard_Street_from_Coit_Tower,_June_2017.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/san-francisco-ca/g5.webp",
+    "credit": {
+     "artist": "Antony-22",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Downtown_San_Francisco_2025c.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-francisco-ca/g6.webp",
+    "credit": {
+     "artist": "David Abercrombie",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Orange_dusk_San_Francisco_skyline_and_bay_mud_at_extreme_low_tide_-_Jan_1,_2022.jpg"
+    }
+   }
+  ],
+  "san-jose-ca": [
+   {
+    "src": "/city-photos/san-jose-ca/g1.webp",
+    "credit": {
+     "artist": "Ben Loomis",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Jose_CA_skyline_at_night_2014.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-jose-ca/g2.webp",
+    "credit": {
+     "artist": "Adam Schultz",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SAN_JOSE_CALIFORNIA_BAYAREA01_(cropped2).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-jose-ca/g3.webp",
+    "credit": {
+     "artist": "Don DeBold",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dashaway_Stables_in_History_Park_(16864414166).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-jose-ca/g4.webp",
+    "credit": {
+     "artist": "Ben Loomis",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hazy_San_Jose_(42987234361).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-jose-ca/g5.webp",
+    "credit": {
+     "artist": "David Sawyer",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Viet_Museum_(4821761850).jpg"
+    }
+   }
+  ],
+  "san-leandro-ca": [
+   {
+    "src": "/city-photos/san-leandro-ca/g1.webp",
+    "credit": {
+     "artist": "DestinationFearFan",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_Chabot_Boat_Dock.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-leandro-ca/g2.webp",
+    "credit": {
+     "artist": "Vadim Manuylov",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_Chabot_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-leandro-ca/g3.webp",
+    "credit": {
+     "artist": "Yougen Zhu",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Peaceful_return_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-leandro-ca/g4.webp",
+    "credit": {
+     "artist": "Mx. Granger",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Leandro_Cherry_Festival_1.jpg"
+    }
+   }
+  ],
+  "san-luis-obispo-ca": [
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g1.webp",
+    "credit": {
+     "artist": "ECTran71",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Luis_Obispo_Creek_in_downtown_SLO.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g2.webp",
+    "credit": {
+     "artist": "Mountmonty",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ah_Louis_Store_-_View_from_across_Palm_Street.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g3.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Luis_Obispo,_CA_USA_-_panoramio_(8).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g4.webp",
+    "credit": {
+     "artist": "Rob Bulmahn",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cal_Poly%27s_New_Poly_Canyon_Village.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g5.webp",
+    "credit": {
+     "artist": "Harold Litwiler",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edna_Valley_Vineyards,_San_Luis_Obispo_County_(29594090285).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-luis-obispo-ca/g6.webp",
+    "credit": {
+     "artist": "Austin Schmid schmidy",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Luis_Obispo,_United_States_(Unsplash_37SRR-biKMM).jpg"
+    }
+   }
+  ],
+  "san-marcos-ca": [
+   {
+    "src": "/city-photos/san-marcos-ca/g1.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Marcos_Mountains_seen_from_Vista,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-marcos-ca/g2.webp",
+    "credit": {
+     "artist": "CityofSanCarlos",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Laurel_Street.jpg"
+    }
+   }
+  ],
+  "san-mateo-ca": [
+   {
+    "src": "/city-photos/san-mateo-ca/g1.webp",
+    "credit": {
+     "artist": "Clyde Charles Brown",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Mateo_Japanese_Garden,_San_Mateo,_California,_US.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/san-mateo-ca/g2.webp",
+    "credit": {
+     "artist": "FASTILY",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:B_Street_San_Mateo_1_2023-02-11.jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/san-mateo-ca/g3.webp",
+    "credit": {
+     "artist": "Craig Howell",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zeppelin-ride-020100925-131_(5028699869).jpg"
+    }
+   }
+  ],
+  "santa-ana-ca": [
+   {
+    "src": "/city-photos/santa-ana-ca/g1.webp",
+    "credit": {
+     "artist": "Adrián Cerón",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Artist_Village_en_Santa_Ana.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/santa-ana-ca/g2.webp",
+    "credit": {
+     "artist": "Coolsheep2",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Ana_-_Yost_Theater_-_20180915153922.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-ana-ca/g3.webp",
+    "credit": {
+     "artist": "Cbl62",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:W._H._Spurgeon_Building_(Santa_Ana,_CA).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-ana-ca/g4.webp",
+    "credit": {
+     "artist": "William Toy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Historic_French_Park_01.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-ana-ca/g5.webp",
+    "credit": {
+     "artist": "Santa_Ana_CA_Parks",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Ana,_CA,_USA_-_panoramio.jpg"
+    }
+   }
+  ],
+  "santa-barbara-ca": [
+   {
+    "src": "/city-photos/santa-barbara-ca/g1.webp",
+    "credit": {
+     "artist": "dconvertini",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Barbara,_California,_USA14.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/g2.webp",
+    "credit": {
+     "artist": "Warren LeMay",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:State_Street,_Santa_Barbara,_CA_(53927055553).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/g3.webp",
+    "credit": {
+     "artist": "Tony Hisgett",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Barbara_(15390953917).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/g4.webp",
+    "credit": {
+     "artist": "Tetiana Stepanets",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Quiet_palm-lined_street_with_festive_bunting,_Santa_Barbara,_California,_USA_(DSC08815).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/g5.webp",
+    "credit": {
+     "artist": "Mitsoukorussie",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Couture_Pattern_Museum_Courtyard.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/g6.webp",
+    "credit": {
+     "artist": "dconvertini",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Barbara,_California,_USA_-_Ship_rudder.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/clay-banks-b6Bs19onFtY-unsplash.webp",
+    "credit": {
+     "artist": "Clay Banks",
+     "license": "Unsplash License",
+     "licenseUrl": "https://unsplash.com/license",
+     "source": "https://unsplash.com/"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/harrison-lin-2OajIB8ustA-unsplash.webp",
+    "credit": {
+     "artist": "Harrison Lin",
+     "license": "Unsplash License",
+     "licenseUrl": "https://unsplash.com/license",
+     "source": "https://unsplash.com/"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/land-o-lakes-inc-iVINr8-ZFmY-unsplash.webp",
+    "credit": {
+     "artist": "Land O Lakes Inc",
+     "license": "Unsplash License",
+     "licenseUrl": "https://unsplash.com/license",
+     "source": "https://unsplash.com/"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/sean-mullowney-3BgUBmDKwiI-unsplash.webp",
+    "credit": {
+     "artist": "Sean Mullowney",
+     "license": "Unsplash License",
+     "licenseUrl": "https://unsplash.com/license",
+     "source": "https://unsplash.com/"
+    }
+   },
+   {
+    "src": "/city-photos/santa-barbara-ca/gerson-repreza-88_Wt6-3PA8-unsplash.webp",
+    "credit": {
+     "artist": "Gerson Repreza",
+     "license": "Unsplash License",
+     "licenseUrl": "https://unsplash.com/license",
+     "source": "https://unsplash.com/"
+    }
+   }
+  ],
+  "santa-clara-ca": [
+   {
+    "src": "/city-photos/santa-clara-ca/g1.webp",
+    "credit": {
+     "artist": "MARELBU",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Clara,_CA_USA_-_Santa_Clara_University,_Mission_Santa_Clara_de_Asis_-_panoramio_(25).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clara-ca/g2.webp",
+    "credit": {
+     "artist": "Eugene Zelenko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:USA-Santa_Clara-1356_Main_Street.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clara-ca/g3.webp",
+    "credit": {
+     "artist": "Daniel Lu (User:dllu)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lick_Mill_Park_Santa_Clara_in_the_evening_dllu.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clara-ca/g4.webp",
+    "credit": {
+     "artist": "Cristiano Tomás",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nobili_Hall_1533.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clara-ca/g5.webp",
+    "credit": {
+     "artist": "bluesbby",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fountains_(26980603429).jpg"
+    }
+   }
+  ],
+  "santa-clarita-ca": [
+   {
+    "src": "/city-photos/santa-clarita-ca/g1.webp",
+    "credit": {
+     "artist": "Jeff Turner",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset_In_Santa_Clarita,_October_9,_2016_(30973119211).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clarita-ca/g2.webp",
+    "credit": {
+     "artist": "George Cummings",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bridgeport_Lighthouse,_Santa_Clarita_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clarita-ca/g3.webp",
+    "credit": {
+     "artist": "Chevy111",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Clarita_Valley.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clarita-ca/g4.webp",
+    "credit": {
+     "artist": "Jeff Turner",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hiking_Towsley_Canyon_(2324715892).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-clarita-ca/g5.webp",
+    "credit": {
+     "artist": "Mdm.Bla",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Magic_Mountain_from_Central_Park,_Santa_Clarita,_July_17_2025.jpg"
+    }
+   }
+  ],
+  "santa-maria-ca": [
+   {
+    "src": "/city-photos/santa-maria-ca/g1.webp",
+    "credit": {
+     "artist": "Gary Troester, USDA FSA California",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "source": "https://commons.wikimedia.org/wiki/File:Rainbow_over_santa_maria_ca.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-maria-ca/g2.webp",
+    "credit": {
+     "artist": "Missvain",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Electric_-_September_2023_-_Sarah_Stierch.jpg"
+    }
+   }
+  ],
+  "santa-monica-ca": [
+   {
+    "src": "/city-photos/santa-monica-ca/g1.webp",
+    "credit": {
+     "artist": "Joe Mabel",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bay_Cities_Guaranty_Building,_Santa_Monica_01.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-monica-ca/g2.webp",
+    "credit": {
+     "artist": "Jeremy Bishop tidesinourveins",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Monica,_United_States_(Unsplash_-GzF-hgj3Sc).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-monica-ca/g3.webp",
+    "credit": {
+     "artist": "y-yoshiike",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Third_Street_Promenade,_Santa_Monica_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-monica-ca/g4.webp",
+    "credit": {
+     "artist": "Ivan Santos",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Monica_Pier_(197976647).jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-monica-ca/g5.webp",
+    "credit": {
+     "artist": "Johnny Chau jhnyc",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Vacation_in_Santa_Monica_(Unsplash).jpg"
+    }
+   }
+  ],
+  "santa-rosa-ca": [
+   {
+    "src": "/city-photos/santa-rosa-ca/g1.webp",
+    "credit": {
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Luther_Burbank_Home_and_Gardens.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-rosa-ca/g2.webp",
+    "credit": {
+     "artist": "Ben Goodwin",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Park_(70510355).jpeg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-rosa-ca/g3.webp",
+    "credit": {
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Comstock_House,_Santa_Rosa_(2012).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/santa-rosa-ca/g4.webp",
+    "credit": {
+     "artist": "Sanfranman59",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sweet_House,_607_Cherry_St.,_Santa_Rosa,_CA_7-3-2010_1-04-13_PM.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/santa-rosa-ca/g5.webp",
+    "credit": {
+     "artist": "Missvain",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Rosa_Downtown_-_January_2025_-_Sarah_Stierch.jpg"
+    }
+   }
+  ],
+  "simi-valley-ca": [
+   {
+    "src": "/city-photos/simi-valley-ca/g1.webp",
+    "credit": {
+     "artist": "Junkyardsparkle",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Susana_Depot_view_from_southwest_2014-11-13.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/simi-valley-ca/g2.webp",
+    "credit": {
+     "artist": "TOLocal",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bard_Lake.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/simi-valley-ca/g3.webp",
+    "credit": {
+     "artist": "Nicolai Edgar Andersen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Simi-Valley-from-Sage-Ranch-Park.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/simi-valley-ca/g4.webp",
+    "credit": {
+     "artist": "User:Niceley",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mt-Mount-McCoy-Simi-Valley.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/simi-valley-ca/g5.webp",
+    "credit": {
+     "artist": "ItalianAce1",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mayfair_Park_in_Simi_Valley_on_11-28-2022.jpg"
+    }
+   }
+  ],
+  "south-san-francisco-ca": [
+   {
+    "src": "/city-photos/south-san-francisco-ca/g1.webp",
+    "credit": {
+     "artist": "Sharon Hahn Darlin",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Oyster_Point_-_The_East_Side_-_Paradise_Valley_(South_San_Francisco,_California)_(8291160599).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/south-san-francisco-ca/g2.webp",
+    "credit": {
+     "artist": "Daniel Ramirez",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Bruno_Mountain_Park_(4442609388).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/south-san-francisco-ca/g3.webp",
+    "credit": {
+     "artist": "Sanfranman59",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Martin_Building,_220_Linden_Ave.,_South_San_Francisco,_CA_10-2-2011_6-31-50_PM.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/south-san-francisco-ca/g4.webp",
+    "credit": {
+     "artist": "Brocken Inaglory Category:Oceans",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rainbow_over_south_san_francisco.jpg"
+    }
+   }
+  ],
+  "stockton-ca": [
+   {
+    "src": "/city-photos/stockton-ca/g1.webp",
+    "credit": {
+     "artist": "Quintin Soloviev",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Adventist_Health_Arena_in_Stockton,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/stockton-ca/g2.webp",
+    "credit": {
+     "artist": "AZsailor04",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:USS_Lucid,_Stockton,_CA,_2025.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/stockton-ca/g3.webp",
+    "credit": {
+     "artist": "Yoshio Kohara",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:USA_CA_Stockton_City_water_front_%EF%BC%88%E3%82%AB%E3%83%AA%E3%83%95%E3%82%A9%E3%83%AB%E3%83%8B%E3%82%A2%E5%B7%9E_%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%88%E3%83%B3%E5%B8%82%EF%BC%89_%E2%98%80_%E6%B9%96%E9%A2%A8%E3%81%AB_%E6%B6%BC%E3%82%92%E6%B1%82%E3%82%81%E3%81%97_%E6%98%BC%E4%B8%8B%E3%81%8C%E3%82%8A_%EF%BC%88%E5%B0%8F%E5%8E%9F%E5%96%84%E9%83%8E%EF%BC%89_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/stockton-ca/g4.webp",
+    "credit": {
+     "artist": "Publichall",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kress_Building,_Stockton,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/stockton-ca/g5.webp",
+    "credit": {
+     "artist": "Nathan Ahmed",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Philomathean_Clubhouse_(front).JPG"
+    }
+   }
+  ],
+  "sunnyvale-ca": [
+   {
+    "src": "/city-photos/sunnyvale-ca/g1.webp",
+    "credit": {
+     "artist": "Ed Schipul",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Murphy_street_(6893400005).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sunnyvale-ca/g2.webp",
+    "credit": {
+     "artist": "ECTran71",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:De_Anza_Park,_Sunnyvale,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sunnyvale-ca/g3.webp",
+    "credit": {
+     "artist": "ECTran71",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Former_Sunnyvale_Theatre,_Sunnyvale,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/sunnyvale-ca/g4.webp",
+    "credit": {
+     "artist": "Eugene Zelenko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:USA-Sunnyvale-500_South_Frances_Street.jpg"
+    }
+   }
+  ],
+  "temecula-ca": [
+   {
+    "src": "/city-photos/temecula-ca/g1.webp",
+    "credit": {
+     "artist": "Blervis",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Temecula_Valley_AVA_from_Halter_Ranch.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/temecula-ca/g2.webp",
+    "credit": {
+     "artist": "John Ward Jdubphoto.com",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Town_Temecula.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/temecula-ca/g3.webp",
+    "credit": {
+     "artist": "Z3lvs",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Bachelor_Mountain_and_French_Valley,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/temecula-ca/g4.webp",
+    "credit": {
+     "artist": "Mamata.mulay",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Temecula_-_IMG_1620.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/temecula-ca/g5.webp",
+    "credit": {
+     "artist": "SoCal-Queen💋",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Main_Street_Saloon_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/temecula-ca/g6.webp",
+    "credit": {
+     "artist": "Blervis",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Temecula_Valley_AVA_from_Halter_Ranch_with_glass.jpg"
+    }
+   }
+  ],
+  "thousand-oaks-ca": [
+   {
+    "src": "/city-photos/thousand-oaks-ca/g1.webp",
+    "credit": {
+     "artist": "TOLocal",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gardens_of_the_World_Thousand_Oaks_2.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/thousand-oaks-ca/g2.webp",
+    "credit": {
+     "artist": "Niceley",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Newbury-Park-From-Wildwood-Regional-Park-In-Thousand-Oaks.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/thousand-oaks-ca/g3.webp",
+    "credit": {
+     "artist": "Freyire",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Lakes_in_Thousand_Oaks.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/thousand-oaks-ca/g4.webp",
+    "credit": {
+     "artist": "Rostom Aghanian",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Thousand_Oaks_CA_The_Lakes_Shopping_Center.jpg"
+    }
+   }
+  ],
+  "torrance-ca": [
+   {
+    "src": "/city-photos/torrance-ca/g1.webp",
+    "credit": {
+     "artist": "Edilyn Tsai",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wilson_Park,_Torrance.jpg"
+    }
+   }
+  ],
+  "vacaville-ca": [
+   {
+    "src": "/city-photos/vacaville-ca/g1.webp",
+    "credit": {
+     "artist": "Killamator",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lagoon_Valley_Park_overview.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vacaville-ca/g2.webp",
+    "credit": {
+     "artist": "UncleVinny",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nut_Tree_821_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vacaville-ca/g3.webp",
+    "credit": {
+     "artist": "Sanfranman59",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Will_H._Buck_House,_301_Buck_Ave.,_Vacaville,_CA_5-4-2013_8-02-08_PM.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/vacaville-ca/g4.webp",
+    "credit": {
+     "artist": "Pi.1415926535",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Southside_Bikeway_near_California_Drive,_May_2019.JPG"
+    }
+   }
+  ],
+  "vallejo-ca": [
+   {
+    "src": "/city-photos/vallejo-ca/g1.webp",
+    "credit": {
+     "artist": "Eugene Zelenko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:USA-Vallejo-Schwartz_Building-1.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vallejo-ca/g2.webp",
+    "credit": {
+     "artist": "Eugene Zelenko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:USA-Vallejo-2030_Sonoma_Boulevard-2.jpg"
+    }
+   }
+  ],
+  "ventura-ca": [
+   {
+    "src": "/city-photos/ventura-ca/g1.webp",
+    "credit": {
+     "artist": "Tony Webster",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ventura_Pier_Ventura_California_8174086858_o.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/ventura-ca/g2.webp",
+    "credit": {
+     "artist": "Rennett Stowe",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Fishing_Trawler_(3520416076).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/ventura-ca/g3.webp",
+    "credit": {
+     "artist": "Jeff Turner",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset,_Ventura,_California_(2016).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/ventura-ca/g4.webp",
+    "credit": {
+     "artist": "Chris English",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ventura,_CA,_Santa_Rosa_Island,_2011_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/ventura-ca/g5.webp",
+    "credit": {
+     "artist": "Daderot",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Merewether_Welcome_Center_-_Ventura_Botanical_Gardens_-_Ventura,_CA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/ventura-ca/g6.webp",
+    "credit": {
+     "artist": "Fettlemap",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dudley_House_Ventura.jpg"
+    }
+   }
+  ],
+  "victorville-ca": [
+   {
+    "src": "/city-photos/victorville-ca/g1.webp",
+    "credit": {
+     "artist": "Mlpearc, City of Victorville",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Town_Victorville-Veteran%27s_Memorial-Seventh_St-Forrest_Ave.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/victorville-ca/g2.webp",
+    "credit": {
+     "artist": "Andrew.olvera",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Petroglyphs_in_Victorville.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/victorville-ca/g3.webp",
+    "credit": {
+     "artist": "Pedro Xing",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Victor_Valley_Transportation_Center_2107_05.JPG"
+    }
+   }
+  ],
+  "visalia-ca": [
+   {
+    "src": "/city-photos/visalia-ca/g1.webp",
+    "credit": {
+     "artist": "Dbecker52",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:END_OF_THE_TRAIL.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/visalia-ca/g2.webp",
+    "credit": {
+     "artist": "VISALIA2010 (talk)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mill_Creek,_Visalia,_California.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/visalia-ca/g3.webp",
+    "credit": {
+     "artist": "Capricorn90",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Visalia_Acequia_Ave..JPG"
+    }
+   }
+  ],
+  "vista-ca": [
+   {
+    "src": "/city-photos/vista-ca/g1.webp",
+    "credit": {
+     "artist": "Alan Islas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alta_Vista_Gardens_-_Dec_2020_-_Pic05.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vista-ca/g2.webp",
+    "credit": {
+     "artist": "Alan Islas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alta_Vista_Gardens_-_Dec_2020_-_Pic02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vista-ca/g3.webp",
+    "credit": {
+     "artist": "BriefEdits",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Avo_Playhouse,_exterior,_Vista_(May_2025)_02.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vista-ca/g4.webp",
+    "credit": {
+     "artist": "JERRYE & ROY KLOTZ, M.D.",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:CHARLES_A._BRAUN_HOUSE,_VISTA_SAN_DIEGO_COUNTY.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/vista-ca/g5.webp",
+    "credit": {
+     "artist": "Alan Islas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Antique_Gas_and_Steam_Engine_Museum.jpg"
+    }
+   }
+  ],
+  "west-covina-ca": [
+   {
+    "src": "/city-photos/west-covina-ca/g1.webp",
+    "credit": {
+     "artist": "kl91711",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:West_Covina_02_-_panoramio.jpg"
+    }
+   }
+  ],
+  "west-sacramento-ca": [
+   {
+    "src": "/city-photos/west-sacramento-ca/g1.webp",
+    "credit": {
+     "artist": "Antti T. Nissinen",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:I_Street_Bridge_open_(2853971644).jpg"
+    }
+   }
+  ],
+  "westminster-ca": [
+   {
+    "src": "/city-photos/westminster-ca/g1.webp",
+    "credit": {
+     "artist": "Jeremy Nguyen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vietnam_War_Memorial,_Little_Saigon,_Westminster,_California,_February_13,_2026.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/westminster-ca/g2.webp",
+    "credit": {
+     "artist": "Miyako Fujimiya",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Phuc_Long_Coffee_and_Tea_in_CA,_USA.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/westminster-ca/g3.webp",
+    "credit": {
+     "artist": "peter boy12qq12",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Westminster,_CA,_USA_-_panoramio_(12).jpg"
+    }
+   }
+  ],
+  "whittier-ca": [
+   {
+    "src": "/city-photos/whittier-ca/g1.webp",
+    "credit": {
+     "artist": "Los Angeles",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Victorian_House_at_13533_Bailey_St.,_Whittier.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/whittier-ca/g2.webp",
+    "credit": {
+     "artist": "Los Angeles",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_House_at_13440_Hadley_St.,_Whittier.JPG"
+    }
+   },
+   {
+    "src": "/city-photos/whittier-ca/g3.webp",
+    "credit": {
+     "artist": "Northwalker",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Residential_area_in_Whittier_California_1.jpg"
+    }
+   }
+  ]
+ }
+}

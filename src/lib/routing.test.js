@@ -27,6 +27,11 @@ describe("safeReturnTo", () => {
     expect(safeReturnTo("relative/path")).toBe(null);
   });
 
+  it("rejects backslash paths that browsers treat as protocol-relative", () => {
+    expect(safeReturnTo("/\\evil.com")).toBe(null);
+    expect(safeReturnTo("/cities\\x")).toBe(null);
+  });
+
   it("rejects protocol-relative URLs to prevent open redirect", () => {
     expect(safeReturnTo("//evil.com")).toBe(null);
     expect(safeReturnTo("//evil.com/steal-tokens")).toBe(null);

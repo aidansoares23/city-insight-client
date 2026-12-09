@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { getCityPhotos } from "@/lib/city-photos";
 import { Button } from "@/components/ui/Button.jsx";
 import SectionCard from "@/components/layout/SectionCard";
+import { PhotoCredit } from "@/components/city/CityImage";
 
 const AUTO_SCROLL_MS = 4000;
 
@@ -25,24 +26,8 @@ export default function CityPhotoGallery({ slug }) {
     return () => clearInterval(id);
   }, [paused, next, photos.length]);
 
-  if (!photos.length) {
-    return (
-      <SectionCard
-        icon={Images}
-        title="Photos"
-        className="h-full"
-        contentClassName="flex-1"
-      >
-        <div className="flex flex-col items-center justify-center h-full min-h-[260px] gap-3 text-muted-foreground">
-          <Images className="h-10 w-10 opacity-30" />
-          <p className="text-sm font-medium">No photos yet</p>
-          <p className="text-xs text-center max-w-[180px] opacity-70">
-            Community photos for this city haven&apos;t been added yet.
-          </p>
-        </div>
-      </SectionCard>
-    );
-  }
+  // CityDetail only renders the gallery for cities that have photos.
+  if (!photos.length) return null;
 
   return (
     <SectionCard
@@ -57,7 +42,7 @@ export default function CityPhotoGallery({ slug }) {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        {photos.map((src, i) => (
+        {photos.map(({ src }, i) => (
           <div
             key={src}
             className="absolute inset-0 transition-opacity duration-700"
@@ -126,6 +111,7 @@ export default function CityPhotoGallery({ slug }) {
           </div>
         ) : null}
       </div>
+      <PhotoCredit credit={photos[index]?.credit} className="px-4 py-2" />
     </SectionCard>
   );
 }
