@@ -21,6 +21,8 @@ export function clamp01(value) {
 
 /** Converts a value to a number, returning null if the result is non-finite. */
 export function safeNumOrNull(value) {
+  // Number(null) and Number("") are 0, which would show a missing rating as 0.0.
+  if (value == null || (typeof value === "string" && value.trim() === "")) return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }

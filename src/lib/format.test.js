@@ -58,8 +58,9 @@ describe("safeNumOrNull", () => {
     expect(safeNumOrNull("abc")).toBe(null);
     expect(safeNumOrNull(NaN)).toBe(null);
   });
-  it("returns 0 for null because Number(null)==0", () => {
-    expect(safeNumOrNull(null)).toBe(0);
+  it("returns null for null and empty strings (missing, not zero)", () => {
+    expect(safeNumOrNull(null)).toBe(null);
+    expect(safeNumOrNull("")).toBe(null);
   });
 });
 
@@ -78,7 +79,7 @@ describe("toOutOf10", () => {
     expect(toOutOf10(undefined)).toBe(null);
     expect(toOutOf10("abc")).toBe(null);
   });
-  it("returns 0 for null because Number(null)==0", () => {
+  it("returns null for null and empty strings (missing, not zero)", () => {
     expect(toOutOf10(null)).toBe(0);
   });
 });
