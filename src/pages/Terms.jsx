@@ -14,12 +14,13 @@ export default function Terms() {
     <div className="animate-in fade-in duration-300">
       <PageHero
         title="Terms of use"
-        description="Last updated December 7, 2026. By using City Insight you agree to these terms. It’s a student project built for learning, so please use it that way."
+        description="Last updated December 8, 2026. By using City Insight you agree to these terms. City Insight is an independent site, built and maintained by one person; “we” below means that person."
         nav={[
           { href: "#use", label: "Using the site" },
           { href: "#content", label: "Your reviews" },
           { href: "#data", label: "About the data" },
           { href: "#disclaimer", label: "Disclaimer" },
+          { href: "#contact", label: "Contact" },
         ]}
         navLabel=""
       />
@@ -79,14 +80,23 @@ export default function Terms() {
           <div className="space-y-3 rounded-3xl bg-canvas px-5 py-5 sm:px-6">
             <p>
               City Insight is provided <span className="font-medium text-ink">as is</span>, with no promise that
-              it’s accurate, complete or fit for any particular purpose. The project team makes no guarantees
+              it’s accurate, complete or fit for any particular purpose. Its maintainer makes no guarantees
               about uptime, data correctness or how long the service will stay online.
             </p>
             <p>
-              As far as the law allows, the project team isn’t liable for any damage from using or relying on
+              As far as the law allows, its maintainer isn’t liable for any damage from using or relying on
               City Insight.
             </p>
           </div>
+        </PageSection>
+
+        <PageSection prose id="contact" title="Contact">
+          <p>
+            Questions, problems or a review you think breaks these terms? Use{" "}
+            <span className="font-medium text-ink">Send feedback</span> at the bottom of any page. Add a way to
+            reach you if you’d like a reply.
+          </p>
+          <p>We may update these terms; the date at the top shows when they last changed.</p>
         </PageSection>
       </div>
     </div>
