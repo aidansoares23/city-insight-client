@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
  * arrive after the inputs changed or the component unmounted.
  *
  *   const { data, loading, error, setData } = useApiResource(
- *     () => api.get(`/cities/${slug}/summary`).then((res) => res.data),
+ *     () => api.get(apiPath`/cities/${slug}/summary`).then((res) => res.data),
  *     [slug],
  *   );
  *

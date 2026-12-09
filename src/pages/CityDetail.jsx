@@ -33,6 +33,7 @@ import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import { personalScore } from "@/lib/personalFit";
+import { apiPath } from "@/lib/apiPath";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -61,7 +62,7 @@ export default function CityDetail() {
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
 
   const cityResource = useApiResource(
-    () => api.get(`/cities/${slug}/details`).then((res) => res.data),
+    () => api.get(apiPath`/cities/${slug}/details`).then((res) => res.data),
     [slug],
   );
   const cityData = cityResource.data;
@@ -107,7 +108,7 @@ export default function CityDetail() {
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
 
   const attractionsResource = useApiResource(
-    () => api.get(`/cities/${slug}/attractions`).then((res) => res.data),
+    () => api.get(apiPath`/cities/${slug}/attractions`).then((res) => res.data),
     [slug],
   );
   const attractions = attractionsResource.data;
@@ -115,7 +116,7 @@ export default function CityDetail() {
   const [activeAttractionCategory, setActiveAttractionCategory] = useState("attractions");
 
   const summaryResource = useApiResource(
-    () => api.get(`/cities/${slug}/summary`).then((res) => res.data),
+    () => api.get(apiPath`/cities/${slug}/summary`).then((res) => res.data),
     [slug],
   );
   const summary = summaryResource.data;

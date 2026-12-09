@@ -34,6 +34,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useApiResource } from "@/hooks/useApiResource";
+import { apiPath } from "@/lib/apiPath";
 
 const SESSION_STORAGE_KEY = ASK_SESSION_KEY;
 const MAX_QUERY = 1000;
@@ -422,7 +423,7 @@ export default function AiQuery() {
   async function deletePastChat(id) {
     setPastChats((prev) => prev.filter((s) => s.sessionId !== id));
     try {
-      await api.delete(`/ai/session/${id}`);
+      await api.delete(apiPath`/ai/session/${id}`);
     } catch {
       loadPastChats(); // put it back if the delete didn't go through
     }

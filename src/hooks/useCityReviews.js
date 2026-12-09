@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import api from "@/services/api";
 import { buildReviewsQuery } from "@/lib/reviews";
 import { upsertReaction, deleteReaction } from "@/lib/reactions";
+import { apiPath } from "@/lib/apiPath";
+
+const reviewsPath = (slug) => apiPath`/cities/${slug}/reviews`;
 
 export const REVIEW_PAGE_SIZE = 10;
 
@@ -56,7 +59,7 @@ export function useCityReviews(slug) {
     setError("");
 
     api
-      .get(`/cities/${slug}/reviews?${buildReviewsQuery({ pageSize: REVIEW_PAGE_SIZE })}`)
+      .get(`${reviewsPath(slug)}?${buildReviewsQuery({ pageSize: REVIEW_PAGE_SIZE })}`)
       .then((res) => {
         if (!active) return;
         const page = res.data?.reviews ?? [];
@@ -83,7 +86,7 @@ export function useCityReviews(slug) {
     setIsLoadingMore(true);
     try {
       const query = buildReviewsQuery({ pageSize: REVIEW_PAGE_SIZE, cursor: nextCursor });
-      const res = await api.get(`/cities/${slug}/reviews?${query}`);
+      const res = await api.get(`${reviewsPath(slug)}?${query}`);
       const shown = new Set(reviews.map((r) => r?.id).filter(Boolean));
       const fresh = (res.data?.reviews ?? []).filter((r) => !r?.id || !shown.has(r.id));
       setReviews((prev) => [...prev, ...fresh]);

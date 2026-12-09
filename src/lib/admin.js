@@ -1,5 +1,6 @@
 import api from "@/services/api";
 import { errorText as apiErrorText } from "@/lib/errors";
+import { apiPath } from "@/lib/apiPath";
 
 export { timeAgo } from "@/lib/datetime";
 
@@ -7,17 +8,17 @@ export { timeAgo } from "@/lib/datetime";
 export const adminApi = {
   overview: () => api.get("/admin/overview").then((r) => r.data),
   reviews: (params) => api.get("/admin/reviews", { params }).then((r) => r.data),
-  hideReview: (id) => api.post(`/admin/reviews/${encodeURIComponent(id)}/hide`).then((r) => r.data),
-  unhideReview: (id) => api.post(`/admin/reviews/${encodeURIComponent(id)}/unhide`).then((r) => r.data),
-  deleteReview: (id) => api.delete(`/admin/reviews/${encodeURIComponent(id)}`).then((r) => r.data),
+  hideReview: (id) => api.post(apiPath`/admin/reviews/${id}/hide`).then((r) => r.data),
+  unhideReview: (id) => api.post(apiPath`/admin/reviews/${id}/unhide`).then((r) => r.data),
+  deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
   resync: (body) => api.post("/admin/data/resync", body).then((r) => r.data),
   dataRuns: () => api.get("/admin/data/runs").then((r) => r.data?.runs ?? []),
-  cityHistory: (slug) => api.get(`/admin/data/history/${encodeURIComponent(slug)}`).then((r) => r.data),
+  cityHistory: (slug) => api.get(apiPath`/admin/data/history/${slug}`).then((r) => r.data),
   users: () => api.get("/admin/users").then((r) => r.data),
-  resetQuota: (uid) => api.post(`/admin/users/${encodeURIComponent(uid)}/quota-reset`).then((r) => r.data),
+  resetQuota: (uid) => api.post(apiPath`/admin/users/${uid}/quota-reset`).then((r) => r.data),
   suspend: (uid, suspended) =>
-    api.post(`/admin/users/${encodeURIComponent(uid)}/suspend`, { suspended }).then((r) => r.data),
+    api.post(apiPath`/admin/users/${uid}/suspend`, { suspended }).then((r) => r.data),
 };
 
 /** Dollars for small AI amounts: "$0", "<$0.01", "$0.43", "$12.50". */

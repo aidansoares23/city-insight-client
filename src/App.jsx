@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/layout/Layout";
 import { useApiStatus } from "./hooks/useApiStatus";
@@ -7,6 +7,7 @@ import ApiOverlay from "./components/layout/ApiOverlay";
 import { retryWakeNow } from "./services/api";
 import { useAuth } from "./auth/authContext";
 import { Loading } from "./components/ui/Loading.jsx";
+import { isCitySlug } from "./lib/apiPath";
 
 const Home = lazy(() => import("./pages/Home"));
 const Cities = lazy(() => import("./pages/Cities"));
@@ -42,6 +43,12 @@ function RequireAuth({ children }) {
   );
 }
 
+/** Shows Not Found for a malformed :slug, so a crafted URL never reaches a city page's API calls. */
+function ValidCitySlug({ children }) {
+  const { slug } = useParams();
+  return isCitySlug(slug) ? children : <NotFound />;
+}
+
 /** "Try again" on the down notice: re-check, and reload so pages refetch their data. */
 async function retryAndReload() {
   if (await retryWakeNow()) window.location.reload();
@@ -72,7 +79,14 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/cities" element={<Cities />} />
-            <Route path="/cities/:slug" element={<CityDetail />} />
+            <Route
+              path="/cities/:slug"
+              element={
+                <ValidCitySlug>
+                  <CityDetail />
+                </ValidCitySlug>
+              }
+            />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/compare" element={<Compare />} />
             {AI_ENABLED && <Route path="/ask" element={<AiQuery />} />}
@@ -102,9 +116,11 @@ export default function App() {
             <Route
               path="/cities/:slug/review"
               element={
-                <RequireAuth>
-                  <ReviewEditor />
-                </RequireAuth>
+                <ValidCitySlug>
+                  <RequireAuth>
+                    <ReviewEditor />
+                  </RequireAuth>
+                </ValidCitySlug>
               }
             />
           </Route>
