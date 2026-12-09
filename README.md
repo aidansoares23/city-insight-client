@@ -71,7 +71,6 @@ src/
 ├── state/
 │   └── apiStatus.jsx         # Global API status atom (ok / waking / down / rate-limited)
 ├── hooks/
-│   ├── scrollToTop.jsx       # Scrolls to top on route change
 │   ├── useApiStatus.jsx      # Subscribes to API status state
 │   └── usePageTitle.jsx      # Sets document.title per page
 ├── lib/
@@ -99,6 +98,9 @@ src/
 │   ├── routing.test.js
 │   ├── sanitize.js           # Strips ASCII control characters (mirrors backend AI input sanitization)
 │   ├── supportRef.js         # Adds a short "ref" (from the request id) to server-error messages (+ tests)
+│   ├── errors.js             # errorText: the server's message for a failed call, or a fallback
+│   ├── safeMarkdown.jsx      # AI text: no images, only internal links (+ tests)
+│   ├── askSession.js         # The open Ask chat id in sessionStorage; cleared on sign-out
 │   └── sanitize.test.js
 ├── pages/
 │   ├── Home.jsx              # Landing page
@@ -143,14 +145,12 @@ src/
 │   │   ├── CitySearch.jsx        # Search box with city suggestions
 │   │   ├── CostCalculator.jsx    # Moving cost estimate calculator
 │   │   ├── FavoriteButton.jsx    # Heart/favorite toggle button
-│   │   ├── InsightsRadarChart.jsx # Radar chart variant used on city detail page
 │   │   ├── LivabilityBreakdown.jsx # Interactive livability calculator (live ranges)
-│   │   ├── PerceptionVsRealityChart.jsx # Community sentiment vs. public data chart
 │   │   └── PhotoCredits.jsx      # Attribution list for every city photo
 │   ├── reviews/
 │   │   ├── ReactionBar.jsx   # Reaction buttons (helpful / agree / disagree) with counts
 │   │   └── ReviewCard.jsx    # Review display with scores, comment, reaction bar
-│   └── ui/                   # Button, Card, Badge, Dialog, Input, Loading, Separator, BackLink, …
+│   └── ui/                   # Button, Dialog, ErrorMessage, Loading, RatingSlider
 └── styles/
     └── theme.css             # CSS custom properties / theme tokens
 ```
@@ -161,7 +161,7 @@ src/
 
 ### Prerequisites
 
-- **Node.js** >= 18
+- **Node.js** >= 20.19 (Vite 7; CI uses 22)
 - **npm** (or your preferred package manager)
 - The **City Insight backend** running at `http://localhost:3000`
 
@@ -272,7 +272,7 @@ npm run test        # run Vitest in watch mode
 npm run test:run    # run once and exit
 ```
 
-Unit tests live next to the files they cover in `src/lib/` and `src/services/`: ratings, formatters, dates, safe redirects, city slugs, input sanitization, Explore sorting and search (`browse.test.js`), the livability calculator math (`livabilityNorms.test.js`), admin formatting (`admin.test.js`), Ask streaming (`askStream.test.js`), server wake-up (`serverWake.test.js`) and error refs (`supportRef.test.js`): 153 tests in 12 files.
+Unit tests live next to the files they cover in `src/lib/` and `src/services/`: ratings, formatters, dates, safe redirects, city slugs, input sanitization, Explore sorting and search (`browse.test.js`), the livability calculator math (`livabilityNorms.test.js`), admin formatting (`admin.test.js`), Ask streaming (`askStream.test.js`), server wake-up (`serverWake.test.js`), error refs (`supportRef.test.js`) and the AI-text link and image rules (`safeMarkdown.test.js`): 157 tests in 13 files.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests and a production build on every push and pull request to `main`. Vercel also builds a preview for each pull request.
 

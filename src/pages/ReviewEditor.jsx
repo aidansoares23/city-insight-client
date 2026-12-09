@@ -23,6 +23,7 @@ import {
   normalizeReviewToForm,
 } from "@/lib/ratings";
 import { fetchMyReview, upsertMyReview, deleteMyReview } from "@/lib/reviews";
+import { errorText } from "@/lib/errors";
 
 const RATING_DESCRIPTIONS = {
   safety: "How safe did you feel day to day?",
@@ -96,7 +97,7 @@ export default function ReviewEditor() {
         console.error(e);
         if (!alive) return;
         setError(
-          e?.response?.data?.error?.message || "Failed to load your review.",
+          errorText(e, "Failed to load your review."),
         );
       })
       .finally(() => {
@@ -149,7 +150,7 @@ export default function ReviewEditor() {
         });
       } catch (err) {
         setError(
-          err?.response?.data?.error?.message || "Failed to save review.",
+          errorText(err, "Failed to save review."),
         );
       } finally {
         setIsSaving(false);
@@ -175,7 +176,7 @@ export default function ReviewEditor() {
       });
     } catch (err) {
       setError(
-        err?.response?.data?.error?.message || "Failed to delete review.",
+        errorText(err, "Failed to delete review."),
       );
     } finally {
       setIsDeleting(false);

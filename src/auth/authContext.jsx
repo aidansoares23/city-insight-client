@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useCallback,
   useMemo,
   useRef,
   useState,
@@ -25,7 +26,7 @@ export function AuthProvider({ children }) {
    * only way to know who is logged in. Fail-closed: any error except 401 still
    * clears the user to avoid leaving stale auth state.
    */
-  async function refreshSessionUser() {
+  const refreshSessionUser = useCallback(async () => {
     try {
       const response = await api.get("/me");
       const rawUser = response.data?.user ?? null;
@@ -40,7 +41,7 @@ export function AuthProvider({ children }) {
       if (err?.response?.status === 401) return null;
       throw err;
     }
-  }
+  }, []);
 
   useEffect(() => {
     didUnmountRef.current = false;
@@ -59,31 +60,31 @@ export function AuthProvider({ children }) {
     return () => {
       didUnmountRef.current = true;
     };
-  }, []);
+  }, [refreshSessionUser]);
 
   /** Exchanges a Google ID token for a server session, then refreshes the session user. */
-  async function loginWithGoogleIdToken(googleIdToken) {
+  const loginWithGoogleIdToken = useCallback(async (googleIdToken) => {
     const res = await api.post("/auth/login", { idToken: googleIdToken });
     await refreshSessionUser();
     return res.data;
-  }
+  }, [refreshSessionUser]);
 
   /** Clears the server-side session cookie and resets local session state to null. */
-  async function logout() {
+  const logout = useCallback(async () => {
     try {
       await api.post("/auth/logout");
     } finally {
       clearAskSession();
       if (!didUnmountRef.current) setSessionUser(null);
     }
-  }
+  }, []);
 
   /** Ends every session for this account (all devices), including this one. */
-  async function logoutEverywhere() {
+  const logoutEverywhere = useCallback(async () => {
     await api.post("/auth/logout-all");
     clearAskSession();
     if (!didUnmountRef.current) setSessionUser(null);
-  }
+  }, []);
 
   const authValue = useMemo(
     () => ({
@@ -94,7 +95,7 @@ export function AuthProvider({ children }) {
       logoutEverywhere,
       refreshSessionUser,
     }),
-    [sessionUser, isBootstrapping],
+    [sessionUser, isBootstrapping, loginWithGoogleIdToken, logout, logoutEverywhere, refreshSessionUser],
   );
 
   return (

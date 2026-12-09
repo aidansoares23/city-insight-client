@@ -139,24 +139,6 @@ h1, h2, h3 {
   --chart-4: 38 92% 55%;
 }
 
-.brand-font {
-  font-family: "Inter", sans-serif;
-  /* font-weight: 900; */
-  /* font-size: xx-large; */
-}
-
-.underline-hover {
-  background-image: linear-gradient(hsl(var(--primary)), hsl(var(--primary)));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 0 2px;
-  transition: background-size 200ms ease;
-}
-
-.group:hover .underline-hover {
-  background-size: 100% 2px;
-}
-
 /* Home page floating-pin and entrance animations */
 @keyframes homePinA {
   0%, 100% { transform: translate(0px,   0px)  rotate(-1deg); opacity: 0;    }

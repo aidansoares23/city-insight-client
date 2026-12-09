@@ -1039,7 +1039,7 @@ export default function CityDetail() {
           <Section
             id="things-to-do"
             title="Things to do"
-            subtitle="Popular spots nearby, from Foursquare."
+            subtitle="Popular spots nearby, from OpenStreetMap contributors."
           >
             <div className="mb-5 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white p-0.5">
               {ATTRACTION_CATEGORIES.map((category) => (

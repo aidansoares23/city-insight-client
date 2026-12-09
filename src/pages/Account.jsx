@@ -21,6 +21,7 @@ import { fetchMyFavorites, removeFavorite } from "@/lib/favorites";
 import { updateMyProfile } from "@/lib/me";
 import { sanitizeDisplayName } from "@/lib/sanitize";
 import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
+import { errorText } from "@/lib/errors";
 
 /** One quiet label/value line in Settings. */
 function SettingRow({ label, value }) {
@@ -128,7 +129,7 @@ export default function Account() {
         console.error(e);
         if (alive)
           setError(
-            e?.response?.data?.error?.message || "Failed to load reviews",
+            errorText(e, "Failed to load reviews"),
           );
       })
       .finally(() => {
@@ -155,7 +156,7 @@ export default function Account() {
         console.error(e);
         if (alive)
           setFavoritesError(
-            e?.response?.data?.error?.message || "Failed to load favorites",
+            errorText(e, "Failed to load favorites"),
           );
       })
       .finally(() => {
@@ -304,7 +305,7 @@ export default function Account() {
     } catch (e) {
       console.error(e);
       setNameError(
-        e?.response?.data?.error?.message || "Failed to update name.",
+        errorText(e, "Failed to update name."),
       );
     } finally {
       setNameSaving(false);

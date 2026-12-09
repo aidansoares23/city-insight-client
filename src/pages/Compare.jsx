@@ -15,6 +15,7 @@ import { Search, X, Plus, Check } from "lucide-react";
 
 import { fmtMoney, safeNumOrNull } from "@/lib/format";
 import { cn } from "@/utils/utils";
+import { matchCities } from "@/lib/browse";
 
 const PARAM_KEYS = ["a", "b", "c", "d"];
 const MAX_CITIES = 4;
@@ -57,18 +58,11 @@ function CitySelector({ allCities, selectedSlug, onSelect, placeholder, autoFocu
   const inputRef = useRef(null);
   const closeTimer = useRef(null);
 
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase().trim();
-    if (!q) return allCities.slice(0, 8);
-    return allCities
-      .filter(
-        (c) =>
-          c.name?.toLowerCase().includes(q) ||
-          c.state?.toLowerCase().includes(q) ||
-          c.slug?.toLowerCase().includes(q),
-      )
-      .slice(0, 8);
-  }, [allCities, query]);
+  // Same matching as the main city search (prefix matches first); with no query, show a few to pick from.
+  const filtered = useMemo(
+    () => (query.trim() ? matchCities(allCities, query) : allCities.slice(0, 8)),
+    [allCities, query],
+  );
 
   const handleSelect = (city) => {
     setQuery("");
