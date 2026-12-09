@@ -26,7 +26,7 @@ const SOURCES = [
   },
   {
     name: "FBI Crime Data Explorer",
-    gives: "Violent and property crime rates per 100,000 residents, 2020–2023.",
+    gives: "Violent and property crime rates per 100,000 residents, the latest three years reported.",
     href: "https://cde.ucr.cjis.gov/",
   },
   {
@@ -206,9 +206,11 @@ export default function Methodology() {
               math={
                 <>
                   <p>
-                    From the FBI’s monthly crime rates per 100,000 residents. We average the most recent three
-                    years available (2020–2023), annualize them, and weight violent crime three times as heavily
-                    as property crime. An index of 0 scores 10; an index of 2,500 or more scores 0.
+                    From the FBI’s monthly crime rates per 100,000 residents. We average the three most recent
+                    years each police department reported (currently 2023–2025), counting only the months it
+                    actually reported, annualize them, and weight violent crime three times as heavily as
+                    property crime. Departments with under six months of reports keep their previous score. An
+                    index of 0 scores 10; an index of 2,500 or more scores 0.
                   </p>
                   <Formula>
                     {`annualViolent  = avg monthly violent rate × 12
