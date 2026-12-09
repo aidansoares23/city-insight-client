@@ -22,8 +22,11 @@ export default function CityCard({ city, className, eager = false, sort = "name"
   const slug = city?.slug || "";
   const name = city?.name || "Unknown city";
   const round = (v) => (v != null && Number.isFinite(Number(v)) ? Math.round(Number(v)) : null);
-  // With personal priorities the pill shows the person's fit instead.
-  const fit = round(city?.fitScore);
+  // With personal priorities the pill shows the person's fit, unless Explore is
+  // sorted by the balanced livability score: then it shows that, so the numbers
+  // follow the order.
+  const sortedByBalanced = sort === "livability" || sort === "livability_asc";
+  const fit = sortedByBalanced ? null : round(city?.fitScore);
   const score = fit ?? round(city?.livabilityScore);
   const scoreLabel = fit != null ? "Your fit" : "Livability";
   const pill = showLivability && score != null;

@@ -91,7 +91,13 @@ export default function Cities() {
   const activeSort = sort === "fit" && !weights ? "name" : sort;
   const sortGroups = useMemo(
     () =>
-      SORT_GROUPS.map((g) => ({ ...g, sorts: g.sorts.filter((s) => s.value !== "fit" || weights) })),
+      SORT_GROUPS.map((g) => ({
+        ...g,
+        sorts: g.sorts
+          .filter((s) => s.value !== "fit" || weights)
+          // Next to "Your fit", say which livability the other two are.
+          .map((s) => (weights && s.value.startsWith("livability") ? { ...s, label: `${s.label} (balanced)` } : s)),
+      })),
     [weights],
   );
   const filtered = useMemo(() => filterAndSort(scored, query, activeSort), [scored, query, activeSort]);
@@ -179,7 +185,7 @@ export default function Cities() {
         <>
           <p className="mb-5 text-sm text-slate-500" aria-live="polite">
             {loading ? "Loading cities…" : `${filtered.length} ${filtered.length === 1 ? "city" : "cities"}`}
-            {!loading && weights ? (
+            {!loading && weights && !activeSort.startsWith("livability") ? (
               <>
                 {" · Scores show your fit, from your priorities. "}
                 <Link to={prioritiesPath(signedIn)} className="underline underline-offset-4 hover:text-ink">Change</Link>
