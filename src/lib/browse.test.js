@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { factLine, factParts, matchCities, filterAndSort, pickFeatured, SORTS } from "./browse";
+import { factLine, factParts, matchCities, filterAndSort, groupByRegion, pickFeatured, previewCities, regionBlurb, regionFacts, regionOf, regionsPresent, SORTS } from "./browse";
 
 const cities = [
   { slug: "san-jose-ca", name: "San Jose", state: "CA", medianRent: 3000, safetyScore: 6, population: 970000 },
@@ -19,8 +19,8 @@ describe("matchCities", () => {
 });
 
 describe("filterAndSort", () => {
-  it("defaults to A to Z", () => {
-    expect(filterAndSort(cities, "", "name").map((c) => c.name)).toEqual(["Chico", "Jurupa Valley", "San Diego", "San Jose"]);
+  it("breaks ties A to Z", () => {
+    expect(filterAndSort(cities, "", "region").map((c) => c.name)).toEqual(["Chico", "Jurupa Valley", "San Diego", "San Jose"]);
   });
 
   it("sorts lowest rent first with missing values last", () => {
@@ -32,26 +32,83 @@ describe("filterAndSort", () => {
     expect(filterAndSort(cities, "san", "safety").map((c) => c.slug)).toEqual(["san-diego-ca", "san-jose-ca"]);
   });
 
-  it("offers both directions: highest rent first, Z to A", () => {
+  it("sorts biggest first", () => {
+    expect(filterAndSort(cities, "", "population_desc")[0].slug).toBe("san-diego-ca");
+  });
+
+  it("falls back to By region for a sort we no longer offer", () => {
     const list = [
-      { name: "Alpha", medianRent: 1500 },
-      { name: "Bravo", medianRent: 2500 },
-      { name: "Charlie", medianRent: null },
+      { name: "Oakland", countyName: "Alameda County", medianRent: 2500 },
+      { name: "Chico", countyName: "Butte County", medianRent: 1400 },
     ];
-    expect(filterAndSort(list, "", "rent_desc").map((c) => c.name)).toEqual(["Bravo", "Alpha", "Charlie"]);
-    expect(filterAndSort(list, "", "name_desc").map((c) => c.name)).toEqual(["Charlie", "Bravo", "Alpha"]);
+    expect(filterAndSort(list, "", "rent_desc").map((c) => c.name)).toEqual(["Chico", "Oakland"]);
   });
 
-  it("reverse sorts lead with the same fact", () => {
-    expect(factLine({ safetyScore: 4.2, medianRent: 1300 }, "safety_asc")).toMatch(/^Safety 4\.2\/10/);
+  it("offers a few sorts, By region first", () => {
+    expect(SORTS.map((s) => s.value)).toEqual(["region", "rent", "safety", "population_desc", "fit"]);
+  });
+});
+
+describe("regions", () => {
+  const list = [
+    { name: "San Diego", countyName: "San Diego County" },
+    { name: "Oakland", countyName: "Alameda County" },
+    { name: "Atlantis", countyName: "Nowhere County" },
+    { name: "Berkeley", countyName: "Alameda County" },
+    { name: "Redding", countyName: "Shasta County" },
+  ];
+
+  it("sorts north to south, A to Z within a region, unmapped counties last", () => {
+    expect(filterAndSort(list, "", "region").map((c) => c.name)).toEqual([
+      "Redding",
+      "Berkeley",
+      "Oakland",
+      "San Diego",
+      "Atlantis",
+    ]);
   });
 
-  it("falls back to A to Z for an unknown sort", () => {
-    expect(filterAndSort(cities, "", "nope")[0].name).toBe("Chico");
+  it("groups a sorted list into region sections", () => {
+    const groups = groupByRegion(filterAndSort(list, "", "region"));
+    expect(groups.map((g) => [g.region, g.cities.length])).toEqual([
+      ["North State", 1],
+      ["Bay Area", 2],
+      ["San Diego", 1],
+      ["Elsewhere in California", 1],
+    ]);
   });
 
-  it("offers A to Z first", () => {
-    expect(SORTS[0].value).toBe("name");
+  it("filters to one region, and search matches region names", () => {
+    expect(filterAndSort(list, "", "name", "Bay Area").map((c) => c.name)).toEqual(["Berkeley", "Oakland"]);
+    expect(filterAndSort(list, "bay area", "name").map((c) => c.name)).toEqual(["Berkeley", "Oakland"]);
+  });
+
+  it("lists only regions that have cities, in map order", () => {
+    expect(regionsPresent(list)).toEqual(["North State", "Bay Area", "San Diego", "Elsewhere in California"]);
+    expect(regionOf({})).toBe("Elsewhere in California");
+  });
+
+  it("previews a region with its biggest cities", () => {
+    const towns = [
+      { name: "Small", population: 10 },
+      { name: "Big", population: 900 },
+      { name: "Unknown", population: null },
+      { name: "Mid", population: 300 },
+    ];
+    expect(previewCities(towns, 2).map((c) => c.name)).toEqual(["Big", "Mid"]);
+  });
+
+  it("sums a region up in one facts line", () => {
+    expect(regionFacts([{ medianRent: 1900 }, { medianRent: 3412 }, { medianRent: null }])).toBe(
+      "3 cities · median rent $1,900 to $3,412",
+    );
+    expect(regionFacts([{ medianRent: 1500 }])).toBe("1 city · median rent $1,500");
+    expect(regionFacts([{}])).toBe("1 city");
+  });
+
+  it("has a description for every region we browse", () => {
+    expect(regionBlurb("Bay Area")).toMatch(/San Francisco Bay/);
+    expect(regionBlurb("Elsewhere in California")).toBeNull();
   });
 });
 
@@ -80,13 +137,11 @@ describe("factLine", () => {
   });
   it("leads with the sorted value", () => {
     expect(factLine(city, "safety")).toBe("Safety 6.0/10 · $1,324/mo");
-    expect(factLine(city, "livability")).toBe("Livability 63/100 · $1,324/mo");
-    expect(factLine(city, "reviews")).toBe("1 review · $1,324/mo");
     expect(factLine(city, "population_desc")).toBe("93K people · $1,324/mo");
   });
   it("says N/A instead of hiding a missing sorted value", () => {
     expect(factLine({ medianRent: 1000 }, "safety")).toBe("Safety N/A · $1,000/mo");
-    expect(factLine({}, "reviews")).toBe("No reviews yet");
+    expect(factLine({}, "fit")).toBe("Your fit N/A");
   });
 });
 
@@ -98,7 +153,6 @@ describe("Your fit sort", () => {
       { name: "C", fitScore: 80, livabilityScore: 50 },
     ];
     expect(filterAndSort(cities, "", "fit").map((c) => c.name)).toEqual(["C", "A", "B"]);
-    expect(filterAndSort(cities, "", "livability").map((c) => c.name)).toEqual(["B", "A", "C"]);
     expect(factParts(cities[2], "fit").lead).toBe("Your fit 80/100");
   });
 });

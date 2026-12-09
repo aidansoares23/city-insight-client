@@ -35,3 +35,21 @@ const REGION_BY_COUNTY = {
 export function regionForCounty(countyName) {
   return REGION_BY_COUNTY[countyName] ?? null;
 }
+
+/**
+ * Explore's regions, north to south (the order a map of California reads),
+ * each with one plain line on where it is (geography only: no verdicts) and,
+ * where the full name is long, a shorter tab label.
+ */
+export const REGION_INFO = [
+  { name: "North State", blurb: "The top of the Sacramento Valley, in the shadow of Mount Shasta and Lassen." },
+  { name: "Sacramento area", tab: "Sacramento", blurb: "The capital and its suburbs, between the Delta and the Sierra foothills." },
+  { name: "Bay Area", blurb: "The cities ringing San Francisco Bay, from the North Bay down to Silicon Valley." },
+  { name: "Central Valley", blurb: "Farm country and its cities, from Stockton south to Bakersfield." },
+  { name: "Central Coast", blurb: "Between the coastal mountains and the Pacific, from Salinas to Santa Barbara." },
+  { name: "Ventura County", tab: "Ventura", blurb: "Beaches, farmland and suburbs just northwest of Los Angeles." },
+  { name: "Los Angeles", blurb: "LA County: the city itself, its valleys, and the dozens of cities around it." },
+  { name: "Orange County", blurb: "Between LA and San Diego, from the beach towns to the planned suburbs inland." },
+  { name: "Inland Empire", blurb: "Riverside and San Bernardino counties, east of LA toward the desert." },
+  { name: "San Diego", blurb: "The southern coast and its inland valleys, up to the Mexican border." },
+];

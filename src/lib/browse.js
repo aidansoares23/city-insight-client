@@ -4,6 +4,7 @@
  */
 
 import { fmtMoney, fmtPop } from "@/lib/format";
+import { REGION_INFO, regionForCounty } from "@/lib/regions";
 
 const MAX_SUGGESTIONS = 6;
 
@@ -39,66 +40,56 @@ function byNumber(field, direction) {
 
 const byName = (a, b) => String(a.name || "").localeCompare(String(b.name || ""));
 
+/** Explore's regions, north to south. */
+export const REGIONS = REGION_INFO.map((r) => r.name);
+const OTHER_REGION = "Elsewhere in California";
+
+/** The region's one-line description, or null for one we haven't written. */
+export const regionBlurb = (region) => REGION_INFO.find((r) => r.name === region)?.blurb ?? null;
+
+/** The region's label in Explore's tab row: shorter where the name is long. */
+export const regionTab = (region) => REGION_INFO.find((r) => r.name === region)?.tab ?? region;
+
+/** The city's region for browsing; a county we haven't mapped goes last. */
+export const regionOf = (city) => regionForCounty(city?.countyName) ?? OTHER_REGION;
+
+const regionRank = (city) => {
+  const i = REGIONS.indexOf(regionOf(city));
+  return i === -1 ? REGIONS.length : i;
+};
+
 /**
- * Sort choices, grouped as shown in the menu. A–Z first: browsing, not ranking.
- * Values are kept short and stable because they live in shared URLs.
+ * Explore's sorts, shown as a few chips: by region first (browsing, not
+ * ranking), then the questions people actually ask. Values are short and
+ * stable because they live in shared URLs.
  */
 export const SORTS = [
-  { value: "name", group: "Name", label: "A to Z", compare: byName },
-  { value: "name_desc", group: "Name", label: "Z to A", compare: (a, b) => byName(b, a) },
+  { value: "region", label: "By region", compare: (a, b) => regionRank(a) - regionRank(b) },
+  { value: "rent", label: "Lowest rent", compare: byNumber("medianRent", "asc") },
+  { value: "safety", label: "Safest", compare: byNumber("safetyScore", "desc") },
+  { value: "population_desc", label: "Biggest", compare: byNumber("population", "desc") },
   // Only offered when the person has set priorities (Explore hides it otherwise).
-  { value: "fit", group: "Livability", label: "Your fit", compare: byNumber("fitScore", "desc") },
-  { value: "livability", group: "Livability", label: "Highest livability", compare: byNumber("livabilityScore", "desc") },
-  { value: "livability_asc", group: "Livability", label: "Lowest livability", compare: byNumber("livabilityScore", "asc") },
-  { value: "safety", group: "Safety", label: "Safest", compare: byNumber("safetyScore", "desc") },
-  { value: "safety_asc", group: "Safety", label: "Least safe", compare: byNumber("safetyScore", "asc") },
-  { value: "rent", group: "Rent", label: "Lowest rent", compare: byNumber("medianRent", "asc") },
-  { value: "rent_desc", group: "Rent", label: "Highest rent", compare: byNumber("medianRent", "desc") },
-  { value: "population_desc", group: "Size", label: "Biggest", compare: byNumber("population", "desc") },
-  { value: "population_asc", group: "Size", label: "Smallest", compare: byNumber("population", "asc") },
-  { value: "reviews", group: "Reviews", label: "Most reviewed", compare: byNumber("reviewCount", "desc") },
-  { value: "reviews_asc", group: "Reviews", label: "Fewest reviews", compare: byNumber("reviewCount", "asc") },
+  { value: "fit", label: "Your fit", compare: byNumber("fitScore", "desc") },
 ];
-
-/** SORTS grouped for an <optgroup> menu, in order. */
-export const SORT_GROUPS = SORTS.reduce((groups, sort) => {
-  const last = groups.at(-1);
-  if (last?.name === sort.group) last.sorts.push(sort);
-  else groups.push({ name: sort.group, sorts: [sort] });
-  return groups;
-}, []);
-
-/** Whether a sort orders by livability (either direction). */
-export const isLivabilitySort = (sort) => sort === "livability" || sort === "livability_asc" || sort === "fit";
 
 const rentFact = (c) => (toNum(c.medianRent) != null ? `${fmtMoney(c.medianRent)}/mo` : null);
 const popFact = (c) => (toNum(c.population) != null ? `${fmtPop(c.population)} people` : null);
 const SORT_FACTS = {
   safety: (c) => (toNum(c.safetyScore) != null ? `Safety ${toNum(c.safetyScore).toFixed(1)}/10` : "Safety N/A"),
-  livability: (c) =>
-    toNum(c.livabilityScore) != null ? `Livability ${Math.round(toNum(c.livabilityScore))}/100` : "Livability N/A",
   fit: (c) => (toNum(c.fitScore) != null ? `Your fit ${Math.round(toNum(c.fitScore))}/100` : "Your fit N/A"),
-  reviews: (c) => {
-    const n = toNum(c.reviewCount) ?? 0;
-    return n === 0 ? "No reviews yet" : `${n} ${n === 1 ? "review" : "reviews"}`;
-  },
 };
-// The reverse directions lead with the same fact.
-SORT_FACTS.safety_asc = SORT_FACTS.safety;
-SORT_FACTS.livability_asc = SORT_FACTS.livability;
-SORT_FACTS.reviews_asc = SORT_FACTS.reviews;
 
 /**
  * The one line of facts under a tile. When Explore is sorted by something
- * not normally shown (safety, livability, reviews), that value leads, so the
- * order explains itself. Otherwise: rent and population.
+ * not normally shown (safety, your fit), that value leads, so the order
+ * explains itself. Otherwise: rent and population, the sorted one first.
  */
 export function factParts(city, sort = "name") {
   const c = city ?? {};
   const lead = SORT_FACTS[sort]?.(c);
   if (lead) return { lead, rest: rentFact(c) };
   const parts = [rentFact(c), popFact(c)].filter(Boolean);
-  if (sort === "population_desc" || sort === "population_asc") parts.reverse();
+  if (sort === "population_desc") parts.reverse();
   return { lead: parts.join(" · "), rest: null };
 }
 
@@ -108,14 +99,65 @@ export function factLine(city, sort = "name") {
   return [lead, rest].filter(Boolean).join(" · ");
 }
 
-/** Filters by name/state/slug, then sorts. Pure, for testing. */
-export function filterAndSort(cities, query, sort) {
+export const DEFAULT_SORT = SORTS[0].value;
+
+/**
+ * Filters by region (if given) and by name/region/slug, then sorts, A to Z
+ * within ties. An unknown sort (an old shared link) falls back to the default.
+ * Pure, for testing.
+ */
+export function filterAndSort(cities, query, sort, region = "") {
   const q = query.trim().toLowerCase();
-  const list = q
-    ? cities.filter((c) => `${c.name || ""} ${c.state || ""} ${c.slug || ""}`.toLowerCase().includes(q))
-    : cities;
+  const list = cities.filter(
+    (c) =>
+      (!region || regionOf(c) === region) &&
+      (!q || `${c.name || ""} ${regionOf(c)} ${c.slug || ""}`.toLowerCase().includes(q)),
+  );
   const { compare } = SORTS.find((s) => s.value === sort) ?? SORTS[0];
   return [...list].sort((a, b) => compare(a, b) || byName(a, b));
+}
+
+/** Splits an already sorted list into consecutive { region, cities } runs. */
+export function groupByRegion(list) {
+  const groups = [];
+  for (const city of list) {
+    const region = regionOf(city);
+    const last = groups.at(-1);
+    if (last?.region === region) last.cities.push(city);
+    else groups.push({ region, cities: [city] });
+  }
+  return groups;
+}
+
+/** How many cities, and the spread of their median rents, for a region's facts line. */
+export function regionStats(cities) {
+  const rents = cities.map((c) => toNum(c.medianRent)).filter((n) => n != null);
+  return {
+    count: cities.length,
+    rentLow: rents.length ? Math.min(...rents) : null,
+    rentHigh: rents.length ? Math.max(...rents) : null,
+  };
+}
+
+/** "21 cities · median rent $1,906 to $3,412": the line under a region's name. */
+export function regionFacts(cities) {
+  const { count, rentLow, rentHigh } = regionStats(cities);
+  const parts = [`${count} ${count === 1 ? "city" : "cities"}`];
+  if (rentLow != null) {
+    parts.push(rentLow === rentHigh ? `median rent ${fmtMoney(rentLow)}` : `median rent ${fmtMoney(rentLow)} to ${fmtMoney(rentHigh)}`);
+  }
+  return parts.join(" · ");
+}
+
+/** A region's preview on the overview: its biggest cities, the ones people know. */
+export function previewCities(cities, count) {
+  return [...cities].sort((a, b) => byNumber("population", "desc")(a, b) || byName(a, b)).slice(0, count);
+}
+
+/** The regions that have at least one city, in REGIONS order. */
+export function regionsPresent(cities) {
+  const present = new Set(cities.map(regionOf));
+  return [...REGIONS, OTHER_REGION].filter((r) => present.has(r));
 }
 
 /** Same 8 photo cities all day, a different 8 tomorrow. */

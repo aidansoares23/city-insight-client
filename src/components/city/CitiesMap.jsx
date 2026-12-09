@@ -31,10 +31,27 @@ function CtrlScrollZoom({ onHint }) {
   return null;
 }
 
+/** Frames the map around the cities shown, so picking a region zooms to it. */
+function FitToCities({ cities }) {
+  const map = useMap();
+  const key = cities.map((c) => c.slug).join(",");
+  useEffect(() => {
+    const points = cities.map((c) => [Number(c.lat), Number(c.lng)]);
+    if (points.length) map.fitBounds(points, { padding: [40, 40], maxZoom: 11 });
+    // The slugs say when the set changed; the array itself is new every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, key]);
+  return null;
+}
+
 function CityPopup({ city }) {
-  const score = toOutOf10(city?.livabilityScore);
-  const tone = scoreColor(score);
-  const label = scoreLabel(score);
+  // Livability is out of 100 everywhere it's shown; the label scale wants /10.
+  const raw = city?.livabilityScore;
+  const hasScore = raw != null && Number.isFinite(Number(raw));
+  const score = hasScore ? Math.round(Number(raw)) : null;
+  const outOf10 = hasScore ? toOutOf10(raw) : null;
+  const tone = scoreColor(outOf10);
+  const label = scoreLabel(outOf10);
   return (
     <div className="min-w-[180px]">
       {/* Header */}
@@ -55,7 +72,7 @@ function CityPopup({ city }) {
         <span className="text-[26px] font-extrabold leading-none text-slate-900">
           {score ?? "N/A"}
         </span>
-        <span className="text-[11px] text-slate-400">/10</span>
+        <span className="text-[11px] text-slate-400">/100</span>
       </div>
       <div className="mb-2 text-[11px] text-slate-400">Overall livability</div>
 
@@ -128,6 +145,7 @@ export default function CitiesMap({ cities = [] }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         <CtrlScrollZoom onHint={triggerHint} />
+        <FitToCities cities={mapped} />
 
         {mapped.map((city) => (
           <Marker key={city.slug} position={[Number(city.lat), Number(city.lng)]}>
