@@ -22,6 +22,8 @@ import { updateMyProfile } from "@/lib/me";
 import { sanitizeDisplayName } from "@/lib/sanitize";
 import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
 import { errorText } from "@/lib/errors";
+import PageSection from "@/components/layout/PageSection";
+import { useApiResource } from "@/hooks/useApiResource";
 
 /** One quiet label/value line in Settings. */
 function SettingRow({ label, value }) {
@@ -54,19 +56,6 @@ function Avatar({ user }) {
 }
 
 /** Calm section: heading, optional control on the right, content. */
-function Section({ id, title, action, children }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-          {title}
-        </h2>
-        {action}
-      </div>
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
 
 function Empty({ children }) {
   return <p className="rounded-2xl bg-canvas px-5 py-6 text-[15px] text-slate-600">{children}</p>;
@@ -89,17 +78,33 @@ function TileSkeletons() {
 export default function Account() {
   const { user, loading: authLoading, logout, logoutEverywhere, refreshSessionUser } = useAuth();
 
-  const [myReviews, setMyReviews] = useState([]);
-  const [isReviewsLoading, setIsReviewsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const reviewsResource = useApiResource(() => fetchMyReviews({ limit: 50 }), [user], {
+    enabled: Boolean(user),
+    initial: [],
+  });
+  const myReviews = reviewsResource.data;
+  const setMyReviews = reviewsResource.setData;
+  const isReviewsLoading = reviewsResource.loading;
+  // Failures of actions on this page (delete, sign out everywhere); load errors come from the resource.
+  const [actionError, setError] = useState("");
+  const error =
+    actionError || (reviewsResource.error ? errorText(reviewsResource.error, "Failed to load reviews") : "");
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [pendingDeleteSlug, setPendingDeleteSlug] = useState(null);
   const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
   const [signOutAllOpen, setSignOutAllOpen] = useState(false);
 
-  const [myFavorites, setMyFavorites] = useState([]);
-  const [isFavoritesLoading, setIsFavoritesLoading] = useState(false);
-  const [favoritesError, setFavoritesError] = useState("");
+  const favoritesResource = useApiResource(() => fetchMyFavorites(), [user], {
+    enabled: Boolean(user),
+    initial: [],
+  });
+  const myFavorites = favoritesResource.data;
+  const setMyFavorites = favoritesResource.setData;
+  const isFavoritesLoading = favoritesResource.loading;
+  const [favoritesActionError, setFavoritesError] = useState("");
+  const favoritesError =
+    favoritesActionError ||
+    (favoritesResource.error ? errorText(favoritesResource.error, "Failed to load favorites") : "");
   const [unfavoriteLoadingSlug, setUnfavoriteLoadingSlug] = useState(null);
 
   // Inline display name editing
@@ -113,60 +118,6 @@ export default function Account() {
   const [reviewSort, setReviewSort] = useState("newest");
 
   usePageTitle(authLoading ? "Account" : user ? "Account" : "Sign in");
-
-  useEffect(() => {
-    if (!user) return;
-
-    let alive = true;
-    setError("");
-    setIsReviewsLoading(true);
-
-    fetchMyReviews({ limit: 50 })
-      .then((reviews) => {
-        if (alive) setMyReviews(reviews);
-      })
-      .catch((e) => {
-        console.error(e);
-        if (alive)
-          setError(
-            errorText(e, "Failed to load reviews"),
-          );
-      })
-      .finally(() => {
-        if (alive) setIsReviewsLoading(false);
-      });
-
-    return () => {
-      alive = false;
-    };
-  }, [user]);
-
-  useEffect(() => {
-    if (!user) return;
-
-    let alive = true;
-    setFavoritesError("");
-    setIsFavoritesLoading(true);
-
-    fetchMyFavorites()
-      .then((favorites) => {
-        if (alive) setMyFavorites(favorites);
-      })
-      .catch((e) => {
-        console.error(e);
-        if (alive)
-          setFavoritesError(
-            errorText(e, "Failed to load favorites"),
-          );
-      })
-      .finally(() => {
-        if (alive) setIsFavoritesLoading(false);
-      });
-
-    return () => {
-      alive = false;
-    };
-  }, [user]);
 
   // Focus input when entering name edit mode
   useEffect(() => {
@@ -244,7 +195,7 @@ export default function Account() {
     } finally {
       setPendingDeleteSlug(null);
     }
-  }, [pendingDeleteSlug]);
+  }, [pendingDeleteSlug, setMyReviews]);
 
   const onConfirmDeleteAccount = useCallback(async () => {
     try {
@@ -277,7 +228,7 @@ export default function Account() {
     } finally {
       setUnfavoriteLoadingSlug(null);
     }
-  }, []);
+  }, [setMyFavorites]);
 
   function startEditName() {
     setNameValue(user?.displayName || "");
@@ -452,7 +403,7 @@ export default function Account() {
 
         <div className="mt-4 space-y-20">
           {/* Saved cities */}
-          <Section id="saved" title="Saved cities">
+          <PageSection id="saved" title="Saved cities">
             {isFavoritesLoading ? <TileSkeletons /> : null}
             {favoritesError ? <ErrorMessage message={favoritesError} /> : null}
             {!isFavoritesLoading && !favoritesError && myFavorites.length === 0 ? (
@@ -494,13 +445,13 @@ export default function Account() {
                 })}
               </ul>
             ) : null}
-          </Section>
+          </PageSection>
 
           {/* Reviews */}
-          <Section
+          <PageSection
             id="reviews"
             title="Your reviews"
-            action={
+            aside={
               !isReviewsLoading && myReviews.length > 1 ? (
                 <label className="flex items-center gap-2 text-sm text-slate-500">
                   Sort
@@ -572,10 +523,10 @@ export default function Account() {
                 })}
               </div>
             ) : null}
-          </Section>
+          </PageSection>
 
           {/* Settings */}
-          <Section id="settings" title="Settings">
+          <PageSection id="settings" title="Settings">
             <dl className="divide-y divide-line border-y border-line text-[15px]">
               <SettingRow label="Email" value={user.email || "N/A"} />
               <SettingRow label="Signed in with" value="Google" />
@@ -606,7 +557,7 @@ export default function Account() {
                 Delete account
               </Button>
             </div>
-          </Section>
+          </PageSection>
         </div>
       </div>
     </>

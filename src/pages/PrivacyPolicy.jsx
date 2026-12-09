@@ -1,18 +1,9 @@
 import { Link } from "react-router-dom";
 import PageHero from "@/components/layout/PageHero";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import PageSection from "@/components/layout/PageSection";
 
 /** Calm policy section: anchor, heading, body. */
-function Section({ id, title, children }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <h2 id={`${id}-title`} className="text-2xl font-semibold text-ink">
-        {title}
-      </h2>
-      <div className="mt-5 max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">{children}</div>
-    </section>
-  );
-}
 
 /** One "what we keep" line: the thing, then what we do with it. */
 function Item({ title, children }) {
@@ -43,7 +34,7 @@ export default function PrivacyPolicy() {
       />
 
       <div className="space-y-16">
-        <Section id="short" title="The short version">
+        <PageSection prose id="short" title="The short version">
           <ul className="list-disc space-y-2 pl-5">
             <li>You can browse everything without an account.</li>
             <li>
@@ -53,9 +44,9 @@ export default function PrivacyPolicy() {
             <li>No ads, no analytics trackers, and we don’t sell or share your data for marketing.</li>
             <li>You can delete your account and everything tied to it from your account page.</li>
           </ul>
-        </Section>
+        </PageSection>
 
-        <Section id="collect" title="What we keep">
+        <PageSection prose id="collect" title="What we keep">
           <dl className="divide-y divide-line border-y border-line">
             <Item title="Your Google profile">
               When you sign in with Google, Google shares your name, email address, profile photo and whether
@@ -85,9 +76,9 @@ export default function PrivacyPolicy() {
               browser. We also use IP addresses briefly to rate-limit abuse.
             </Item>
           </dl>
-        </Section>
+        </PageSection>
 
-        <Section id="others" title="Who else sees it">
+        <PageSection prose id="others" title="Who else sees it">
           <p>We only use outside services to run the site:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
@@ -109,9 +100,9 @@ export default function PrivacyPolicy() {
             </li>
           </ul>
           <p>We don’t use your data to train AI models.</p>
-        </Section>
+        </PageSection>
 
-        <Section id="delete" title="Deleting it">
+        <PageSection prose id="delete" title="Deleting it">
           <p>
             Delete any review from the city page or your{" "}
             <Link
@@ -127,14 +118,14 @@ export default function PrivacyPolicy() {
             City Insight is a student project and may be taken offline at any time. We make no promises about
             keeping data long term.
           </p>
-        </Section>
+        </PageSection>
 
-        <Section id="contact" title="Contact">
+        <PageSection prose id="contact" title="Contact">
           <p>
             City Insight is maintained by OSU students. For questions or requests about your data, open an
             issue on the project repository or contact the project team through the course channel.
           </p>
-        </Section>
+        </PageSection>
       </div>
     </div>
   );

@@ -33,6 +33,7 @@ import {
   Square,
   Wallet,
 } from "lucide-react";
+import { useApiResource } from "@/hooks/useApiResource";
 
 const SESSION_STORAGE_KEY = ASK_SESSION_KEY;
 const MAX_QUERY = 1000;
@@ -350,24 +351,21 @@ export default function AiQuery() {
   const [error, setError] = useState("");
   const [failedQuery, setFailedQuery] = useState(null);
   const [remainingToday, setRemainingToday] = useState(null);
-  const [backendEnabled, setBackendEnabled] = useState(true);
-  const [cities, setCities] = useState([]);
+  // Assume Ask is on until the server says otherwise; off if the check fails.
+  const aiStatus = useApiResource(
+    () => api.get("/ai/status").then((res) => res.data?.enabled !== false),
+    [],
+    { initial: true },
+  );
+  const backendEnabled = aiStatus.error ? false : aiStatus.data;
+  // For the starter questions; they fall back to generic ones if this fails.
+  const cities = useApiResource(fetchAllCities, [], { initial: [] }).data;
   const [pastChats, setPastChats] = useState([]);
 
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
   const abortRef = useRef(null);
   const followRef = useRef(true);
-
-  useEffect(() => {
-    api
-      .get("/ai/status")
-      .then((res) => setBackendEnabled(res.data?.enabled !== false))
-      .catch(() => setBackendEnabled(false));
-    fetchAllCities()
-      .then(setCities)
-      .catch(() => {});
-  }, []);
 
   const loadPastChats = useCallback(() => {
     api
