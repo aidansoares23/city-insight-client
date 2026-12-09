@@ -13,24 +13,29 @@ export default function PhotoCredits() {
       <p className="mt-1 text-sm text-slate-500">
         City photos come from Wikimedia Commons and Unsplash. Thank you to the photographers.
       </p>
-      <ul className="mt-4 grid gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2">
-        {credits.map(({ slug, credit }) => (
+      <ul className="mt-4 space-y-1.5 text-sm">
+        {credits.map(({ slug, credits: list }) => (
           <li key={slug} className="text-slate-600">
             <Link to={`/cities/${slug}`} className="font-medium text-ink hover:underline">
               {prettyCityFromSlug(slug)}
             </Link>
             {": "}
-            <a href={credit.source} target="_blank" rel="noopener noreferrer" className="hover:underline">
-              {credit.artist}
-            </a>
-            {", "}
-            {credit.licenseUrl ? (
-              <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                {credit.license}
-              </a>
-            ) : (
-              credit.license
-            )}
+            {list.map((credit, i) => (
+              <span key={credit.source}>
+                {i > 0 ? "; " : null}
+                <a href={credit.source} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  {credit.artist}
+                </a>
+                {", "}
+                {credit.licenseUrl ? (
+                  <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {credit.license}
+                  </a>
+                ) : (
+                  credit.license
+                )}
+              </span>
+            ))}
           </li>
         ))}
       </ul>

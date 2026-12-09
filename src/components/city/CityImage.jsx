@@ -29,11 +29,14 @@ export default function CityImage({ slug, name, size = "small", className, eager
   );
 }
 
-/** One-line credit for a city's lead photo (required by CC BY / BY-SA). Renders nothing without a photo. */
-export function PhotoCredit({ slug, className }) {
-  const photo = getCityPhoto(slug);
-  if (!photo?.credit) return null;
-  const { artist, license, licenseUrl, source } = photo.credit;
+/**
+ * One-line photo credit (required by CC BY / BY-SA): the given `credit`, or the city's lead photo credit.
+ * Renders nothing without one.
+ */
+export function PhotoCredit({ slug, credit, className }) {
+  const c = credit ?? getCityPhoto(slug)?.credit;
+  if (!c) return null;
+  const { artist, license, licenseUrl, source } = c;
 
   return (
     <p className={cn("text-[11px] leading-snug text-slate-500", className)}>
