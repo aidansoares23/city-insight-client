@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider } from "./auth/authContext";
+import { LivabilityWeightsProvider } from "./auth/livabilityWeights";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { serverWake } from "./services/api";
 
@@ -15,9 +16,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <ErrorBoundary>
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <AuthProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <LivabilityWeightsProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </LivabilityWeightsProvider>
       </AuthProvider>
     </GoogleOAuthProvider>
   </ErrorBoundary>,

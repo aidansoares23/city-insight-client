@@ -33,3 +33,15 @@ describe("describeChange", () => {
     expect(describeChange({ field: "population", before: null, after: 1234 }).before).toBe("—");
   });
 });
+
+describe("data history labels", () => {
+  it("lists only changed fields, formatted", async () => {
+    const { changedFields, sourceLabel } = await import("./admin");
+    expect(changedFields({ safetyScore: 8.8, population: 93268 }, { safetyScore: 5.6, population: 93268 })).toEqual([
+      { label: "Safety score", before: "8.8", after: "5.6" },
+    ]);
+    expect(changedFields({ score: 74, version: "v4" }, { score: 85, version: "v5" }).map((f) => f.after)).toEqual(["85", "v5"]);
+    expect(sourceLabel("cli: safety-api")).toBe("FBI safety sync");
+    expect(sourceLabel("admin resync (fbi)")).toBe("Admin resync (fbi)");
+  });
+});

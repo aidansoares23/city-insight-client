@@ -1,6 +1,6 @@
 /**
- * The livability calculator's math, mirroring the server's v3 formula
- * (server: src/utils/cityStats.js, computeLivabilityFromNorms).
+ * The livability calculator's math, mirroring the server's v6 formula
+ * (server: src/services/cityStats.js, computeLivabilityFromNorms).
  */
 
 // The ranges every score is measured against. The server refreshes them daily and the
@@ -8,12 +8,13 @@
 export const FALLBACK_NORMS = {
   safety: { min: 0, max: 9.2 },            // safety score (0–10)
   rent: { min: 1323, max: 3146 },          // median monthly rent in USD
-  rentShare: { min: 0.196, max: 0.343 },   // yearly rent ÷ median household income
+  rentShare: { min: 0.132, max: 0.308 },   // yearly rent ÷ median family income
   aqi: { min: 6, max: 71 },                // EPA Air Quality Index
-  prior: { mean: 6, weight: 5 },           // site-wide average rating and its weight in reviews
+  comfy: { min: 146, max: 337 },           // comfortable days a year (NOAA normals, 2026-12-09)
 };
 
-export const WEIGHTS = { review: 0.45, safety: 0.3, rent: 0.15, aqi: 0.1 };
+// The balanced priorities 9/6/3/2/3 (personalFit.js BALANCED) as shares of 1.
+export const WEIGHTS = { review: 9 / 23, safety: 6 / 23, rent: 3 / 23, aqi: 2 / 23, climate: 3 / 23 };
 
 /** Maps the server's norms to the calculator's keys, keeping the fallback for anything missing. */
 export function toCalculatorNorms(serverNorms) {
@@ -21,16 +22,12 @@ export function toCalculatorNorms(serverNorms) {
     Number.isFinite(range?.min) && Number.isFinite(range?.max) && range.max > range.min
       ? { min: range.min, max: range.max }
       : fallback;
-  const prior = serverNorms?.reviewPrior;
   return {
     safety: pick(serverNorms?.safetyScore, FALLBACK_NORMS.safety),
     rent: pick(serverNorms?.medianRent, FALLBACK_NORMS.rent),
     rentShare: pick(serverNorms?.rentToIncome, FALLBACK_NORMS.rentShare),
     aqi: pick(serverNorms?.aqiValue, FALLBACK_NORMS.aqi),
-    prior:
-      Number.isFinite(prior?.mean) && Number.isFinite(prior?.weight) && prior.weight > 0
-        ? { mean: prior.mean, weight: prior.weight }
-        : FALLBACK_NORMS.prior,
+    comfy: pick(serverNorms?.comfortableDays, FALLBACK_NORMS.comfy),
   };
 }
 
@@ -40,26 +37,43 @@ const rangeScoreInverted = (v, { min, max }) => (max > min ? clamp100(((max - v)
 /** Ratings are scored on their own 1–10 scale (1 → 0, 10 → 100), not against other cities. */
 const RATING_SCALE = { min: 1, max: 10 };
 
-/** A review average blended with the site mean as if it had `prior.weight` extra reviews at that mean. */
-export function shrunkRating(average, reviews, prior) {
-  return (reviews * average + prior.weight * prior.mean) / (reviews + prior.weight);
+/** Reviews a city needs for half its review weight: the share earned is n / (n + 5). */
+const REVIEWS_FOR_HALF = 5;
+
+/** The share of the score reviews carry: 39% × n / (n + 5); 0 with no reviews. */
+export function reviewShare(reviews) {
+  return reviews > 0 ? WEIGHTS.review * (reviews / (reviews + REVIEWS_FOR_HALF)) : 0;
 }
 
 /**
- * Scores one hypothetical city.
- * @param {{ review: number, reviews: number, safety: number, rent: number, income: number, aqi: number }} v
- * @returns {{ reviewScore, safetyScore, rentScore, aqiScore, livability, shrunk: number, rentShare: number }}
+ * Scores one hypothetical city. Reviews earn their weight (reviewShare); public data
+ * shares the rest by its own weights, so `shares` (0-1 each) always sum to 1.
+ * @param {{ review: number, reviews: number, safety: number, rent: number, income: number, aqi: number, comfy: number }} v
+ * @returns {{ reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares: object, rentShare: number }}
  */
 export function scoreCity(v, norms) {
-  const shrunk = shrunkRating(v.review, v.reviews, norms.prior);
   const rentShare = (v.rent * 12) / v.income;
-  const reviewScore = rangeScore(shrunk, RATING_SCALE);
+  const reviewScore = rangeScore(v.review, RATING_SCALE);
   const safetyScore = rangeScore(v.safety, norms.safety);
   // Affordability: half what rent costs, half what locals can afford.
   const rentScore = (rangeScoreInverted(v.rent, norms.rent) + rangeScoreInverted(rentShare, norms.rentShare)) / 2;
   const aqiScore = rangeScoreInverted(v.aqi, norms.aqi);
+  const climateScore = rangeScore(v.comfy, norms.comfy);
+  const review = reviewShare(v.reviews);
+  const rest = (1 - review) / (WEIGHTS.safety + WEIGHTS.rent + WEIGHTS.aqi + WEIGHTS.climate);
+  const shares = {
+    review,
+    safety: WEIGHTS.safety * rest,
+    rent: WEIGHTS.rent * rest,
+    aqi: WEIGHTS.aqi * rest,
+    climate: WEIGHTS.climate * rest,
+  };
   const livability = Math.round(
-    reviewScore * WEIGHTS.review + safetyScore * WEIGHTS.safety + rentScore * WEIGHTS.rent + aqiScore * WEIGHTS.aqi,
+    reviewScore * shares.review +
+      safetyScore * shares.safety +
+      rentScore * shares.rent +
+      aqiScore * shares.aqi +
+      climateScore * shares.climate,
   );
-  return { reviewScore, safetyScore, rentScore, aqiScore, livability, shrunk, rentShare };
+  return { reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares, rentShare };
 }

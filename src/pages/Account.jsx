@@ -23,6 +23,7 @@ import { sanitizeDisplayName } from "@/lib/sanitize";
 import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
 import { errorText } from "@/lib/errors";
 import PageSection from "@/components/layout/PageSection";
+import LivabilityPriorities from "@/components/account/LivabilityPriorities";
 import { useApiResource } from "@/hooks/useApiResource";
 
 /** One quiet label/value line in Settings. */
@@ -523,6 +524,11 @@ export default function Account() {
                 })}
               </div>
             ) : null}
+          </PageSection>
+
+          {/* Livability priorities */}
+          <PageSection id="priorities" title="What matters to you" subtitle="Your own take on livability.">
+            <LivabilityPriorities />
           </PageSection>
 
           {/* Settings */}

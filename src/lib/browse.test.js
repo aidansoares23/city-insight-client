@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { factLine, matchCities, filterAndSort, pickFeatured, SORTS } from "./browse";
+import { factLine, factParts, matchCities, filterAndSort, pickFeatured, SORTS } from "./browse";
 
 const cities = [
   { slug: "san-jose-ca", name: "San Jose", state: "CA", medianRent: 3000, safetyScore: 6, population: 970000 },
@@ -87,5 +87,18 @@ describe("factLine", () => {
   it("says N/A instead of hiding a missing sorted value", () => {
     expect(factLine({ medianRent: 1000 }, "safety")).toBe("Safety N/A · $1,000/mo");
     expect(factLine({}, "reviews")).toBe("No reviews yet");
+  });
+});
+
+describe("Your fit sort", () => {
+  it("orders by fitScore, missing last, and leads the fact line with it", () => {
+    const cities = [
+      { name: "A", fitScore: 60, livabilityScore: 90 },
+      { name: "B", fitScore: null, livabilityScore: 95 },
+      { name: "C", fitScore: 80, livabilityScore: 50 },
+    ];
+    expect(filterAndSort(cities, "", "fit").map((c) => c.name)).toEqual(["C", "A", "B"]);
+    expect(filterAndSort(cities, "", "livability").map((c) => c.name)).toEqual(["B", "A", "C"]);
+    expect(factParts(cities[2], "fit").lead).toBe("Your fit 80/100");
   });
 });

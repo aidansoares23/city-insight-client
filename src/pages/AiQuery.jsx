@@ -514,7 +514,7 @@ export default function AiQuery() {
       const { status = 0, code = null, message = "", requestId = null } = err ?? {};
       if (code === "DAILY_AI_LIMIT") setRemainingToday(0);
       const text =
-        code === "DAILY_AI_LIMIT" || code === "AI_UNAVAILABLE" || code === "AI_DISABLED"
+        ["DAILY_AI_LIMIT", "AI_BUDGET_REACHED", "AI_UNAVAILABLE", "AI_DISABLED"].includes(code)
           ? message
           : status === 429
             ? "You’re asking a little fast. Wait a minute and try again."
@@ -525,7 +525,8 @@ export default function AiQuery() {
                 : "Something went wrong on our end. Please try again.";
       // Server failures show a short ref so a bug report can point at the request.
       setError(status >= 500 ? withSupportRef(text, requestId) : text);
-      if (code !== "DAILY_AI_LIMIT" && status !== 401) setFailedQuery(q);
+      // No "try again" when retrying can't help before tomorrow.
+      if (code !== "DAILY_AI_LIMIT" && code !== "AI_BUDGET_REACHED" && status !== 401) setFailedQuery(q);
     } finally {
       abortRef.current = null;
       setWorking(false);
@@ -625,7 +626,7 @@ export default function AiQuery() {
           />
 
           <p className="mt-8 text-xs leading-relaxed text-slate-400">
-            Answers are written by AI (Claude) from City Insight’s data and can be wrong. You can ask 50 questions a
+            Answers are written by AI (Claude) from City Insight’s data and can be wrong. You can ask 10 questions a
             day.
           </p>
         </div>
@@ -680,8 +681,8 @@ export default function AiQuery() {
           <Composer {...composerProps} placeholder={outOfQuestions ? "No questions left today" : "Ask a follow-up…"} />
           <p className="mt-2 text-center text-xs text-slate-400">
             {outOfQuestions
-              ? "You’ve used today’s 50 questions. More after midnight UTC."
-              : remainingToday != null && remainingToday <= 10
+              ? "You’ve used today’s questions. More after midnight UTC."
+              : remainingToday != null && remainingToday <= 3
                 ? `${remainingToday} ${remainingToday === 1 ? "question" : "questions"} left today · AI answers can be wrong`
                 : "AI answers can be wrong. Check the city page for details."}
           </p>

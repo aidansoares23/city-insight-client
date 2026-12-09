@@ -1,98 +1,73 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "@/services/api";
+import { ArrowLeft, ArrowRight, GitCompareArrows, RotateCcw } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useApiResource } from "@/hooks/useApiResource";
+import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import PageHero from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import CityImage from "@/components/city/CityImage";
-import { ArrowRight, ArrowLeft, GitCompareArrows, RotateCcw } from "lucide-react";
+import { fetchAllCities } from "@/lib/cities";
 import { fmtMoney } from "@/lib/format";
+import {
+  askedFor,
+  availableQuestions,
+  catches,
+  examplesFor,
+  livabilityWeightsFrom,
+  reasons,
+  rentPremium,
+  stretchPick,
+  topMatches,
+} from "@/lib/cityMatch";
 import { cn } from "@/utils/utils";
 
-const CRITERIA = [
-  { key: "safety", label: "Safety", statement: "Living in a safe neighborhood is important to me." },
-  { key: "affordability", label: "Affordability", statement: "Low rent and cost of living are important to me." },
-  { key: "walkability", label: "Walkability", statement: "Being able to get around on foot is important to me." },
-  { key: "cleanliness", label: "Cleanliness", statement: "Clean streets and public spaces are important to me." },
-  { key: "environment", label: "Clean air", statement: "Clean air and low pollution are important to me." },
-];
+const ADVANCE_MS = 220; // long enough to see the choice land
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 
-const LIKERT_OPTIONS = [
-  { value: 0, label: "Strongly disagree" },
-  { value: 2.5, label: "Disagree" },
-  { value: 5, label: "Neutral" },
-  { value: 7.5, label: "Agree" },
-  { value: 10, label: "Strongly agree" },
-];
-
-const SIZE_OPTIONS = [
-  { key: "any", label: "Any size", sub: "No preference" },
-  { key: "small", label: "Small city", sub: "Under 200K people" },
-  { key: "medium", label: "Mid-size city", sub: "200K to 750K people" },
-  { key: "large", label: "Major metro", sub: "750K+ people" },
-];
-
-const TOTAL_STEPS = CRITERIA.length + 1; // 5 statements + city size
-
-const DEFAULT_WEIGHTS = {
-  safety: 7.5,
-  affordability: 7.5,
-  walkability: 7.5,
-  cleanliness: 7.5,
-  environment: 7.5,
-};
-
-/** Score fields the recommend API returns, by criterion (clean air has none). */
-const SCORE_LABELS = {
-  safety: "Safety",
-  affordability: "Affordability",
-  walkability: "Walkability",
-  cleanliness: "Cleanliness",
-};
-
-/**
- * "Safety 9.1 · Affordability 6.2": the city's values on the two things the
- * person cared about most (on a tie, the city's stronger ones), so a match
- * explains itself.
- */
-function whyLine(city, weights) {
-  return Object.keys(SCORE_LABELS)
-    .filter((k) => city.scores?.[k] != null)
-    .sort((a, b) => weights[b] - weights[a] || city.scores[b] - city.scores[a])
-    .slice(0, 2)
-    .map((k) => `${SCORE_LABELS[k]} ${Number(city.scores[k]).toFixed(1)}`)
-    .join(" · ");
-}
-
-/** Six short segments; filled up to the current step. */
-function Progress({ current }) {
+/** Segments filled up to the current step. */
+function Progress({ current, total }) {
   return (
     <div className="flex items-center gap-3">
       <div className="flex flex-1 gap-1.5" aria-hidden="true">
-        {Array.from({ length: TOTAL_STEPS }, (_, i) => (
-          <span
-            key={i}
-            className={cn("h-1 flex-1 rounded-full transition-colors", i < current ? "bg-ink" : "bg-slate-200")}
-          />
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors", i < current ? "bg-ink" : "bg-slate-200")} />
         ))}
       </div>
       <span className="text-xs tabular-nums text-slate-500">
-        {current} of {TOTAL_STEPS}
+        {current} of {total}
       </span>
     </div>
   );
 }
 
-/** The question frame shared by every step. */
-function Step({ current, eyebrow, title, children, onBack, onNext, nextLabel = "Next" }) {
+/** One big tappable answer: white with a line border, ink when chosen. */
+function Choice({ selected, onClick, label, sub }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={cn(
+        "rounded-3xl border px-5 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2",
+        selected ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-slate-400",
+      )}
+    >
+      <span className="block text-base font-medium">{label}</span>
+      {sub ? <span className={cn("mt-0.5 block text-sm", selected ? "text-white/70" : "text-slate-500")}>{sub}</span> : null}
+    </button>
+  );
+}
+
+function Question({ step, total, title, note, children, onBack, footer }) {
   return (
     <div className="mx-auto max-w-2xl pt-6">
-      <Progress current={current} />
-      <p className="eyebrow mt-10">{eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-semibold leading-snug text-ink sm:text-3xl">{title}</h2>
+      <Progress current={step} total={total} />
+      <h2 className="mt-10 text-2xl font-semibold leading-snug text-ink sm:text-3xl">{title}</h2>
+      {note ? <p className="mt-2 text-[15px] text-slate-500">{note}</p> : null}
       <div className="mt-8">{children}</div>
-      <div className="mt-10 flex items-center justify-between">
+      <div className="mt-8 flex min-h-10 items-center justify-between">
         {onBack ? (
           <Button variant="ghost" onClick={onBack}>
             <ArrowLeft className="mr-1.5 h-4 w-4" />
@@ -101,194 +76,168 @@ function Step({ current, eyebrow, title, children, onBack, onNext, nextLabel = "
         ) : (
           <span />
         )}
-        <Button variant="primary" size="lg" onClick={onNext}>
-          {nextLabel} <ArrowRight className="ml-1.5 h-4 w-4" />
-        </Button>
+        {footer}
       </div>
     </div>
   );
 }
 
-/** A selectable choice: white with a line border, ink when chosen. */
-function Choice({ selected, onClick, children, className }) {
+function MatchTile({ city, answers }) {
+  const [why] = reasons(city, answers, 1, { standout: true }).concat(reasons(city, answers, 1));
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={cn(
-        "rounded-2xl border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2",
-        selected ? "border-ink bg-ink text-white" : "border-line bg-white text-slate-600 hover:border-slate-300 hover:text-ink",
-        className,
-      )}
+    <Link
+      to={`/cities/${city.slug}`}
+      className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4"
     >
-      {children}
-    </button>
+      <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
+        <CityImage slug={city.slug} name={city.name} className="tile-photo" />
+      </div>
+      <div className="px-1 pt-3">
+        <p className="truncate font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
+          {city.name}
+          <span className="ml-1.5 text-sm font-normal text-slate-500">{city.state}</span>
+        </p>
+        {why ? <p className="mt-0.5 truncate text-sm text-slate-500">{why}</p> : null}
+      </div>
+    </Link>
   );
+}
+
+/** The note under a question: what it costs, or the range people are choosing within. */
+function noteFor(question, cities, premiums) {
+  if (question.trade) {
+    const premium = premiums[question.trade];
+    if (!premium) return null;
+    const who = question.trade === "safety" ? "safest" : "cleanest-air";
+    return `In our cities, the ${who} third has typical rent about ${fmtMoney(premium)} a month higher than the rest.`;
+  }
+  if (question.key === "budget") {
+    const rents = cities.map((c) => Number(c.medianRent)).filter((n) => n > 0);
+    if (rents.length < 2) return null;
+    const round = (n) => Math.round(n / 100) * 100;
+    return `Typical rent across our cities runs from ${fmtMoney(round(Math.min(...rents)))} to ${fmtMoney(round(Math.max(...rents)))} a month.`;
+  }
+  return null;
 }
 
 export default function Quiz() {
   usePageTitle("City Match");
+  const { setWeights, signedIn } = useLivabilityWeights();
+  const { data: cities, loading, error: loadError } = useApiResource(fetchAllCities, [], { initial: [] });
 
-  const [step, setStep] = useState("quiz"); // "quiz" | "size" | "loading" | "results"
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [weights, setWeights] = useState({ ...DEFAULT_WEIGHTS });
-  const [sizePreference, setSizePreference] = useState("any");
-  const [results, setResults] = useState([]);
-  const [error, setError] = useState("");
+  const questions = useMemo(() => availableQuestions(cities), [cities]);
+  const [step, setStep] = useState(0); // 0..questions.length-1, then results
+  const [answers, setAnswers] = useState({});
+  const [saveError, setSaveError] = useState("");
 
-  const currentCriterion = CRITERIA[questionIndex];
-  const isLastQuestion = questionIndex === CRITERIA.length - 1;
+  const onResults = step >= questions.length;
+  const premiums = useMemo(() => ({ safety: rentPremium(cities, "safety"), air: rentPremium(cities, "air") }), [cities]);
+  const examples = useMemo(() => {
+    const out = {};
+    for (const q of questions) for (const o of q.options) out[`${q.key}.${o.key}`] = examplesFor(cities, q.key, o.key);
+    return out;
+  }, [cities, questions]);
+  const matches = useMemo(() => (onResults ? topMatches(cities, answers) : []), [onResults, cities, answers]);
+  const stretch = useMemo(() => (onResults ? stretchPick(cities, answers, matches) : null), [onResults, cities, answers, matches]);
 
-  function setWeight(key, val) {
-    setWeights((prev) => ({ ...prev, [key]: val }));
+  // One answer per question: a quick double tap mustn't skip the next one.
+  const advancing = useRef(false);
+  function choose(key, value) {
+    if (advancing.current) return;
+    advancing.current = true;
+    const next = { ...answers, [key]: value };
+    setAnswers(next);
+    setTimeout(() => {
+      advancing.current = false;
+      setStep((s) => s + 1);
+      if (step + 1 >= questions.length) savePriorities(next);
+    }, ADVANCE_MS);
   }
 
-  async function handleSubmit() {
-    setStep("loading");
-    setError("");
+  async function savePriorities(final) {
+    setSaveError("");
     try {
-      const res = await api.post("/cities/recommend", {
-        weights: { ...weights, sizePreference },
-      });
-      setResults(res.data?.cities ?? []);
-      setStep("results");
+      await setWeights(livabilityWeightsFrom(final));
     } catch {
-      setError("Something went wrong. Please try again.");
-      setStep("quiz");
-      setQuestionIndex(0);
+      setSaveError("Your matches are below, but we couldn’t save your priorities. Try again from your account.");
     }
   }
 
-  function handleNext() {
-    if (isLastQuestion) {
-      setStep("size");
-    } else {
-      setQuestionIndex((i) => i + 1);
-    }
-  }
-
-  function handleBack() {
-    setQuestionIndex((i) => i - 1);
-  }
-
-  function handleBackFromSize() {
-    setStep("quiz");
-    setQuestionIndex(CRITERIA.length - 1);
-  }
-
-  function handleReset() {
-    setStep("quiz");
-    setQuestionIndex(0);
-    setResults([]);
-    setError("");
-    setWeights({ ...DEFAULT_WEIGHTS });
-    setSizePreference("any");
-  }
-
-  function handleAdjust() {
-    setStep("quiz");
-    setQuestionIndex(0);
-    setError("");
+  function startOver() {
+    setAnswers({});
+    setStep(0);
   }
 
   const compareLink =
-    results.length >= 2
-      ? `/compare?${results
-          .slice(0, 3)
-          .map((c, i) => `${["a", "b", "c"][i]}=${c.slug}`)
-          .join("&")}`
-      : null;
-
-  const [best, ...others] = results;
+    matches.length >= 2 ? `/compare?${matches.slice(0, 3).map((c, i) => `${["a", "b", "c"][i]}=${c.slug}`).join("&")}` : null;
+  const [best, ...others] = matches;
+  const question = questions[step];
+  const asked = askedFor(answers, questions);
+  const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const bestCatches = best ? catches(best, answers).map(lower) : [];
 
   return (
     <div className="animate-in fade-in duration-300">
-      {step !== "results" && (
+      {!onResults && (
         <PageHero
           title="City Match"
-          description="Six quick questions about what matters to you, and we’ll suggest cities that fit."
+          description={`${COUNT_WORDS[questions.length] ?? questions.length} quick questions about what you want. We’ll suggest cities that fit, and tell you the catch with each one.`}
         />
       )}
 
-      {step === "quiz" && (
-        <Step
-          current={questionIndex + 1}
-          eyebrow={currentCriterion.label}
-          title={currentCriterion.statement}
-          onBack={questionIndex > 0 ? handleBack : null}
-          onNext={handleNext}
-        >
-          <ErrorMessage message={error} className="mb-6" />
-          <div className="grid gap-2 sm:grid-cols-5" role="group" aria-label={currentCriterion.statement}>
-            {LIKERT_OPTIONS.map((opt) => (
-              <Choice
-                key={opt.value}
-                selected={weights[currentCriterion.key] === opt.value}
-                onClick={() => setWeight(currentCriterion.key, opt.value)}
-                className="text-left sm:px-2 sm:py-4 sm:text-center sm:leading-tight"
+      {question && (
+        <Question
+          key={question.key}
+          step={step + 1}
+          total={questions.length}
+          title={question.title}
+          note={noteFor(question, cities, premiums)}
+          onBack={step > 0 ? () => setStep(step - 1) : null}
+          footer={
+            question.trade ? (
+              <button
+                type="button"
+                onClick={() => choose(question.key, "none")}
+                className="text-sm text-slate-500 underline-offset-4 hover:text-ink hover:underline"
               >
-                {opt.label}
-              </Choice>
-            ))}
-          </div>
-        </Step>
-      )}
-
-      {step === "size" && (
-        <Step
-          current={TOTAL_STEPS}
-          eyebrow="City size"
-          title="How big a place do you want?"
-          onBack={handleBackFromSize}
-          onNext={handleSubmit}
-          nextLabel="See my matches"
+                No preference
+              </button>
+            ) : null
+          }
         >
-          <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="City size">
-            {SIZE_OPTIONS.map((opt) => {
-              const selected = sizePreference === opt.key;
+          <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={question.title}>
+            {question.options.map((opt) => {
+              const like = examples[`${question.key}.${opt.key}`] ?? [];
               return (
                 <Choice
                   key={opt.key}
-                  selected={selected}
-                  onClick={() => setSizePreference(opt.key)}
-                  className="px-5 py-4 text-left"
-                >
-                  <span className="block text-base font-semibold">{opt.label}</span>
-                  <span className={cn("mt-0.5 block text-sm font-normal", selected ? "text-white/70" : "text-slate-500")}>
-                    {opt.sub}
-                  </span>
-                </Choice>
+                  selected={answers[question.key] === opt.key}
+                  onClick={() => choose(question.key, opt.key)}
+                  label={opt.label}
+                  sub={like.length ? `Like ${like.join(" and ")}` : opt.sub}
+                />
               );
             })}
           </div>
-        </Step>
+        </Question>
       )}
 
-      {step === "loading" && (
-        <div aria-busy="true" aria-label="Finding your matches">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100" />
-            <div className="space-y-4 self-center">
-              <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
-              <div className="h-10 w-2/3 animate-pulse rounded-full bg-slate-100" />
-              <div className="h-4 w-1/2 animate-pulse rounded-full bg-slate-100" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {step === "results" && (
+      {onResults && (
         <div>
-          <PageHero title="Your matches" description="Cities that fit what you told us, best fit first." />
+          <PageHero
+            title="Your matches"
+            description={asked.length ? `Picked for: ${asked.join(" · ")}.` : "Cities that fit what you chose, best fit first."}
+          />
+          <ErrorMessage message={saveError || (loadError ? "We couldn’t load the cities. Try refreshing the page." : "")} className="mb-6" />
 
-          {results.length === 0 ? (
+          {loading ? (
+            <div className="aspect-[16/9] animate-pulse rounded-3xl bg-sky-wash/70" aria-busy="true" />
+          ) : !best ? (
             <p className="rounded-2xl bg-canvas px-5 py-6 text-[15px] text-slate-600">
-              No cities matched that combination. Try a different city size.
+              We don’t have enough city data to match you yet. Try again in a little while.
             </p>
           ) : (
             <>
-              {/* Best fit */}
               <Link
                 to={`/cities/${best.slug}`}
                 className="group grid items-center gap-6 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4 md:grid-cols-2 md:gap-10"
@@ -302,50 +251,56 @@ export default function Quiz() {
                     {best.name}
                     <span className="ml-2 text-xl font-normal text-slate-500">{best.state}</span>
                   </h2>
-                  <p className="mt-3 text-lg text-sky-deep">{best.matchPct}% match</p>
-                  <p className="mt-4 text-[15px] text-slate-600">
-                    {[whyLine(best, weights), best.medianRent != null ? `${fmtMoney(best.medianRent)}/mo rent` : null]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
+                  <ul className="mt-5 space-y-1.5 text-[15px] text-slate-700">
+                    {reasons(best, answers).map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                  {bestCatches.length ? (
+                    <p className="mt-3 text-[15px] text-slate-500">
+                      {bestCatches.length > 1 ? "The catches" : "The catch"}: {bestCatches.join("; ")}
+                    </p>
+                  ) : null}
                   <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-ink">
                     See {best.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
 
-              {/* The rest */}
               {others.length > 0 && (
                 <div className="mt-16">
                   <h2 className="text-2xl font-semibold text-ink">Also worth a look</h2>
                   <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
                     {others.map((city) => (
                       <li key={city.slug}>
-                        <Link
-                          to={`/cities/${city.slug}`}
-                          className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4"
-                        >
-                          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
-                            <CityImage slug={city.slug} name={city.name} className="tile-photo" />
-                          </div>
-                          <div className="px-1 pt-3">
-                            <p className="truncate font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
-                              {city.name}
-                              <span className="ml-1.5 text-sm font-normal text-slate-500">{city.state}</span>
-                            </p>
-                            <p className="mt-0.5 text-sm text-sky-deep">{city.matchPct}% match</p>
-                            <p className="mt-0.5 hidden truncate text-sm text-slate-500 sm:block">{whyLine(city, weights)}</p>
-                          </div>
-                        </Link>
+                        <MatchTile city={city} answers={answers} />
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
+
+              {stretch && (
+                <p className="mt-12 max-w-2xl text-[15px] text-slate-600">
+                  If you can stretch on rent,{" "}
+                  <Link to={`/cities/${stretch.city.slug}`} className="font-medium text-ink underline underline-offset-4">
+                    {stretch.city.name}
+                  </Link>{" "}
+                  fits you even better. Its typical rent is about {fmtMoney(stretch.over)} over your budget.
+                </p>
+              )}
             </>
           )}
 
-          <div className="mt-16 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+          <p className="mt-12 max-w-2xl text-sm text-slate-500">
+            Your two trade-offs also set your livability priorities, so “Your fit” across the site follows them.{" "}
+            <Link to={signedIn ? "/account#priorities" : "/login"} className="underline underline-offset-4 hover:text-ink">
+              {signedIn ? "Fine-tune them in your account" : "Sign in"}
+            </Link>
+            {signedIn ? "." : " to keep them on every device; for now they’re saved in this browser."}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             {compareLink && (
               <Button variant="primary" asChild>
                 <Link to={compareLink}>
@@ -354,10 +309,10 @@ export default function Quiz() {
                 </Link>
               </Button>
             )}
-            <Button variant="secondary" onClick={handleAdjust}>
-              Change my answers
+            <Button variant="secondary" asChild>
+              <Link to="/cities?sort=fit">See every city by your fit</Link>
             </Button>
-            <Button variant="ghost" onClick={handleReset}>
+            <Button variant="ghost" onClick={startOver}>
               <RotateCcw className="mr-1.5 h-4 w-4" />
               Start over
             </Button>

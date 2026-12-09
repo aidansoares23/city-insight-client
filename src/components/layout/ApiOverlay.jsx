@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/Button";
 
 const COPY = {
   waking: {
-    pill: "Waking up",
-    title: "Waking up the server…",
+    pill: "Connecting",
+    title: "Connecting to City Insight…",
     message:
-      "City Insight runs on a free server that naps when nobody's around. It usually takes 30–60 seconds to wake up, and then everything loads normally.",
+      "The server is starting up, usually after an update. This takes a few seconds, and then everything loads normally.",
   },
   down: {
     pill: "Can't connect",

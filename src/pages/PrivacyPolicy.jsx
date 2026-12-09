@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
     <div className="animate-in fade-in duration-300">
       <PageHero
         title="Privacy"
-        description="Last updated December 7, 2026. City Insight is a student project built for learning. Here’s what it keeps about you and why."
+        description="Last updated December 8, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
         nav={[
           { href: "#short", label: "The short version" },
           { href: "#collect", label: "What we keep" },
@@ -61,6 +61,15 @@ export default function PrivacyPolicy() {
             <Item title="Saved cities and reactions">
               The cities you save and the reviews you react to, so we can show them back to you and count
               reactions.
+            </Item>
+            <Item title="Your priorities">
+              If you set what matters to you for livability (in City Match or your account), we keep those four
+              settings with your account. If you’re not signed in, they stay in your browser only, and move to
+              your account if you sign in.
+            </Item>
+            <Item title="Feedback">
+              What you write in Send feedback, the page you sent it from, and a way to reach you if you choose to
+              give one. It isn’t linked to your account; we only note whether you were signed in.
             </Item>
             <Item title="Ask">
               Your questions and the answers, so a conversation can continue. If you’re signed in, the
@@ -115,15 +124,17 @@ export default function PrivacyPolicy() {
             conversations straight away. Request logs and the unlinked Ask log may stay for a while.
           </p>
           <p>
-            City Insight is a student project and may be taken offline at any time. We make no promises about
-            keeping data long term.
+            City Insight is run by one person and may be taken offline at any time. We make no promises about
+            keeping data long term. Feedback you sent isn’t tied to your account; to have it removed, ask through
+            Send feedback.
           </p>
         </PageSection>
 
         <PageSection prose id="contact" title="Contact">
           <p>
-            City Insight is maintained by OSU students. For questions or requests about your data, open an
-            issue on the project repository or contact the project team through the course channel.
+            For questions or requests about your data, use{" "}
+            <span className="font-medium text-ink">Send feedback</span> at the bottom of any page and include a way
+            to reach you.
           </p>
         </PageSection>
       </div>

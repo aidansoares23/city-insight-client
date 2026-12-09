@@ -9,11 +9,13 @@ const Overview = lazy(() => import("@/components/admin/AdminOverview"));
 const Reviews = lazy(() => import("@/components/admin/AdminReviews"));
 const DataTools = lazy(() => import("@/components/admin/AdminData"));
 const Users = lazy(() => import("@/components/admin/AdminUsers"));
+const History = lazy(() => import("@/components/admin/AdminHistory"));
 
 const TABS = [
   { key: "overview", label: "Overview", Component: Overview },
   { key: "reviews", label: "Reviews", Component: Reviews },
   { key: "data", label: "Data", Component: DataTools },
+  { key: "history", label: "History", Component: History },
   { key: "users", label: "Users", Component: Users },
 ];
 

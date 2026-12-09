@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import api from "@/services/api";
 import { FALLBACK_NORMS, scoreCity, toCalculatorNorms } from "@/lib/livabilityNorms";
-import { Star, Shield, DollarSign, Wind, Info, Users, Wallet } from "lucide-react";
+import { Star, Shield, DollarSign, Wind, Info, Users, Wallet, Sun } from "lucide-react";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
 import { cn } from "@/utils/utils";
 
 // A typical city: the median of each public signal (2026-12-08), with a few good reviews.
-const DEFAULTS = { review: 7, reviews: 3, safety: 7.6, rent: 2100, income: 97000, aqi: 32 };
+const DEFAULTS = { review: 7, reviews: 3, safety: 7.6, rent: 2100, income: 97000, aqi: 32, comfy: 264 };
 
 /** The live ranges, starting from the fallback until they load. */
 function useLivabilityNorms() {
@@ -82,6 +82,8 @@ function ScoreRing({ score100 }) {
 // ---------------------------------------------------------------------------
 // FactorBar — visual output row
 // ---------------------------------------------------------------------------
+
+const pctOf = (share) => Math.round(share * 100);
 
 function FactorBar({ icon: Icon, name, weight, normalizedScore, rawLabel }) {
   const score10 = normalizedScore == null ? null : normalizedScore / 10;
@@ -172,9 +174,10 @@ export default function LivabilityBreakdown() {
   const [rent,    setRent]    = useState(DEFAULTS.rent);
   const [income,  setIncome]  = useState(DEFAULTS.income);
   const [aqi,     setAqi]     = useState(DEFAULTS.aqi);
+  const [comfy,   setComfy]   = useState(DEFAULTS.comfy);
 
-  const { reviewScore, safetyScore, rentScore, aqiScore, livability, shrunk, rentShare } = scoreCity(
-    { review, reviews, safety, rent, income, aqi },
+  const { reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares, rentShare } = scoreCity(
+    { review, reviews, safety, rent, income, aqi, comfy },
     norms,
   );
 
@@ -194,8 +197,8 @@ export default function LivabilityBreakdown() {
           <SliderInput
             icon={Users}
             label="Number of Reviews"
-            description="Fewer reviews pull the rating toward the site average"
-            value={reviews} min={1} max={200} step={1}
+            description="Reviews earn weight as they come in: half of their 39% at 5 reviews"
+            value={reviews} min={0} max={200} step={1}
             onChange={setReviews}
             formatValue={(v) => `${v}`}
           />
@@ -217,7 +220,7 @@ export default function LivabilityBreakdown() {
           />
           <SliderInput
             icon={Wallet}
-            label="Median Household Income"
+            label="Median Family Income"
             description="What locals earn, for rent as a share of income"
             value={income} min={40000} max={200000} step={1000}
             onChange={setIncome}
@@ -231,6 +234,14 @@ export default function LivabilityBreakdown() {
             onChange={setAqi}
             formatValue={(v) => `AQI ${v}`}
           />
+          <SliderInput
+            icon={Sun}
+            label="Comfortable Days"
+            description="Days a year with a high of 60–89°F and no real rain"
+            value={comfy} min={100} max={365} step={1}
+            onChange={setComfy}
+            formatValue={(v) => `${v} days`}
+          />
         </div>
 
         {/* Right: score ring + factor bars */}
@@ -239,24 +250,29 @@ export default function LivabilityBreakdown() {
 
           <div className="space-y-4">
             <FactorBar
-              icon={Star} name="Community Rating" weight={45}
-              normalizedScore={reviewScore}
-              rawLabel={`${shrunk.toFixed(1)} / 10 adjusted`}
+              icon={Star} name="Community Rating" weight={pctOf(shares.review)}
+              normalizedScore={reviews > 0 ? reviewScore : null}
+              rawLabel={reviews > 0 ? `${review.toFixed(1)} / 10 · ${reviews} ${reviews === 1 ? "review" : "reviews"}` : "No reviews yet"}
             />
             <FactorBar
-              icon={Shield} name="Safety" weight={30}
+              icon={Shield} name="Safety" weight={pctOf(shares.safety)}
               normalizedScore={safetyScore}
               rawLabel={`${safety.toFixed(1)} / 10`}
             />
             <FactorBar
-              icon={DollarSign} name="Affordability" weight={15}
+              icon={DollarSign} name="Affordability" weight={pctOf(shares.rent)}
               normalizedScore={rentScore}
               rawLabel={`$${rent.toLocaleString()} · ${Math.round(rentShare * 100)}% of income`}
             />
             <FactorBar
-              icon={Wind} name="Air Quality" weight={10}
+              icon={Wind} name="Air Quality" weight={pctOf(shares.aqi)}
               normalizedScore={aqiScore}
               rawLabel={`AQI ${aqi}`}
+            />
+            <FactorBar
+              icon={Sun} name="Climate" weight={pctOf(shares.climate)}
+              normalizedScore={climateScore}
+              rawLabel={`${comfy} days`}
             />
           </div>
         </div>
@@ -265,11 +281,11 @@ export default function LivabilityBreakdown() {
       <div className="mt-6 flex items-start gap-2 border-t border-line/70 pt-4 text-xs leading-relaxed text-slate-500">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
         <span>
-          Safety, rent and air quality are compared with the lowest and highest values across every city we
-          cover, refreshed daily. The resident rating is scored on its own 1–10 scale, after few-review
-          ratings are pulled toward the site average. Affordability is half the rent itself and half rent as
-          a share of local income. If a city is missing a factor (like reviews), its weight is spread
-          across the rest.
+          Safety, rent, air quality and comfortable days are compared with the lowest and highest values
+          across every city we cover, refreshed daily. The resident rating is scored on its own 1–10 scale,
+          and reviews earn their weight as they come in: up to 39% of the score, half of that at 5 reviews,
+          with public data carrying the rest. Affordability is half the rent itself and half rent as a share
+          of local family income. A city with no air reading counts as average for air.
         </span>
       </div>
     </div>

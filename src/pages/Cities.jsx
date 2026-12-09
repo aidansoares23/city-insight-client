@@ -9,6 +9,9 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { fetchAllCities } from "@/lib/cities";
 import { cn } from "@/utils/utils";
 import { SORT_GROUPS, filterAndSort } from "@/lib/browse";
+import { useLivabilityWeights } from "@/auth/livabilityWeights";
+import { withPersonalScores } from "@/lib/personalFit";
+import PrioritiesButton from "@/components/account/PrioritiesButton";
 
 /** Placeholder tiles while the list loads (same shape as the real ones). */
 function TileSkeletons({ count = 8 }) {
@@ -82,7 +85,23 @@ export default function Cities() {
     };
   }, []);
 
-  const filtered = useMemo(() => filterAndSort(cities, query, sort), [cities, query, sort]);
+  // With personal priorities, livability (tiles and sort) is the person's fit.
+  const { weights } = useLivabilityWeights();
+  const scored = useMemo(() => withPersonalScores(cities, weights), [cities, weights]);
+  // "Your fit" only exists with priorities; a shared ?sort=fit link falls back to A to Z.
+  const activeSort = sort === "fit" && !weights ? "name" : sort;
+  const sortGroups = useMemo(
+    () =>
+      SORT_GROUPS.map((g) => ({
+        ...g,
+        sorts: g.sorts
+          .filter((s) => s.value !== "fit" || weights)
+          // Next to "Your fit", say which livability the other two are.
+          .map((s) => (weights && s.value.startsWith("livability") ? { ...s, label: `${s.label} (balanced)` } : s)),
+      })),
+    [weights],
+  );
+  const filtered = useMemo(() => filterAndSort(scored, query, activeSort), [scored, query, activeSort]);
 
   return (
     <div className="animate-in fade-in duration-300">
@@ -120,11 +139,11 @@ export default function Cities() {
             <label className="flex items-center gap-2 text-sm text-slate-500">
               <span className="hidden sm:inline">Sort</span>
               <select
-                value={sort}
+                value={activeSort}
                 onChange={(e) => updateParam("sort", e.target.value, "name")}
                 className="h-10 rounded-full border border-line bg-white px-4 text-sm text-ink outline-none transition focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
               >
-                {SORT_GROUPS.map((group) => (
+                {sortGroups.map((group) => (
                   <optgroup key={group.name} label={group.name}>
                     {group.sorts.map((s) => (
                       <option key={s.value} value={s.value}>
@@ -167,12 +186,18 @@ export default function Cities() {
         <>
           <p className="mb-5 text-sm text-slate-500" aria-live="polite">
             {loading ? "Loading cities…" : `${filtered.length} ${filtered.length === 1 ? "city" : "cities"}`}
+            {!loading && weights && !activeSort.startsWith("livability") ? (
+              <>
+                {" · Scores show your fit, from your priorities. "}
+                <PrioritiesButton className="underline underline-offset-4 hover:text-ink" />
+              </>
+            ) : null}
           </p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
             {loading ? (
               <TileSkeletons />
             ) : (
-              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} showLivability />)
+              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={activeSort} showLivability />)
             )}
           </div>
         </>

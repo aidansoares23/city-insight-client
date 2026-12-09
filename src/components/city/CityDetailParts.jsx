@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
+import PrioritiesButton from "@/components/account/PrioritiesButton";
 
 /** One figure in the "numbers" row: label, big value, a short note. */
 export function Figure({ label, value, note }) {
@@ -13,6 +14,18 @@ export function Figure({ label, value, note }) {
         {value}
       </dd>
       {note ? <dd className="mt-1 text-xs text-slate-500">{note}</dd> : null}
+    </div>
+  );
+}
+
+/** One trait in "What it's like": label, a few words, then the figures behind them. */
+export function Trait({ label, headline, detail, note }) {
+  return (
+    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="mt-1.5 text-xl font-semibold text-ink sm:text-2xl">{headline}</dd>
+      {detail ? <dd className="mt-1.5 text-sm text-slate-600">{detail}</dd> : null}
+      {note ? <dd className="mt-0.5 text-xs text-slate-500">{note}</dd> : null}
     </div>
   );
 }
@@ -121,15 +134,21 @@ export function AttractionCard({ place }) {
 }
 
 /** The one place the livability score lives: number, word, and how it's made. */
-export function LivabilityPanel({ score, reviewCount }) {
-  const out10 = toOutOf10(score);
-  const display = score != null ? Math.round(Number(score)) : null;
+/**
+ * The livability score; with personal priorities (`fit` set), the person's fit leads
+ * and the site's balanced score sits underneath.
+ */
+export function LivabilityPanel({ score, reviewCount, fit = null }) {
+  const personal = fit != null;
+  const shown = personal ? fit : score;
+  const out10 = toOutOf10(shown);
+  const display = shown != null ? Math.round(Number(shown)) : null;
   const label = scoreLabel(out10);
   const tone = scoreColor(out10);
 
   return (
     <div className="self-start rounded-3xl bg-canvas p-6">
-      <p className="eyebrow">Livability</p>
+      <p className="eyebrow">{personal ? "Your fit" : "Livability"}</p>
       {display != null ? (
         <div className="mt-3 flex items-baseline gap-1.5">
           <span className="text-5xl font-semibold tabular-nums text-ink">
@@ -155,8 +174,15 @@ export function LivabilityPanel({ score, reviewCount }) {
           }}
         />
       </div>
+      {personal ? (
+        <p className="mt-4 text-sm text-slate-500">
+          Livability with your priorities. Balanced score:{" "}
+          <span className="tabular-nums text-ink">{score != null ? Math.round(Number(score)) : "N/A"}</span>.{" "}
+          <PrioritiesButton className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink" />
+        </p>
+      ) : null}
       <p className="mt-4 text-sm leading-relaxed text-slate-500">
-        A blend of safety, rent, air quality and{" "}
+        A blend of safety, rent, weather, air quality and{" "}
         {reviewCount > 0
           ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
           : "resident reviews"}
@@ -169,6 +195,17 @@ export function LivabilityPanel({ score, reviewCount }) {
         >
           How it’s scored
         </Link>
+        {personal ? null : (
+          <>
+            {" · "}
+            <Link
+              to="/quiz"
+              className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+            >
+              Weigh what matters to you
+            </Link>
+          </>
+        )}
       </p>
     </div>
   );
