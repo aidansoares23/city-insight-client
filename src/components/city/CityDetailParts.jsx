@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
+import PrioritiesButton from "@/components/account/PrioritiesButton";
 
 /** One figure in the "numbers" row: label, big value, a short note. */
 export function Figure({ label, value, note }) {
@@ -125,7 +126,7 @@ export function AttractionCard({ place }) {
  * The livability score; with personal priorities (`fit` set), the person's fit leads
  * and the site's balanced score sits underneath.
  */
-export function LivabilityPanel({ score, reviewCount, fit = null, changeTo = "/quiz" }) {
+export function LivabilityPanel({ score, reviewCount, fit = null }) {
   const personal = fit != null;
   const shown = personal ? fit : score;
   const out10 = toOutOf10(shown);
@@ -165,9 +166,7 @@ export function LivabilityPanel({ score, reviewCount, fit = null, changeTo = "/q
         <p className="mt-4 text-sm text-slate-500">
           Livability with your priorities. Balanced score:{" "}
           <span className="tabular-nums text-ink">{score != null ? Math.round(Number(score)) : "N/A"}</span>.{" "}
-          <Link to={changeTo} className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink">
-            Change
-          </Link>
+          <PrioritiesButton className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink" />
         </p>
       ) : null}
       <p className="mt-4 text-sm leading-relaxed text-slate-500">

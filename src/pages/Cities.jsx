@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { LayoutGrid, Map, Search, X } from "lucide-react";
 import CityCard from "@/components/city/CityCard";
 import CitiesMap from "@/components/city/CitiesMap";
@@ -10,7 +10,8 @@ import { fetchAllCities } from "@/lib/cities";
 import { cn } from "@/utils/utils";
 import { SORT_GROUPS, filterAndSort } from "@/lib/browse";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
-import { prioritiesPath, withPersonalScores } from "@/lib/personalFit";
+import { withPersonalScores } from "@/lib/personalFit";
+import PrioritiesButton from "@/components/account/PrioritiesButton";
 
 /** Placeholder tiles while the list loads (same shape as the real ones). */
 function TileSkeletons({ count = 8 }) {
@@ -85,7 +86,7 @@ export default function Cities() {
   }, []);
 
   // With personal priorities, livability (tiles and sort) is the person's fit.
-  const { weights, signedIn } = useLivabilityWeights();
+  const { weights } = useLivabilityWeights();
   const scored = useMemo(() => withPersonalScores(cities, weights), [cities, weights]);
   // "Your fit" only exists with priorities; a shared ?sort=fit link falls back to A to Z.
   const activeSort = sort === "fit" && !weights ? "name" : sort;
@@ -188,7 +189,7 @@ export default function Cities() {
             {!loading && weights && !activeSort.startsWith("livability") ? (
               <>
                 {" · Scores show your fit, from your priorities. "}
-                <Link to={prioritiesPath(signedIn)} className="underline underline-offset-4 hover:text-ink">Change</Link>
+                <PrioritiesButton className="underline underline-offset-4 hover:text-ink" />
               </>
             ) : null}
           </p>

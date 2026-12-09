@@ -31,7 +31,7 @@ import { Figure, RatingRow, AttractionCard, LivabilityPanel } from "@/components
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
-import { personalScore, prioritiesPath } from "@/lib/personalFit";
+import { personalScore } from "@/lib/personalFit";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -55,7 +55,7 @@ export default function CityDetail() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
-  const { weights, signedIn } = useLivabilityWeights();
+  const { weights } = useLivabilityWeights();
 
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
 
@@ -399,7 +399,6 @@ export default function CityDetail() {
               score={livabilityScore}
               reviewCount={reviewCount}
               fit={fit}
-              changeTo={prioritiesPath(signedIn)}
             />
           </div>
         </PageSection>

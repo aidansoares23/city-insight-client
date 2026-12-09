@@ -15,9 +15,6 @@ export const WEIGHT_LABELS = {
   air: { label: "Clean air", hint: "Air quality" },
 };
 
-/** Where "change my priorities" goes: Account when signed in, City Match otherwise. */
-export const prioritiesPath = (signedIn) => (signedIn ? "/account#priorities" : "/quiz");
-
 const PUBLIC_KEYS = ["safety", "affordability", "air"];
 const num = (v) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
 

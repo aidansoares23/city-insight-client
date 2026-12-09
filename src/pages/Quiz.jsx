@@ -202,9 +202,9 @@ export default function Quiz() {
             Your priorities, in order: {priorityOrder(weights).join(", ")}. Livability across the site now uses
             them as “Your fit.”{" "}
             <Link to={signedIn ? "/account#priorities" : "/login"} className="underline underline-offset-4 hover:text-ink">
-              {signedIn ? "Fine-tune them in your account" : "Sign in to keep them"}
+              {signedIn ? "Fine-tune them in your account" : "Sign in"}
             </Link>
-            .
+            {signedIn ? "." : " to keep them on every device; for now they’re saved in this browser."}
           </p>
           <ErrorMessage message={saveError || (loadError ? "We couldn’t load the cities. Try refreshing the page." : "")} className="mb-6" />
 

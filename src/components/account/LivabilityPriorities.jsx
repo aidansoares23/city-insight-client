@@ -11,8 +11,8 @@ const levelFor = (n) => LEVELS[Math.min(LEVELS.length - 1, Math.floor(n / 2.5))]
  * Sliders for the person's livability priorities. Changes are a draft until saved;
  * "Use balanced" clears them so the site's own score shows again.
  */
-export default function LivabilityPriorities() {
-  const { weights, setWeights } = useLivabilityWeights();
+export default function LivabilityPriorities({ onDone, compact = false }) {
+  const { weights, setWeights, signedIn } = useLivabilityWeights();
   const [draft, setDraft] = useState(null); // null: showing what's saved
   const [status, setStatus] = useState({ saving: false, error: "", saved: false });
   const current = draft ?? weights ?? BALANCED;
@@ -25,6 +25,7 @@ export default function LivabilityPriorities() {
       await setWeights(next);
       setDraft(null);
       setStatus({ saving: false, error: "", saved: true });
+      onDone?.();
     } catch {
       setStatus({ saving: false, error: "Couldn’t save. Please try again.", saved: false });
     }
@@ -33,9 +34,17 @@ export default function LivabilityPriorities() {
   return (
     <div className="space-y-6">
       <p className="max-w-2xl text-[15px] text-slate-600">
-        {weights
-          ? "Livability scores across the site follow these priorities."
-          : "You’re seeing the balanced score. Move the sliders to weigh what matters to you."}{" "}
+        {compact
+          ? null
+          : weights
+            ? "Livability scores across the site follow these priorities. "
+            : "You’re seeing the balanced score. Move the sliders to weigh what matters to you. "}
+        {signedIn ? null : (
+          <>
+            Saved in this browser;{" "}
+            <Link to="/login" className="underline underline-offset-4">sign in</Link> to keep them on every device.{" "}
+          </>
+        )}
         Prefer questions? <Link to="/quiz" className="underline underline-offset-4">Take City Match</Link>.
       </p>
       <div className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
