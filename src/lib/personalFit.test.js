@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BALANCED, personalScore, sameWeights, weightsFromQuiz, withPersonalScores } from "./personalFit";
+import { BALANCED, personalScore, sameWeights, withPersonalScores } from "./personalFit";
 
 // Parts and score for San Luis Obispo as the server computed them (v4, local data).
 const SLO = { livabilityScore: 72, livabilityParts: { reviews: null, safety: 74, affordability: 68, air: 74 } };
@@ -14,17 +14,6 @@ describe("personalScore", () => {
     expect(personalScore({ reviews: null, safety: 90, affordability: 10, air: 50 }, { reviews: 10, safety: 10, affordability: 0, air: 0 })).toBe(90);
     expect(personalScore({ reviews: null, safety: null, affordability: null, air: null }, BALANCED)).toBeNull();
     expect(personalScore(null, BALANCED)).toBeNull();
-  });
-});
-
-describe("weightsFromQuiz", () => {
-  it("maps answers, walkability and cleanliness into reviews", () => {
-    expect(weightsFromQuiz({ safety: 10, affordability: 2.5, walkability: 7.5, cleanliness: 5, environment: 0 })).toEqual({
-      reviews: 6.5, safety: 10, affordability: 2.5, air: 0,
-    });
-  });
-  it("all-zero answers fall back to balanced", () => {
-    expect(weightsFromQuiz({ safety: 0, affordability: 0, walkability: 0, cleanliness: 0, environment: 0 })).toEqual(BALANCED);
   });
 });
 

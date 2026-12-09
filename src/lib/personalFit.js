@@ -33,21 +33,6 @@ export function personalScore(parts, weights) {
   return total > 0 ? Math.round(sum / total) : null;
 }
 
-/**
- * City Match answers (0-10 each) as livability priorities. Walkability and
- * cleanliness come from residents' reviews, so they set "what locals say".
- */
-export function weightsFromQuiz(answers) {
-  const half = (n) => Math.round(n * 2) / 2;
-  const w = {
-    reviews: half(((answers.walkability ?? 5) + (answers.cleanliness ?? 5)) / 2),
-    safety: half(answers.safety ?? 5),
-    affordability: half(answers.affordability ?? 5),
-    air: half(answers.environment ?? 5),
-  };
-  return WEIGHT_KEYS.every((k) => w[k] === 0) ? { ...BALANCED } : w;
-}
-
 /** Same weights? (null counts as balanced: the site score.) */
 export function sameWeights(a, b) {
   const x = a ?? BALANCED;
