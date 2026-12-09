@@ -17,46 +17,24 @@ import CityMap from "@/components/city/CityMap";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
-import {
-  ExternalLink,
-  Sparkles,
-  MessageCircle,
-  ChevronLeft,
-  GitCompareArrows,
-} from "lucide-react";
+import { Sparkles, MessageCircle, ChevronLeft, GitCompareArrows } from "lucide-react";
 
-import {
-  fmtMoney,
-  fmtOutOf10,
-  toOutOf10,
-  clamp01,
-  safeNumOrNull,
-  stripSummaryHeader,
-} from "@/lib/format";
-import { scoreColor, scoreLabel } from "@/lib/ratings";
+import { fmtMoney, fmtOutOf10, safeNumOrNull, stripSummaryHeader } from "@/lib/format";
 import { fmtDateTime } from "@/lib/datetime";
-import {
-  buildReviewsQuery,
-  fetchMyReview,
-  deleteMyReview as deleteMyReviewApi,
-} from "@/lib/reviews";
-import { upsertReaction, deleteReaction } from "@/lib/reactions";
+import { fetchMyReview, deleteMyReview as deleteMyReviewApi } from "@/lib/reviews";
 import { fetchMyFavorites, addFavorite, removeFavorite } from "@/lib/favorites";
 import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
+import { aqiCategory } from "@/lib/aqi";
+import { Figure, RatingRow, AttractionCard, LivabilityPanel } from "@/components/city/CityDetailParts";
+import { useApiResource } from "@/hooks/useApiResource";
+import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
-const REVIEW_PAGE_SIZE = 10;
-
-/** Zero-value reaction entry used as a fallback when a review has no server reaction data. */
-const DEFAULT_REVIEW_REACTION = {
-  reactions: { helpful: 0, agree: 0, disagree: 0 },
-  myReaction: null,
-};
 
 const ATTRACTION_CATEGORIES = [
   { key: "attractions", label: "Attractions" },
@@ -64,228 +42,6 @@ const ATTRACTION_CATEGORIES = [
   { key: "outdoors", label: "Outdoors" },
   { key: "nightlife", label: "Nightlife" },
 ];
-
-// ---------------------------------------------------------------------------
-// Pure helpers
-// ---------------------------------------------------------------------------
-
-/** Returns an EPA category label and Tailwind color class for an AQI value. */
-function aqiCategory(aqi) {
-  if (aqi == null) {
-    return { label: "N/A", color: "text-[hsl(var(--score-neutral))]" };
-  }
-  if (aqi <= 50) {
-    return { label: "Good", color: "text-[hsl(var(--score-good))]" };
-  }
-  if (aqi <= 100) {
-    return { label: "Moderate", color: "text-[hsl(var(--score-ok))]" };
-  }
-  if (aqi <= 150) {
-    return { label: "Unhealthy for Sensitive", color: "text-orange-500" };
-  }
-  if (aqi <= 200) {
-    return { label: "Unhealthy", color: "text-[hsl(var(--score-bad))]" };
-  }
-  if (aqi <= 300) {
-    return { label: "Very Unhealthy", color: "text-purple-600" };
-  }
-  return { label: "Hazardous", color: "text-[hsl(var(--destructive))]" };
-}
-
-/**
- * Returns a new reactionState map with entries from `reviews` merged in,
- * using server-provided reaction counts and the current user's reaction.
- * Does not mutate `prevState`.
- * @param {Record<string, { reactions: object, myReaction: string|null }>} prevState
- * @param {Array} reviews
- */
-function mergeReactionsIntoState(prevState, reviews) {
-  const updatedState = { ...prevState };
-  reviews.forEach((review) => {
-    if (review?.id) {
-      updatedState[review.id] = {
-        reactions: review.reactions ?? DEFAULT_REVIEW_REACTION.reactions,
-        myReaction: review.myReaction ?? null,
-      };
-    }
-  });
-  return updatedState;
-}
-
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
-
-/** One figure in the "numbers" row: label, big value, a short note. */
-function Figure({ label, value, note }) {
-  return (
-    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
-      <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink sm:text-[28px]">
-        {value}
-      </dd>
-      {note ? <dd className="mt-1 text-xs text-slate-500">{note}</dd> : null}
-    </div>
-  );
-}
-
-
-/** Locals' rating next to the objective data for one category. */
-function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
-  const safeValue = safeNumOrNull(value);
-  const safeObjective = safeNumOrNull(objective);
-  const fillPercent = safeValue == null ? 0 : clamp01(safeValue / 10) * 100;
-  const objectiveFillPercent =
-    safeObjective == null ? 0 : clamp01(safeObjective / 10) * 100;
-
-  const canCompare = safeValue != null && safeObjective != null;
-  const gap = canCompare ? safeValue - safeObjective : null;
-  const isClose = gap != null && Math.abs(gap) < 0.4;
-
-  let gapMsg = null;
-  if (canCompare && !isClose) {
-    const localsHigher = polarity === "higher_is_better" ? gap > 0 : gap < 0;
-    gapMsg = localsHigher
-      ? "Locals rate it higher than the data"
-      : "Locals rate it lower than the data";
-  }
-
-  return (
-    <div className="grid grid-cols-[7rem_1fr] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[9rem_1fr]">
-      <span className="text-sm font-medium text-ink">{label}</span>
-      <div className="flex items-center gap-3">
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-          <div
-            className="h-full rounded-full bg-sky-deep transition-[width] duration-500"
-            style={{
-              width: `${fillPercent}%`,
-              opacity: safeValue == null ? 0.25 : 0.85,
-            }}
-          />
-        </div>
-        <span className="w-9 text-right text-sm font-semibold tabular-nums text-ink">
-          {safeValue == null ? "–" : safeValue.toFixed(1)}
-        </span>
-      </div>
-      {safeObjective != null && (
-        <>
-          <span />
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-              <div
-                className="h-full rounded-full bg-slate-300 transition-[width] duration-500"
-                style={{ width: `${objectiveFillPercent}%` }}
-              />
-            </div>
-            <span className="w-9 text-right text-xs tabular-nums text-slate-400">
-              {safeObjective.toFixed(1)}
-            </span>
-          </div>
-        </>
-      )}
-      {gapMsg && (
-        <>
-          <span />
-          <span className="text-xs text-slate-500">{gapMsg}</span>
-        </>
-      )}
-    </div>
-  );
-}
-
-/** Single place in "Things to do": name, category, rating, address. */
-function AttractionCard({ place }) {
-  const primaryCategory = place.categories?.[0] ?? null;
-  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    place.name,
-  )}`;
-
-  return (
-    <a
-      href={googleMapsSearchUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-start justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-slate-300 hover:bg-canvas"
-    >
-      <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium text-ink">
-          {place.name}
-        </p>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
-          {[
-            primaryCategory,
-            place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        {place.address ? (
-          <p className="mt-1 line-clamp-1 text-xs text-slate-400">
-            {place.address}
-          </p>
-        ) : null}
-      </div>
-      <ExternalLink
-        className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-slate-500"
-        aria-label={`Open ${place.name} in Google Maps`}
-      />
-    </a>
-  );
-}
-
-/** The one place the livability score lives: number, word, and how it's made. */
-function LivabilityPanel({ score, reviewCount }) {
-  const out10 = toOutOf10(score);
-  const display = score != null ? Math.round(Number(score)) : null;
-  const label = scoreLabel(out10);
-  const tone = scoreColor(out10);
-
-  return (
-    <div className="self-start rounded-3xl bg-canvas p-6">
-      <p className="eyebrow">Livability</p>
-      {display != null ? (
-        <div className="mt-3 flex items-baseline gap-1.5">
-          <span className="text-5xl font-semibold tabular-nums text-ink">
-            {display}
-          </span>
-          <span className="text-base text-slate-400">/100</span>
-          {label && (
-            <span
-              className={`ml-2 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pill}`}
-            >
-              {label}
-            </span>
-          )}
-        </div>
-      ) : (
-        <p className="mt-3 text-lg text-slate-500">Not scored yet</p>
-      )}
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white">
-        <div
-          className="h-full rounded-full bg-ink/80"
-          style={{
-            width: `${display != null ? clamp01(display / 100) * 100 : 0}%`,
-          }}
-        />
-      </div>
-      <p className="mt-4 text-sm leading-relaxed text-slate-500">
-        A blend of safety, rent, air quality and{" "}
-        {reviewCount > 0
-          ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
-          : "resident reviews"}
-        .{" "}
-        <Link
-          to="/methodology#scores"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
-        >
-          How it’s scored
-        </Link>
-      </p>
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Page component
@@ -300,37 +56,67 @@ export default function CityDetail() {
 
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
 
-  const [cityData, setCityData] = useState(null);
-  const [cityLoadError, setCityLoadError] = useState("");
-  const [isCityLoading, setIsCityLoading] = useState(true);
+  const cityResource = useApiResource(
+    () => api.get(`/cities/${slug}/details`).then((res) => res.data),
+    [slug],
+  );
+  const cityData = cityResource.data;
+  const isCityLoading = cityResource.loading;
+  const cityLoadError = cityResource.error ? "Failed to load city details." : "";
 
-  const [myReview, setMyReview] = useState(null);
-  const [isMyReviewLoading, setIsMyReviewLoading] = useState(false);
+  // The signed-in user's own review of this city (null when none).
+  const myReviewResource = useApiResource(
+    () =>
+      fetchMyReview(slug).catch((err) => {
+        if (err?.response?.status === 404) return null;
+        throw err;
+      }),
+    [slug, user],
+    { enabled: Boolean(user) },
+  );
+  const myReview = myReviewResource.data;
+  const isMyReviewLoading = myReviewResource.loading;
+  const setMyReview = myReviewResource.setData;
 
-  const [publicReviews, setPublicReviews] = useState([]);
-  const [isPublicLoading, setIsPublicLoading] = useState(false);
-  const [reviewsError, setReviewsError] = useState("");
-
-  const [nextPageCursor, setNextPageCursor] = useState(null);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const {
+    reviews: publicReviews,
+    isLoading: isPublicLoading,
+    error: reviewsError,
+    setError: setReviewsError,
+    nextCursor: nextPageCursor,
+    isLoadingMore,
+    loadMore,
+    reactionState,
+    reactingIds: reactingReviewIds,
+    react: handleReactionChange,
+    removeReview,
+  } = useCityReviews(slug);
   const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
 
-  const [isFavorited, setIsFavorited] = useState(false);
+  const favoriteResource = useApiResource(
+    () => fetchMyFavorites().then((favs) => favs.some((fav) => fav.cityId === slug)),
+    [slug, user],
+    { enabled: Boolean(user), initial: false },
+  );
+  const isFavorited = Boolean(favoriteResource.data);
+  const setIsFavorited = favoriteResource.setData;
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
 
-  const [attractions, setAttractions] = useState(null);
-  const [isAttractionsLoading, setIsAttractionsLoading] = useState(true);
-  const [activeAttractionCategory, setActiveAttractionCategory] =
-    useState("attractions");
+  const attractionsResource = useApiResource(
+    () => api.get(`/cities/${slug}/attractions`).then((res) => res.data),
+    [slug],
+  );
+  const attractions = attractionsResource.data;
+  const isAttractionsLoading = attractionsResource.loading;
+  const [activeAttractionCategory, setActiveAttractionCategory] = useState("attractions");
 
-  const [summary, setSummary] = useState(null);
-  const [isSummaryLoading, setIsSummaryLoading] = useState(true);
-  const [summaryError, setSummaryError] = useState(false);
-
-  // Map of reviewId -> { reactions: {helpful,agree,disagree}, myReaction: type|null }
-  const [reactionState, setReactionState] = useState({});
-  // Set of reviewIds with in-flight reaction API calls
-  const [reactingReviewIds, setReactingReviewIds] = useState(new Set());
+  const summaryResource = useApiResource(
+    () => api.get(`/cities/${slug}/summary`).then((res) => res.data),
+    [slug],
+  );
+  const summary = summaryResource.data;
+  const isSummaryLoading = summaryResource.loading;
+  const summaryError = Boolean(summaryResource.error);
 
   const city = cityData?.city ?? null;
   const stats = cityData?.stats ?? null;
@@ -351,224 +137,6 @@ export default function CityDetail() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]); // scroll to top of page when a new page is loaded
-
-  // Fetch core city data (name, state, metrics, stats)
-  useEffect(() => {
-    if (!slug) return;
-
-    let isMounted = true;
-    setCityLoadError("");
-    setIsCityLoading(true);
-    setCityData(null);
-
-    api
-      .get(`/cities/${slug}/details`)
-      .then((res) => {
-        if (!isMounted) return;
-        setCityData(res.data);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!isMounted) return;
-        setCityLoadError("Failed to load city details.");
-      })
-      .finally(() => {
-        if (!isMounted) return;
-        setIsCityLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [slug]);
-
-  // Fetch first page of public reviews and seed reactionState
-  useEffect(() => {
-    if (!slug) return;
-
-    let isMounted = true;
-    setIsPublicLoading(true);
-    setPublicReviews([]);
-    setNextPageCursor(null);
-    setReviewsError("");
-
-    api
-      .get(
-        `/cities/${slug}/reviews?${buildReviewsQuery({ pageSize: REVIEW_PAGE_SIZE })}`,
-      )
-      .then((res) => {
-        if (!isMounted) return;
-        const fetchedReviews = res.data?.reviews ?? [];
-        setPublicReviews(fetchedReviews);
-        setNextPageCursor(res.data?.nextCursor ?? null);
-        setReactionState((prevState) =>
-          mergeReactionsIntoState(prevState, fetchedReviews),
-        );
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!isMounted) return;
-        setReviewsError("Failed to load reviews.");
-      })
-      .finally(() => {
-        if (!isMounted) return;
-        setIsPublicLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [slug]);
-
-  // Fetch the current user's own review for this city (skipped when signed out)
-  useEffect(() => {
-    if (!slug) return;
-
-    if (!user) {
-      setMyReview(null);
-      setIsMyReviewLoading(false);
-      return;
-    }
-
-    let isMounted = true;
-    setIsMyReviewLoading(true);
-
-    fetchMyReview(slug)
-      .then((review) => {
-        if (!isMounted) return;
-        setMyReview(review);
-      })
-      .catch((err) => {
-        if (!isMounted) return;
-        if (err?.response?.status !== 404) console.error(err);
-        setMyReview(null);
-      })
-      .finally(() => {
-        if (!isMounted) return;
-        setIsMyReviewLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [user, slug]);
-
-  /**
-   * Appends the next page of public reviews, deduplicating against already-loaded reviews
-   * and merging their reaction data into reactionState.
-   */
-  const loadMore = useCallback(async () => {
-    if (!slug || !nextPageCursor || isLoadingMore) return;
-
-    setIsLoadingMore(true);
-
-    try {
-      const queryString = buildReviewsQuery({
-        pageSize: REVIEW_PAGE_SIZE,
-        cursor: nextPageCursor,
-      });
-      const res = await api.get(`/cities/${slug}/reviews?${queryString}`);
-
-      const newReviews = res.data?.reviews ?? [];
-      const newCursor = res.data?.nextCursor ?? null;
-
-      const loadedReviewIds = new Set(
-        publicReviews.map((review) => review?.id).filter(Boolean),
-      );
-      const dedupedReviews = newReviews.filter(
-        (review) => !review?.id || !loadedReviewIds.has(review.id),
-      );
-
-      setPublicReviews((prev) => [...prev, ...dedupedReviews]);
-      setNextPageCursor(dedupedReviews.length > 0 ? newCursor : null);
-      setReactionState((prevState) =>
-        mergeReactionsIntoState(prevState, dedupedReviews),
-      );
-    } catch (err) {
-      console.error(err);
-      setReviewsError("Couldn't load more reviews.");
-    } finally {
-      setIsLoadingMore(false);
-    }
-  }, [slug, nextPageCursor, isLoadingMore, publicReviews]);
-
-  // Fetch AI-generated city summary
-  useEffect(() => {
-    if (!slug) return;
-
-    let isMounted = true;
-    setIsSummaryLoading(true);
-    setSummaryError(false);
-
-    api
-      .get(`/cities/${slug}/summary`)
-      .then((res) => {
-        if (isMounted) setSummary(res.data);
-      })
-      .catch(() => {
-        if (isMounted) {
-          setSummary(null);
-          setSummaryError(true);
-        }
-      })
-      .finally(() => {
-        if (isMounted) setIsSummaryLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [slug]);
-
-  // Fetch nearby attractions grouped by category
-  useEffect(() => {
-    if (!slug) return;
-
-    let isMounted = true;
-    setIsAttractionsLoading(true);
-
-    api
-      .get(`/cities/${slug}/attractions`)
-      .then((res) => {
-        if (!isMounted) return;
-        setAttractions(res.data);
-      })
-      .catch(() => {
-        if (!isMounted) return;
-        setAttractions(null);
-      })
-      .finally(() => {
-        if (!isMounted) return;
-        setIsAttractionsLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [slug]);
-
-  // Check whether this city is in the current user's favorites list
-  useEffect(() => {
-    if (!user || !slug) {
-      setIsFavorited(false);
-      return;
-    }
-
-    let isMounted = true;
-
-    fetchMyFavorites()
-      .then((favorites) => {
-        if (!isMounted) return;
-        setIsFavorited(favorites.some((fav) => fav.cityId === slug));
-      })
-      .catch(() => {
-        // non-critical — silently ignore, default stays false
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [user, slug]);
 
   /** Toggles this city's favorite status. Redirects to login if the user is signed out. */
   const toggleFavorite = useCallback(async () => {
@@ -592,7 +160,7 @@ export default function CityDetail() {
     } finally {
       setIsFavoriteLoading(false);
     }
-  }, [user, slug, isFavorited, goLoginAndReturn]);
+  }, [user, slug, isFavorited, goLoginAndReturn, setIsFavorited]);
 
   const hasMyReview = !!myReview?.id;
 
@@ -628,77 +196,12 @@ export default function CityDetail() {
       const deletedReviewId = myReview?.id;
       setMyReview(null);
 
-      if (deletedReviewId) {
-        setPublicReviews((prev) =>
-          prev.filter((review) => review?.id !== deletedReviewId),
-        );
-      }
+      removeReview(deletedReviewId);
     } catch (err) {
       console.error(err);
       setReviewsError("Failed to delete review.");
     }
-  }, [slug, myReview?.id]);
-
-  /**
-   * Handles a reaction toggle on a public review. Applies an optimistic update immediately
-   * and rolls back to the previous entry if the API call fails.
-   * @param {string} reviewId
-   * @param {string|null} reactionType - Reaction to set ("helpful", "agree", "disagree"), or null to clear.
-   */
-  const handleReactionChange = useCallback(
-    (reviewId, reactionType) => {
-      if (!reviewId) return;
-
-      // Snapshot before optimistic update, used for rollback on API failure
-      const prevEntry = reactionState[reviewId] ?? DEFAULT_REVIEW_REACTION;
-
-      setReactionState((prevState) => {
-        const currentEntry = prevState[reviewId] ?? DEFAULT_REVIEW_REACTION;
-        const updatedCounts = { ...currentEntry.reactions };
-
-        // Decrement the previously selected reaction (if any)
-        if (currentEntry.myReaction) {
-          updatedCounts[currentEntry.myReaction] = Math.max(
-            0,
-            updatedCounts[currentEntry.myReaction] - 1,
-          );
-        }
-
-        // Increment the newly selected reaction (if not clearing)
-        if (reactionType) {
-          updatedCounts[reactionType] = (updatedCounts[reactionType] ?? 0) + 1;
-        }
-
-        return {
-          ...prevState,
-          [reviewId]: { reactions: updatedCounts, myReaction: reactionType },
-        };
-      });
-
-      setReactingReviewIds((prevSet) => new Set([...prevSet, reviewId]));
-
-      const apiCall = reactionType
-        ? upsertReaction(slug, reviewId, reactionType)
-        : deleteReaction(slug, reviewId);
-
-      apiCall
-        .catch(() => {
-          // Roll back optimistic update on failure
-          setReactionState((prevState) => ({
-            ...prevState,
-            [reviewId]: prevEntry,
-          }));
-        })
-        .finally(() => {
-          setReactingReviewIds((prevSet) => {
-            const updatedSet = new Set(prevSet);
-            updatedSet.delete(reviewId);
-            return updatedSet;
-          });
-        });
-    },
-    [slug, reactionState],
-  );
+  }, [slug, myReview?.id, setMyReview, removeReview, setReviewsError]);
 
   // ---------------------------------------------------------------------------
   // Render

@@ -1,0 +1,175 @@
+// Pieces of the city page (pages/CityDetail.jsx).
+import { Link } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
+import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
+import { scoreColor, scoreLabel } from "@/lib/ratings";
+
+/** One figure in the "numbers" row: label, big value, a short note. */
+export function Figure({ label, value, note }) {
+  return (
+    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink sm:text-[28px]">
+        {value}
+      </dd>
+      {note ? <dd className="mt-1 text-xs text-slate-500">{note}</dd> : null}
+    </div>
+  );
+}
+
+/** Locals' rating next to the objective data for one category. */
+export function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
+  const safeValue = safeNumOrNull(value);
+  const safeObjective = safeNumOrNull(objective);
+  const fillPercent = safeValue == null ? 0 : clamp01(safeValue / 10) * 100;
+  const objectiveFillPercent =
+    safeObjective == null ? 0 : clamp01(safeObjective / 10) * 100;
+
+  const canCompare = safeValue != null && safeObjective != null;
+  const gap = canCompare ? safeValue - safeObjective : null;
+  const isClose = gap != null && Math.abs(gap) < 0.4;
+
+  let gapMsg = null;
+  if (canCompare && !isClose) {
+    const localsHigher = polarity === "higher_is_better" ? gap > 0 : gap < 0;
+    gapMsg = localsHigher
+      ? "Locals rate it higher than the data"
+      : "Locals rate it lower than the data";
+  }
+
+  return (
+    <div className="grid grid-cols-[7rem_1fr] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[9rem_1fr]">
+      <span className="text-sm font-medium text-ink">{label}</span>
+      <div className="flex items-center gap-3">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+          <div
+            className="h-full rounded-full bg-sky-deep transition-[width] duration-500"
+            style={{
+              width: `${fillPercent}%`,
+              opacity: safeValue == null ? 0.25 : 0.85,
+            }}
+          />
+        </div>
+        <span className="w-9 text-right text-sm font-semibold tabular-nums text-ink">
+          {safeValue == null ? "–" : safeValue.toFixed(1)}
+        </span>
+      </div>
+      {safeObjective != null && (
+        <>
+          <span />
+          <div className="flex items-center gap-3">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-slate-300 transition-[width] duration-500"
+                style={{ width: `${objectiveFillPercent}%` }}
+              />
+            </div>
+            <span className="w-9 text-right text-xs tabular-nums text-slate-400">
+              {safeObjective.toFixed(1)}
+            </span>
+          </div>
+        </>
+      )}
+      {gapMsg && (
+        <>
+          <span />
+          <span className="text-xs text-slate-500">{gapMsg}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Single place in "Things to do": name, category, rating, address. */
+export function AttractionCard({ place }) {
+  const primaryCategory = place.categories?.[0] ?? null;
+  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    place.name,
+  )}`;
+
+  return (
+    <a
+      href={googleMapsSearchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-slate-300 hover:bg-canvas"
+    >
+      <div className="min-w-0">
+        <p className="truncate text-[15px] font-medium text-ink">
+          {place.name}
+        </p>
+        <p className="mt-0.5 truncate text-xs text-slate-500">
+          {[
+            primaryCategory,
+            place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        {place.address ? (
+          <p className="mt-1 line-clamp-1 text-xs text-slate-400">
+            {place.address}
+          </p>
+        ) : null}
+      </div>
+      <ExternalLink
+        className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-slate-500"
+        aria-label={`Open ${place.name} in Google Maps`}
+      />
+    </a>
+  );
+}
+
+/** The one place the livability score lives: number, word, and how it's made. */
+export function LivabilityPanel({ score, reviewCount }) {
+  const out10 = toOutOf10(score);
+  const display = score != null ? Math.round(Number(score)) : null;
+  const label = scoreLabel(out10);
+  const tone = scoreColor(out10);
+
+  return (
+    <div className="self-start rounded-3xl bg-canvas p-6">
+      <p className="eyebrow">Livability</p>
+      {display != null ? (
+        <div className="mt-3 flex items-baseline gap-1.5">
+          <span className="text-5xl font-semibold tabular-nums text-ink">
+            {display}
+          </span>
+          <span className="text-base text-slate-400">/100</span>
+          {label && (
+            <span
+              className={`ml-2 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pill}`}
+            >
+              {label}
+            </span>
+          )}
+        </div>
+      ) : (
+        <p className="mt-3 text-lg text-slate-500">Not scored yet</p>
+      )}
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white">
+        <div
+          className="h-full rounded-full bg-ink/80"
+          style={{
+            width: `${display != null ? clamp01(display / 100) * 100 : 0}%`,
+          }}
+        />
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-slate-500">
+        A blend of safety, rent, air quality and{" "}
+        {reviewCount > 0
+          ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
+          : "resident reviews"}
+        .{" "}
+        <Link
+          to="/methodology#scores"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+        >
+          How it’s scored
+        </Link>
+      </p>
+    </div>
+  );
+}
