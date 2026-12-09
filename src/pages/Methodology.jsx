@@ -35,6 +35,16 @@ const SOURCES = [
     href: "https://openaq.org/",
   },
   {
+    name: "Open-Meteo",
+    gives: "Climate for City Match: summer highs, winter lows, comfortable, hot and rainy days, averaged over 2020–2024 from ERA5 reanalysis. Weather data by Open-Meteo.com (CC BY 4.0). Not used in any score.",
+    href: "https://open-meteo.com/",
+  },
+  {
+    name: "EPA National Walkability Index",
+    gives: "How walkable each city is for City Match: the index (1–20) averaged over the city’s Census block groups, weighted by population. Not used in any score.",
+    href: "https://www.epa.gov/smartgrowth/smart-location-mapping",
+  },
+  {
     name: "OpenStreetMap",
     gives: "Things to do: attractions, restaurants, outdoors and nightlife, © OpenStreetMap contributors (ODbL). Not used in any score.",
     href: "https://www.openstreetmap.org/copyright",
@@ -140,6 +150,7 @@ export default function Methodology() {
         nav={[
           { href: "#glance", label: "The short version" },
           { href: "#scores", label: "Livability" },
+          { href: "#city-match", label: "City Match" },
           { href: "#calculator", label: "Try it" },
           { href: "#metrics", label: "Each number" },
           { href: "#sources", label: "Sources" },
@@ -188,6 +199,26 @@ export default function Methodology() {
             Crime data lags by at least a year and Census data by up to five, and reviews come from whoever
             chose to write one. Use City Insight as a starting point, not a final verdict.
           </p>
+        </PageSection>
+
+        <PageSection
+          id="city-match"
+          title="How City Match works"
+          subtitle="City Match asks what you want, not just what you’d avoid, and it never changes the livability score."
+        >
+          <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">
+            <p>
+              Four questions are about what you want: a rent budget (against each city’s typical rent), how close
+              to the ocean (miles to the open Pacific from the city center), the weather (comfortable days or summer
+              highs) and how everyday life feels (walkability and city size). Two are trade-offs: safety or air
+              quality against rent. “No preference” leaves that part out.
+            </p>
+            <p>
+              Cities are compared by where they rank among all our cities rather than on a best-to-worst scale, so one
+              unusual city can’t bunch the rest together. Your answers set how much each part counts, and the results
+              keep to at most two cities from any one region. Each match says why it fits and what the catch is.
+            </p>
+          </div>
         </PageSection>
 
         <PageSection
