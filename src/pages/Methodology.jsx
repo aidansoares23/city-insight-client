@@ -178,7 +178,12 @@ export default function Methodology() {
           subtitle="Four signals, each scored 0–100, then blended with these weights. Safety, rent and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
         >
           <WeightStrip />
-          <p className="mt-8 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-4 text-sm leading-relaxed text-slate-700">
+          <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+            <span className="font-semibold text-ink">Your fit.</span> These weights are our balanced take.
+            If you set your own priorities (in City Match or your account), we use the same four signals with
+            your weights instead, and show that as “Your fit.” The balanced score is always shown alongside it.
+          </p>
+          <p className="mt-6 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-4 text-sm leading-relaxed text-slate-700">
             <span className="font-semibold text-ink">Keep in mind:</span> these are point-in-time estimates.
             Crime data lags by at least a year and Census data by up to five, and reviews come from whoever
             chose to write one. Use City Insight as a starting point, not a final verdict.

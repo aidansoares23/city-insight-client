@@ -30,6 +30,8 @@ import { aqiCategory } from "@/lib/aqi";
 import { Figure, RatingRow, AttractionCard, LivabilityPanel } from "@/components/city/CityDetailParts";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
+import { useLivabilityWeights } from "@/auth/livabilityWeights";
+import { personalScore, prioritiesPath } from "@/lib/personalFit";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -53,6 +55,7 @@ export default function CityDetail() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
+  const { weights, signedIn } = useLivabilityWeights();
 
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
 
@@ -229,6 +232,7 @@ export default function CityDetail() {
   const cityLng = safeNumOrNull(city.lng);
   const { label: aqiLabel, color: aqiColor } = aqiCategory(metrics?.aqiValue);
   const livabilityScore = cityData?.livability?.score ?? stats?.livabilityScore;
+  const fit = personalScore(cityData?.livability?.parts, weights);
   const reviewCount = Number(stats?.count ?? 0);
   const hasGallery = getCityPhotos(slug).length > 0;
   const fromCompare = location.state?.from === "compare";
@@ -394,6 +398,8 @@ export default function CityDetail() {
             <LivabilityPanel
               score={livabilityScore}
               reviewCount={reviewCount}
+              fit={fit}
+              changeTo={prioritiesPath(signedIn)}
             />
           </div>
         </PageSection>

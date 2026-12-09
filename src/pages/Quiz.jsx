@@ -6,7 +6,9 @@ import PageHero from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import CityImage from "@/components/city/CityImage";
-import { ArrowRight, ArrowLeft, GitCompareArrows, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, GitCompareArrows, RotateCcw } from "lucide-react";
+import { useLivabilityWeights } from "@/auth/livabilityWeights";
+import { sameWeights, weightsFromQuiz } from "@/lib/personalFit";
 import { fmtMoney } from "@/lib/format";
 import { cn } from "@/utils/utils";
 
@@ -42,6 +44,59 @@ const DEFAULT_WEIGHTS = {
   cleanliness: 7.5,
   environment: 7.5,
 };
+
+/**
+ * Offers to use the quiz answers as the person's livability priorities, so scores
+ * across the site reflect what they said matters.
+ */
+function UseAsLivability({ answers }) {
+  const { weights, setWeights, signedIn } = useLivabilityWeights();
+  const proposed = weightsFromQuiz(answers);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const inUse = weights != null && sameWeights(weights, proposed);
+
+  async function apply() {
+    setSaving(true);
+    setError("");
+    try {
+      await setWeights(proposed);
+    } catch {
+      setError("Couldn’t save that. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="mt-12 rounded-3xl bg-canvas px-5 py-5 sm:px-6">
+      <p className="font-semibold text-ink">Make livability yours</p>
+      {inUse ? (
+        <p className="mt-1 text-[15px] text-slate-600">
+          <Check className="mr-1 inline h-4 w-4 text-sky-deep" />
+          Livability scores across the site now follow these answers.{" "}
+          {signedIn ? (
+            <>Change them anytime in <Link to="/account" className="underline underline-offset-4">your account</Link>.</>
+          ) : (
+            <>They’re saved in this browser; <Link to="/login" className="underline underline-offset-4">sign in</Link> to keep them.</>
+          )}{" "}
+          <Link to="/cities?sort=livability" className="underline underline-offset-4">See your top cities</Link>
+        </p>
+      ) : (
+        <>
+          <p className="mt-1 text-[15px] text-slate-600">
+            Livability is a balanced score by default. Use your answers instead, and every city’s score
+            reflects what matters to you.
+          </p>
+          <Button variant="secondary" className="mt-3" onClick={apply} disabled={saving}>
+            {saving ? "Saving…" : "Use my priorities"}
+          </Button>
+          {error ? <p className="mt-2 text-sm text-[hsl(var(--destructive))]">{error}</p> : null}
+        </>
+      )}
+    </div>
+  );
+}
 
 /** Score fields the recommend API returns, by criterion (clean air has none). */
 const SCORE_LABELS = {
@@ -345,7 +400,9 @@ export default function Quiz() {
             </>
           )}
 
-          <div className="mt-16 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+          <UseAsLivability answers={weights} />
+
+          <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             {compareLink && (
               <Button variant="primary" asChild>
                 <Link to={compareLink}>

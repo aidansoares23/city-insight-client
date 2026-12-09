@@ -121,15 +121,21 @@ export function AttractionCard({ place }) {
 }
 
 /** The one place the livability score lives: number, word, and how it's made. */
-export function LivabilityPanel({ score, reviewCount }) {
-  const out10 = toOutOf10(score);
-  const display = score != null ? Math.round(Number(score)) : null;
+/**
+ * The livability score; with personal priorities (`fit` set), the person's fit leads
+ * and the site's balanced score sits underneath.
+ */
+export function LivabilityPanel({ score, reviewCount, fit = null, changeTo = "/quiz" }) {
+  const personal = fit != null;
+  const shown = personal ? fit : score;
+  const out10 = toOutOf10(shown);
+  const display = shown != null ? Math.round(Number(shown)) : null;
   const label = scoreLabel(out10);
   const tone = scoreColor(out10);
 
   return (
     <div className="self-start rounded-3xl bg-canvas p-6">
-      <p className="eyebrow">Livability</p>
+      <p className="eyebrow">{personal ? "Your fit" : "Livability"}</p>
       {display != null ? (
         <div className="mt-3 flex items-baseline gap-1.5">
           <span className="text-5xl font-semibold tabular-nums text-ink">
@@ -155,6 +161,15 @@ export function LivabilityPanel({ score, reviewCount }) {
           }}
         />
       </div>
+      {personal ? (
+        <p className="mt-4 text-sm text-slate-500">
+          Livability with your priorities. Balanced score:{" "}
+          <span className="tabular-nums text-ink">{score != null ? Math.round(Number(score)) : "N/A"}</span>.{" "}
+          <Link to={changeTo} className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink">
+            Change
+          </Link>
+        </p>
+      ) : null}
       <p className="mt-4 text-sm leading-relaxed text-slate-500">
         A blend of safety, rent, air quality and{" "}
         {reviewCount > 0
@@ -169,6 +184,17 @@ export function LivabilityPanel({ score, reviewCount }) {
         >
           How it’s scored
         </Link>
+        {personal ? null : (
+          <>
+            {" · "}
+            <Link
+              to="/quiz"
+              className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+            >
+              Weigh what matters to you
+            </Link>
+          </>
+        )}
       </p>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { LayoutGrid, Map, Search, X } from "lucide-react";
 import CityCard from "@/components/city/CityCard";
 import CitiesMap from "@/components/city/CitiesMap";
@@ -9,6 +9,8 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { fetchAllCities } from "@/lib/cities";
 import { cn } from "@/utils/utils";
 import { SORT_GROUPS, filterAndSort } from "@/lib/browse";
+import { useLivabilityWeights } from "@/auth/livabilityWeights";
+import { prioritiesPath, withPersonalScores } from "@/lib/personalFit";
 
 /** Placeholder tiles while the list loads (same shape as the real ones). */
 function TileSkeletons({ count = 8 }) {
@@ -82,7 +84,10 @@ export default function Cities() {
     };
   }, []);
 
-  const filtered = useMemo(() => filterAndSort(cities, query, sort), [cities, query, sort]);
+  // With personal priorities, livability (tiles and sort) is the person's fit.
+  const { weights, signedIn } = useLivabilityWeights();
+  const scored = useMemo(() => withPersonalScores(cities, weights), [cities, weights]);
+  const filtered = useMemo(() => filterAndSort(scored, query, sort), [scored, query, sort]);
 
   return (
     <div className="animate-in fade-in duration-300">
@@ -167,12 +172,18 @@ export default function Cities() {
         <>
           <p className="mb-5 text-sm text-slate-500" aria-live="polite">
             {loading ? "Loading cities…" : `${filtered.length} ${filtered.length === 1 ? "city" : "cities"}`}
+            {!loading && weights ? (
+              <>
+                {" · Scores are your fit, from your priorities. "}
+                <Link to={prioritiesPath(signedIn)} className="underline underline-offset-4 hover:text-ink">Change</Link>
+              </>
+            ) : null}
           </p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
             {loading ? (
               <TileSkeletons />
             ) : (
-              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} showLivability />)
+              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} showLivability scoreLabel={weights ? "Your fit" : "Livability"} />)
             )}
           </div>
         </>
