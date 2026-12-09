@@ -87,7 +87,14 @@ export default function Cities() {
   // With personal priorities, livability (tiles and sort) is the person's fit.
   const { weights, signedIn } = useLivabilityWeights();
   const scored = useMemo(() => withPersonalScores(cities, weights), [cities, weights]);
-  const filtered = useMemo(() => filterAndSort(scored, query, sort), [scored, query, sort]);
+  // "Your fit" only exists with priorities; a shared ?sort=fit link falls back to A to Z.
+  const activeSort = sort === "fit" && !weights ? "name" : sort;
+  const sortGroups = useMemo(
+    () =>
+      SORT_GROUPS.map((g) => ({ ...g, sorts: g.sorts.filter((s) => s.value !== "fit" || weights) })),
+    [weights],
+  );
+  const filtered = useMemo(() => filterAndSort(scored, query, activeSort), [scored, query, activeSort]);
 
   return (
     <div className="animate-in fade-in duration-300">
@@ -125,11 +132,11 @@ export default function Cities() {
             <label className="flex items-center gap-2 text-sm text-slate-500">
               <span className="hidden sm:inline">Sort</span>
               <select
-                value={sort}
+                value={activeSort}
                 onChange={(e) => updateParam("sort", e.target.value, "name")}
                 className="h-10 rounded-full border border-line bg-white px-4 text-sm text-ink outline-none transition focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
               >
-                {SORT_GROUPS.map((group) => (
+                {sortGroups.map((group) => (
                   <optgroup key={group.name} label={group.name}>
                     {group.sorts.map((s) => (
                       <option key={s.value} value={s.value}>
@@ -174,7 +181,7 @@ export default function Cities() {
             {loading ? "Loading cities…" : `${filtered.length} ${filtered.length === 1 ? "city" : "cities"}`}
             {!loading && weights ? (
               <>
-                {" · Scores are your fit, from your priorities. "}
+                {" · Scores show your fit, from your priorities. "}
                 <Link to={prioritiesPath(signedIn)} className="underline underline-offset-4 hover:text-ink">Change</Link>
               </>
             ) : null}
@@ -183,7 +190,7 @@ export default function Cities() {
             {loading ? (
               <TileSkeletons />
             ) : (
-              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={sort} showLivability scoreLabel={weights ? "Your fit" : "Livability"} />)
+              filtered.map((city, i) => <CityCard key={city.slug} city={city} eager={i < 8} sort={activeSort} showLivability />)
             )}
           </div>
         </>

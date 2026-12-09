@@ -18,12 +18,14 @@ function LivabilityPill({ score, label }) {
  * With `showLivability` (Explore), the score sits on the photo; otherwise a tile
  * only shows a score when Explore is sorted by it.
  */
-export default function CityCard({ city, className, eager = false, sort = "name", showLivability = false, scoreLabel = "Livability" }) {
+export default function CityCard({ city, className, eager = false, sort = "name", showLivability = false }) {
   const slug = city?.slug || "";
   const name = city?.name || "Unknown city";
-  const score = Number.isFinite(Number(city?.livabilityScore)) && city?.livabilityScore != null
-    ? Math.round(Number(city.livabilityScore))
-    : null;
+  const round = (v) => (v != null && Number.isFinite(Number(v)) ? Math.round(Number(v)) : null);
+  // With personal priorities the pill shows the person's fit instead.
+  const fit = round(city?.fitScore);
+  const score = fit ?? round(city?.livabilityScore);
+  const scoreLabel = fit != null ? "Your fit" : "Livability";
   const pill = showLivability && score != null;
   // The pill already shows livability, so don't lead the fact line with it too.
   const { lead, rest } = factParts(city, pill && isLivabilitySort(sort) ? "name" : sort);

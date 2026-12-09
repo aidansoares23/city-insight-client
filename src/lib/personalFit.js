@@ -55,16 +55,8 @@ export function sameWeights(a, b) {
   return WEIGHT_KEYS.every((k) => Number(x[k]) === Number(y[k]));
 }
 
-/**
- * Cities with `livabilityScore` swapped for the person's fit (the site score kept as
- * `balancedLivabilityScore`), so sorting and tiles work unchanged. Without weights,
- * the list is returned as is.
- */
+/** Cities with `fitScore` added (the person's fit); without weights, returned as is. */
 export function withPersonalScores(cities, weights) {
   if (!weights) return cities;
-  return cities.map((c) => ({
-    ...c,
-    balancedLivabilityScore: c.livabilityScore ?? null,
-    livabilityScore: personalScore(c.livabilityParts, weights) ?? c.livabilityScore ?? null,
-  }));
+  return cities.map((c) => ({ ...c, fitScore: personalScore(c.livabilityParts, weights) }));
 }

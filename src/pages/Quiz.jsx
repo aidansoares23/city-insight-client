@@ -80,7 +80,7 @@ function UseAsLivability({ answers }) {
           ) : (
             <>They’re saved in this browser; <Link to="/login" className="underline underline-offset-4">sign in</Link> to keep them.</>
           )}{" "}
-          <Link to="/cities?sort=livability" className="underline underline-offset-4">See your top cities</Link>
+          <Link to="/cities?sort=fit" className="underline underline-offset-4">See your top cities</Link>
         </p>
       ) : (
         <>

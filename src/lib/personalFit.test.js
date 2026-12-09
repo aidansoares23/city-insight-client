@@ -29,10 +29,10 @@ describe("weightsFromQuiz", () => {
 });
 
 describe("withPersonalScores", () => {
-  it("swaps in the fit and keeps the site score", () => {
+  it("adds the fit and leaves the site score alone", () => {
     const [c] = withPersonalScores([SLO], { reviews: 0, safety: 10, affordability: 0, air: 0 });
-    expect(c.livabilityScore).toBe(74);
-    expect(c.balancedLivabilityScore).toBe(72);
+    expect(c.fitScore).toBe(74);
+    expect(c.livabilityScore).toBe(72);
     expect(withPersonalScores([SLO], null)[0]).toBe(SLO);
   });
   it("sameWeights treats null as balanced", () => {

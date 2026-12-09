@@ -46,6 +46,8 @@ const byName = (a, b) => String(a.name || "").localeCompare(String(b.name || "")
 export const SORTS = [
   { value: "name", group: "Name", label: "A to Z", compare: byName },
   { value: "name_desc", group: "Name", label: "Z to A", compare: (a, b) => byName(b, a) },
+  // Only offered when the person has set priorities (Explore hides it otherwise).
+  { value: "fit", group: "Livability", label: "Your fit", compare: byNumber("fitScore", "desc") },
   { value: "livability", group: "Livability", label: "Highest livability", compare: byNumber("livabilityScore", "desc") },
   { value: "livability_asc", group: "Livability", label: "Lowest livability", compare: byNumber("livabilityScore", "asc") },
   { value: "safety", group: "Safety", label: "Safest", compare: byNumber("safetyScore", "desc") },
@@ -67,7 +69,7 @@ export const SORT_GROUPS = SORTS.reduce((groups, sort) => {
 }, []);
 
 /** Whether a sort orders by livability (either direction). */
-export const isLivabilitySort = (sort) => sort === "livability" || sort === "livability_asc";
+export const isLivabilitySort = (sort) => sort === "livability" || sort === "livability_asc" || sort === "fit";
 
 const rentFact = (c) => (toNum(c.medianRent) != null ? `${fmtMoney(c.medianRent)}/mo` : null);
 const popFact = (c) => (toNum(c.population) != null ? `${fmtPop(c.population)} people` : null);
@@ -75,6 +77,7 @@ const SORT_FACTS = {
   safety: (c) => (toNum(c.safetyScore) != null ? `Safety ${toNum(c.safetyScore).toFixed(1)}/10` : "Safety N/A"),
   livability: (c) =>
     toNum(c.livabilityScore) != null ? `Livability ${Math.round(toNum(c.livabilityScore))}/100` : "Livability N/A",
+  fit: (c) => (toNum(c.fitScore) != null ? `Your fit ${Math.round(toNum(c.fitScore))}/100` : "Your fit N/A"),
   reviews: (c) => {
     const n = toNum(c.reviewCount) ?? 0;
     return n === 0 ? "No reviews yet" : `${n} ${n === 1 ? "review" : "reviews"}`;
