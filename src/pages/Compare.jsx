@@ -511,8 +511,8 @@ export default function Compare() {
 
           {/* Money */}
           <PageSection
-            title="What it might cost"
-            subtitle="A rough monthly budget for each city, scaled from its median rent."
+            title="What rent would take"
+            subtitle="Typical rent in each city, against your income and against what locals earn."
           >
             <CostCalculator cities={loadedCities} />
           </PageSection>
