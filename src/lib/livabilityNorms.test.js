@@ -9,6 +9,7 @@ describe("toCalculatorNorms", () => {
       medianRent: { min: 1200, max: 3000 },
       rentToIncome: { min: 0.2, max: 0.35 },
       aqiValue: { min: 5, max: 70 },
+      comfortableDays: { min: 140, max: 340 },
       reviewPrior: { mean: 5.5, weight: 5 },
     });
     // reviewOverall is ignored: ratings are scored on their own 1–10 scale.
@@ -17,6 +18,7 @@ describe("toCalculatorNorms", () => {
       rent: { min: 1200, max: 3000 },
       rentShare: { min: 0.2, max: 0.35 },
       aqi: { min: 5, max: 70 },
+      comfy: { min: 140, max: 340 },
     });
   });
 
@@ -24,11 +26,12 @@ describe("toCalculatorNorms", () => {
     const norms = toCalculatorNorms({ reviewOverall: null, aqiValue: { min: 5, max: 5 } });
     expect(norms.aqi).toEqual(FALLBACK_NORMS.aqi);
     expect(norms.rentShare).toEqual(FALLBACK_NORMS.rentShare);
+    expect(norms.comfy).toEqual(FALLBACK_NORMS.comfy);
   });
 });
 
 describe("scoreCity", () => {
-  const typical = { review: 5.6, reviews: 10, safety: 7.6, rent: 2100, income: 97000, aqi: 32 };
+  const typical = { review: 5.6, reviews: 10, safety: 7.6, rent: 2100, income: 97000, aqi: 32, comfy: 264 };
 
   it("a typical city lands near the real median (61)", () => {
     const { livability } = scoreCity(typical, FALLBACK_NORMS);
@@ -36,13 +39,20 @@ describe("scoreCity", () => {
     expect(livability).toBeLessThanOrEqual(66);
   });
 
-  it("reviews earn their weight: 7.5% at 1, 22.5% at 5, near 45% with many", () => {
+  it("reviews earn their weight: 1/6 of 9/23 at 1, half at 5, nearly all with many", () => {
     expect(reviewShare(0)).toBe(0);
-    expect(reviewShare(1)).toBeCloseTo(0.075);
-    expect(reviewShare(5)).toBeCloseTo(0.225);
-    expect(reviewShare(200)).toBeGreaterThan(0.43);
+    expect(reviewShare(1)).toBeCloseTo(9 / 23 / 6);
+    expect(reviewShare(5)).toBeCloseTo(9 / 23 / 2);
+    expect(reviewShare(200)).toBeGreaterThan(0.38);
     const { shares } = scoreCity({ ...typical, reviews: 1 }, FALLBACK_NORMS);
-    expect(shares.review + shares.safety + shares.rent + shares.aqi).toBeCloseTo(1);
+    expect(shares.review + shares.safety + shares.rent + shares.aqi + shares.climate).toBeCloseTo(1);
+  });
+
+  it("more comfortable days score higher", () => {
+    const hot = scoreCity({ ...typical, comfy: 150 }, FALLBACK_NORMS);
+    const mild = scoreCity({ ...typical, comfy: 330 }, FALLBACK_NORMS);
+    expect(mild.livability - hot.livability).toBeGreaterThanOrEqual(10);
+    expect(mild.climateScore).toBeGreaterThan(90);
   });
 
   it("a perfect first review nudges the score up; a bad one can't sink it", () => {

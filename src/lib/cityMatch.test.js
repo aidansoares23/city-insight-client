@@ -156,6 +156,11 @@ describe("livabilityWeightsFrom", () => {
       expect(v).toBeLessThanOrEqual(10);
     }
   });
+  it("the weather answer moves the climate priority", () => {
+    expect(livabilityWeightsFrom({}).climate).toBe(3);
+    expect(livabilityWeightsFrom({ weather: "mild" }).climate).toBe(6);
+    expect(livabilityWeightsFrom({ weather: "warm" }).climate).toBe(1);
+  });
 });
 
 describe("rentPremium", () => {

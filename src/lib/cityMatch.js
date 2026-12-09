@@ -286,7 +286,7 @@ const BAD = {
   weather: (c, a) =>
     a.weather === "mild"
       ? c.hotDays > 20
-        ? `About ${Math.round(c.hotDays)} days a year over 95°F`
+        ? `About ${Math.round(c.hotDays)} days a year at 90°F or hotter`
         : `Only ${Math.round(c.comfortableDays)} comfortable days a year`
       : a.weather === "warm"
         ? `Mild summers, highs around ${deg(c.summerHighF)}`
@@ -375,11 +375,14 @@ export function examplesFor(cities, questionKey, optionKey) {
 
 /**
  * The site-wide livability priorities these answers imply (keys of personalFit.js,
- * 1-10). Only the parts livability knows about: the trade-offs, and a tight budget
- * nudging affordability up.
+ * 1-10). Only the parts livability knows about: the trade-offs, a tight budget
+ * nudging affordability up, and the weather answer moving climate (comfortable days
+ * count against heat, so someone who wants hot summers cares less about them).
  */
 export function livabilityWeightsFrom(answers) {
-  const w = { reviews: 5, safety: 5, affordability: 4, air: 3 };
+  const w = { reviews: 5, safety: 5, affordability: 4, air: 3, climate: 3 };
+  if (answers.weather === "mild") w.climate += 3;
+  if (answers.weather === "warm") w.climate -= 2;
   if (answers.safetyVsRent === "a") w.safety += 3;
   if (answers.safetyVsRent === "b") w.affordability += 3;
   if (answers.airVsRent === "a") w.air += 3;

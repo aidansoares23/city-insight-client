@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BALANCED, personalScore, sameWeights, withPersonalScores } from "./personalFit";
+import { BALANCED, completeWeights, personalScore, sameWeights, withPersonalScores } from "./personalFit";
 
 // Parts and score for San Luis Obispo as the server computed them (v4, local data).
 const SLO = { livabilityScore: 72, livabilityParts: { reviews: null, safety: 74, affordability: 68, air: 74, reviewConfidence: 0 } };
@@ -20,6 +20,15 @@ describe("personalScore", () => {
     expect(reviewConfidence).toBe(0);
     expect(personalScore(old, BALANCED)).toBe(Math.round(90 * 0.55));
   });
+  it("v6: climate joins the public parts at its weight", () => {
+    const parts = { reviews: null, safety: 60, affordability: 40, air: 20, climate: 90, reviewConfidence: 0 };
+    expect(personalScore(parts, BALANCED)).toBe(Math.round((60 * 6 + 40 * 3 + 20 * 2 + 90 * 3) / 14));
+    expect(personalScore(parts, { ...BALANCED, climate: 0 })).toBe(Math.round((60 * 6 + 40 * 3 + 20 * 2) / 11));
+  });
+  it("without a climate part, the review share is the same as before climate existed", () => {
+    const parts = { reviews: 80, safety: 60, affordability: 40, air: 20, reviewConfidence: 12 / 17 };
+    expect(personalScore(parts, BALANCED)).toBe(personalScore({ ...parts, climate: null }, BALANCED));
+  });
   it("leaves out missing parts and zero weights", () => {
     expect(personalScore({ reviews: null, safety: 90, affordability: 10, air: 50 }, { reviews: 10, safety: 10, affordability: 0, air: 0 })).toBe(90);
     expect(personalScore({ reviews: null, safety: null, affordability: null, air: null }, BALANCED)).toBeNull();
@@ -33,6 +42,13 @@ describe("withPersonalScores", () => {
     expect(c.fitScore).toBe(74);
     expect(c.livabilityScore).toBe(72);
     expect(withPersonalScores([SLO], null)[0]).toBe(SLO);
+  });
+  it("completeWeights gives old saved weights the balanced climate weight", () => {
+    expect(completeWeights({ reviews: 5, safety: 5, affordability: 5, air: 5 })).toEqual({
+      reviews: 5, safety: 5, affordability: 5, air: 5, climate: BALANCED.climate,
+    });
+    expect(completeWeights(null)).toBeNull();
+    expect(completeWeights({ ...BALANCED, safety: "x" })).toBeNull();
   });
   it("sameWeights treats null as balanced", () => {
     expect(sameWeights(null, BALANCED)).toBe(true);

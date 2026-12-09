@@ -1,5 +1,5 @@
 /**
- * The livability calculator's math, mirroring the server's v5 formula
+ * The livability calculator's math, mirroring the server's v6 formula
  * (server: src/services/cityStats.js, computeLivabilityFromNorms).
  */
 
@@ -10,9 +10,11 @@ export const FALLBACK_NORMS = {
   rent: { min: 1323, max: 3146 },          // median monthly rent in USD
   rentShare: { min: 0.132, max: 0.308 },   // yearly rent ÷ median family income
   aqi: { min: 6, max: 71 },                // EPA Air Quality Index
+  comfy: { min: 146, max: 337 },           // comfortable days a year (NOAA normals, 2026-12-09)
 };
 
-export const WEIGHTS = { review: 0.45, safety: 0.3, rent: 0.15, aqi: 0.1 };
+// The balanced priorities 9/6/3/2/3 (personalFit.js BALANCED) as shares of 1.
+export const WEIGHTS = { review: 9 / 23, safety: 6 / 23, rent: 3 / 23, aqi: 2 / 23, climate: 3 / 23 };
 
 /** Maps the server's norms to the calculator's keys, keeping the fallback for anything missing. */
 export function toCalculatorNorms(serverNorms) {
@@ -25,6 +27,7 @@ export function toCalculatorNorms(serverNorms) {
     rent: pick(serverNorms?.medianRent, FALLBACK_NORMS.rent),
     rentShare: pick(serverNorms?.rentToIncome, FALLBACK_NORMS.rentShare),
     aqi: pick(serverNorms?.aqiValue, FALLBACK_NORMS.aqi),
+    comfy: pick(serverNorms?.comfortableDays, FALLBACK_NORMS.comfy),
   };
 }
 
@@ -37,7 +40,7 @@ const RATING_SCALE = { min: 1, max: 10 };
 /** Reviews a city needs for half its review weight: the share earned is n / (n + 5). */
 const REVIEWS_FOR_HALF = 5;
 
-/** The share of the score reviews carry: 45% × n / (n + 5); 0 with no reviews. */
+/** The share of the score reviews carry: 39% × n / (n + 5); 0 with no reviews. */
 export function reviewShare(reviews) {
   return reviews > 0 ? WEIGHTS.review * (reviews / (reviews + REVIEWS_FOR_HALF)) : 0;
 }
@@ -45,8 +48,8 @@ export function reviewShare(reviews) {
 /**
  * Scores one hypothetical city. Reviews earn their weight (reviewShare); public data
  * shares the rest by its own weights, so `shares` (0-1 each) always sum to 1.
- * @param {{ review: number, reviews: number, safety: number, rent: number, income: number, aqi: number }} v
- * @returns {{ reviewScore, safetyScore, rentScore, aqiScore, livability, shares: object, rentShare: number }}
+ * @param {{ review: number, reviews: number, safety: number, rent: number, income: number, aqi: number, comfy: number }} v
+ * @returns {{ reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares: object, rentShare: number }}
  */
 export function scoreCity(v, norms) {
   const rentShare = (v.rent * 12) / v.income;
@@ -55,11 +58,22 @@ export function scoreCity(v, norms) {
   // Affordability: half what rent costs, half what locals can afford.
   const rentScore = (rangeScoreInverted(v.rent, norms.rent) + rangeScoreInverted(rentShare, norms.rentShare)) / 2;
   const aqiScore = rangeScoreInverted(v.aqi, norms.aqi);
+  const climateScore = rangeScore(v.comfy, norms.comfy);
   const review = reviewShare(v.reviews);
-  const rest = (1 - review) / (WEIGHTS.safety + WEIGHTS.rent + WEIGHTS.aqi);
-  const shares = { review, safety: WEIGHTS.safety * rest, rent: WEIGHTS.rent * rest, aqi: WEIGHTS.aqi * rest };
+  const rest = (1 - review) / (WEIGHTS.safety + WEIGHTS.rent + WEIGHTS.aqi + WEIGHTS.climate);
+  const shares = {
+    review,
+    safety: WEIGHTS.safety * rest,
+    rent: WEIGHTS.rent * rest,
+    aqi: WEIGHTS.aqi * rest,
+    climate: WEIGHTS.climate * rest,
+  };
   const livability = Math.round(
-    reviewScore * shares.review + safetyScore * shares.safety + rentScore * shares.rent + aqiScore * shares.aqi,
+    reviewScore * shares.review +
+      safetyScore * shares.safety +
+      rentScore * shares.rent +
+      aqiScore * shares.aqi +
+      climateScore * shares.climate,
   );
-  return { reviewScore, safetyScore, rentScore, aqiScore, livability, shares, rentShare };
+  return { reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares, rentShare };
 }

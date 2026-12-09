@@ -1,15 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import api from "@/services/api";
 import { useAuth } from "@/auth/authContext";
-import { WEIGHT_KEYS } from "@/lib/personalFit";
+import { completeWeights } from "@/lib/personalFit";
 
 const STORAGE_KEY = "ci.livabilityWeights";
 const WeightsContext = createContext(null);
 
 function readLocal() {
   try {
-    const w = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    return w && WEIGHT_KEYS.every((k) => Number.isFinite(Number(w[k]))) ? w : null;
+    return completeWeights(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"));
   } catch {
     return null;
   }
@@ -25,7 +24,7 @@ function writeLocal(weights) {
 }
 
 const putWeights = (weights) =>
-  api.put("/me/livability-weights", { weights }).then((r) => r.data?.livabilityWeights ?? null);
+  api.put("/me/livability-weights", { weights }).then((r) => completeWeights(r.data?.livabilityWeights));
 
 /**
  * A person's livability priorities, or null for the site's balanced score.
@@ -42,7 +41,7 @@ export function LivabilityWeightsProvider({ children }) {
   const weights = uid
     ? saved?.uid === uid
       ? saved.weights
-      : (user.livabilityWeights ?? null)
+      : completeWeights(user.livabilityWeights)
     : localWeights;
 
   // Carry browser weights over on sign-in.

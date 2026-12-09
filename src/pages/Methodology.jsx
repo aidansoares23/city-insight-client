@@ -10,12 +10,13 @@ import PageSection from "@/components/layout/PageSection";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The four livability signals. Weights mirror computeLivabilityFromNorms (v4 formula) on the server. */
+/** The five livability signals. Weights are the balanced priorities 9/6/3/2/3 (server: computeLivabilityFromNorms, v6). */
 const SIGNALS = [
-  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). Reviews earn this weight as they come in: one review counts for about 7% of the score, five for about 22%, and it takes dozens to reach the full 45%, with public data carrying the rest. So a single review nudges a score rather than deciding it." },
-  { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
-  { name: "Rent", weight: 15, color: "#7fb2d3", detail: "Half the median rent itself, half rent as a share of what locals earn. Lower earns more points." },
-  { name: "Air quality", weight: 10, color: "#b0d6ee", detail: "Air quality index. Cleaner air earns more points." },
+  { name: "What residents say", weight: 39, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). Reviews earn this weight as they come in: one review counts for about 7% of the score, five for about 20%, and it takes dozens to reach the full 39%, with public data carrying the rest. So a single review nudges a score rather than deciding it." },
+  { name: "Safety", weight: 26, color: "#40576d", detail: "The crime-based safety score (0–10)." },
+  { name: "Rent", weight: 13, color: "#7fb2d3", detail: "Half the median rent itself, half rent as a share of what locals earn. Lower earns more points." },
+  { name: "Climate", weight: 13, color: "#9cc5e1", detail: "Comfortable days a year: a high of 60–89°F and no real rain. More earns more points." },
+  { name: "Air quality", weight: 9, color: "#b0d6ee", detail: "Air quality index. Cleaner air earns more points." },
 ];
 
 const SOURCES = [
@@ -35,13 +36,13 @@ const SOURCES = [
     href: "https://openaq.org/",
   },
   {
-    name: "Open-Meteo",
-    gives: "Climate for City Match: summer highs, winter lows, comfortable, hot and rainy days, averaged over 2020–2024 from ERA5 reanalysis. Weather data by Open-Meteo.com (CC BY 4.0). Not used in any score.",
-    href: "https://open-meteo.com/",
+    name: "NOAA U.S. Climate Normals",
+    gives: "Climate: summer highs, winter lows, and comfortable, hot and rainy days, the 1991–2020 averages from the nearest weather station (a few cities average two nearby stations). Comfortable days count toward livability; the rest describe the weather on city pages and in City Match.",
+    href: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
   },
   {
     name: "EPA National Walkability Index",
-    gives: "How walkable each city is for City Match: the index (1–20) averaged over the city’s Census block groups, weighted by population. Not used in any score.",
+    gives: "How walkable each city is, shown on city pages and used by City Match: the index (1–20) averaged over the city’s Census block groups, weighted by population. It measures street layout, transit and nearby shops and jobs. Not used in the livability score.",
     href: "https://www.epa.gov/smartgrowth/smart-location-mapping",
   },
   {
@@ -107,20 +108,20 @@ function Formula({ children }) {
   );
 }
 
-/** One bar split into the four weighted signals, plus a legend. */
+/** One bar split into the weighted signals, plus a legend. */
 function WeightStrip() {
   return (
     <div>
       <div
         className="flex h-4 overflow-hidden rounded-full"
         role="img"
-        aria-label="Livability weights: residents 45%, safety 30%, rent 15%, air quality 10%"
+        aria-label="Livability weights: residents 39%, safety 26%, rent 13%, climate 13%, air quality 9%"
       >
         {SIGNALS.map((s) => (
           <div key={s.name} style={{ width: `${s.weight}%`, backgroundColor: s.color }} />
         ))}
       </div>
-      <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
         {SIGNALS.map((s) => (
           <div key={s.name}>
             <dt className="flex items-center gap-2 text-sm font-medium text-ink">
@@ -163,7 +164,7 @@ export default function Methodology() {
         <PageSection id="glance" title="The short version">
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
             <Fact title="Two kinds of information">
-              Measured numbers (rent, crime, air, population) from public datasets, next to ratings from
+              Measured numbers (rent, crime, air, weather, population) from public datasets, next to ratings from
               residents. City pages show both side by side so you can see where they agree.
             </Fact>
             <Fact title="One livability score">
@@ -186,12 +187,12 @@ export default function Methodology() {
         <PageSection
           id="scores"
           title="How the livability score works"
-          subtitle="Four signals, each scored 0–100, then blended with these weights. Safety, rent and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
+          subtitle="Five signals, each scored 0–100, then blended with these weights. Safety, rent, climate and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
         >
           <WeightStrip />
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-slate-600">
             <span className="font-semibold text-ink">Your fit.</span> These weights are our balanced take.
-            If you set your own priorities (in City Match or your account), we use the same four signals with
+            If you set your own priorities (in City Match or your account), we use the same five signals with
             your weights instead, and show that as “Your fit.” The balanced score is always shown alongside it.
           </p>
           <p className="mt-6 max-w-2xl rounded-2xl bg-sky-wash/60 px-5 py-4 text-sm leading-relaxed text-slate-700">
@@ -284,6 +285,35 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
             <Metric name="Air quality" scale="AQI, lower is better">
               Fine-particle pollution (PM2.5) from the nearest monitoring stations, on the standard AQI scale.
               0–50 is good, 51–100 moderate, and above 100 starts to affect sensitive groups.
+            </Metric>
+
+            <Metric
+              name="Comfortable days"
+              scale="days a year, more is milder"
+              math={
+                <>
+                  <p>
+                    From NOAA’s 1991–2020 monthly climate normals at the nearest weather station with a full
+                    record. Each month’s days with a high of 60–89°F are reduced by that month’s share of rainy
+                    days (0.10 in or more), then the months are added up.
+                  </p>
+                  <Formula>{`comfortable = Σ months (days 60–89°F) × (1 − rainy days ÷ days in month)`}</Formula>
+                  <p className="mt-3">
+                    A few cities with no station of their own, or whose nearest station sits in a different
+                    climate (on a pier, up in the foothills), use a nearby station or the average of two.
+                  </p>
+                </>
+              }
+            >
+              How many days a year are pleasant to be outside: neither hot nor rainy. The coast scores highest,
+              the Central Valley lowest. Hot days (90°F or more) and summer highs are shown on city pages too.
+            </Metric>
+
+            <Metric name="Walkability" scale="1–20, higher is more walkable">
+              The EPA’s National Walkability Index, averaged over the city’s neighborhoods and weighted by
+              population. Above 15 is very walkable, 10.5–15 walkable in places, below that mostly
+              car-dependent. It measures street layout, transit and nearby shops and jobs, not how nice the
+              downtown is, so treat it as a rough guide. Not part of the livability score.
             </Metric>
 
             <Metric name="Population" scale="residents">

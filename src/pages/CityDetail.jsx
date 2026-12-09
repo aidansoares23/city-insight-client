@@ -27,7 +27,8 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { Figure, RatingRow, AttractionCard, LivabilityPanel } from "@/components/city/CityDetailParts";
+import { Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
+import { cityTraits } from "@/lib/traits";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
@@ -262,8 +263,10 @@ export default function CityDetail() {
     );
   }
 
+  const traits = cityTraits(metrics);
   const navItems = [
     { href: "#overview", label: "Overview" },
+    ...(traits.length ? [{ href: "#like", label: "What it’s like" }] : []),
     { href: "#numbers", label: "Numbers" },
     { href: "#locals", label: "Locals vs data" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
@@ -402,6 +405,30 @@ export default function CityDetail() {
             />
           </div>
         </PageSection>
+
+        {/* What it's like: weather, getting around, the coast, in words */}
+        {traits.length > 0 && (
+          <PageSection bodyClassName="mt-5"
+            id="like"
+            title="What it’s like"
+            aside={
+              <Link
+                to="/methodology#sources"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+              >
+                Where these come from
+              </Link>
+            }
+          >
+            <dl className="grid divide-line border-y border-line sm:grid-cols-3 sm:divide-x">
+              {traits.map((t) => (
+                <Trait key={t.label} {...t} />
+              ))}
+            </dl>
+          </PageSection>
+        )}
 
         {/* Numbers */}
         <PageSection bodyClassName="mt-5"

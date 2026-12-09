@@ -345,6 +345,27 @@ export default function Compare() {
           render: (v) => (v != null ? `${v} AQI` : "N/A"),
         },
         {
+          metric: "Comfortable days",
+          values: loadedCities.map((c) => c.data?.metrics?.comfortableDays ?? null),
+          dir: "higher",
+          group: "What it’s like",
+          render: (v) => (v != null ? `${Math.round(v)} a year` : "N/A"),
+        },
+        {
+          metric: "Summer high",
+          values: loadedCities.map((c) => c.data?.metrics?.summerHighF ?? null),
+          dir: null, // hotter isn't better or worse for everyone
+          group: "What it’s like",
+          render: (v) => (v != null ? `${Math.round(v)}°F` : "N/A"),
+        },
+        {
+          metric: "Walkability (EPA)",
+          values: loadedCities.map((c) => c.data?.metrics?.walkIndex ?? null),
+          dir: "higher",
+          group: "What it’s like",
+          render: (v) => (v != null ? `${Number(v).toFixed(1)} / 20` : "N/A"),
+        },
+        {
           metric: "Reviews",
           values: loadedCities.map((c) => c.data?.stats?.count ?? 0),
           dir: null,

@@ -18,6 +18,18 @@ export function Figure({ label, value, note }) {
   );
 }
 
+/** One trait in "What it's like": label, a few words, then the figures behind them. */
+export function Trait({ label, headline, detail, note }) {
+  return (
+    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="mt-1.5 text-xl font-semibold text-ink sm:text-2xl">{headline}</dd>
+      {detail ? <dd className="mt-1.5 text-sm text-slate-600">{detail}</dd> : null}
+      {note ? <dd className="mt-0.5 text-xs text-slate-500">{note}</dd> : null}
+    </div>
+  );
+}
+
 /** Locals' rating next to the objective data for one category. */
 export function RatingRow({ label, value, objective, polarity = "higher_is_better" }) {
   const safeValue = safeNumOrNull(value);
@@ -170,7 +182,7 @@ export function LivabilityPanel({ score, reviewCount, fit = null }) {
         </p>
       ) : null}
       <p className="mt-4 text-sm leading-relaxed text-slate-500">
-        A blend of safety, rent, air quality and{" "}
+        A blend of safety, rent, weather, air quality and{" "}
         {reviewCount > 0
           ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
           : "resident reviews"}
