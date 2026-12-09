@@ -83,6 +83,8 @@ function ScoreRing({ score100 }) {
 // FactorBar — visual output row
 // ---------------------------------------------------------------------------
 
+const pctOf = (share) => Math.round(share * 100);
+
 function FactorBar({ icon: Icon, name, weight, normalizedScore, rawLabel }) {
   const score10 = normalizedScore == null ? null : normalizedScore / 10;
   const tone = scoreColor(score10);
@@ -173,7 +175,7 @@ export default function LivabilityBreakdown() {
   const [income,  setIncome]  = useState(DEFAULTS.income);
   const [aqi,     setAqi]     = useState(DEFAULTS.aqi);
 
-  const { reviewScore, safetyScore, rentScore, aqiScore, livability, shrunk, rentShare } = scoreCity(
+  const { reviewScore, safetyScore, rentScore, aqiScore, livability, shares, rentShare } = scoreCity(
     { review, reviews, safety, rent, income, aqi },
     norms,
   );
@@ -194,8 +196,8 @@ export default function LivabilityBreakdown() {
           <SliderInput
             icon={Users}
             label="Number of Reviews"
-            description="Fewer reviews pull the rating toward the site average"
-            value={reviews} min={1} max={200} step={1}
+            description="Reviews earn weight as they come in: half of their 45% at 5 reviews"
+            value={reviews} min={0} max={200} step={1}
             onChange={setReviews}
             formatValue={(v) => `${v}`}
           />
@@ -239,22 +241,22 @@ export default function LivabilityBreakdown() {
 
           <div className="space-y-4">
             <FactorBar
-              icon={Star} name="Community Rating" weight={45}
-              normalizedScore={reviewScore}
-              rawLabel={`${shrunk.toFixed(1)} / 10 adjusted`}
+              icon={Star} name="Community Rating" weight={pctOf(shares.review)}
+              normalizedScore={reviews > 0 ? reviewScore : null}
+              rawLabel={reviews > 0 ? `${review.toFixed(1)} / 10 · ${reviews} ${reviews === 1 ? "review" : "reviews"}` : "No reviews yet"}
             />
             <FactorBar
-              icon={Shield} name="Safety" weight={30}
+              icon={Shield} name="Safety" weight={pctOf(shares.safety)}
               normalizedScore={safetyScore}
               rawLabel={`${safety.toFixed(1)} / 10`}
             />
             <FactorBar
-              icon={DollarSign} name="Affordability" weight={15}
+              icon={DollarSign} name="Affordability" weight={pctOf(shares.rent)}
               normalizedScore={rentScore}
               rawLabel={`$${rent.toLocaleString()} · ${Math.round(rentShare * 100)}% of income`}
             />
             <FactorBar
-              icon={Wind} name="Air Quality" weight={10}
+              icon={Wind} name="Air Quality" weight={pctOf(shares.aqi)}
               normalizedScore={aqiScore}
               rawLabel={`AQI ${aqi}`}
             />
@@ -266,10 +268,10 @@ export default function LivabilityBreakdown() {
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
         <span>
           Safety, rent and air quality are compared with the lowest and highest values across every city we
-          cover, refreshed daily. The resident rating is scored on its own 1–10 scale, after few-review
-          ratings are pulled toward the site average. Affordability is half the rent itself and half rent as
-          a share of local family income. A city with no air reading counts as average for air; one with
-          no reviews yet is scored on the rest.
+          cover, refreshed daily. The resident rating is scored on its own 1–10 scale, and reviews earn
+          their weight as they come in: up to 45% of the score, half of that at 5 reviews, with public data
+          carrying the rest. Affordability is half the rent itself and half rent as a share of local family
+          income. A city with no air reading counts as average for air.
         </span>
       </div>
     </div>

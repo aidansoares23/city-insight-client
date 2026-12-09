@@ -18,19 +18,34 @@ export const WEIGHT_LABELS = {
 /** Where "change my priorities" goes: Account when signed in, City Match otherwise. */
 export const prioritiesPath = (signedIn) => (signedIn ? "/account#priorities" : "/quiz");
 
-/** Weighted average of the available parts, rounded; null if none overlap a weight above 0. */
+const PUBLIC_KEYS = ["safety", "affordability", "air"];
+const num = (v) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
+
+/**
+ * The person's fit, 0-100 (rounded), or null without data. Mirrors the server's v5
+ * blend (src/services/cityStats.js, blendParts): reviews take
+ * `parts.reviewConfidence × their share of the weights` (a city earns review weight
+ * as reviews come in); public data takes the rest, split by its own weights.
+ */
 export function personalScore(parts, weights) {
   if (!parts || !weights) return null;
-  let sum = 0;
-  let total = 0;
-  for (const key of WEIGHT_KEYS) {
-    const part = parts[key];
-    const weight = Number(weights[key]) || 0;
-    if (part == null || !Number.isFinite(Number(part)) || weight <= 0) continue;
-    sum += Number(part) * weight;
-    total += weight;
+  const w = (k) => Math.max(0, Number(weights[k]) || 0);
+  const total = WEIGHT_KEYS.reduce((a, k) => a + w(k), 0);
+  if (!(total > 0)) return null;
+  const pub = PUBLIC_KEYS.filter((k) => num(parts[k]) != null && w(k) > 0);
+  const pubWeight = pub.reduce((a, k) => a + w(k), 0);
+  const publicScore = pubWeight > 0 ? pub.reduce((a, k) => a + num(parts[k]) * w(k), 0) / pubWeight : null;
+  // Older data has no confidence: the review weight was then all or nothing.
+  const confidence = num(parts.reviewConfidence) ?? 1;
+  const hasReviews = num(parts.reviews) != null && w("reviews") > 0 && confidence > 0;
+  let score;
+  if (publicScore == null) score = hasReviews ? num(parts.reviews) : null;
+  else if (!hasReviews) score = publicScore;
+  else {
+    const share = confidence * (w("reviews") / total);
+    score = num(parts.reviews) * share + publicScore * (1 - share);
   }
-  return total > 0 ? Math.round(sum / total) : null;
+  return score == null ? null : Math.round(score);
 }
 
 /** Same weights? (null counts as balanced: the site score.) */

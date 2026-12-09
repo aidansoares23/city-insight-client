@@ -12,7 +12,7 @@ import PageSection from "@/components/layout/PageSection";
 
 /** The four livability signals. Weights mirror computeLivabilityFromNorms (v4 formula) on the server. */
 const SIGNALS = [
-  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). With only a few reviews it’s pulled toward the site-wide average, so one or two ratings can’t decide a score. Cities nobody has reviewed yet are scored on the other three." },
+  { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). Reviews earn this weight as they come in: one review counts for about 7% of the score, five for about 22%, and it takes dozens to reach the full 45%, with public data carrying the rest. So a single review nudges a score rather than deciding it." },
   { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
   { name: "Rent", weight: 15, color: "#7fb2d3", detail: "Half the median rent itself, half rent as a share of what locals earn. Lower earns more points." },
   { name: "Air quality", weight: 10, color: "#b0d6ee", detail: "Air quality index. Cleaner air earns more points." },
