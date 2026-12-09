@@ -1,6 +1,6 @@
 /**
- * The livability calculator's math, mirroring the server's v3 formula
- * (server: src/utils/cityStats.js, computeLivabilityFromNorms).
+ * The livability calculator's math, mirroring the server's v4 formula
+ * (server: src/services/cityStats.js, computeLivabilityFromNorms).
  */
 
 // The ranges every score is measured against. The server refreshes them daily and the
@@ -8,7 +8,7 @@
 export const FALLBACK_NORMS = {
   safety: { min: 0, max: 9.2 },            // safety score (0–10)
   rent: { min: 1323, max: 3146 },          // median monthly rent in USD
-  rentShare: { min: 0.196, max: 0.343 },   // yearly rent ÷ median household income
+  rentShare: { min: 0.132, max: 0.308 },   // yearly rent ÷ median family income
   aqi: { min: 6, max: 71 },                // EPA Air Quality Index
   prior: { mean: 6, weight: 5 },           // site-wide average rating and its weight in reviews
 };

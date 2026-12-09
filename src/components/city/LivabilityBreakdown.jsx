@@ -217,7 +217,7 @@ export default function LivabilityBreakdown() {
           />
           <SliderInput
             icon={Wallet}
-            label="Median Household Income"
+            label="Median Family Income"
             description="What locals earn, for rent as a share of income"
             value={income} min={40000} max={200000} step={1000}
             onChange={setIncome}
@@ -268,8 +268,8 @@ export default function LivabilityBreakdown() {
           Safety, rent and air quality are compared with the lowest and highest values across every city we
           cover, refreshed daily. The resident rating is scored on its own 1–10 scale, after few-review
           ratings are pulled toward the site average. Affordability is half the rent itself and half rent as
-          a share of local income. If a city is missing a factor (like reviews), its weight is spread
-          across the rest.
+          a share of local family income. A city with no air reading counts as average for air; one with
+          no reviews yet is scored on the rest.
         </span>
       </div>
     </div>

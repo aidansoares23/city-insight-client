@@ -10,7 +10,7 @@ import PageSection from "@/components/layout/PageSection";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The four livability signals. Weights mirror computeLivabilityFromNorms (v3 formula) on the server. */
+/** The four livability signals. Weights mirror computeLivabilityFromNorms (v4 formula) on the server. */
 const SIGNALS = [
   { name: "What residents say", weight: 45, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). With only a few reviews it’s pulled toward the site-wide average, so one or two ratings can’t decide a score. Cities nobody has reviewed yet are scored on the other three." },
   { name: "Safety", weight: 30, color: "#40576d", detail: "The crime-based safety score (0–10)." },
@@ -21,7 +21,7 @@ const SIGNALS = [
 const SOURCES = [
   {
     name: "U.S. Census Bureau",
-    gives: "Population, median rent and median household income (ACS 5-year estimates, tables B01003, B25064 and B19013).",
+    gives: "Population, median rent and median household and family income (ACS 5-year estimates, tables B01003, B25064, B19013 and B19113).",
     href: "https://www.census.gov/programs-surveys/acs",
   },
   {
@@ -165,8 +165,9 @@ export default function Methodology() {
               data is refreshed in batches; each city page shows when it was last updated.
             </Fact>
             <Fact title="When something’s missing">
-              We show N/A instead of guessing. If a city is missing a signal, livability leaves it out and
-              spreads its weight across the rest.
+              We show N/A instead of guessing. In livability, a city with no air-quality reading is scored
+              as average for air, so a gap in the data can’t make it look better than its neighbors. A city
+              with no reviews yet is scored on public data alone, with the review weight spread across the rest.
             </Fact>
           </div>
         </PageSection>
@@ -222,7 +223,9 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
 
             <Metric name="Typical rent" scale="$ per month">
               The Census median gross rent: half of rentals cost more, half cost less. In livability it counts
-              twice over: once as rent, and once as a share of the city’s median household income.
+              twice over: once as rent, and once as a share of the city’s median family income. We use family
+              income because household income counts students and roommates as separate low-income households,
+              which makes college towns like San Luis Obispo look far less affordable than they are.
             </Metric>
 
             <Metric
