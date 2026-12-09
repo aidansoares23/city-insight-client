@@ -46,7 +46,7 @@ export default function AdminOverview() {
   if (error && !data) return <ErrorMessage message={error} />;
   if (!data) return null;
 
-  const { totals, perDay, aiSpend, freshness, recentErrors, recentActions } = data;
+  const { totals, perDay, aiSpend, freshness, recentErrors, recentActions, recentFeedback = [] } = data;
 
   return (
     <div className="space-y-6">
@@ -131,6 +131,30 @@ export default function AdminOverview() {
           )}
         </Panel>
       </div>
+
+      <Panel title="Feedback" note="The last 20 messages from “Send feedback”.">
+        {recentFeedback.length ? (
+          <ul className="divide-y divide-line/70 text-sm">
+            {recentFeedback.map((f) => (
+              <li key={f.id} className="py-2.5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="truncate text-xs text-slate-400">
+                    {f.page || "unknown page"}
+                    {f.signedIn ? " · signed in" : ""}
+                    {f.contact ? ` · reply to ${f.contact}` : ""}
+                  </span>
+                  <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(f.at)}>
+                    {timeAgo(f.at)}
+                  </span>
+                </div>
+                <p className="mt-0.5 whitespace-pre-line text-slate-700">{f.message}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-slate-500">No feedback yet.</p>
+        )}
+      </Panel>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Recent server errors" note="The last 20 (5xx only).">
