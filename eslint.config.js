@@ -28,4 +28,9 @@ export default defineConfig([
       'react-refresh/only-export-components': ['warn', { allowExportNames: ['useAuth', 'useLivabilityWeights', 'badgeVariants', 'buttonVariants'] }],
     },
   },
+  {
+    // Vercel Routing Middleware runs on Vercel's edge runtime, which provides process.env.
+    files: ['middleware.js'],
+    languageOptions: { globals: { ...globals.browser, process: 'readonly' } },
+  },
 ])
