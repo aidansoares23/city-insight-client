@@ -7,11 +7,11 @@
 // v7: the fixed scales every part is scored on (server: FIXED_SCALES). Inverted
 // parts (rent, share of income, AQI) score 100 at `min`.
 export const FIXED_NORMS = {
-  safety: { min: 0, max: 10 },
-  rent: { min: 1000, max: 3500 },
-  rentShare: { min: 0.15, max: 0.45 },
-  aqi: { min: 0, max: 100 },
-  comfy: { min: 0, max: 365 },
+  safety: { min: 0, max: 9 },
+  rent: { min: 1300, max: 3400 },
+  rentShare: { min: 0.12, max: 0.32 },
+  aqi: { min: 20, max: 65 },
+  comfy: { min: 140, max: 340 },
 };
 
 // If the norms can't be loaded, the calculator uses the fixed scales (what the server scores on).
