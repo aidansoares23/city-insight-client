@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
               reactions.
             </Item>
             <Item title="Your priorities">
-              If you set what matters to you for livability (in City Match or your account), we keep those four
+              If you set what matters to you for livability (in City Match or your account), we keep those
               settings with your account. If you’re not signed in, they stay in your browser only, and move to
               your account if you sign in.
             </Item>
