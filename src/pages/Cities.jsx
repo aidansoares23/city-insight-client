@@ -47,7 +47,7 @@ function SortChips({ sorts, active, onChange }) {
       <div
         role="group"
         aria-label="Sort"
-        className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-1 overflow-x-auto scrollbar-none"
       >
         {sorts.map((s) => (
           <button
@@ -56,7 +56,7 @@ function SortChips({ sorts, active, onChange }) {
             onClick={() => onChange(s.value)}
             aria-pressed={active === s.value}
             className={cn(
-              "h-8 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors",
+              "h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors sm:h-8",
               active === s.value ? "bg-ink text-white" : "text-slate-600 hover:bg-slate-100 hover:text-ink",
             )}
           >
@@ -75,7 +75,7 @@ function ViewToggle({ view, setView }) {
       onClick={() => setView(value)}
       aria-pressed={view === value}
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors",
+        "inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors sm:h-8",
         view === value ? "bg-ink text-white" : "text-slate-600 hover:text-ink",
       )}
     >
@@ -203,9 +203,9 @@ export default function Cities() {
         <p className="mt-2 text-base text-slate-500 sm:text-lg">{description}</p>
         <div className="mt-6 sm:mt-8">
           {loading ? (
-            <div className="flex flex-wrap gap-2" aria-hidden="true">
+            <div className="flex gap-2 overflow-hidden sm:flex-wrap" aria-hidden="true">
               {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="h-10 w-28 animate-pulse rounded-full bg-white/70 sm:h-11" />
+                <div key={i} className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-white/70" />
               ))}
             </div>
           ) : (
@@ -223,9 +223,10 @@ export default function Cities() {
         </div>
       </section>
 
-      {/* Find, sort and view: quieter tools under the regions. */}
-      <div ref={resultsTop} className="mt-8 flex scroll-mt-4 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <div className="relative shrink-0 sm:w-60">
+      {/* Find, sort and view: quieter tools under the regions. On phones the
+          search shares a row with the view toggle and the sorts get their own. */}
+      <div ref={resultsTop} className="mt-8 flex scroll-mt-4 flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-5">
+        <div className="relative min-w-0 flex-1 sm:w-60 sm:flex-none">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
@@ -246,16 +247,16 @@ export default function Cities() {
             </button>
           )}
         </div>
-        <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
-          {view === "grid" ? (
+        {view === "grid" && (
+          <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
             <SortChips
               sorts={sorts}
               active={activeSort}
               onChange={(v) => updateParams({ sort: v === DEFAULT_SORT ? "" : v })}
             />
-          ) : (
-            <span />
-          )}
+          </div>
+        )}
+        <div className="shrink-0 sm:ml-auto">
           <ViewToggle view={view} setView={setView} />
         </div>
       </div>
