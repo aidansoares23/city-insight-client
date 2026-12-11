@@ -45,6 +45,43 @@ function NotAnAdmin({ user }) {
   );
 }
 
+const CAUTION_TAPE = {
+  backgroundImage: "repeating-linear-gradient(-45deg, #fbbf24 0 14px, #0f172a 14px 28px)",
+};
+
+function greeting(hour = new Date().getHours()) {
+  if (hour < 5) return "Up late";
+  if (hour < 12) return "Morning";
+  if (hour < 18) return "Afternoon";
+  return "Evening";
+}
+
+/** The dark "control room" header that makes it obvious you're on the admin side. */
+function AdminBanner({ user }) {
+  const name = (user?.displayName || user?.name || "").trim().split(/\s+/)[0] || "boss";
+  return (
+    <header className="overflow-hidden rounded-3xl bg-ink text-white shadow-lg">
+      <div className="h-3" style={CAUTION_TAPE} aria-hidden="true" />
+      <div className="flex flex-wrap items-end justify-between gap-6 px-6 py-7 sm:px-8">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Admin mode
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            {greeting()}, {name}. 🛠️
+          </h1>
+          <p className="mt-1 text-slate-300">You have the keys. Keep an eye on the site, its reviews and its data.</p>
+        </div>
+        <p className="font-mono text-xs text-slate-400">changes here are real · be nice</p>
+      </div>
+    </header>
+  );
+}
+
 /** Admin tools. Shown only to allowlisted accounts; the server enforces it on every call. */
 export default function Admin() {
   usePageTitle("Admin");
@@ -56,16 +93,11 @@ export default function Admin() {
 
   return (
     <div className="pb-16 pt-2">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold text-ink sm:text-4xl">Admin</h1>
-          <p className="mt-1 text-slate-500">Keep an eye on the site, its reviews and its data.</p>
-        </div>
-      </header>
+      <AdminBanner user={user} />
 
       <nav
         aria-label="Admin sections"
-        className="mt-6 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-1"
+        className="mt-6 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/15 bg-white p-1 shadow-sm"
       >
         {TABS.map((tab) => (
           <button
@@ -75,7 +107,7 @@ export default function Admin() {
             onClick={() => setParams(tab.key === "overview" ? {} : { tab: tab.key }, { replace: true })}
             className={cn(
               "whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-colors",
-              tab.key === active.key ? "bg-ink text-white" : "text-slate-600 hover:bg-canvas hover:text-ink",
+              tab.key === active.key ? "bg-amber-300 font-medium text-ink" : "text-slate-600 hover:bg-canvas hover:text-ink",
             )}
           >
             {tab.label}
