@@ -252,9 +252,9 @@ Protected routes (`/account`, `/admin`, `/cities/:slug/review`) redirect unauthe
 
 ---
 
-## Cold-start handling
+## Server restarts and outages
 
-The backend runs on Render's free tier, which sleeps after about 15 idle minutes and takes 30–60 s to boot. `src/services/serverWake.js` handles it:
+The backend runs on Render's Starter plan, which doesn't sleep, but it restarts on every deploy and could be unreachable for other reasons. `src/services/serverWake.js` handles that:
 
 1. Pings `GET /api/health` as soon as the app loads, so the server starts booting while the page renders.
 2. API requests wait for an in-flight wake instead of each timing out (the axios interceptor in `src/services/api.js`).
