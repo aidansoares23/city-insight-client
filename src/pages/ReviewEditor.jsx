@@ -327,25 +327,27 @@ export default function ReviewEditor() {
                 </label>
               )}
             </div>
-            <p className="mt-6 text-sm font-medium text-ink">And you are…</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {LIFE_STAGE_OPTIONS.map((opt) => {
-                const selected = form.lifeStage === opt.key;
-                return (
-                  <label key={opt.key} className={chipClass(selected)}>
-                    <input
-                      type="radio"
-                      name="lifeStage"
-                      value={opt.key}
-                      checked={selected}
-                      onChange={() => setLifeStage(opt.key)}
-                      onClick={() => selected && setLifeStage("")}
-                      className="sr-only"
-                    />
-                    {opt.label}
-                  </label>
-                );
-              })}
+            <div role="radiogroup" aria-labelledby="life-stage-label">
+              <p id="life-stage-label" className="mt-6 text-sm font-medium text-ink">Your stage of life</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {LIFE_STAGE_OPTIONS.map((opt) => {
+                  const selected = form.lifeStage === opt.key;
+                  return (
+                    <label key={opt.key} className={chipClass(selected)}>
+                      <input
+                        type="radio"
+                        name="lifeStage"
+                        value={opt.key}
+                        checked={selected}
+                        onChange={() => setLifeStage(opt.key)}
+                        onClick={() => selected && setLifeStage("")}
+                        className="sr-only"
+                      />
+                      {opt.label}
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </fieldset>
 
