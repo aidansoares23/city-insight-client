@@ -1,0 +1,128 @@
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Flag } from "lucide-react";
+import { Button } from "@/components/ui/Button.jsx";
+import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/Dialog.jsx";
+import { REPORT_NOTE_MAX, REPORT_REASONS, reportReview } from "@/lib/reactions";
+import { loginState } from "@/lib/routing";
+import { errorText } from "@/lib/errors";
+
+/**
+ * A quiet "Report" link on someone else's review. Signed-out visitors go to sign in
+ * first. Opens a short form (reason + optional note); a report goes to the admins and
+ * never hides the review by itself.
+ */
+export default function ReportButton({ reviewId, citySlug, currentUserId }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [note, setNote] = useState("");
+  const [state, setState] = useState("idle"); // idle | sending | sent
+  const [error, setError] = useState("");
+
+  const onOpen = () => {
+    if (!currentUserId) {
+      navigate("/login", { state: loginState(location, { hash: "#reviews" }) });
+      return;
+    }
+    setOpen(true);
+  };
+
+  const onOpenChange = (next) => {
+    setOpen(next);
+    if (!next) {
+      setReason("");
+      setNote("");
+      setError("");
+      if (state !== "sent") setState("idle");
+    }
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (!reason) return;
+    setState("sending");
+    setError("");
+    try {
+      await reportReview(citySlug, reviewId, { reason, note });
+      setState("sent");
+    } catch (err) {
+      setError(errorText(err, "Couldn't send the report. Please try again."));
+      setState("idle");
+    }
+  };
+
+  if (state === "sent") {
+    return <span className="text-xs text-slate-500">Reported. Thanks.</span>;
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-canvas hover:text-ink"
+      >
+        <Flag className="h-3 w-3" aria-hidden="true" />
+        Report
+      </button>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent>
+          <form onSubmit={onSubmit} className="grid gap-4">
+            <DialogHeader>
+              <DialogTitle>Report this review</DialogTitle>
+              <DialogDescription>
+                It goes to the people who run City Insight. Nothing is hidden until someone has looked at it.
+              </DialogDescription>
+            </DialogHeader>
+            {error ? <ErrorMessage message={error} /> : null}
+            <fieldset className="grid gap-2">
+              <legend className="sr-only">Reason</legend>
+              {REPORT_REASONS.map((r) => (
+                <label key={r.key} className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
+                  <input
+                    type="radio"
+                    name="report-reason"
+                    value={r.key}
+                    checked={reason === r.key}
+                    onChange={() => setReason(r.key)}
+                    className="h-4 w-4 accent-[hsl(var(--ink))]"
+                  />
+                  {r.label}
+                </label>
+              ))}
+            </fieldset>
+            <label className="grid gap-1.5 text-sm text-slate-600">
+              Anything to add? (optional)
+              <textarea
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                maxLength={REPORT_NOTE_MAX}
+                rows={2}
+                className="w-full resize-y rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+              />
+            </label>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button type="button" variant="secondary">Cancel</Button>
+              </DialogClose>
+              <Button type="submit" variant="primary" disabled={!reason || state === "sending"}>
+                {state === "sending" ? "Sending…" : "Send report"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

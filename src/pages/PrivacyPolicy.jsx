@@ -66,6 +66,11 @@ export default function PrivacyPolicy() {
               The cities you save and the reviews you react to, so we can show them back to you and count
               reactions.
             </Item>
+            <Item title="Reports">
+              If you report a review, we keep the reason, any note you add and that it came from your account,
+              so an admin can look at it. The review’s writer isn’t told who reported it. Reports are deleted once
+              the review is handled.
+            </Item>
             <Item title="Your priorities">
               If you set what matters to you for livability (in City Match or your account), we keep those four
               settings with your account. If you’re not signed in, they stay in your browser only, and move to
@@ -133,7 +138,7 @@ export default function PrivacyPolicy() {
             >
               account page
             </Link>
-            . Deleting your account there removes your profile, reviews, saved cities, reactions and Ask
+            . Deleting your account there removes your profile, reviews, saved cities, reactions, reports and Ask
             conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
             while.
           </p>
