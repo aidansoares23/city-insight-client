@@ -341,9 +341,7 @@ export default function CityDetail() {
         </div>
       </div>
 
-      <div className="mt-8">
-        <PageNav items={navItems} label="" />
-      </div>
+      <PageNav items={navItems} label="" className="mt-8" />
 
       <div className="space-y-24">
         {/* At a glance: the snapshot, the score, and what it's like. The nav already says "Overview". */}

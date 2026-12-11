@@ -391,16 +391,15 @@ export default function Account() {
           Your name and photo stay here. Reviews show up on city pages without them.
         </p>
 
-        <div className="mt-8">
-          <PageNav
-            label=""
-            items={[
-              { href: "#saved", label: "Saved cities" },
-              { href: "#reviews", label: "Your reviews" },
-              { href: "#settings", label: "Settings" },
-            ]}
-          />
-        </div>
+        <PageNav
+          className="mt-8"
+          label=""
+          items={[
+            { href: "#saved", label: "Saved cities" },
+            { href: "#reviews", label: "Your reviews" },
+            { href: "#settings", label: "Settings" },
+          ]}
+        />
 
         <div className="mt-4 space-y-20">
           {/* Saved cities */}

@@ -1,49 +1,91 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { cn } from "@/utils/utils";
 import { Link } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 
 /**
- * Reusable in-page jump navigation bar.
- * Sticky below the navbar, with active-section highlighting via IntersectionObserver.
+ * Reusable in-page jump navigation bar, sticky just below the navbar.
+ *
+ * Render it as a direct child of the page (not inside its own wrapper): a sticky
+ * element only stays pinned within its parent. Pass spacing through `className`.
+ * The highlighted tab is the last section whose top has passed a third of the way
+ * down the scroll area, or the last section once the page is scrolled to the end.
  *
  * @param {{ href: string, label: string }[]} items
  * @param {{ to?: string, onClick?: () => void, label: string }} [backLink]
+ * @param {string} [className] - spacing from the page, e.g. "mt-8"
  */
-export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
-  const [active, setActive] = useState(
-    () => items[0]?.href?.replace("#", "") ?? "",
-  );
+export default function PageNav({ items = [], backLink, label = "Jump to:", className }) {
+  const ids = items.map(({ href }) => href.replace("#", ""));
+  const idsKey = ids.join(" ");
+  const [active, setActive] = useState(ids[0] ?? "");
+  const navRef = useRef(null);
+  // After a tab is tapped, keep it highlighted while the jump settles.
+  const holding = useRef(null);
 
   useEffect(() => {
-    if (!items.length) return;
+    const sections = idsKey.split(" ");
+    if (!sections[0]) return;
+    const scroller = scrollParent(navRef.current);
+    const target = scroller === document.documentElement ? window : scroller;
+    let frame = 0;
 
-    const ids = items.map(({ href }) => href.replace("#", ""));
+    function update() {
+      frame = 0;
+      if (holding.current) return;
+      const box = scroller === document.documentElement
+        ? { top: 0, height: window.innerHeight }
+        : scroller.getBoundingClientRect();
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      // At the very bottom the last section wins, even when it's too short to reach the line.
+      if (atBottom) return setActive(sections[sections.length - 1]);
+      const line = box.top + box.height / 3;
+      let current = sections[0];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Pick the topmost intersecting entry
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: 0 },
-    );
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    target.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      target.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+      clearTimeout(holding.current);
+    };
+  }, [idsKey]);
 
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+  // On phones the tabs scroll sideways: keep the highlighted one in view. Moves only
+  // the tab bar (scrollIntoView would also move the page).
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector("[aria-current]");
+    if (!link || nav.scrollWidth <= nav.clientWidth) return;
+    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [active]);
 
-    return () => observer.disconnect();
-  }, [items]);
+  function choose(id) {
+    clearTimeout(holding.current);
+    holding.current = setTimeout(() => (holding.current = null), 700);
+    setActive(id);
+  }
 
   if (!items.length) return null;
 
   return (
     <nav
+      ref={navRef}
       aria-label="Page sections"
-      className="sticky top-3 z-10 mb-8 flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/85 px-1.5 py-1.5 shadow-sm shadow-slate-900/5 scrollbar-none backdrop-blur-xl"
+      className={cn(
+        "sticky top-3 z-10 mb-8 flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/85 px-1.5 py-1.5 shadow-sm shadow-slate-900/5 scrollbar-none backdrop-blur-xl",
+        className,
+      )}
     >
       {backLink && (
         <>
@@ -80,6 +122,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
           <a
             key={href}
             href={href}
+            onClick={() => choose(id)}
             aria-current={isActive ? "location" : undefined}
             className={[
               "shrink-0 rounded-full px-3 py-2 text-[13px] sm:py-1.5 font-medium transition-colors duration-150",
@@ -94,4 +137,12 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
       })}
     </nav>
   );
+}
+
+/** The nearest scrolling ancestor; the app scrolls inside its layout, not the window. */
+function scrollParent(el) {
+  for (let node = el?.parentElement; node; node = node.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(node).overflowY)) return node;
+  }
+  return document.documentElement;
 }
