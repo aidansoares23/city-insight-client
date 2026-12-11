@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import { adminApi, errorText, timeAgo } from "@/lib/admin";
+import { REPORT_REASONS } from "@/lib/reactions";
 import { fetchAllCities } from "@/lib/cities";
 import { fmtDateTime } from "@/lib/datetime";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
@@ -9,18 +10,6 @@ import { Loading } from "@/components/ui/Loading.jsx";
 import { Notice, Panel, RowButton } from "./AdminParts";
 import { selectClass } from "./adminStyles";
 import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
-import { REPORT_REASONS } from "@/lib/reactions";
-
-const REASON_LABELS = Object.fromEntries(REPORT_REASONS.map((r) => [r.key, r.label]));
-
-/** "2 reports: Spam or an ad (2), Hateful or harassing (1)" */
-function reportSummary(report) {
-  const reasons = Object.entries(report.reasons ?? {})
-    .sort((a, b) => b[1] - a[1])
-    .map(([key, n]) => `${REASON_LABELS[key] ?? key}${n > 1 ? ` (${n})` : ""}`)
-    .join(", ");
-  return `${report.count} ${report.count === 1 ? "report" : "reports"}: ${reasons}`;
-}
 
 function ReviewRow({ review, actions }) {
   const overall = review.ratings?.overall;
@@ -69,6 +58,17 @@ function ReviewRow({ review, actions }) {
       ))}
     </li>
   );
+}
+
+const REASON_LABELS = Object.fromEntries(REPORT_REASONS.map((r) => [r.key, r.label]));
+
+/** "2 reports: Spam or an ad (2), Hateful or harassing (1)" */
+function reportSummary(report) {
+  const reasons = Object.entries(report.reasons ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, n]) => `${REASON_LABELS[key] ?? key}${n > 1 ? ` (${n})` : ""}`)
+    .join(", ");
+  return `${report.count} ${report.count === 1 ? "report" : "reports"}: ${reasons}`;
 }
 
 export default function AdminReviews() {
