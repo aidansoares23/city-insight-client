@@ -249,6 +249,8 @@ export default function CityDetail() {
   const hasGallery = getCityPhotos(slug).length > 0;
   const fromCompare = location.state?.from === "compare";
   // Hide "Things to do" entirely once we know a city has no places at all.
+  // Nearest parks, skiing and airports; null without coordinates.
+  const getaways = gettingAway(cityLat, cityLng);
   const hasPlaces =
     isAttractionsLoading ||
     ATTRACTION_CATEGORIES.some(
@@ -282,6 +284,7 @@ export default function CityDetail() {
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     { href: "#location", label: "Map" },
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
+    ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
   ];
 
@@ -513,16 +516,13 @@ export default function CityDetail() {
           }
         >
           {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-            <div className="space-y-8">
-              <div className="overflow-hidden rounded-3xl border border-line">
-                <CityMap
-                  cityName={city.name}
-                  state={city.state}
-                  lat={cityLat}
-                  lng={cityLng}
-                />
-              </div>
-              <GettingAway places={gettingAway(cityLat, cityLng)} />
+            <div className="overflow-hidden rounded-3xl border border-line">
+              <CityMap
+                cityName={city.name}
+                state={city.state}
+                lat={cityLat}
+                lng={cityLng}
+              />
             </div>
           ) : (
             <p className="text-slate-500">
@@ -576,6 +576,17 @@ export default function CityDetail() {
                 );
               })()
             )}
+          </PageSection>
+        )}
+
+        {/* Getting away: its own section, so it stays put wherever the map is */}
+        {getaways && (
+          <PageSection
+            id="getting-away"
+            title="Getting away"
+            subtitle="The nearest parks, skiing and airports. Straight-line distances, as the crow flies; drives are longer."
+          >
+            <GettingAway places={getaways} />
           </PageSection>
         )}
 

@@ -117,14 +117,14 @@ const placeName = (p, group) => (group === "airports" ? `${p.name} (${p.short})`
 
 /**
  * "Getting away": the nearest of each kind of place, from `gettingAway()` in lib/nearby.
+ * The section title and the straight-line note come from the page's PageSection.
  * The nearest one leads; the next ones sit underneath, smaller.
  */
 export function GettingAway({ places }) {
   if (!places) return null;
   return (
     <div>
-      <h3 className="text-lg font-semibold text-ink">Getting away</h3>
-      <dl className="mt-3 grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+      <dl className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
         {GETAWAY_GROUPS.map(({ key, label }) => {
           const [first, ...rest] = places[key] ?? [];
           if (!first) return null;
@@ -146,7 +146,6 @@ export function GettingAway({ places }) {
           );
         })}
       </dl>
-      <p className="mt-2 text-xs text-slate-500">Straight-line distances, as the crow flies. Drives are longer.</p>
     </div>
   );
 }
