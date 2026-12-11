@@ -214,7 +214,6 @@ export default function AdminOverview() {
                   <p className="mt-0.5 line-clamp-2 text-slate-500">{e.message}</p>
                   <p className="mt-0.5 text-xs text-slate-400">
                     {e.source} · build {e.build}
-                    {e.count > 1 ? ` · ${e.count} times` : ""}
                   </p>
                 </li>
               ))}
