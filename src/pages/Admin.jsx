@@ -1,8 +1,9 @@
-import { lazy, Suspense } from "react";
-import { useSearchParams } from "react-router-dom";
+import { lazy, Suspense, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/auth/authContext";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Loading } from "@/components/ui/Loading.jsx";
+import { buttonVariants } from "@/components/ui/Button.jsx";
 import { cn } from "@/utils/utils";
 
 const Overview = lazy(() => import("@/components/admin/AdminOverview"));
@@ -19,6 +20,31 @@ const TABS = [
   { key: "users", label: "Users", Component: Users },
 ];
 
+/** What a signed-in visitor sees here if they aren't an admin; one quip, picked once per visit. */
+const QUIPS = [
+  { title: "Nice try, {name}.", body: "This door is for admins. You are, sadly, not on the list." },
+  { title: "Whoa there, {name}.", body: "Bold of you to type /admin. Bolder still to expect it to work." },
+  { title: "Not today, {name}.", body: "The admin page has seen your request and politely declined." },
+  { title: "{name}. Really?", body: "You found the secret door. It is locked. It was always locked." },
+  { title: "Access denied, {name}.", body: "No amount of refreshing will make you an admin. We checked." },
+];
+
+function NotAnAdmin({ user }) {
+  const [quip] = useState(() => QUIPS[Math.floor(Math.random() * QUIPS.length)]);
+  const name = (user?.displayName || user?.name || "").trim().split(/\s+/)[0] || "friend";
+  return (
+    <div className="mx-auto max-w-md py-24 text-center">
+      <p className="text-5xl" aria-hidden="true">🙅</p>
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{quip.title.replace("{name}", name)}</h1>
+      <p className="mt-3 text-slate-600">{quip.body}</p>
+      <p className="mt-1 text-sm text-slate-400">(The server checks too, so poking around won't help.)</p>
+      <Link to="/cities" className={cn(buttonVariants({ variant: "primary" }), "mt-8")}>
+        Fine, back to the cities
+      </Link>
+    </div>
+  );
+}
+
 /** Admin tools. Shown only to allowlisted accounts; the server enforces it on every call. */
 export default function Admin() {
   usePageTitle("Admin");
@@ -26,14 +52,7 @@ export default function Admin() {
   const [params, setParams] = useSearchParams();
   const active = TABS.find((t) => t.key === params.get("tab")) ?? TABS[0];
 
-  if (!user?.isAdmin) {
-    return (
-      <div className="mx-auto max-w-md py-24 text-center">
-        <h1 className="text-2xl font-semibold text-ink">Nothing to see here</h1>
-        <p className="mt-2 text-slate-500">This page is for site admins.</p>
-      </div>
-    );
-  }
+  if (!user?.isAdmin) return <NotAnAdmin user={user} />;
 
   return (
     <div className="pb-16 pt-2">
