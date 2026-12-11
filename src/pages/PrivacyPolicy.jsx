@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
     <div className="animate-in fade-in duration-300">
       <PageHero
         title="Privacy"
-        description="Last updated December 8, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
+        description="Last updated December 10, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
         nav={[
           { href: "#short", label: "The short version" },
           { href: "#collect", label: "What we keep" },
