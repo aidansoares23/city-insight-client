@@ -15,7 +15,8 @@ export default defineConfig([
     ],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      // __BUILD_ID__ is replaced at build time (vite.config.js `define`).
+      globals: { ...globals.browser, __BUILD_ID__: 'readonly' },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
@@ -29,8 +30,8 @@ export default defineConfig([
     },
   },
   {
-    // Vercel Routing Middleware runs on Vercel's edge runtime, which provides process.env.
-    files: ['middleware.js'],
+    // Vercel Routing Middleware (edge runtime) and the Vite config (Node) can read process.env.
+    files: ['middleware.js', 'vite.config.js'],
     languageOptions: { globals: { ...globals.browser, process: 'readonly' } },
   },
 ])

@@ -92,7 +92,9 @@ export default function PrivacyPolicy() {
             </Item>
             <Item title="Request logs">
               Like most sites, our hosting providers record basic request details such as IP address and
-              browser. We also use IP addresses briefly to rate-limit abuse.
+              browser. We also use IP addresses briefly to rate-limit abuse. If the site breaks in your browser,
+              it sends us the error, the page and which version of the site you had, without your IP address
+              or account, and we delete these after 30 days.
             </Item>
           </dl>
         </PageSection>

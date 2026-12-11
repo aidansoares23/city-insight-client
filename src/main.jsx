@@ -8,6 +8,7 @@ import { LivabilityWeightsProvider } from "./auth/livabilityWeights";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { serverWake } from "./services/api";
 import { reloadOnceForStaleChunk } from "./lib/staleChunk";
+import { installGlobalErrorReporting } from "./lib/errorReporting";
 
 // A tab opened before a deploy asks for chunks the new build replaced. Vite reports
 // that here; reload once to pick up the new build instead of showing an error.
@@ -15,8 +16,11 @@ window.addEventListener("vite:preloadError", (event) => {
   if (reloadOnceForStaleChunk()) event.preventDefault();
 });
 
+// Uncaught errors and unhandled rejections go to Admin > Overview (production only).
+installGlobalErrorReporting();
+
 // Start waking the API right away, on every route, before React renders.
-// The free Render backend sleeps when idle; this gives it a head start.
+// After a deploy or restart this tells us as early as possible when it answers.
 serverWake.start();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
