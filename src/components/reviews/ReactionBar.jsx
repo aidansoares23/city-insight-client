@@ -76,7 +76,7 @@ export default function ReactionBar({
             <Icon className="h-3 w-3 shrink-0" />
             <span>{label}</span>
             {count > 0 && (
-              <span className={cn("tabular-nums", isActive ? "text-slate-900" : "text-slate-400")}>
+              <span className={cn("tabular-nums", isActive ? "text-slate-900" : "text-slate-500")}>
                 {count}
               </span>
             )}

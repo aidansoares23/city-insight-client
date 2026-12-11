@@ -242,8 +242,8 @@ export default function ReviewEditor() {
             </div>
             <p className="mt-8 text-sm text-slate-500">
               Overall <span className="ml-1 text-lg font-semibold tabular-nums text-ink">{overallScore}</span>
-              <span className="text-slate-400">/10</span>
-              <span className="ml-2 text-slate-400">· the average of the four</span>
+              <span className="text-slate-500">/10</span>
+              <span className="ml-2 text-slate-500">· the average of the four</span>
             </p>
           </fieldset>
 
@@ -252,14 +252,14 @@ export default function ReviewEditor() {
               <label htmlFor="review-comment" className="text-2xl font-semibold text-ink">
                 Anything to add?
               </label>
-              <span className="text-xs tabular-nums text-slate-400">
+              <span className="text-xs tabular-nums text-slate-500">
                 {form.comment.length}&thinsp;/&thinsp;{COMMENT_MAX}
               </span>
             </div>
             <p className="mt-1 text-slate-500">Optional. What would you tell a friend thinking of moving there?</p>
             <textarea
               id="review-comment"
-              className="mt-4 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+              className="mt-4 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
               value={form.comment}
               onChange={(e) => setComment(e.target.value)}
               rows={5}

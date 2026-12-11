@@ -83,7 +83,7 @@ export function RegionPicker({ regions, counts, total, active, onChange }) {
             )}
           >
             {label}
-            <span className={cn("text-xs tabular-nums", active === value ? "text-white/60" : "text-slate-400")}>
+            <span className={cn("text-xs tabular-nums", active === value ? "text-white/60" : "text-slate-500")}>
               {count}
             </span>
           </button>

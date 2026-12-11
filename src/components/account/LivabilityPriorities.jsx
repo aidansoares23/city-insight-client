@@ -67,7 +67,7 @@ export default function LivabilityPriorities({ onDone, compact = false }) {
               className="mt-2 w-full accent-ink"
               aria-describedby={`hint-${key}`}
             />
-            <span id={`hint-${key}`} className="text-xs text-slate-400">{WEIGHT_LABELS[key].hint}</span>
+            <span id={`hint-${key}`} className="text-xs text-slate-500">{WEIGHT_LABELS[key].hint}</span>
           </label>
         ))}
       </div>

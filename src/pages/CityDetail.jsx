@@ -312,7 +312,7 @@ export default function CityDetail() {
           <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             {city.name}
             {city.state && (
-              <span className="ml-2 text-2xl font-medium text-slate-400 sm:text-3xl">
+              <span className="ml-2 text-2xl font-medium text-slate-500 sm:text-3xl">
                 {city.state}
               </span>
             )}
@@ -385,7 +385,7 @@ export default function CityDetail() {
                   >
                     {stripSummaryHeader(summary.summary, city.name)}
                   </ReactMarkdown>
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
                     <Sparkles className="h-3.5 w-3.5" />
                     Written by AI from the numbers and reviews on this page
                     {summary.generatedAt

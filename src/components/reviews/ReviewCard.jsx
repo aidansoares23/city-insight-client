@@ -40,7 +40,7 @@ function TimestampLine({
   if (!createdLabel && !updatedLabel) return null;
 
   return (
-    <span className="text-xs text-slate-400">
+    <span className="text-xs text-slate-500">
       {createdLabel ? <span>{createdLabel}</span> : null}
       {updatedLabel ? (
         <span className="ml-1.5">· edited {updatedLabel}</span>
@@ -54,7 +54,7 @@ function CommentBlock({ text, clampChars = 200 }) {
   const [open, setOpen] = useState(false);
 
   if (!trimmed)
-    return <p className="text-sm italic text-slate-400">No written comment.</p>;
+    return <p className="text-sm italic text-slate-500">No written comment.</p>;
 
   const isLong = trimmed.length > clampChars;
   const shown =
@@ -220,7 +220,7 @@ export default function ReviewCard({
             {/* Avatar */}
             {variant === "account" && cityText && citySlug ? (
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 border border-slate-200">
-                <MapPin className="h-4 w-4 text-slate-400" />
+                <MapPin className="h-4 w-4 text-slate-500" />
               </span>
             ) : isAnon ? (
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-wash text-xs font-semibold text-sky-deep select-none">
@@ -271,7 +271,7 @@ export default function ReviewCard({
           {roundedScore != null && (
             <div className="shrink-0 text-right">
               <span className="text-lg font-semibold tabular-nums leading-none text-ink">{roundedScore}</span>
-              <span className="text-xs text-slate-400">/10</span>
+              <span className="text-xs text-slate-500">/10</span>
               {label && <div className={cn("mt-0.5 text-[11px] font-medium", tone.text)}>{label}</div>}
             </div>
           )}

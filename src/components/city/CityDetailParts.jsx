@@ -77,7 +77,7 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
                 style={{ width: `${objectiveFillPercent}%` }}
               />
             </div>
-            <span className="w-9 text-right text-xs tabular-nums text-slate-400">
+            <span className="w-9 text-right text-xs tabular-nums text-slate-500">
               {safeObjective.toFixed(1)}
             </span>
           </div>
@@ -120,13 +120,13 @@ export function AttractionCard({ place }) {
             .join(" · ")}
         </p>
         {place.address ? (
-          <p className="mt-1 line-clamp-1 text-xs text-slate-400">
+          <p className="mt-1 line-clamp-1 text-xs text-slate-500">
             {place.address}
           </p>
         ) : null}
       </div>
       <ExternalLink
-        className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-slate-500"
+        className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-ink"
         aria-label={`Open ${place.name} in Google Maps`}
       />
     </a>
@@ -154,7 +154,7 @@ export function LivabilityPanel({ score, reviewCount, fit = null }) {
           <span className="text-5xl font-semibold tabular-nums text-ink">
             {display}
           </span>
-          <span className="text-base text-slate-400">/100</span>
+          <span className="text-base text-slate-500">/100</span>
           {label && (
             <span
               className={`ml-2 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pill}`}

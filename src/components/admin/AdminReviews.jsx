@@ -20,7 +20,7 @@ function ReviewRow({ review, actions }) {
               {review.cityName}
             </Link>
             {overall != null && <span className="tabular-nums text-slate-500">{overall}/10</span>}
-            <span className="text-slate-400" title={fmtDateTime(review.createdAt)}>
+            <span className="text-slate-500" title={fmtDateTime(review.createdAt)}>
               {timeAgo(review.createdAt)}
               {review.isEdited ? " · edited" : ""}
             </span>
@@ -43,7 +43,7 @@ function ReviewRow({ review, actions }) {
       {review.comment ? (
         <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{review.comment}</p>
       ) : (
-        <p className="mt-2 text-sm italic text-slate-400">Ratings only, no comment.</p>
+        <p className="mt-2 text-sm italic text-slate-500">Ratings only, no comment.</p>
       )}
     </li>
   );
@@ -106,7 +106,7 @@ export default function AdminReviews() {
       >
         <label className="relative min-w-[16rem] flex-1">
           <span className="sr-only">Search reviews</span>
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}

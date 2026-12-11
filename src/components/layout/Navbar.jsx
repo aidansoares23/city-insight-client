@@ -89,7 +89,7 @@ function AvatarMenu({ user, logout }) {
               navigate("/account");
             }}
           >
-            <UserCircle className="h-4 w-4 text-slate-400" />
+            <UserCircle className="h-4 w-4 text-slate-500" />
             My account
           </button>
           {user?.isAdmin && (
@@ -101,7 +101,7 @@ function AvatarMenu({ user, logout }) {
                 navigate("/admin");
               }}
             >
-              <ShieldCheck className="h-4 w-4 text-slate-400" />
+              <ShieldCheck className="h-4 w-4 text-slate-500" />
               Admin
             </button>
           )}
@@ -113,7 +113,7 @@ function AvatarMenu({ user, logout }) {
               logout();
             }}
           >
-            <LogOut className="h-4 w-4 text-slate-400" />
+            <LogOut className="h-4 w-4 text-slate-500" />
             Sign out
           </button>
         </div>

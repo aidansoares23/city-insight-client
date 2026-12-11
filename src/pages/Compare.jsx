@@ -73,7 +73,7 @@ function CitySelector({ allCities, selectedSlug, onSelect, placeholder, autoFocu
 
   return (
     <div className="relative">
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
       <input
         ref={inputRef}
         value={query}
@@ -91,7 +91,7 @@ function CitySelector({ allCities, selectedSlug, onSelect, placeholder, autoFocu
         }}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-4 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+        className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-4 text-sm text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
       />
 
       {open && (
@@ -176,7 +176,7 @@ function CitySlot({ index, slug, city, loading, error, allCities, onSelect, onRe
             <button
               type="button"
               onClick={onRemove}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-canvas hover:text-ink"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-canvas hover:text-ink"
               aria-label={`Remove city ${index + 1}`}
             >
               <X className="h-3.5 w-3.5" />
@@ -497,7 +497,7 @@ export default function Compare() {
                           <tr key={row.metric} className="border-b border-line/70">
                             <td className={cn("sticky left-0 z-10 bg-white py-3 pr-2 text-slate-600", isHeadline && "font-medium text-ink")}>
                               {row.metric}
-                              {isHeadline && <span className="ml-1 text-xs font-normal text-slate-400">/100</span>}
+                              {isHeadline && <span className="ml-1 text-xs font-normal text-slate-500">/100</span>}
                             </td>
                             {row.values.map((value, i) => (
                               <td

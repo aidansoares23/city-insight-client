@@ -155,7 +155,7 @@ function ResyncTool() {
           {busy === "apply" ? "Saving…" : "Apply"}
         </Button>
       </div>
-      <p className="mt-2 text-xs text-slate-400">{SOURCES.find((s) => s.key === source)?.note}</p>
+      <p className="mt-2 text-xs text-slate-500">{SOURCES.find((s) => s.key === source)?.note}</p>
 
       {preview && (
         <div className="mt-4 text-sm">

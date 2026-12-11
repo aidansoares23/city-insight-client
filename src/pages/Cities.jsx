@@ -227,20 +227,20 @@ export default function Cities() {
           search shares a row with the view toggle and the sorts get their own. */}
       <div ref={resultsTop} className="mt-8 flex scroll-mt-4 flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-5">
         <div className="relative min-w-0 flex-1 sm:w-60 sm:flex-none">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="search"
             value={query}
             onChange={(e) => searchFor(e.target.value)}
             placeholder="Find a city"
             aria-label="Find a city or region"
-            className="h-9 w-full rounded-full border border-line bg-white pl-10 pr-9 text-[13px] text-ink outline-none transition placeholder:text-slate-400 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash [&::-webkit-search-cancel-button]:hidden"
+            className="h-9 w-full rounded-full border border-line bg-white pl-10 pr-9 text-[13px] text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
               onClick={() => updateParams({ q: "" })}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-ink"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-500 hover:text-ink"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" />

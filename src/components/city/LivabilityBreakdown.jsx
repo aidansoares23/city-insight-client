@@ -64,7 +64,7 @@ function ScoreRing({ score100 }) {
             <span className="text-5xl font-semibold leading-none tabular-nums text-ink">
               {Math.round(score100)}
             </span>
-            <span className="text-sm font-medium text-slate-400">/100</span>
+            <span className="text-sm font-medium text-slate-500">/100</span>
             {label && (
               <span className={cn("mt-2 text-xs font-semibold", tone.text)}>
                 {label}
@@ -72,7 +72,7 @@ function ScoreRing({ score100 }) {
             )}
           </>
         ) : (
-          <span className="text-lg font-semibold text-slate-400">N/A</span>
+          <span className="text-lg font-semibold text-slate-500">N/A</span>
         )}
       </div>
     </div>
@@ -99,7 +99,7 @@ function FactorBar({ icon: Icon, name, weight, normalizedScore, rawLabel }) {
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {label && <span className={cn("text-xs font-medium", tone.text)}>{label}</span>}
-          <span className="text-xs tabular-nums text-slate-400">· {weight}%</span>
+          <span className="text-xs tabular-nums text-slate-500">· {weight}%</span>
         </div>
       </div>
 
@@ -153,7 +153,7 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
             background: `linear-gradient(to right, hsl(var(--sky-deep)) ${pct}%, hsl(var(--border)) ${pct}%)`,
           }}
         />
-        <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+        <div className="mt-1 flex justify-between text-[10px] text-slate-500">
           <span>{formatValue(min)}</span>
           <span>{formatValue(max)}</span>
         </div>
@@ -279,7 +279,7 @@ export default function LivabilityBreakdown() {
       </div>
 
       <div className="mt-6 flex items-start gap-2 border-t border-line/70 pt-4 text-xs leading-relaxed text-slate-500">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
         <span>
           Safety, rent, air quality and comfortable days are compared with the lowest and highest values
           across every city we cover, refreshed daily. The resident rating is scored on its own 1–10 scale,

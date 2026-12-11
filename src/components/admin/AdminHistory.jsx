@@ -23,7 +23,7 @@ function When({ iso }) {
 /** "Safety score 8.8 → 5.6 · Crime per 100K 301.32 → 1,092.36" */
 function ChangeText({ prev, next }) {
   const fields = changedFields(prev, next);
-  if (!fields.length) return <span className="text-slate-400">no change</span>;
+  if (!fields.length) return <span className="text-slate-500">no change</span>;
   return fields.map((f, i) => (
     <span key={f.label}>
       {i > 0 ? " · " : ""}
@@ -39,7 +39,7 @@ function Run({ run }) {
   return (
     <li className="py-3">
       <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-baseline gap-3 text-left" aria-expanded={open}>
-        <ChevronDown className={cn("h-4 w-4 shrink-0 self-center text-slate-400 transition-transform", open ? "" : "-rotate-90")} />
+        <ChevronDown className={cn("h-4 w-4 shrink-0 self-center text-slate-500 transition-transform", open ? "" : "-rotate-90")} />
         <span className="font-medium text-ink">{sourceLabel(run.source)}</span>
         <span className="text-sm text-slate-500">
           {run.cityCount} {run.cityCount === 1 ? "city" : "cities"} changed
@@ -72,7 +72,7 @@ function Run({ run }) {
               Show all {run.changes.length}
             </button>
           ) : null}
-          {run.truncated ? <p className="mt-2 text-xs text-slate-400">This run changed more than could be stored; the first {run.changes.length} are shown.</p> : null}
+          {run.truncated ? <p className="mt-2 text-xs text-slate-500">This run changed more than could be stored; the first {run.changes.length} are shown.</p> : null}
         </div>
       ) : null}
     </li>
@@ -167,14 +167,14 @@ function CityHistory() {
             {h.summary ? (
               <div className="mt-1 space-y-3 text-sm">
                 <p className="text-slate-700">
-                  <span className="mr-2 text-xs text-slate-400">
+                  <span className="mr-2 text-xs text-slate-500">
                     Now · <When iso={h.summary.now.generatedAt} />
                   </span>
                   {h.summary.now.text}
                 </p>
                 {h.summary.previous ? (
                   <p className="text-slate-500">
-                    <span className="mr-2 text-xs text-slate-400">
+                    <span className="mr-2 text-xs text-slate-500">
                       Before · <When iso={h.summary.previous.generatedAt} />
                     </span>
                     {h.summary.previous.text}

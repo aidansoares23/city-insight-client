@@ -69,7 +69,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
         </>
       )}
       {label ? (
-        <span className="ml-2 mr-1 shrink-0 text-xs font-medium text-slate-400 select-none">
+        <span className="ml-2 mr-1 shrink-0 text-xs font-medium text-slate-500 select-none">
           {label}
         </span>
       ) : null}

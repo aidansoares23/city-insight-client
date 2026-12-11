@@ -39,7 +39,7 @@ export default function CostCalculator({ cities }) {
       <label className="block max-w-xs">
         <span className="text-sm text-slate-500">Your yearly income</span>
         <div className="relative mt-1">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-500">$</span>
           <input
             type="number"
             inputMode="numeric"
@@ -65,9 +65,9 @@ export default function CostCalculator({ cities }) {
               <>
                 <p className="mt-2 text-3xl font-semibold tabular-nums text-ink">
                   {fmtMoney(c.rent)}
-                  <span className="ml-1 text-base font-normal text-slate-400">/mo</span>
+                  <span className="ml-1 text-base font-normal text-slate-500">/mo</span>
                 </p>
-                <p className="text-xs text-slate-400">Typical rent, utilities included</p>
+                <p className="text-xs text-slate-500">Typical rent, utilities included</p>
                 {c.yourShare != null ? (
                   <div className="mt-4">
                     <p className="text-[15px] text-ink">
@@ -98,7 +98,7 @@ export default function CostCalculator({ cities }) {
         </p>
       ) : null}
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500">
         Census median gross rent and median family income. Groceries, gas and other everyday costs vary much
         less from city to city than rent does, so we don’t estimate them.
       </p>

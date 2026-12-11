@@ -56,7 +56,7 @@ export default function CitySearch({ cities = [], className, autoFocus = false }
       }}
     >
       <div className="flex items-center gap-2 rounded-full border border-line bg-white p-1.5 pl-5 shadow-lg shadow-slate-900/5 transition focus-within:border-[hsl(var(--ring))] focus-within:ring-4 focus-within:ring-sky-wash">
-        <Search className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+        <Search className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
         <input
           ref={inputRef}
           type="text"
@@ -77,7 +77,7 @@ export default function CitySearch({ cities = [], className, autoFocus = false }
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-slate-400"
+          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
