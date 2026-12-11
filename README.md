@@ -70,7 +70,7 @@ The API is `city-insight-server` (its README has the endpoints, Firestore collec
 
 ```
 middleware.js                 # Vercel Routing Middleware: /api/* -> Render, adds the proxy secret, opts in to CDN caching
-vercel.json                   # Security headers (CSP etc.) and the SPA fallback to index.html
+vercel.json                   # Security headers (CSP etc.), the SPA fallback to index.html, no deploys for Dependabot branches
 scripts/optimize-images.js    # npm run optimize-images: resizes city photos
 docs/PROXY_SECRET.md          # Why and how the proxy secret was rolled out
 public/city-photos/, site-photos/  # Self-hosted Commons photos (credits in src/lib/city-photos.js, site-photos.js)
@@ -279,7 +279,7 @@ npm run test:run    # run once and exit
 
 Unit tests live next to the files they cover (`src/lib/`, `src/services/`, `src/hooks/`): 233 tests in 22 files as of 2026-12-11. They cover the logic rather than the components: City Match scoring, Your fit, the livability calculator, rent math, Explore sorting and search, API path encoding, safe redirects, sanitizing, AI-text link and image rules, Ask streaming, server wake-up, stale-chunk reload, error reporting and review paging.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests and a production build on every push and pull request to `main`. Vercel also builds a preview for each pull request.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests and a production build on every push and pull request to `main`. Vercel also builds a preview for each pull request, except Dependabot ones (`git.deploymentEnabled` in `vercel.json`): every deployment stores a full copy of the site, about 100 MB with the city photos, and the free plan keeps 10 GB in total.
 
 ---
 

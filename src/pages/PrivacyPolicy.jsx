@@ -66,8 +66,13 @@ export default function PrivacyPolicy() {
               The cities you save and the reviews you react to, so we can show them back to you and count
               reactions.
             </Item>
+            <Item title="Reports">
+              If you report a review, we keep the reason, any note you add and that it came from your account,
+              so an admin can look at it. The review’s writer isn’t told who reported it. Reports are deleted once
+              the review is handled.
+            </Item>
             <Item title="Your priorities">
-              If you set what matters to you for livability (in City Match or your account), we keep those four
+              If you set what matters to you for livability (in City Match or your account), we keep those
               settings with your account. If you’re not signed in, they stay in your browser only, and move to
               your account if you sign in.
             </Item>
@@ -80,7 +85,7 @@ export default function PrivacyPolicy() {
               Your questions and the answers, so a conversation can continue. If you’re signed in, the
               conversation is linked to your account, and we count questions to keep usage within a daily
               limit. We also keep a log of questions and answers to fix problems and watch costs; it’s deleted
-              with your account, and automatically after 90 days.
+              with your account.
             </Item>
             <Item title="One cookie">
               A sign-in cookie that keeps you signed in for up to 7 days. It can’t be read by scripts on the
@@ -95,7 +100,7 @@ export default function PrivacyPolicy() {
               Like most sites, our hosting providers record basic request details such as IP address and
               browser. We also use IP addresses briefly to rate-limit abuse. If the site breaks in your browser,
               it sends us the error, the page and which version of the site you had, without your IP address
-              or account, and we delete these after 30 days.
+              or account, and only use it to fix the problem.
             </Item>
           </dl>
         </PageSection>
@@ -133,7 +138,7 @@ export default function PrivacyPolicy() {
             >
               account page
             </Link>
-            . Deleting your account there removes your profile, reviews, saved cities, reactions and Ask
+            . Deleting your account there removes your profile, reviews, saved cities, reactions, reports and Ask
             conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
             while.
           </p>

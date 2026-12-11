@@ -7,6 +7,7 @@ import { fmtDateTime, fmtDate } from "@/lib/datetime";
 
 import { Pencil, MapPin, Trash2 } from "lucide-react";
 import ReactionBar from "@/components/reviews/ReactionBar";
+import ReportButton from "@/components/reviews/ReportButton";
 import CityImage from "@/components/city/CityImage";
 import {
   RATING_KEYS,
@@ -18,7 +19,7 @@ import {
 } from "@/lib/ratings";
 import { cn } from "@/utils/utils";
 import { initialsFromName } from "@/lib/format";
-import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
+import { answeredQuestions, reviewerLabel, tagLabel } from "@/lib/reviewPrompts";
 
 /** The writer's answers to the optional questions, question above answer. */
 function AnswerList({ review }) {
@@ -33,6 +34,21 @@ function AnswerList({ review }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/** The tags the writer ticked, as small quiet chips. */
+function TagList({ tags }) {
+  const labels = (tags ?? []).map(tagLabel).filter(Boolean);
+  if (!labels.length) return null;
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+      {labels.map((label) => (
+        <li key={label} className="rounded-full bg-canvas px-2.5 py-1 text-xs text-slate-600">
+          {label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -135,6 +151,7 @@ export default function ReviewCard({
   isOwnReview = false,
   onReactionChange = null,
   reactionsDisabled = false,
+  reportable = false,
 }) {
   const displayTitle = title || (variant === "account" ? "You" : "Anonymous");
   const citySlug = review?.cityId ?? null;
@@ -199,6 +216,7 @@ export default function ReviewCard({
           </div>
           {review?.comment?.trim() ? <CommentBlock text={review.comment} clampChars={280} /> : null}
           <AnswerList review={review} />
+          <TagList tags={review?.tags} />
           <CategoryLine ratings={review?.ratings} />
           {(editTo || canDelete) && (
             <div className="flex items-center gap-1 pt-1 -ml-2.5">
@@ -277,8 +295,8 @@ export default function ReviewCard({
                   {displayTitle}
                 </span>
               )}
-              {connectionLabel(review?.connection) && (
-                <span className="block text-xs font-medium text-sky-deep">{connectionLabel(review.connection)}</span>
+              {reviewerLabel(review) && (
+                <span className="block text-xs font-medium text-sky-deep">{reviewerLabel(review)}</span>
               )}
               <TimestampLine
                 createdAtIso={createdAtIso}
@@ -301,6 +319,7 @@ export default function ReviewCard({
         {/* ── Comment, then the category scores ── */}
         <CommentBlock text={review?.comment} clampChars={280} hasAnswers={answeredQuestions(review).length > 0} />
         <AnswerList review={review} />
+        <TagList tags={review?.tags} />
         <CategoryLine ratings={review?.ratings} />
 
         {/* ── Footer: reactions + actions ── */}
@@ -320,6 +339,10 @@ export default function ReviewCard({
                 />
               )}
             </div>
+
+            {reportable && !isOwnReview && !editTo && !canDelete && (
+              <ReportButton reviewId={review?.id} citySlug={review?.cityId} currentUserId={currentUserId} />
+            )}
 
             {(editTo || canDelete) && (
               <div className="flex shrink-0 items-center gap-2">

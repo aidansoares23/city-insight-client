@@ -4,7 +4,9 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/utils/utils";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
+import { placeSearchUrl } from "@/lib/maps";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
+import { formatMiles } from "@/lib/nearby";
 
 const FACT_GRIDS = {
   traits: "sm:grid-cols-3 sm:divide-x",
@@ -104,37 +106,102 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
   );
 }
 
-/** Single place in "Things to do": name, category, rating, address. */
-export function AttractionCard({ place }) {
+const GETAWAY_GROUPS = [
+  { key: "nationalParks", label: "National parks" },
+  { key: "themeParks", label: "Theme parks" },
+  { key: "skiAreas", label: "Skiing" },
+  { key: "airports", label: "Airports" },
+];
+
+/** Airports read "San Luis Obispo (SBP)"; other places use their short label if they have one. */
+const placeName = (p, group) => (group === "airports" ? `${p.name} (${p.short})` : p.short ?? p.name);
+
+/**
+ * "Getting away": the nearest of each kind of place, from `gettingAway()` in lib/nearby.
+ * The section title and the straight-line note come from the page's PageSection.
+ * The nearest one leads; the next ones sit underneath, smaller.
+ */
+export function GettingAway({ places }) {
+  if (!places) return null;
+  return (
+    <div>
+      <dl className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+        {GETAWAY_GROUPS.map(({ key, label }) => {
+          const [first, ...rest] = places[key] ?? [];
+          if (!first) return null;
+          return (
+            <div key={key} className="min-w-0 py-5 pr-4 lg:px-6 lg:first:pl-0">
+              <dt className="text-sm text-slate-500">{label}</dt>
+              <dd className="mt-1.5 text-lg font-semibold leading-snug text-ink">{placeName(first, key)}</dd>
+              <dd className="text-sm tabular-nums text-slate-600">{formatMiles(first.miles)}</dd>
+              {rest.length ? (
+                <dd className="mt-2 space-y-0.5 text-sm text-slate-500">
+                  {rest.map((p) => (
+                    <p key={p.name} className="truncate">
+                      {placeName(p, key)} <span className="tabular-nums">· {formatMiles(p.miles)}</span>
+                    </p>
+                  ))}
+                </dd>
+              ) : null}
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  );
+}
+
+/**
+ * One place in "Things to do", linking to a Google Maps search. With `number` it shows
+ * the matching map pin's number; `active` highlights it while its pin is.
+ */
+export function AttractionCard({ place, cityName, number, active = false, onActivate, onDeactivate }) {
   const primaryCategory = place.categories?.[0] ?? null;
-  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    place.name,
-  )}`;
 
   return (
     <a
-      href={googleMapsSearchUrl}
+      href={placeSearchUrl(place.name, cityName)}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-slate-300 hover:bg-canvas"
+      onMouseEnter={onActivate}
+      onMouseLeave={onDeactivate}
+      onFocus={onActivate}
+      onBlur={onDeactivate}
+      className={cn(
+        "group flex items-start justify-between gap-3 rounded-2xl border bg-white p-4 transition-colors hover:bg-canvas",
+        active ? "border-sky-deep" : "border-line hover:border-slate-300",
+      )}
     >
-      <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium text-ink">
-          {place.name}
-        </p>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
-          {[
-            primaryCategory,
-            place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        {place.address ? (
-          <p className="mt-1 line-clamp-1 text-xs text-slate-500">
-            {place.address}
-          </p>
+      <div className="flex min-w-0 items-start gap-3">
+        {number != null ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white transition-colors",
+              active ? "bg-sky-deep" : "bg-ink",
+            )}
+          >
+            {number}
+          </span>
         ) : null}
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-medium text-ink">
+            {place.name}
+          </p>
+          <p className="mt-0.5 truncate text-xs text-slate-500">
+            {[
+              primaryCategory,
+              place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {place.address ? (
+            <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+              {place.address}
+            </p>
+          ) : null}
+        </div>
       </div>
       <ExternalLink
         className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-ink"

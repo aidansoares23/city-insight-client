@@ -67,7 +67,12 @@ export default function AdminOverview() {
         <Stat
           label="Reviews"
           value={totals.reviews.toLocaleString()}
-          hint={totals.hiddenReviews ? `${totals.hiddenReviews} hidden` : null}
+          hint={
+            [totals.reports ? `${totals.reports} open ${totals.reports === 1 ? "report" : "reports"}` : null,
+              totals.hiddenReviews ? `${totals.hiddenReviews} hidden` : null]
+              .filter(Boolean)
+              .join(" · ") || null
+          }
         />
         <Stat label="Ask questions" value={totals.asks.toLocaleString()} />
         <Stat

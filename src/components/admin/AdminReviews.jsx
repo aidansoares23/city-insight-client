@@ -2,13 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import { adminApi, errorText, timeAgo } from "@/lib/admin";
+import { REPORT_REASONS } from "@/lib/reactions";
 import { fetchAllCities } from "@/lib/cities";
 import { fmtDateTime } from "@/lib/datetime";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import { Loading } from "@/components/ui/Loading.jsx";
 import { Notice, Panel, RowButton } from "./AdminParts";
 import { selectClass } from "./adminStyles";
-import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
+import { answeredQuestions, reviewerLabel, tagLabel } from "@/lib/reviewPrompts";
 
 function ReviewRow({ review, actions }) {
   const overall = review.ratings?.overall;
@@ -41,9 +42,10 @@ function ReviewRow({ review, actions }) {
         </div>
         <div className="flex shrink-0 gap-2">{actions}</div>
       </div>
-      {connectionLabel(review.connection) && (
-        <p className="mt-1 text-xs text-slate-500">{connectionLabel(review.connection)}</p>
-      )}
+      {reviewerLabel(review) && <p className="mt-1 text-xs text-slate-500">{reviewerLabel(review)}</p>}
+      {review.tags?.length ? (
+        <p className="mt-1 text-xs text-slate-500">Tags: {review.tags.map((t) => tagLabel(t) ?? t).join(", ")}</p>
+      ) : null}
       {review.comment ? (
         <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{review.comment}</p>
       ) : answeredQuestions(review).length === 0 ? (
@@ -59,11 +61,23 @@ function ReviewRow({ review, actions }) {
   );
 }
 
+const REASON_LABELS = Object.fromEntries(REPORT_REASONS.map((r) => [r.key, r.label]));
+
+/** "2 reports: Spam or an ad (2), Hateful or harassing (1)" */
+function reportSummary(report) {
+  const reasons = Object.entries(report.reasons ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, n]) => `${REASON_LABELS[key] ?? key}${n > 1 ? ` (${n})` : ""}`)
+    .join(", ");
+  return `${report.count} ${report.count === 1 ? "report" : "reports"}: ${reasons}`;
+}
+
 export default function AdminReviews() {
   const [cities, setCities] = useState([]);
   const [q, setQ] = useState("");
   const [cityId, setCityId] = useState("");
   const [data, setData] = useState({ reviews: [], hidden: [] });
+  const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState({ kind: "ok", text: "" });
@@ -86,6 +100,20 @@ export default function AdminReviews() {
     }
   }, []);
 
+  // Reports don't depend on the search, and listing them reads every report, so they
+  // load when the page opens and after an action, not on each search.
+  const loadReports = useCallback(async () => {
+    try {
+      setReports(await adminApi.reports());
+    } catch (err) {
+      setNotice({ kind: "error", text: errorText(err, "Couldn't load reports.") });
+    }
+  }, []);
+
+  useEffect(() => {
+    loadReports();
+  }, [loadReports]);
+
   useEffect(() => {
     load({ cityId, q: "" });
     setQ("");
@@ -97,7 +125,7 @@ export default function AdminReviews() {
     try {
       await fn();
       setNotice({ kind: "ok", text: done });
-      await load({ cityId, q });
+      await Promise.all([load({ cityId, q }), loadReports()]);
     } catch (err) {
       setNotice({ kind: "error", text: errorText(err) });
     } finally {
@@ -141,6 +169,65 @@ export default function AdminReviews() {
       </form>
 
       <Notice kind={notice.kind}>{notice.text}</Notice>
+
+      {reports.length > 0 && (
+        <Panel
+          title="Reported"
+          note="Readers flagged these. Hide or delete clears the reports; Dismiss keeps the review."
+        >
+          <ul className="divide-y divide-line/70">
+            {reports.map((rep) => {
+              const id = rep.reviewId;
+              const dismiss = (
+                <RowButton
+                  disabled={busy === id}
+                  onClick={() => act(id, () => adminApi.dismissReports(id), "Reports dismissed.")}
+                >
+                  Dismiss
+                </RowButton>
+              );
+              return (
+                <li key={id} className="py-4">
+                  <p className="text-sm font-medium text-rose-700">{reportSummary(rep)}</p>
+                  {rep.notes?.map((n, i) => (
+                    <p key={i} className="mt-1 text-xs text-slate-500">
+                      “{n}”
+                    </p>
+                  ))}
+                  {rep.review ? (
+                    <ul>
+                      <ReviewRow
+                        review={rep.review}
+                        actions={
+                          <>
+                            {!rep.hidden && (
+                              <RowButton
+                                disabled={busy === id}
+                                onClick={() => act(id, () => adminApi.hideReview(id), "Review hidden. The city's scores are updated.")}
+                              >
+                                Hide
+                              </RowButton>
+                            )}
+                            {dismiss}
+                            <RowButton tone="danger" disabled={busy === id} onClick={() => setConfirm({ review: rep.review })}>
+                              Delete
+                            </RowButton>
+                          </>
+                        }
+                      />
+                    </ul>
+                  ) : (
+                    <div className="mt-2 flex items-center justify-between gap-3 text-sm text-slate-500">
+                      <span>{rep.cityName}: the author has since deleted this review.</span>
+                      {dismiss}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      )}
 
       <Panel
         title={cityId || q ? "Matching reviews" : "Newest reviews"}

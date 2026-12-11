@@ -11,6 +11,8 @@ export const adminApi = {
   hideReview: (id) => api.post(apiPath`/admin/reviews/${id}/hide`).then((r) => r.data),
   unhideReview: (id) => api.post(apiPath`/admin/reviews/${id}/unhide`).then((r) => r.data),
   deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
+  reports: () => api.get("/admin/reports").then((r) => r.data?.reports ?? []),
+  dismissReports: (id) => api.post(apiPath`/admin/reports/${id}/dismiss`).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
   reload: () => api.post("/admin/data/reload").then((r) => r.data),
   // These can be slow (OpenAQ retries, a model call, OpenStreetMap often 30–60s), so no client timeout.
