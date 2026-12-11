@@ -1,3 +1,5 @@
+import { answersToForm } from "@/lib/reviewPrompts";
+
 export const RATING_KEYS = ["safety", "affordability", "walkability", "cleanliness"];
 export const DEFAULT_RATING = 6;
 
@@ -118,6 +120,7 @@ export function makeEmptyReviewForm(defaultRating = DEFAULT_RATING) {
       cleanliness: defaultRating,
     },
     comment: "",
+    ...answersToForm(null),
   };
 }
 
@@ -134,5 +137,6 @@ export function normalizeReviewToForm(review, defaultRating = DEFAULT_RATING) {
       ),
     },
     comment: review?.comment ?? "",
+    ...answersToForm(review),
   };
 }

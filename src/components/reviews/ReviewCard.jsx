@@ -18,6 +18,23 @@ import {
 } from "@/lib/ratings";
 import { cn } from "@/utils/utils";
 import { initialsFromName } from "@/lib/format";
+import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
+
+/** The writer's answers to the optional questions, question above answer. */
+function AnswerList({ review }) {
+  const answers = answeredQuestions(review);
+  if (!answers.length) return null;
+  return (
+    <dl className="space-y-3">
+      {answers.map((a) => (
+        <div key={a.key}>
+          <dt className="text-xs font-medium text-slate-500">{a.label}</dt>
+          <dd className="mt-0.5 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-700">{a.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function TimestampLine({
   createdAtIso,
@@ -49,12 +66,12 @@ function TimestampLine({
   );
 }
 
-function CommentBlock({ text, clampChars = 200 }) {
+function CommentBlock({ text, clampChars = 200, hasAnswers = false }) {
   const trimmed = (text || "").trim();
   const [open, setOpen] = useState(false);
 
   if (!trimmed)
-    return <p className="text-sm italic text-slate-500">No written comment.</p>;
+    return hasAnswers ? null : <p className="text-sm italic text-slate-500">No written comment.</p>;
 
   const isLong = trimmed.length > clampChars;
   const shown =
@@ -181,6 +198,7 @@ export default function ReviewCard({
             )}
           </div>
           {review?.comment?.trim() ? <CommentBlock text={review.comment} clampChars={280} /> : null}
+          <AnswerList review={review} />
           <CategoryLine ratings={review?.ratings} />
           {(editTo || canDelete) && (
             <div className="flex items-center gap-1 pt-1 -ml-2.5">
@@ -259,6 +277,9 @@ export default function ReviewCard({
                   {displayTitle}
                 </span>
               )}
+              {connectionLabel(review?.connection) && (
+                <span className="block text-xs font-medium text-sky-deep">{connectionLabel(review.connection)}</span>
+              )}
               <TimestampLine
                 createdAtIso={createdAtIso}
                 updatedAtIso={updatedAtIso}
@@ -278,7 +299,8 @@ export default function ReviewCard({
         </div>
 
         {/* ── Comment, then the category scores ── */}
-        <CommentBlock text={review?.comment} clampChars={280} />
+        <CommentBlock text={review?.comment} clampChars={280} hasAnswers={answeredQuestions(review).length > 0} />
+        <AnswerList review={review} />
         <CategoryLine ratings={review?.ratings} />
 
         {/* ── Footer: reactions + actions ── */}

@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import { Loading } from "@/components/ui/Loading.jsx";
 import { Notice, Panel, RowButton } from "./AdminParts";
 import { selectClass } from "./adminStyles";
+import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
 
 function ReviewRow({ review, actions }) {
   const overall = review.ratings?.overall;
@@ -40,11 +41,20 @@ function ReviewRow({ review, actions }) {
         </div>
         <div className="flex shrink-0 gap-2">{actions}</div>
       </div>
+      {connectionLabel(review.connection) && (
+        <p className="mt-1 text-xs text-slate-500">{connectionLabel(review.connection)}</p>
+      )}
       {review.comment ? (
         <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{review.comment}</p>
-      ) : (
+      ) : answeredQuestions(review).length === 0 ? (
         <p className="mt-2 text-sm italic text-slate-500">Ratings only, no comment.</p>
-      )}
+      ) : null}
+      {answeredQuestions(review).map((a) => (
+        <p key={a.key} className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+          <span className="font-medium text-slate-500">{a.label}: </span>
+          {a.text}
+        </p>
+      ))}
     </li>
   );
 }
@@ -110,7 +120,7 @@ export default function AdminReviews() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search comments, cities or authors"
+            placeholder="Search reviews, cities or authors"
             className={`${selectClass} w-full pl-10`}
           />
         </label>

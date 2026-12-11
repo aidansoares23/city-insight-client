@@ -327,7 +327,8 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
                 <p>
                   Each review rates four categories with whole numbers from 1 to 10. Its overall score is the
                   average of the four, rounded. A city’s averages are recalculated on every new, edited or
-                  deleted review. Written comments can be up to 800 characters.
+                  deleted review. Written comments can be up to 800 characters, and the optional questions (a spot
+                  most people miss, what surprised you, who it suits) up to 300 each. Answers don’t change any score.
                 </p>
               }
             >
