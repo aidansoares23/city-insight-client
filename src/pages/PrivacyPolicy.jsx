@@ -69,7 +69,8 @@ export default function PrivacyPolicy() {
             </Item>
             <Item title="Feedback">
               What you write in Send feedback, the page you sent it from, and a way to reach you if you choose to
-              give one. It isn’t linked to your account; we only note whether you were signed in.
+              give one. If you add details, we keep what you choose there, and your browser name and screen size
+              only if you tick that box. It isn’t linked to your account; we only note whether you were signed in.
             </Item>
             <Item title="Ask">
               Your questions and the answers, so a conversation can continue. If you’re signed in, the

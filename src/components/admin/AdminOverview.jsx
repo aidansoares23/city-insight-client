@@ -6,6 +6,9 @@ import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { DayBars, Panel, RowButton, Stat } from "./AdminParts";
 
+const FEEDBACK_KIND = { bug: "Broken", data: "Wrong data", idea: "Idea", other: "Other" };
+const FEEDBACK_IMPACT = { minor: "Minor", annoying: "Annoying", blocking: "Stops them" };
+
 const ACTION_LABELS = {
   "review.hide": "Hid a review",
   "review.unhide": "Restored a review",
@@ -148,6 +151,22 @@ export default function AdminOverview() {
                   </span>
                 </div>
                 <p className="mt-0.5 whitespace-pre-line text-slate-700">{f.message}</p>
+                {(f.kind || f.impact) && (
+                  <p className="mt-1 flex flex-wrap gap-1.5 text-[11px]">
+                    {f.kind && <span className="rounded-full bg-canvas px-2 py-0.5 text-slate-600">{FEEDBACK_KIND[f.kind] || f.kind}</span>}
+                    {f.impact && (
+                      <span className={f.impact === "blocking" ? "rounded-full bg-rose-50 px-2 py-0.5 text-rose-700" : "rounded-full bg-canvas px-2 py-0.5 text-slate-600"}>
+                        {FEEDBACK_IMPACT[f.impact] || f.impact}
+                      </span>
+                    )}
+                  </p>
+                )}
+                {f.steps && <p className="mt-1 whitespace-pre-line text-xs text-slate-600">Doing / expected: {f.steps}</p>}
+                {f.device && (
+                  <p className="mt-1 truncate font-mono text-[11px] text-slate-500" title={f.device.browser || ""}>
+                    {[f.device.viewport, f.device.browser].filter(Boolean).join(" · ")}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
