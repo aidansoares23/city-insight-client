@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/utils/utils";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
+import { placeSearchUrl } from "@/lib/maps";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
 
 const FACT_GRIDS = {
@@ -105,36 +106,57 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
 }
 
 /** Single place in "Things to do": name, category, rating, address. */
-export function AttractionCard({ place }) {
+/**
+ * One place in "Things to do", linking to a Google Maps search. With `number` it shows
+ * the matching map pin's number; `active` highlights it while its pin is.
+ */
+export function AttractionCard({ place, cityName, number, active = false, onActivate, onDeactivate }) {
   const primaryCategory = place.categories?.[0] ?? null;
-  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    place.name,
-  )}`;
 
   return (
     <a
-      href={googleMapsSearchUrl}
+      href={placeSearchUrl(place.name, cityName)}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start justify-between gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-slate-300 hover:bg-canvas"
+      onMouseEnter={onActivate}
+      onMouseLeave={onDeactivate}
+      onFocus={onActivate}
+      onBlur={onDeactivate}
+      className={cn(
+        "group flex items-start justify-between gap-3 rounded-2xl border bg-white p-4 transition-colors hover:bg-canvas",
+        active ? "border-sky-deep" : "border-line hover:border-slate-300",
+      )}
     >
-      <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium text-ink">
-          {place.name}
-        </p>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
-          {[
-            primaryCategory,
-            place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        {place.address ? (
-          <p className="mt-1 line-clamp-1 text-xs text-slate-500">
-            {place.address}
-          </p>
+      <div className="flex min-w-0 items-start gap-3">
+        {number != null ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white transition-colors",
+              active ? "bg-sky-deep" : "bg-ink",
+            )}
+          >
+            {number}
+          </span>
         ) : null}
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-medium text-ink">
+            {place.name}
+          </p>
+          <p className="mt-0.5 truncate text-xs text-slate-500">
+            {[
+              primaryCategory,
+              place.rating != null ? `${place.rating.toFixed(1)}/10` : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {place.address ? (
+            <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+              {place.address}
+            </p>
+          ) : null}
+        </div>
       </div>
       <ExternalLink
         className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-ink"
