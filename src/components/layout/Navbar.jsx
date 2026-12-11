@@ -126,6 +126,7 @@ function AvatarMenu({ user, logout }) {
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
   const { pathname } = useLocation();
 
   // Close the mobile sheet on navigation and on Escape.
@@ -136,7 +137,12 @@ export default function Navbar() {
   }
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    // The sheet goes inert when it closes, so bring focus back to the menu button.
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -167,6 +173,7 @@ export default function Navbar() {
         </div>
 
         <Button
+          ref={toggleRef}
           variant="ghost"
           size="icon"
           className="ml-auto md:hidden"

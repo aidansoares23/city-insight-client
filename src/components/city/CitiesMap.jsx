@@ -148,7 +148,7 @@ export default function CitiesMap({ cities = [] }) {
         <FitToCities cities={mapped} />
 
         {mapped.map((city) => (
-          <Marker key={city.slug} position={[Number(city.lat), Number(city.lng)]}>
+          <Marker key={city.slug} position={[Number(city.lat), Number(city.lng)]} alt={city.name}>
             <Popup>
               <CityPopup city={city} />
             </Popup>

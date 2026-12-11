@@ -147,6 +147,8 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
           max={max}
           step={step}
           value={value}
+          aria-label={label}
+          aria-valuetext={formatValue(value)}
           onChange={(e) => onChange(Number(e.target.value))}
           className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[hsl(var(--ink))] outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ink [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-ink"
           style={{

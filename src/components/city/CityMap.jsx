@@ -48,7 +48,7 @@ export default function CityMap({ cityName, state, lat, lng, zoom = 11 }) {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
 
-          <Marker position={[lat, lng]}>
+          <Marker position={[lat, lng]} alt={cityName}>
             <Popup>
               <div className="text-sm">
                 <div className="font-semibold">{cityName}</div>

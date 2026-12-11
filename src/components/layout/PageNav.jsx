@@ -80,6 +80,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
           <a
             key={href}
             href={href}
+            aria-current={isActive ? "location" : undefined}
             className={[
               "shrink-0 rounded-full px-3 py-2 text-[13px] sm:py-1.5 font-medium transition-colors duration-150",
               isActive
