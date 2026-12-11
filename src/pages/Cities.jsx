@@ -3,6 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { LayoutGrid, Map as MapIcon, Search, X } from "lucide-react";
 import CityCard from "@/components/city/CityCard";
 import CitiesMap from "@/components/city/CitiesMap";
+import { PhotoCredit } from "@/components/city/CityImage";
+import { EXPLORE_PHOTO } from "@/lib/site-photos";
 import { RegionChapter, RegionIntro, RegionPager, RegionPicker } from "@/components/city/ExploreRegions";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -198,14 +200,29 @@ export default function Cities() {
   return (
     <div className="animate-in fade-in duration-300">
       {/* Explore is for wandering (Home is where you search for a city you know), so regions lead. */}
-      <section className="rounded-3xl bg-linear-to-br from-sky-wash/80 via-canvas to-canvas px-5 py-8 sm:px-10 sm:py-12">
-        <h1 className="text-3xl font-semibold text-ink sm:text-4xl">Explore California</h1>
-        <p className="mt-2 text-base text-slate-500 sm:text-lg">{description}</p>
-        <div className="mt-6 sm:mt-8">
+      <section>
+        <div className="relative overflow-hidden rounded-3xl bg-ink">
+          <img
+            src={EXPLORE_PHOTO.src}
+            srcSet={EXPLORE_PHOTO.srcSet}
+            sizes="(min-width: 1120px) 1072px, 100vw"
+            alt={EXPLORE_PHOTO.alt}
+            fetchPriority="high"
+            className="h-80 w-full object-cover object-[30%_center] sm:h-[26rem]"
+          />
+          {/* Dark fade under the words so they stay readable over any part of the photo. */}
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/90 via-black/55 via-45% to-transparent to-80%" />
+          <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10 sm:pb-9">
+            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">Explore California</h1>
+            <p className="mt-2 max-w-xl text-base text-white sm:text-lg">{description}</p>
+          </div>
+        </div>
+        <PhotoCredit credit={EXPLORE_PHOTO.credit} className="mt-2 text-right" />
+        <div className="mt-6">
           {loading ? (
             <div className="flex gap-2 overflow-hidden sm:flex-wrap" aria-hidden="true">
               {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-white/70" />
+                <div key={i} className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-slate-100" />
               ))}
             </div>
           ) : (
