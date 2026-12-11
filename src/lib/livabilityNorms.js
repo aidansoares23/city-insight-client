@@ -1,23 +1,28 @@
 /**
- * The livability calculator's math, mirroring the server's v6 formula
- * (server: src/services/cityStats.js, computeLivabilityFromNorms).
+ * The livability calculator's math, mirroring the server's formula
+ * (server: src/services/cityStats.js, computeLivabilityFromNorms): v7 fixed scales
+ * when the norms say `scales: "fixed"`, else v6 ranges across cities.
  */
 
-// The ranges every score is measured against. The server refreshes them daily and the
-// calculator loads them from /api/livability/norms; these (2026-12-08) are the fallback.
-export const FALLBACK_NORMS = {
-  safety: { min: 0, max: 9.2 },            // safety score (0–10)
-  rent: { min: 1323, max: 3146 },          // median monthly rent in USD
-  rentShare: { min: 0.132, max: 0.308 },   // yearly rent ÷ median family income
-  aqi: { min: 6, max: 71 },                // EPA Air Quality Index
-  comfy: { min: 146, max: 337 },           // comfortable days a year (NOAA normals, 2026-12-09)
+// v7: the fixed scales every part is scored on (server: FIXED_SCALES). Inverted
+// parts (rent, share of income, AQI) score 100 at `min`.
+export const FIXED_NORMS = {
+  safety: { min: 0, max: 10 },
+  rent: { min: 1000, max: 3500 },
+  rentShare: { min: 0.15, max: 0.45 },
+  aqi: { min: 0, max: 100 },
+  comfy: { min: 0, max: 365 },
 };
+
+// If the norms can't be loaded, the calculator uses the fixed scales (what the server scores on).
+export const FALLBACK_NORMS = FIXED_NORMS;
 
 // The balanced priorities 9/6/3/2/3 (personalFit.js BALANCED) as shares of 1.
 export const WEIGHTS = { review: 9 / 23, safety: 6 / 23, rent: 3 / 23, aqi: 2 / 23, climate: 3 / 23 };
 
 /** Maps the server's norms to the calculator's keys, keeping the fallback for anything missing. */
 export function toCalculatorNorms(serverNorms) {
+  if (serverNorms?.scales === "fixed") return FIXED_NORMS;
   const pick = (range, fallback) =>
     Number.isFinite(range?.min) && Number.isFinite(range?.max) && range.max > range.min
       ? { min: range.min, max: range.max }

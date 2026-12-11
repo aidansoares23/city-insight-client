@@ -283,8 +283,10 @@ export default function LivabilityBreakdown() {
       <div className="mt-6 flex items-start gap-2 border-t border-line/70 pt-4 text-xs leading-relaxed text-slate-500">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
         <span>
-          Safety, rent, air quality and comfortable days are compared with the lowest and highest values
-          across every city we cover, refreshed daily. The resident rating is scored on its own 1–10 scale,
+          Safety, rent, air quality and comfortable days are each scored on a fixed scale, so a city’s score
+          changes only when its own data does: safety 0–10 as is, rent from $1,000 (best) to $3,500 a month,
+          rent from 15% to 45% of family income, air from AQI 0 to 100, and the share of the year that’s
+          comfortable. The resident rating is scored on its own 1–10 scale,
           and reviews earn their weight as they come in: up to 39% of the score, half of that at 5 reviews,
           with public data carrying the rest. Affordability is half the rent itself and half rent as a share
           of local family income. A city with no air reading counts as average for air.
