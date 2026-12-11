@@ -91,15 +91,27 @@ export default function AdminReviews() {
   const load = useCallback(async (params) => {
     setLoading(true);
     try {
-      const [reviewData, reportList] = await Promise.all([adminApi.reviews(params), adminApi.reports()]);
-      setData(reviewData);
-      setReports(reportList);
+      setData(await adminApi.reviews(params));
     } catch (err) {
       setNotice({ kind: "error", text: errorText(err, "Couldn't load reviews.") });
     } finally {
       setLoading(false);
     }
   }, []);
+
+  // Reports don't depend on the search, and listing them reads every report, so they
+  // load when the page opens and after an action, not on each search.
+  const loadReports = useCallback(async () => {
+    try {
+      setReports(await adminApi.reports());
+    } catch (err) {
+      setNotice({ kind: "error", text: errorText(err, "Couldn't load reports.") });
+    }
+  }, []);
+
+  useEffect(() => {
+    loadReports();
+  }, [loadReports]);
 
   useEffect(() => {
     load({ cityId, q: "" });
@@ -112,7 +124,7 @@ export default function AdminReviews() {
     try {
       await fn();
       setNotice({ kind: "ok", text: done });
-      await load({ cityId, q });
+      await Promise.all([load({ cityId, q }), loadReports()]);
     } catch (err) {
       setNotice({ kind: "error", text: errorText(err) });
     } finally {
