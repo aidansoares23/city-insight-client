@@ -49,7 +49,7 @@ export default function AdminOverview() {
   if (error && !data) return <ErrorMessage message={error} />;
   if (!data) return null;
 
-  const { totals, perDay, aiSpend, freshness, recentErrors, recentActions, recentFeedback = [] } = data;
+  const { totals, perDay, aiSpend, freshness, recentErrors, recentClientErrors = [], recentActions, recentFeedback = [] } = data;
 
   return (
     <div className="space-y-6">
@@ -197,6 +197,30 @@ export default function AdminOverview() {
             </ul>
           ) : (
             <p className="text-sm text-slate-500">No server errors recorded.</p>
+          )}
+        </Panel>
+
+        <Panel title="Recent browser errors" note="Crashes in visitors' browsers, the last 20.">
+          {recentClientErrors.length ? (
+            <ul className="divide-y divide-line/70 text-sm">
+              {recentClientErrors.map((e) => (
+                <li key={e.id} className="py-2.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate font-medium text-ink">{e.page || "/"}</span>
+                    <span className="shrink-0 text-xs text-slate-500" title={fmtDateTime(e.at)}>
+                      {timeAgo(e.at)}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-2 text-slate-500">{e.message}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    {e.source} · build {e.build}
+                    {e.count > 1 ? ` · ${e.count} times` : ""}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-slate-500">No browser errors recorded.</p>
           )}
         </Panel>
 

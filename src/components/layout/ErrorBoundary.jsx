@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { isStaleChunkError, reloadOnceForStaleChunk } from "@/lib/staleChunk";
+import { reportError } from "@/lib/errorReporting";
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -15,6 +16,7 @@ export default class ErrorBoundary extends Component {
     // Backstop for vite:preloadError (main.jsx): an old tab missing a chunk from a newer deploy.
     if (isStaleChunkError(error) && reloadOnceForStaleChunk()) return;
     console.error("[ErrorBoundary]", error, info.componentStack);
+    reportError(error, { source: "render" });
   }
 
   render() {
