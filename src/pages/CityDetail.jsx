@@ -23,7 +23,7 @@ import { Sparkles, MessageCircle, ChevronLeft, GitCompareArrows } from "lucide-r
 import { fmtMoney, fmtOutOf10, safeNumOrNull, stripSummaryHeader } from "@/lib/format";
 import { fmtDateTime } from "@/lib/datetime";
 import { fetchMyReview, deleteMyReview as deleteMyReviewApi } from "@/lib/reviews";
-import { fetchMyFavorites, addFavorite, removeFavorite } from "@/lib/favorites";
+import { fetchIsFavorite, addFavorite, removeFavorite } from "@/lib/favorites";
 import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
@@ -103,7 +103,7 @@ export default function CityDetail() {
   const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
 
   const favoriteResource = useApiResource(
-    () => fetchMyFavorites().then((favs) => favs.some((fav) => fav.cityId === slug)),
+    () => fetchIsFavorite(slug),
     [slug, user],
     { enabled: Boolean(user), initial: false },
   );
