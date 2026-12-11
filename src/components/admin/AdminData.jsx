@@ -4,6 +4,7 @@ import { fetchAllCities, prettyCityFromSlug } from "@/lib/cities";
 import { Button } from "@/components/ui/Button.jsx";
 import { Notice, Panel } from "./AdminParts";
 import { selectClass } from "./adminStyles";
+import { useAiStatus } from "@/hooks/useAiStatus";
 
 function LivabilityTool() {
   const [preview, setPreview] = useState(null);
@@ -269,14 +270,19 @@ function useCityAction(action) {
 
 function SummaryTool({ cities }) {
   const { cityId, setCityId, busy, result, error, run } = useCityAction(adminApi.summary);
+  const { summaries } = useAiStatus();
   return (
     <Panel
       title="Rewrite AI summary"
-      note="Writes a fresh snapshot for one city from its current data and reviews, and replaces the old one. One model call, a fraction of a cent."
+      note={
+        summaries
+          ? "Writes a fresh snapshot for one city from its current data and reviews, and replaces the old one. One model call, a fraction of a cent."
+          : "City summaries are switched off. Turn them on in Overview to rewrite one."
+      }
     >
       <div className="flex flex-wrap items-center gap-3">
         <CitySelect cities={cities} value={cityId} onChange={setCityId} />
-        <Button size="sm" onClick={run} disabled={!cityId || busy}>
+        <Button size="sm" onClick={run} disabled={!cityId || busy || !summaries}>
           {busy ? "Writing…" : "Rewrite"}
         </Button>
       </div>
