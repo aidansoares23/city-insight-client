@@ -7,6 +7,13 @@ import { AuthProvider } from "./auth/authContext";
 import { LivabilityWeightsProvider } from "./auth/livabilityWeights";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { serverWake } from "./services/api";
+import { reloadOnceForStaleChunk } from "./lib/staleChunk";
+
+// A tab opened before a deploy asks for chunks the new build replaced. Vite reports
+// that here; reload once to pick up the new build instead of showing an error.
+window.addEventListener("vite:preloadError", (event) => {
+  if (reloadOnceForStaleChunk()) event.preventDefault();
+});
 
 // Start waking the API right away, on every route, before React renders.
 // The free Render backend sleeps when idle; this gives it a head start.
