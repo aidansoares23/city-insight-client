@@ -9,6 +9,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { safeReturnTo, friendlyReturnTo } from "@/lib/routing";
+import { COOKIES_BLOCKED_MESSAGE, cookiesDisabled, signInErrorMessage } from "@/lib/signInErrors";
 
 const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
 const PHOTO_SLUG = "san-francisco-ca";
@@ -99,7 +100,7 @@ export default function Login() {
                       navigate(returnTo, { replace: true });
                     } catch (e) {
                       console.error(e);
-                      setError("Sign-in failed. Please try again.");
+                      setError(signInErrorMessage(e));
                     }
                   }}
                   onError={(err) => {
@@ -114,7 +115,7 @@ export default function Login() {
                 />
               </div>
 
-              <ErrorMessage message={error} className="mt-4" />
+              <ErrorMessage message={error || (cookiesDisabled() ? COOKIES_BLOCKED_MESSAGE : "")} className="mt-4" />
 
               <p className="mt-6 text-sm leading-relaxed text-slate-500">
                 New here? An account is made for you the first time you sign in. Afterwards you’ll go to{" "}

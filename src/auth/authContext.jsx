@@ -9,6 +9,7 @@ import {
 } from "react";
 import api from "../services/api";
 import { clearAskSession } from "@/lib/askSession";
+import { COOKIES_BLOCKED } from "@/lib/signInErrors";
 
 const AuthContext = createContext(null);
 
@@ -62,10 +63,15 @@ export function AuthProvider({ children }) {
     };
   }, [refreshSessionUser]);
 
-  /** Exchanges a Google ID token for a server session, then refreshes the session user. */
+  /**
+   * Exchanges a Google ID token for a server session, then refreshes the session user.
+   * If the server accepted the login but `/me` still says signed out, the browser
+   * dropped the session cookie (cookies blocked), so throw COOKIES_BLOCKED.
+   */
   const loginWithGoogleIdToken = useCallback(async (googleIdToken) => {
     const res = await api.post("/auth/login", { idToken: googleIdToken });
-    await refreshSessionUser();
+    const user = await refreshSessionUser();
+    if (!user) throw Object.assign(new Error("Session cookie was not kept"), { code: COOKIES_BLOCKED });
     return res.data;
   }, [refreshSessionUser]);
 
