@@ -29,11 +29,19 @@ export default function Layout() {
   }, [pathname]);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-white text-ink">
+    <div className="h-dvh overflow-hidden flex flex-col bg-white text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      >
+        Skip to content
+      </a>
       <Navbar />
       <div ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto flex flex-col">
         <main
-          className={`mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-10 flex flex-col ${isChat ? "pb-0" : "pb-4"}`}
+          id="main"
+          tabIndex={-1}
+          className={`mx-auto w-full max-w-6xl flex-1 px-4 pt-6 outline-none sm:px-6 sm:pt-8 lg:px-10 flex flex-col ${isChat ? "pb-0" : "pb-4"}`}
         >
           <ErrorBoundary>
             <Outlet />

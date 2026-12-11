@@ -24,7 +24,7 @@ export function Stat({ label, value, hint }) {
     <div className="rounded-3xl border border-line bg-white px-5 py-4">
       <div className="text-3xl font-semibold tabular-nums text-ink">{value}</div>
       <div className="mt-0.5 text-sm text-slate-500">{label}</div>
-      {hint && <div className="mt-1 text-xs text-slate-400">{hint}</div>}
+      {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
     </div>
   );
 }

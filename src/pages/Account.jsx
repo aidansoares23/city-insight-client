@@ -493,7 +493,7 @@ export default function Account() {
                     </div>
                   );
                 })}
-                <p className="col-span-full -mt-1 text-xs text-slate-400">
+                <p className="col-span-full -mt-1 text-xs text-slate-500">
                   Your average across {reviewStats.total} {reviewStats.total === 1 ? "review" : "reviews"}, out of 10.
                 </p>
               </dl>

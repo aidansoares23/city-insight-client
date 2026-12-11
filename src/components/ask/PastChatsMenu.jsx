@@ -55,9 +55,9 @@ export default function PastChatsMenu({ sessions, currentId, onOpen }) {
               }}
               className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors hover:bg-canvas"
             >
-              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-slate-500" />
               <span className="min-w-0 flex-1 truncate text-slate-700">{s.title}</span>
-              <span className="shrink-0 text-xs text-slate-400">{timeAgo(s.lastActiveAt)}</span>
+              <span className="shrink-0 text-xs text-slate-500">{timeAgo(s.lastActiveAt)}</span>
             </button>
           ))}
         </div>

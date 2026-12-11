@@ -10,7 +10,7 @@ export function aqiCategory(aqi) {
     return { label: "Moderate", color: "text-[hsl(var(--score-ok))]" };
   }
   if (aqi <= 150) {
-    return { label: "Unhealthy for Sensitive", color: "text-orange-500" };
+    return { label: "Unhealthy for Sensitive", color: "text-orange-700" };
   }
   if (aqi <= 200) {
     return { label: "Unhealthy", color: "text-[hsl(var(--score-bad))]" };

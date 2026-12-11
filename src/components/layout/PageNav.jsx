@@ -69,7 +69,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
         </>
       )}
       {label ? (
-        <span className="ml-2 mr-1 shrink-0 text-xs font-medium text-slate-400 select-none">
+        <span className="ml-2 mr-1 shrink-0 text-xs font-medium text-slate-500 select-none">
           {label}
         </span>
       ) : null}
@@ -80,8 +80,9 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
           <a
             key={href}
             href={href}
+            aria-current={isActive ? "location" : undefined}
             className={[
-              "shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150",
+              "shrink-0 rounded-full px-3 py-2 text-[13px] sm:py-1.5 font-medium transition-colors duration-150",
               isActive
                 ? "bg-ink text-white"
                 : "text-slate-600 hover:bg-canvas hover:text-ink",

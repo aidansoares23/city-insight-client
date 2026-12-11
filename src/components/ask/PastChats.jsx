@@ -25,15 +25,15 @@ export default function PastChats({ sessions, onOpen, onDelete }) {
               onClick={() => onOpen(s.sessionId)}
               className="flex min-w-0 flex-1 items-center gap-3 rounded-l-2xl px-4 py-3 text-left transition-colors hover:bg-canvas"
             >
-              <MessageSquare className="h-4 w-4 shrink-0 text-slate-400" />
+              <MessageSquare className="h-4 w-4 shrink-0 text-slate-500" />
               <span className="min-w-0 flex-1 truncate text-[15px] text-slate-700 group-hover:text-ink">{s.title}</span>
-              <span className="shrink-0 text-xs text-slate-400">{timeAgo(s.lastActiveAt)}</span>
+              <span className="shrink-0 text-xs text-slate-500">{timeAgo(s.lastActiveAt)}</span>
             </button>
             <button
               type="button"
               onClick={() => setConfirm(s)}
               aria-label={`Delete chat: ${s.title}`}
-              className="mr-2 rounded-full p-2 text-slate-300 transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:text-rose-600"
+              className="mr-2 rounded-full p-2 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:text-rose-600"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>

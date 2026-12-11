@@ -98,7 +98,7 @@ export default function AdminOverview() {
               <li key={s.key} className="flex items-baseline justify-between gap-4 py-2.5">
                 <span className="text-slate-700">
                   {s.label}
-                  <span className="block text-xs text-slate-400">{s.cities} cities</span>
+                  <span className="block text-xs text-slate-500">{s.cities} cities</span>
                 </span>
                 <span className={isStale(s.oldest) ? "text-right text-amber-700" : "text-right text-slate-500"}>
                   {s.newest ? timeAgo(s.newest) : "never"}
@@ -141,12 +141,12 @@ export default function AdminOverview() {
             {recentFeedback.map((f) => (
               <li key={f.id} className="py-2.5">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="truncate text-xs text-slate-400">
+                  <span className="truncate text-xs text-slate-500">
                     {f.page || "unknown page"}
                     {f.signedIn ? " · signed in" : ""}
                     {f.contact ? ` · reply to ${f.contact}` : ""}
                   </span>
-                  <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(f.at)}>
+                  <span className="shrink-0 text-xs text-slate-500" title={fmtDateTime(f.at)}>
                     {timeAgo(f.at)}
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export default function AdminOverview() {
                     <span className="truncate font-medium text-ink">
                       {e.status} {e.method} {e.path}
                     </span>
-                    <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(e.at)}>
+                    <span className="shrink-0 text-xs text-slate-500" title={fmtDateTime(e.at)}>
                       {timeAgo(e.at)}
                     </span>
                   </div>
@@ -207,10 +207,10 @@ export default function AdminOverview() {
                 <li key={a.id} className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="text-slate-700">
                     {ACTION_LABELS[a.action] || a.action}
-                    {a.details?.cityId && <span className="text-slate-400"> · {a.details.cityId}</span>}
-                    {a.action.startsWith("data.resync") && <span className="text-slate-400"> · {a.target}</span>}
+                    {a.details?.cityId && <span className="text-slate-500"> · {a.details.cityId}</span>}
+                    {a.action.startsWith("data.resync") && <span className="text-slate-500"> · {a.target}</span>}
                   </span>
-                  <span className="shrink-0 text-xs text-slate-400" title={fmtDateTime(a.at)}>
+                  <span className="shrink-0 text-xs text-slate-500" title={fmtDateTime(a.at)}>
                     {timeAgo(a.at)}
                   </span>
                 </li>

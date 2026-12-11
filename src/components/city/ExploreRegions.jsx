@@ -62,7 +62,13 @@ export function RegionPicker({ regions, counts, total, active, onChange }) {
 
   return (
     <>
-      <div ref={picker} role="group" aria-label="Region" className="flex flex-wrap gap-2">
+      {/* One sideways row on phones (bleeding to the panel's edges), wrapped from sm up. */}
+      <div
+        ref={picker}
+        role="group"
+        aria-label="Region"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
         {items.map(({ value, label, count }) => (
           <button
             key={label}
@@ -70,14 +76,14 @@ export function RegionPicker({ regions, counts, total, active, onChange }) {
             onClick={() => onChange(value)}
             aria-pressed={active === value}
             className={cn(
-              "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm transition sm:h-11 sm:text-[15px]",
+              "inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm transition sm:text-[15px]",
               active === value
                 ? "border-ink bg-ink text-white"
                 : "border-line bg-white text-ink hover:border-slate-300 hover:shadow-sm",
             )}
           >
             {label}
-            <span className={cn("text-xs tabular-nums", active === value ? "text-white/60" : "text-slate-400")}>
+            <span className={cn("text-xs tabular-nums", active === value ? "text-white/60" : "text-slate-500")}>
               {count}
             </span>
           </button>
@@ -96,7 +102,7 @@ export function RegionPicker({ regions, counts, total, active, onChange }) {
           ref={pillScroller}
           role="group"
           aria-label="Region"
-          className="flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/90 p-1 shadow-lg shadow-slate-900/10 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/90 p-1 shadow-lg shadow-slate-900/10 backdrop-blur-xl scrollbar-none"
         >
           {items.map(({ value, short }) => (
             <button

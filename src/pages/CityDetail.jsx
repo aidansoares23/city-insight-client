@@ -312,7 +312,7 @@ export default function CityDetail() {
           <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             {city.name}
             {city.state && (
-              <span className="ml-2 text-2xl font-medium text-slate-400 sm:text-3xl">
+              <span className="ml-2 text-2xl font-medium text-slate-500 sm:text-3xl">
                 {city.state}
               </span>
             )}
@@ -385,7 +385,7 @@ export default function CityDetail() {
                   >
                     {stripSummaryHeader(summary.summary, city.name)}
                   </ReactMarkdown>
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
                     <Sparkles className="h-3.5 w-3.5" />
                     Written by AI from the numbers and reviews on this page
                     {summary.generatedAt
@@ -557,7 +557,7 @@ export default function CityDetail() {
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
           >
-            <div className="mb-5 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white p-0.5">
+            <div className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-0.5 scrollbar-none">
               {ATTRACTION_CATEGORIES.map((category) => (
                 <button
                   key={category.key}
@@ -566,8 +566,8 @@ export default function CityDetail() {
                   onClick={() => setActiveAttractionCategory(category.key)}
                   className={
                     activeAttractionCategory === category.key
-                      ? "h-9 rounded-full bg-ink px-4 text-sm font-medium text-white"
-                      : "h-9 rounded-full px-4 text-sm font-medium text-slate-600 hover:text-ink"
+                      ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3.5 text-sm sm:px-4 font-medium text-white"
+                      : "h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-slate-600 sm:px-4 hover:text-ink"
                   }
                 >
                   {category.label}

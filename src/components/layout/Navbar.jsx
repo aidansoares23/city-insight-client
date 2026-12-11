@@ -90,7 +90,7 @@ function AvatarMenu({ user, logout }) {
               navigate("/account");
             }}
           >
-            <UserCircle className="h-4 w-4 text-slate-400" />
+            <UserCircle className="h-4 w-4 text-slate-500" />
             My account
           </button>
           {user?.isAdmin && (
@@ -102,7 +102,7 @@ function AvatarMenu({ user, logout }) {
                 navigate("/admin");
               }}
             >
-              <ShieldCheck className="h-4 w-4 text-slate-400" />
+              <ShieldCheck className="h-4 w-4 text-slate-500" />
               Admin
             </button>
           )}
@@ -114,7 +114,7 @@ function AvatarMenu({ user, logout }) {
               logout();
             }}
           >
-            <LogOut className="h-4 w-4 text-slate-400" />
+            <LogOut className="h-4 w-4 text-slate-500" />
             Sign out
           </button>
         </div>
@@ -127,6 +127,7 @@ function AvatarMenu({ user, logout }) {
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
   const location = useLocation();
   const { pathname } = location;
 
@@ -138,7 +139,12 @@ export default function Navbar() {
   }
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    // The sheet goes inert when it closes, so bring focus back to the menu button.
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -169,6 +175,7 @@ export default function Navbar() {
         </div>
 
         <Button
+          ref={toggleRef}
           variant="ghost"
           size="icon"
           className="ml-auto md:hidden"

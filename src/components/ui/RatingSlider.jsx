@@ -50,7 +50,7 @@ export function RatingSlider({
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[hsl(var(--primary))]",
                 selected
                   ? "bg-ink text-white shadow-sm"
-                  : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900",
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900",
               )}
             >
               {n}
@@ -60,7 +60,7 @@ export function RatingSlider({
       </div>
 
       {(minLabel || maxLabel) && (
-        <div className="flex justify-between text-[10px] text-slate-400">
+        <div className="flex justify-between text-[10px] text-slate-500">
           <span>{minLabel}</span>
           <span>{maxLabel}</span>
         </div>

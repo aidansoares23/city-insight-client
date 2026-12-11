@@ -173,7 +173,7 @@ function Steps({ steps, working }) {
       {steps.map((step, i) => {
         const current = working && i === steps.length - 1;
         return (
-          <li key={`${i}-${step}`} className={cn("flex items-center gap-2", current ? "text-slate-600" : "text-slate-400")}>
+          <li key={`${i}-${step}`} className={cn("flex items-center gap-2", current ? "text-slate-600" : "text-slate-500")}>
             {current ? (
               <Loader2 className="h-4 w-4 shrink-0 animate-spin text-sky-deep" />
             ) : (
@@ -200,7 +200,7 @@ function CopyButton({ text }) {
           setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-slate-400 transition-colors hover:bg-canvas hover:text-ink"
+      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-canvas hover:text-ink"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied" : "Copy"}
@@ -230,7 +230,7 @@ function Answer({ message }) {
         </div>
       )}
 
-      {message.state === "stopped" && <p className="mt-2 text-sm text-slate-400">Stopped.</p>}
+      {message.state === "stopped" && <p className="mt-2 text-sm text-slate-500">Stopped.</p>}
 
       {message.state === "done" && (
         <>
@@ -297,7 +297,7 @@ function Composer({ inputRef, value, onChange, onSend, onStop, working, disabled
         maxLength={MAX_QUERY}
         disabled={disabled}
         className={cn(
-          "min-w-0 flex-1 resize-none bg-transparent text-ink outline-none placeholder:text-slate-400",
+          "min-w-0 flex-1 resize-none bg-transparent text-ink outline-none placeholder:text-slate-500",
           large ? "py-2.5 text-base" : "py-2 text-[15px]",
         )}
       />
@@ -626,7 +626,7 @@ export default function AiQuery() {
             onDelete={deletePastChat}
           />
 
-          <p className="mt-8 text-xs leading-relaxed text-slate-400">
+          <p className="mt-8 text-xs leading-relaxed text-slate-500">
             Answers are written by AI (Claude) from City Insight’s data and can be wrong. You can ask 10 questions a
             day.
           </p>
@@ -680,7 +680,7 @@ export default function AiQuery() {
       <div className="sticky bottom-0 -mx-4 bg-gradient-to-t from-white via-white to-white/0 px-4 pb-4 pt-6 sm:-mx-6 sm:px-6">
         <div className="mx-auto max-w-2xl">
           <Composer {...composerProps} placeholder={outOfQuestions ? "No questions left today" : "Ask a follow-up…"} />
-          <p className="mt-2 text-center text-xs text-slate-400">
+          <p className="mt-2 text-center text-xs text-slate-500">
             {outOfQuestions
               ? "You’ve used today’s questions. More after midnight UTC."
               : remainingToday != null && remainingToday <= 3

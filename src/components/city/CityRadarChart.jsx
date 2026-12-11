@@ -111,7 +111,7 @@ export default function CityRadarChart({
         </RadarChart>
       </ResponsiveContainer>
       {reviewCount != null ? (
-        <p className="mt-1 text-center text-xs text-slate-400">
+        <p className="mt-1 text-center text-xs text-slate-500">
           Based on {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
         </p>
       ) : null}

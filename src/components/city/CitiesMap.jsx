@@ -72,25 +72,25 @@ function CityPopup({ city }) {
         <span className="text-[26px] font-extrabold leading-none text-slate-900">
           {score ?? "N/A"}
         </span>
-        <span className="text-[11px] text-slate-400">/100</span>
+        <span className="text-[11px] text-slate-500">/100</span>
       </div>
-      <div className="mb-2 text-[11px] text-slate-400">Overall livability</div>
+      <div className="mb-2 text-[11px] text-slate-500">Overall livability</div>
 
       {/* Stats row */}
       <div className="mb-2.5 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-slate-100 pt-2">
         <div>
-          <div className="text-[10px] text-slate-400">Safety</div>
+          <div className="text-[10px] text-slate-500">Safety</div>
           <div className="text-xs font-semibold text-slate-900">
             {city?.safetyScore != null ? `${fmtNum(city.safetyScore, { digits: 1 })}/10` : "N/A"}
           </div>
         </div>
         <div>
-          <div className="text-[10px] text-slate-400">Median rent</div>
+          <div className="text-[10px] text-slate-500">Median rent</div>
           <div className="text-xs font-semibold text-slate-900">{fmtMoney(city?.medianRent)}</div>
         </div>
         {city?.reviewCount != null && (
           <div>
-            <div className="text-[10px] text-slate-400">Reviews</div>
+            <div className="text-[10px] text-slate-500">Reviews</div>
             <div className="text-xs font-semibold text-slate-900">{city.reviewCount}</div>
           </div>
         )}
@@ -98,7 +98,7 @@ function CityPopup({ city }) {
 
       <Link
         to={`/cities/${city.slug}`}
-        className="text-xs font-semibold text-sky-600 hover:underline"
+        className="text-xs font-semibold text-sky-deep hover:underline"
       >
         View details →
       </Link>
@@ -148,7 +148,7 @@ export default function CitiesMap({ cities = [] }) {
         <FitToCities cities={mapped} />
 
         {mapped.map((city) => (
-          <Marker key={city.slug} position={[Number(city.lat), Number(city.lng)]}>
+          <Marker key={city.slug} position={[Number(city.lat), Number(city.lng)]} alt={city.name}>
             <Popup>
               <CityPopup city={city} />
             </Popup>
