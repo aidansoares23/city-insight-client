@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Images } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCityPhotos } from "@/lib/city-photos";
 import { Button } from "@/components/ui/Button.jsx";
-import SectionCard from "@/components/layout/SectionCard";
 import { PhotoCredit } from "@/components/city/CityImage";
 
 const AUTO_SCROLL_MS = 4000;
@@ -36,15 +35,9 @@ export default function CityPhotoGallery({ slug }) {
   if (!photos.length) return null;
 
   return (
-    <SectionCard
-      icon={Images}
-      title="Photos"
-      subtitle={`${photos.length} photo${photos.length !== 1 ? "s" : ""}`}
-      className="h-full"
-      contentClassName="p-0 flex-1"
-    >
+    <div>
       <div
-        className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full sm:min-h-[320px]"
+        className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-ink sm:aspect-[16/9]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -121,7 +114,7 @@ export default function CityPhotoGallery({ slug }) {
           </div>
         ) : null}
       </div>
-      <PhotoCredit credit={photos[index]?.credit} className="px-4 py-2" />
-    </SectionCard>
+      <PhotoCredit credit={photos[index]?.credit} className="mt-2 text-right" />
+    </div>
   );
 }

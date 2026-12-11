@@ -14,6 +14,7 @@ import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
 import CityMap from "@/components/city/CityMap";
+import { mapsUrl } from "@/lib/maps";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
@@ -27,13 +28,16 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
+import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
 import { cityTraits } from "@/lib/traits";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import { personalScore } from "@/lib/personalFit";
 import { apiPath } from "@/lib/apiPath";
+
+const SOURCE_LINK =
+  "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -267,9 +271,7 @@ export default function CityDetail() {
   const traits = cityTraits(metrics);
   const navItems = [
     { href: "#overview", label: "Overview" },
-    ...(traits.length ? [{ href: "#like", label: "What it’s like" }] : []),
     { href: "#numbers", label: "Numbers" },
-    { href: "#locals", label: "Locals vs data" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     { href: "#location", label: "Map" },
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
@@ -343,10 +345,11 @@ export default function CityDetail() {
         <PageNav items={navItems} label="" />
       </div>
 
-      <div className="space-y-20">
-        {/* Overview: AI snapshot + the livability score */}
-        <PageSection bodyClassName="mt-5" id="overview" title="Overview">
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="space-y-24">
+        {/* At a glance: the snapshot, the score, and what it's like. The nav already says "Overview". */}
+        <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
+          <h2 id="overview-title" className="sr-only">Overview</h2>
+          <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12">
             <div>
               {isSummaryLoading ? (
                 <div className="space-y-3">
@@ -387,7 +390,7 @@ export default function CityDetail() {
                   </ReactMarkdown>
                   <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Written by AI from the numbers and reviews on this page
+                    Written by AI from this page’s data and reviews
                     {summary.generatedAt
                       ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
                       : ""}
@@ -405,49 +408,34 @@ export default function CityDetail() {
               fit={fit}
             />
           </div>
-        </PageSection>
 
-        {/* What it's like: weather, getting around, the coast, in words */}
-        {traits.length > 0 && (
-          <PageSection bodyClassName="mt-5"
-            id="like"
-            title="What it’s like"
-            aside={
-              <Link
-                to="/methodology#sources"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
-              >
-                Where these come from
-              </Link>
-            }
-          >
-            <dl className="grid divide-line border-y border-line sm:grid-cols-3 sm:divide-x">
-              {traits.map((t) => (
-                <Trait key={t.label} {...t} />
-              ))}
-            </dl>
-          </PageSection>
-        )}
+          {traits.length > 0 && (
+            <div id="like" className="mt-10 scroll-mt-24">
+              <FactGrid kind="traits">
+                {traits.map((t) => (
+                  <Trait key={t.label} {...t} />
+                ))}
+              </FactGrid>
+            </div>
+          )}
+        </section>
 
         {/* Numbers */}
-        <PageSection bodyClassName="mt-5"
+        <PageSection
           id="numbers"
           title="The numbers"
-          subtitle={`Updated ${fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}`}
           aside={
             <Link
-              to="/methodology#metrics"
+              to="/methodology#sources"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
+              className={SOURCE_LINK}
             >
               Where these come from
             </Link>
           }
         >
-          <dl className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+          <FactGrid kind="figures">
             <Figure
               label="Safety"
               value={fmtOutOf10(metrics?.safetyScore)}
@@ -484,56 +472,35 @@ export default function CityDetail() {
                 )
               }
             />
-          </dl>
-        </PageSection>
-
-        {/* Locals vs data */}
-        <PageSection bodyClassName="mt-5"
-          id="locals"
-          title="Locals vs. the data"
-          subtitle={
-            reviewCount > 0
-              ? `How ${reviewCount} ${reviewCount === 1 ? "resident rates" : "residents rate"} the city, next to the measured numbers.`
-              : "No resident ratings yet. Be the first to add one."
-          }
-        >
-          <div className="max-w-3xl space-y-5">
-            <RatingRow
-              label="Safety"
-              value={avgRatings?.safety}
-              objective={metrics?.safetyScore}
-            />
-            <RatingRow
-              label="Affordability"
-              value={avgRatings?.affordability}
-              objective={metrics?.costScore}
-            />
-            <RatingRow label="Walkability" value={avgRatings?.walkability} />
-            <RatingRow label="Cleanliness" value={avgRatings?.cleanliness} />
-            <RatingRow label="Overall" value={avgRatings?.overall} />
-            {(metrics?.safetyScore != null || metrics?.costScore != null) && (
-              <div className="flex items-center gap-5 pt-1 text-xs text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2 w-5 rounded-full bg-sky-deep/85" />
-                  Locals say
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-1.5 w-5 rounded-full bg-slate-300" />
-                  Measured
-                </span>
-              </div>
-            )}
-          </div>
+          </FactGrid>
+          <p className="mt-3 text-xs text-slate-500">
+            Updated {fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}
+          </p>
         </PageSection>
 
         {hasGallery && (
-          <section id="photos" className="scroll-mt-24">
+          <PageSection id="photos" title="Photos">
             <CityPhotoGallery slug={slug} />
-          </section>
+          </PageSection>
         )}
 
         {/* Map */}
-        <PageSection bodyClassName="mt-5" id="location" title="Where it is">
+        <PageSection
+          id="location"
+          title="Where it is"
+          aside={
+            Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
+              <a
+                href={mapsUrl(cityLat, cityLng)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={SOURCE_LINK}
+              >
+                Open in Google Maps
+              </a>
+            ) : null
+          }
+        >
           {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
             <div className="overflow-hidden rounded-3xl border border-line">
               <CityMap
@@ -552,7 +519,7 @@ export default function CityDetail() {
 
         {/* Things to do */}
         {hasPlaces && (
-          <PageSection bodyClassName="mt-5"
+          <PageSection
             id="things-to-do"
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
@@ -599,16 +566,37 @@ export default function CityDetail() {
         )}
 
         {/* Reviews (yours first) */}
-        <PageSection bodyClassName="mt-5"
+        <PageSection
           id="reviews"
-          title="What people say"
+          title="What locals say"
           subtitle={
             reviewCount > 0
-              ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`
+              ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}, and how residents' ratings compare with the measured numbers.`
               : "No reviews yet."
           }
           aside={myReviewAction}
         >
+          {reviewCount > 0 && (
+            <div id="locals" className="mb-10 max-w-3xl scroll-mt-24 space-y-5">
+              <RatingRow label="Safety" value={avgRatings?.safety} objective={metrics?.safetyScore} />
+              <RatingRow label="Affordability" value={avgRatings?.affordability} objective={metrics?.costScore} />
+              <RatingRow label="Walkability" value={avgRatings?.walkability} />
+              <RatingRow label="Cleanliness" value={avgRatings?.cleanliness} />
+              <RatingRow label="Overall" value={avgRatings?.overall} />
+              {(metrics?.safetyScore != null || metrics?.costScore != null) && (
+                <div className="flex items-center gap-5 pt-1 text-xs text-slate-500">
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block h-2 w-5 rounded-full bg-sky-deep/85" />
+                    Locals say
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block h-1.5 w-5 rounded-full bg-slate-300" />
+                    Measured
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
           <div id="your-review" className="scroll-mt-24">
             {myReviewState === "review_loading" ? (
               <Loading label="Loading your review…" />

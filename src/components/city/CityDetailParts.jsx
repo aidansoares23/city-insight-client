@@ -1,16 +1,27 @@
 // Pieces of the city page (pages/CityDetail.jsx).
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
+import { cn } from "@/utils/utils";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
 
-/** One figure in the "numbers" row: label, big value, a short note. */
+const FACT_GRIDS = {
+  traits: "sm:grid-cols-3 sm:divide-x",
+  figures: "grid-cols-2 lg:grid-cols-4 lg:divide-x",
+};
+
+/** The ruled row both "what it's like" and "the numbers" sit in, so they read as one family. */
+export function FactGrid({ kind, children }) {
+  return <dl className={cn("grid divide-line border-y border-line", FACT_GRIDS[kind])}>{children}</dl>;
+}
+
+/** One figure in the "numbers" row: label, value, a short note. */
 export function Figure({ label, value, note }) {
   return (
     <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
       <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink sm:text-[28px]">
+      <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink">
         {value}
       </dd>
       {note ? <dd className="mt-1 text-xs text-slate-500">{note}</dd> : null}
@@ -23,7 +34,7 @@ export function Trait({ label, headline, detail, note }) {
   return (
     <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
       <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="mt-1.5 text-xl font-semibold text-ink sm:text-2xl">{headline}</dd>
+      <dd className="mt-1.5 text-lg font-semibold text-ink sm:text-xl">{headline}</dd>
       {detail ? <dd className="mt-1.5 text-sm text-slate-600">{detail}</dd> : null}
       {note ? <dd className="mt-0.5 text-xs text-slate-500">{note}</dd> : null}
     </div>
@@ -148,9 +159,9 @@ export function LivabilityPanel({ score, reviewCount, fit = null }) {
 
   return (
     <div className="self-start rounded-3xl bg-canvas p-6">
-      <p className="eyebrow">{personal ? "Your fit" : "Livability"}</p>
+      <p className="text-sm text-slate-500">{personal ? "Your fit" : "Livability"}</p>
       {display != null ? (
-        <div className="mt-3 flex items-baseline gap-1.5">
+        <div className="mt-1.5 flex items-baseline gap-1.5">
           <span className="text-5xl font-semibold tabular-nums text-ink">
             {display}
           </span>
