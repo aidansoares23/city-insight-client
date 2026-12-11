@@ -16,5 +16,11 @@ export default function middleware(request) {
   // Overwrite, never append: a visitor must not be able to supply this header.
   headers.delete("x-ci-proxy-secret");
   if (process.env.PROXY_SECRET) headers.set("x-ci-proxy-secret", process.env.PROXY_SECRET);
-  return rewrite(new URL(url.pathname + url.search, API_ORIGIN), { request: { headers } });
+  return rewrite(new URL(url.pathname + url.search, API_ORIGIN), {
+    request: { headers },
+    // Lets Vercel's CDN keep responses the API marks shareable (Vercel-CDN-Cache-Control:
+    // public city data only). Projects created before April 2026 must opt in to caching
+    // external rewrites. Responses without that header are never cached.
+    headers: { "x-vercel-enable-rewrite-caching": "1" },
+  });
 }
