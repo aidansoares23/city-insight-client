@@ -5,6 +5,7 @@ import { cn } from "@/utils/utils";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
+import { formatMiles } from "@/lib/nearby";
 
 const FACT_GRIDS = {
   traits: "sm:grid-cols-3 sm:divide-x",
@@ -105,6 +106,52 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
 }
 
 /** Single place in "Things to do": name, category, rating, address. */
+const GETAWAY_GROUPS = [
+  { key: "nationalParks", label: "National parks" },
+  { key: "themeParks", label: "Theme parks" },
+  { key: "skiAreas", label: "Skiing" },
+  { key: "airports", label: "Airports" },
+];
+
+/** Airports read "San Luis Obispo (SBP)"; other places use their short label if they have one. */
+const placeName = (p, group) => (group === "airports" ? `${p.name} (${p.short})` : p.short ?? p.name);
+
+/**
+ * "Getting away": the nearest of each kind of place, from `gettingAway()` in lib/nearby.
+ * The nearest one leads; the next ones sit underneath, smaller.
+ */
+export function GettingAway({ places }) {
+  if (!places) return null;
+  return (
+    <div>
+      <h3 className="text-lg font-semibold text-ink">Getting away</h3>
+      <dl className="mt-3 grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+        {GETAWAY_GROUPS.map(({ key, label }) => {
+          const [first, ...rest] = places[key] ?? [];
+          if (!first) return null;
+          return (
+            <div key={key} className="min-w-0 py-5 pr-4 lg:px-6 lg:first:pl-0">
+              <dt className="text-sm text-slate-500">{label}</dt>
+              <dd className="mt-1.5 text-lg font-semibold leading-snug text-ink">{placeName(first, key)}</dd>
+              <dd className="text-sm tabular-nums text-slate-600">{formatMiles(first.miles)}</dd>
+              {rest.length ? (
+                <dd className="mt-2 space-y-0.5 text-sm text-slate-500">
+                  {rest.map((p) => (
+                    <p key={p.name} className="truncate">
+                      {placeName(p, key)} <span className="tabular-nums">· {formatMiles(p.miles)}</span>
+                    </p>
+                  ))}
+                </dd>
+              ) : null}
+            </div>
+          );
+        })}
+      </dl>
+      <p className="mt-2 text-xs text-slate-500">Straight-line distances, as the crow flies. Drives are longer.</p>
+    </div>
+  );
+}
+
 export function AttractionCard({ place }) {
   const primaryCategory = place.categories?.[0] ?? null;
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

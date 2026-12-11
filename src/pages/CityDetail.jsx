@@ -28,7 +28,8 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
+import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait, GettingAway } from "@/components/city/CityDetailParts";
+import { gettingAway } from "@/lib/nearby";
 import { cityTraits } from "@/lib/traits";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
@@ -500,13 +501,16 @@ export default function CityDetail() {
           }
         >
           {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <CityMap
-                cityName={city.name}
-                state={city.state}
-                lat={cityLat}
-                lng={cityLng}
-              />
+            <div className="space-y-8">
+              <div className="overflow-hidden rounded-3xl border border-line">
+                <CityMap
+                  cityName={city.name}
+                  state={city.state}
+                  lat={cityLat}
+                  lng={cityLng}
+                />
+              </div>
+              <GettingAway places={gettingAway(cityLat, cityLng)} />
             </div>
           ) : (
             <p className="text-slate-500">
