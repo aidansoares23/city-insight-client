@@ -78,7 +78,8 @@ export default function PrivacyPolicy() {
             <Item title="Ask">
               Your questions and the answers, so a conversation can continue. If you’re signed in, the
               conversation is linked to your account, and we count questions to keep usage within a daily
-              limit. We also keep a log of questions and answers, not linked to your account, to fix problems.
+              limit. We also keep a log of questions and answers to fix problems and watch costs; it’s deleted
+              with your account, and automatically after 90 days.
             </Item>
             <Item title="One cookie">
               A sign-in cookie that keeps you signed in for up to 7 days. It can’t be read by scripts on the
@@ -130,7 +131,8 @@ export default function PrivacyPolicy() {
               account page
             </Link>
             . Deleting your account there removes your profile, reviews, saved cities, reactions and Ask
-            conversations straight away. Request logs and the unlinked Ask log may stay for a while.
+            conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
+            while.
           </p>
           <p>
             City Insight is run by one person and may be taken offline at any time. We make no promises about
