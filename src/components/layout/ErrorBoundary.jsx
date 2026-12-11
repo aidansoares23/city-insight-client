@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { isStaleChunkError, reloadOnceForStaleChunk } from "@/lib/staleChunk";
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -11,11 +12,29 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
+    // Backstop for vite:preloadError (main.jsx): an old tab missing a chunk from a newer deploy.
+    if (isStaleChunkError(error) && reloadOnceForStaleChunk()) return;
     console.error("[ErrorBoundary]", error, info.componentStack);
   }
 
   render() {
     if (this.state.error) {
+      if (isStaleChunkError(this.state.error)) {
+        // "Try again" can't help here: the lazy import keeps its failed result until a reload.
+        return (
+          <div className="rounded-md border border-line bg-white px-4 py-6 text-center text-sm text-slate-700">
+            <p className="font-semibold text-ink">City Insight was just updated.</p>
+            <p className="mt-1">Reload to get the latest version.</p>
+            <button
+              className="mt-4 rounded-md border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink hover:bg-canvas"
+              onClick={() => window.location.reload()}
+            >
+              Reload
+            </button>
+          </div>
+        );
+      }
+
       if (this.props.fallback) {
         return this.props.fallback(this.state.error, () =>
           this.setState({ error: null }),
