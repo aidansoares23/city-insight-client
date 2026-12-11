@@ -38,8 +38,8 @@ export default function PrivacyPolicy() {
           <ul className="list-disc space-y-2 pl-5">
             <li>You can browse everything without an account.</li>
             <li>
-              Reviews are public but anonymous: city pages show your ratings and comment, never your name or
-              photo.
+              Reviews are public but anonymous: city pages show your ratings, comment, answers and how you know
+              the city (if you say), never your name or photo.
             </li>
             <li>
               No ads and no tracking across sites. We count visits anonymously, without cookies, and we don’t
@@ -57,7 +57,8 @@ export default function PrivacyPolicy() {
               page. You can change the name we show you. We never see your Google password.
             </Item>
             <Item title="Reviews">
-              Your ratings and optional comment, stored with your account so you can edit or delete them and so
+              Your ratings, plus anything optional you add: a comment, short answers to the review questions, and
+              whether you live there, used to, or visited (and for how many years). Stored with your account so you can edit or delete them and so
               each person gets one review per city. They appear publicly on the city page without your name or
               photo, and they feed the city’s average ratings.
             </Item>

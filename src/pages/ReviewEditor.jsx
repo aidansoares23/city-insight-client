@@ -23,6 +23,7 @@ import {
   normalizeReviewToForm,
 } from "@/lib/ratings";
 import { fetchMyReview, upsertMyReview, deleteMyReview } from "@/lib/reviews";
+import { ANSWER_MAX, CONNECTION_OPTIONS, REVIEW_QUESTIONS, answersFromForm } from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
 
 const RATING_DESCRIPTIONS = {
@@ -124,6 +125,14 @@ export default function ReviewEditor() {
     setForm((prev) => ({ ...prev, comment: value }));
   }, []);
 
+  const setAnswer = useCallback((key, value) => {
+    setForm((prev) => ({ ...prev, answers: { ...prev.answers, [key]: value } }));
+  }, []);
+
+  const setConnection = useCallback((patch) => {
+    setForm((prev) => ({ ...prev, connection: { ...prev.connection, ...patch } }));
+  }, []);
+
   const onSubmit = useCallback(
     async (e) => {
       e.preventDefault();
@@ -139,6 +148,7 @@ export default function ReviewEditor() {
             overall: derivedOverall(form.ratings),
           },
           comment: form.comment?.trim() ? form.comment.trim() : null,
+          ...answersFromForm(form),
         };
 
         const res = await upsertMyReview(slug, payload);
@@ -245,6 +255,79 @@ export default function ReviewEditor() {
               <span className="text-slate-500">/10</span>
               <span className="ml-2 text-slate-500">· the average of the four</span>
             </p>
+          </fieldset>
+
+          <fieldset className="mt-12">
+            <legend className="text-2xl font-semibold text-ink">How do you know it?</legend>
+            <p className="mt-1 text-slate-500">Optional. Shown next to your review so readers know where you're coming from.</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {CONNECTION_OPTIONS.map((opt) => {
+                const selected = form.connection.kind === opt.kind;
+                return (
+                  <label
+                    key={opt.kind}
+                    className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-wash ${
+                      selected ? "border-ink bg-ink text-white" : "border-line bg-white text-slate-700 hover:border-slate-400"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="connection"
+                      value={opt.kind}
+                      checked={selected}
+                      onChange={() => setConnection({ kind: opt.kind })}
+                      onClick={() => selected && setConnection({ kind: "", years: "" })}
+                      className="sr-only"
+                    />
+                    {opt.label}
+                  </label>
+                );
+              })}
+              {(form.connection.kind === "live" || form.connection.kind === "lived") && (
+                <label className="flex w-full items-center gap-2 pt-1 text-sm text-slate-600 sm:ml-1 sm:inline-flex sm:w-auto sm:pt-0">
+                  For
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={80}
+                    value={form.connection.years}
+                    onChange={(e) => setConnection({ years: e.target.value })}
+                    className="w-16 rounded-xl border border-line bg-white px-2 py-1.5 text-center tabular-nums text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+                    aria-label="Years"
+                  />
+                  years
+                </label>
+              )}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-12">
+            <legend className="text-2xl font-semibold text-ink">A few questions</legend>
+            <p className="mt-1 text-slate-500">Optional. Answer any that you have something for. The best answers show near the top of the city page.</p>
+            <div className="mt-6 space-y-6">
+              {REVIEW_QUESTIONS.map((q) => (
+                <div key={q.key}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <label htmlFor={`answer-${q.key}`} className="font-medium text-ink">
+                      {q.label}
+                    </label>
+                    <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-500">
+                      {form.answers[q.key].length}&thinsp;/&thinsp;{ANSWER_MAX}
+                    </span>
+                  </div>
+                  <textarea
+                    id={`answer-${q.key}`}
+                    className="mt-2 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+                    value={form.answers[q.key]}
+                    onChange={(e) => setAnswer(q.key, e.target.value)}
+                    rows={2}
+                    placeholder={q.placeholder}
+                    maxLength={ANSWER_MAX}
+                  />
+                </div>
+              ))}
+            </div>
           </fieldset>
 
           <div className="mt-12">
