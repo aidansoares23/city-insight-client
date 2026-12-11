@@ -7,6 +7,7 @@ import { fmtDateTime, fmtDate } from "@/lib/datetime";
 
 import { Pencil, MapPin, Trash2 } from "lucide-react";
 import ReactionBar from "@/components/reviews/ReactionBar";
+import ReportButton from "@/components/reviews/ReportButton";
 import CityImage from "@/components/city/CityImage";
 import {
   RATING_KEYS,
@@ -135,6 +136,7 @@ export default function ReviewCard({
   isOwnReview = false,
   onReactionChange = null,
   reactionsDisabled = false,
+  reportable = false,
 }) {
   const displayTitle = title || (variant === "account" ? "You" : "Anonymous");
   const citySlug = review?.cityId ?? null;
@@ -320,6 +322,10 @@ export default function ReviewCard({
                 />
               )}
             </div>
+
+            {reportable && !isOwnReview && !editTo && !canDelete && (
+              <ReportButton reviewId={review?.id} citySlug={review?.cityId} currentUserId={currentUserId} />
+            )}
 
             {(editTo || canDelete) && (
               <div className="flex shrink-0 items-center gap-2">

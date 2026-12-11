@@ -662,6 +662,7 @@ export default function CityDetail() {
                     isOwnReview={false}
                     onReactionChange={handleReactionChange}
                     reactionsDisabled={reactingReviewIds.has(review?.id)}
+                    reportable
                   />
                 );
               })}
