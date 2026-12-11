@@ -16,6 +16,19 @@ export function safeReturnTo(value) {
   return value;
 }
 
+/**
+ * Router state for a link or redirect to /login, so signing in returns to the
+ * current page (path, query and hash). Pass `hash` to point at a section instead,
+ * e.g. "#reviews" after a signed-out reaction. Returns undefined on /login itself,
+ * so the login page keeps whatever destination it already had.
+ * @param {{ pathname: string, search?: string, hash?: string }} location
+ * @param {{ hash?: string }} [options]
+ */
+export function loginState(location, { hash } = {}) {
+  if (!location?.pathname || location.pathname === "/login") return undefined;
+  return { returnTo: `${location.pathname}${location.search ?? ""}${hash ?? location.hash ?? ""}` };
+}
+
 /** Page names as the nav shows them. */
 const PAGE_LABELS = {
   "/": "the home page",

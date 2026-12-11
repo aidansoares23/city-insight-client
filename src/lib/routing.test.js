@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { friendlyReturnTo, safeReturnTo } from "./routing";
+import { friendlyReturnTo, loginState, safeReturnTo } from "./routing";
 
 describe("safeReturnTo", () => {
   it("allows valid internal paths", () => {
@@ -67,5 +67,22 @@ describe("friendlyReturnTo", () => {
     expect(friendlyReturnTo("")).toBe("where you left off");
     expect(friendlyReturnTo(undefined)).toBe("where you left off");
     expect(friendlyReturnTo("/cities/%E0%A4%A")).not.toContain("%");
+  });
+});
+
+describe("loginState", () => {
+  it("returns to the current page, query and hash included", () => {
+    expect(loginState({ pathname: "/cities", search: "?sort=rent_asc", hash: "#map" })).toEqual({ returnTo: "/cities?sort=rent_asc#map" });
+  });
+
+  it("can point at a section instead", () => {
+    expect(loginState({ pathname: "/cities/redding-ca", search: "", hash: "" }, { hash: "#reviews" })).toEqual({
+      returnTo: "/cities/redding-ca#reviews",
+    });
+  });
+
+  it("leaves the login page's own destination alone", () => {
+    expect(loginState({ pathname: "/login", search: "", hash: "" })).toBeUndefined();
+    expect(loginState(null)).toBeUndefined();
   });
 });
