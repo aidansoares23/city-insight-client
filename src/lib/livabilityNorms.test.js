@@ -73,3 +73,19 @@ describe("scoreCity", () => {
     expect(high).toBeGreaterThan(low);
   });
 });
+
+describe("v7 fixed scales", () => {
+  it("uses the fixed anchors whenever the server says so, ignoring its ranges", () => {
+    const norms = toCalculatorNorms({ scales: "fixed", safetyScore: { min: 3, max: 9 }, medianRent: { min: 1300, max: 3100 } });
+    expect(norms.safety).toEqual({ min: 0, max: 9 });
+    expect(norms.rent).toEqual({ min: 1300, max: 3400 });
+  });
+
+  it("scores parts straight off the anchors", () => {
+    const norms = toCalculatorNorms({ scales: "fixed" });
+    const r = scoreCity({ review: 5, reviews: 0, safety: 7, rent: 2000, income: 100000, aqi: 30, comfy: 250 }, norms);
+    expect(r.safetyScore).toBeCloseTo(77.8, 1);
+    expect(r.aqiScore).toBeCloseTo(77.8, 1);
+    expect(r.rentScore).toBeCloseTo(53.3, 1);
+  });
+});

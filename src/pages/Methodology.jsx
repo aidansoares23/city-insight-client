@@ -187,7 +187,7 @@ export default function Methodology() {
         <PageSection
           id="scores"
           title="How the livability score works"
-          subtitle="Five signals, each scored 0–100, then blended with these weights. Safety, rent, climate and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
+          subtitle="Five signals, each scored 0–100, then blended with these weights. Each is scored on a fixed scale, not against the other cities, so a city’s score moves only when its own data does. The resident rating uses its own 1–10 scale."
         >
           <WeightStrip />
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-slate-600">
