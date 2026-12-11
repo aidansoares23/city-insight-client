@@ -105,7 +105,6 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
   );
 }
 
-/** Single place in "Things to do": name, category, rating, address. */
 const GETAWAY_GROUPS = [
   { key: "nationalParks", label: "National parks" },
   { key: "themeParks", label: "Theme parks" },
@@ -152,6 +151,7 @@ export function GettingAway({ places }) {
   );
 }
 
+/** Single place in "Things to do": name, category, rating, address. */
 export function AttractionCard({ place }) {
   const primaryCategory = place.categories?.[0] ?? null;
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
