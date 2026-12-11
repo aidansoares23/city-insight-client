@@ -163,9 +163,10 @@ function CitySlot({ index, slug, city, loading, error, allCities, onSelect, onRe
     );
   }
 
+  // On phones an empty slot spans the row, so the search box and its list have room.
   return (
-    <div>
-      <div className="flex aspect-[4/3] flex-col justify-end gap-3 rounded-2xl border-2 border-dashed border-line p-4">
+    <div className="col-span-2 sm:col-span-1">
+      <div className="flex flex-col justify-end gap-3 rounded-2xl border-2 border-dashed border-line p-4 sm:aspect-[4/3]">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-sm font-medium text-slate-500">
             <Dot color={color} />
@@ -460,15 +461,16 @@ export default function Compare() {
         <div className="mt-16 space-y-20">
           {/* Side by side */}
           <PageSection title="Side by side" subtitle="A check marks the best of the group on each line.">
+            {/* Four cities can be wider than a phone: the table scrolls sideways and the labels stay put. */}
             <div className="overflow-x-auto">
               <table className="w-full min-w-[20rem] text-sm">
                 <thead>
                   <tr className="border-b border-line">
-                    <th className="w-28 pb-3 text-left font-normal text-slate-500 sm:w-40">
+                    <th className="sticky left-0 z-10 w-28 bg-white pb-3 text-left font-normal text-slate-500 sm:w-40">
                       <span className="sr-only">Measure</span>
                     </th>
                     {loadedCities.map((c) => (
-                      <th key={c.slug} className="pb-3 text-right font-semibold text-ink">
+                      <th key={c.slug} className="pb-3 pl-4 text-right font-semibold text-ink">
                         <span className="inline-flex items-center gap-2">
                           <Dot color={c.color.stroke} />
                           <span className="max-w-[9rem] truncate">{c.data?.city?.name}</span>
@@ -493,7 +495,7 @@ export default function Compare() {
                         const isHeadline = group === "Livability";
                         return (
                           <tr key={row.metric} className="border-b border-line/70">
-                            <td className={cn("py-3 pr-4 text-slate-600", isHeadline && "font-medium text-ink")}>
+                            <td className={cn("sticky left-0 z-10 bg-white py-3 pr-2 text-slate-600", isHeadline && "font-medium text-ink")}>
                               {row.metric}
                               {isHeadline && <span className="ml-1 text-xs font-normal text-slate-400">/100</span>}
                             </td>
@@ -501,7 +503,7 @@ export default function Compare() {
                               <td
                                 key={i}
                                 className={cn(
-                                  "py-3 text-right tabular-nums",
+                                  "whitespace-nowrap py-3 pl-4 text-right tabular-nums",
                                   isHeadline ? "text-2xl font-semibold text-ink" : "text-ink",
                                   winner === i && !isHeadline && "font-semibold",
                                 )}
