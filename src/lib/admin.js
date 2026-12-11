@@ -12,7 +12,10 @@ export const adminApi = {
   unhideReview: (id) => api.post(apiPath`/admin/reviews/${id}/unhide`).then((r) => r.data),
   deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
-  resync: (body) => api.post("/admin/data/resync", body).then((r) => r.data),
+  // These can be slow (OpenAQ retries, a model call, OpenStreetMap often 30–60s), so no client timeout.
+  resync: (body) => api.post("/admin/data/resync", body, { timeout: 0 }).then((r) => r.data),
+  summary: (cityId) => api.post("/admin/data/summary", { cityId }, { timeout: 0 }).then((r) => r.data),
+  attractions: (cityId) => api.post("/admin/data/attractions", { cityId }, { timeout: 0 }).then((r) => r.data),
   dataRuns: () => api.get("/admin/data/runs").then((r) => r.data?.runs ?? []),
   cityHistory: (slug) => api.get(apiPath`/admin/data/history/${slug}`).then((r) => r.data),
   users: () => api.get("/admin/users").then((r) => r.data),
@@ -69,6 +72,7 @@ const SOURCE_LABELS = {
   "cli: livability": "Livability recompute",
   "cli: weekly-refresh": "Weekly refresh",
   "livability recompute": "Livability recompute",
+  "admin attractions": "Admin things-to-do refresh",
 };
 
 /** "FBI safety sync", "Admin resync (census)", or the raw source if unknown. */
