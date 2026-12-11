@@ -1,7 +1,8 @@
-# Draft: prove API traffic came through Vercel
+# Prove API traffic came through Vercel
 
-Status: **draft, not live.** The server half is in place but does nothing until
-`PROXY_SECRET` is set on Render. The Vercel half below is not in the repo as a live file.
+Status: **ready to roll out, not live.** The server half is committed on `feat/launch-prep`
+and does nothing until `PROXY_SECRET` is set on Render. The Vercel half is `middleware.js`
+on the client branch `feat/proxy-secret`, unpushed.
 
 ## The problem
 
@@ -23,31 +24,15 @@ Server side (done, in `rateLimiter.js` `fromOurProxy()`):
 - `PROXY_SECRET` set: `X-Forwarded-For` is trusted only when `X-CI-Proxy-Secret`
   matches (compared with `timingSafeEqual`).
 
-Vercel side (draft): Routing Middleware at the client repo root, `middleware.js`.
-It replaces the `/api/:path*` rewrite in `vercel.json`.
-
-```js
-// middleware.js (client repo root). Needs: npm i @vercel/functions
-import { rewrite } from "@vercel/functions";
-
-export const config = { matcher: "/api/:path*" };
-
-const API_ORIGIN = "https://city-insight-server.onrender.com";
-
-export default function middleware(request) {
-  const url = new URL(request.url);
-  const headers = new Headers(request.headers);
-  // Overwrite, never append: a visitor must not be able to supply this header.
-  headers.set("x-ci-proxy-secret", process.env.PROXY_SECRET ?? "");
-  return rewrite(new URL(url.pathname + url.search, API_ORIGIN), { request: { headers } });
-}
-```
+Vercel side (`middleware.js` on `feat/proxy-secret`): Routing Middleware that forwards
+`/api/*` to Render with the header, replacing the `/api/:path*` rewrite in `vercel.json`.
+It strips any visitor-supplied copy of the header, and sends none if `PROXY_SECRET` is
+unset on Vercel. Local dev is unaffected (Vite's dev proxy handles `/api`).
 
 ## Rollout (order matters)
 
 1. `openssl rand -hex 32` → add it as `PROXY_SECRET` on **Vercel** (all environments).
-2. Add `middleware.js`, remove the `/api/:path*` entry from `vercel.json`, deploy to a
-   **preview** first. Check there:
+2. Push `feat/proxy-secret` so Vercel builds a **preview**. Check there:
    - sign in, post a review, react, delete a reaction (cookies + CSRF header pass through);
    - an Ask answer streams in pieces, not all at once (NDJSON isn't buffered);
    - `/api/health` answers.
@@ -61,12 +46,14 @@ export default function middleware(request) {
 Setting Render before Vercel (step 4 before 3) would put every real visitor on
 Vercel's shared egress IPs, so they'd all share one rate limit. Do it in this order.
 
-## Unverified
+## Checked vs. unverified
 
-- That `rewrite()` from `@vercel/functions` passes modified request headers to an
-  external destination. That's what the docs describe, but confirm on the preview (step 2). If
-  it doesn't, the middleware can `fetch()` the destination itself and return the
-  response, at the cost of Edge streaming limits on long Ask answers.
+- Checked: `@vercel/functions` declares `rewrite(destination, { request: { headers } })`,
+  documented as "overwrites the incoming headers to the origin request". Lint, tests and
+  the Vite build pass with the middleware in place.
+- Unverified until the preview: the edge runtime forwarding to an external origin with
+  those headers, and Ask's NDJSON still streaming through it. If headers don't arrive,
+  the middleware can `fetch()` the destination itself and return the response.
 
 ## Backstops already in place (no setup)
 
