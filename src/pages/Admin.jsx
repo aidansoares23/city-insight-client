@@ -29,18 +29,48 @@ const QUIPS = [
   { title: "Access denied, {name}.", body: "No amount of refreshing will make you an admin. We checked." },
 ];
 
+/** What "Let me in anyway" gets, one press at a time; the last one repeats. */
+const REPLIES = [
+  "No.",
+  "Still no.",
+  "Pressing harder doesn't help.",
+  "The answer has not changed.",
+  "You can keep going. So can we.",
+];
+
 function NotAnAdmin({ user }) {
   const [quip] = useState(() => QUIPS[Math.floor(Math.random() * QUIPS.length)]);
+  const [presses, setPresses] = useState(0);
   const name = (user?.displayName || user?.name || "").trim().split(/\s+/)[0] || "friend";
+  const reply = presses > 0 ? REPLIES[Math.min(presses, REPLIES.length) - 1] : "";
+
   return (
-    <div className="mx-auto max-w-md py-24 text-center">
-      <p className="text-5xl" aria-hidden="true">🙅</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{quip.title.replace("{name}", name)}</h1>
-      <p className="mt-3 text-slate-600">{quip.body}</p>
-      <p className="mt-1 text-sm text-slate-400">(The server checks too, so poking around won't help.)</p>
-      <Link to="/cities" className={cn(buttonVariants({ variant: "primary" }), "mt-8")}>
-        Fine, back to the cities
-      </Link>
+    <div className="mx-auto max-w-md py-20 text-center">
+      {/* Re-keyed on every press, so the stamp slams down again and the card jolts. */}
+      <div key={presses} className="denied-card relative rounded-3xl border border-line bg-white px-6 pb-8 pt-12 shadow-sm">
+        <span
+          aria-hidden="true"
+          className="denied-stamp absolute -top-5 right-4 rounded-lg border-4 border-rose-600 bg-white/90 px-3 py-1 font-mono text-2xl font-bold uppercase tracking-[0.2em] text-rose-600"
+        >
+          Denied
+        </span>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">{quip.title.replace("{name}", name)}</h1>
+        <p className="mt-3 text-slate-600">{quip.body}</p>
+        <p className="mt-1 text-sm text-slate-500">The server checks too, so poking around won't help.</p>
+      </div>
+
+      <p aria-live="polite" className="mt-6 h-6 font-medium text-rose-600">
+        {reply}
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={() => setPresses((n) => n + 1)} className={buttonVariants({ variant: "secondary" })}>
+          Let me in anyway
+        </button>
+        <Link to="/cities" className={buttonVariants({ variant: "primary" })}>
+          Fine, back to the cities
+        </Link>
+      </div>
     </div>
   );
 }
