@@ -27,7 +27,7 @@ export default function CityCard({ city, className, eager = false, sort = "name"
         <CityImage slug={slug} name={name} eager={eager} className="tile-photo" />
       </div>
       <div className="px-1 pt-3">
-        <h3 className="truncate text-base font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
+        <h3 className="truncate text-lg font-semibold tracking-tight text-ink underline-offset-4 sm:text-xl decoration-sky-soft decoration-2 group-hover:underline">
           {name}
         </h3>
         {lead && (
