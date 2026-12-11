@@ -30,7 +30,8 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
+import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait, GettingAway } from "@/components/city/CityDetailParts";
+import { gettingAway } from "@/lib/nearby";
 import { cityTraits } from "@/lib/traits";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
@@ -250,6 +251,8 @@ export default function CityDetail() {
   const hasGallery = getCityPhotos(slug).length > 0;
   const fromCompare = location.state?.from === "compare";
   // Hide "Things to do" entirely once we know a city has no places at all.
+  // Nearest parks, skiing and airports; null without coordinates.
+  const getaways = gettingAway(cityLat, cityLng);
   const hasPlaces =
     isAttractionsLoading ||
     ATTRACTION_CATEGORIES.some(
@@ -287,6 +290,7 @@ export default function CityDetail() {
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
+    ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
   ];
 
@@ -613,6 +617,17 @@ export default function CityDetail() {
                 })}
               </div>
             )}
+          </PageSection>
+        )}
+
+        {/* Getting away: its own section, so it stays put wherever the map is */}
+        {getaways && (
+          <PageSection
+            id="getting-away"
+            title="Getting away"
+            subtitle="The nearest parks, skiing and airports. Straight-line distances, as the crow flies; drives are longer."
+          >
+            <GettingAway places={getaways} />
           </PageSection>
         )}
 
