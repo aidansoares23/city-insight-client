@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
     <div className="animate-in fade-in duration-300">
       <PageHero
         title="Privacy"
-        description="Last updated December 10, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
+        description="Last updated December 11, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
         nav={[
           { href: "#short", label: "The short version" },
           { href: "#collect", label: "What we keep" },
@@ -41,7 +41,10 @@ export default function PrivacyPolicy() {
               Reviews are public but anonymous: city pages show your ratings and comment, never your name or
               photo.
             </li>
-            <li>No ads, no analytics trackers, and we don’t sell or share your data for marketing.</li>
+            <li>
+              No ads and no tracking across sites. We count visits anonymously, without cookies, and we don’t
+              sell or share your data for marketing.
+            </li>
             <li>You can delete your account and everything tied to it from your account page.</li>
           </ul>
         </PageSection>
@@ -75,11 +78,17 @@ export default function PrivacyPolicy() {
             <Item title="Ask">
               Your questions and the answers, so a conversation can continue. If you’re signed in, the
               conversation is linked to your account, and we count questions to keep usage within a daily
-              limit. We also keep a log of questions and answers, not linked to your account, to fix problems.
+              limit. We also keep a log of questions and answers to fix problems and watch costs; it’s deleted
+              with your account, and automatically after 90 days.
             </Item>
             <Item title="One cookie">
               A sign-in cookie that keeps you signed in for up to 7 days. It can’t be read by scripts on the
               page. We don’t use advertising or analytics cookies.
+            </Item>
+            <Item title="Visit counts">
+              We use Vercel Web Analytics to count visits: which page was opened, the site that linked to it,
+              and the country, device type and browser. It uses no cookies and doesn’t identify you or follow you
+              to other sites.
             </Item>
             <Item title="Request logs">
               Like most sites, our hosting providers record basic request details such as IP address and
@@ -101,7 +110,7 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <span className="font-medium text-ink">Render and Vercel</span>, which host the site and its
-              server.
+              server. Vercel also provides the anonymous visit counts.
             </li>
             <li>
               <span className="font-medium text-ink">OpenStreetMap</span> and{" "}
@@ -122,7 +131,8 @@ export default function PrivacyPolicy() {
               account page
             </Link>
             . Deleting your account there removes your profile, reviews, saved cities, reactions and Ask
-            conversations straight away. Request logs and the unlinked Ask log may stay for a while.
+            conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
+            while.
           </p>
           <p>
             City Insight is run by one person and may be taken offline at any time. We make no promises about
