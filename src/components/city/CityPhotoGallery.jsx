@@ -11,20 +11,26 @@ export default function CityPhotoGallery({ slug }) {
   const photos = getCityPhotos(slug);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Once someone picks a photo themselves, the slideshow stops for good. It never
+  // starts for people who ask for reduced motion.
+  const [stopped, setStopped] = useState(() =>
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches),
+  );
 
-  const prev = useCallback(() => {
-    setIndex((i) => (i - 1 + photos.length) % photos.length);
-  }, [photos.length]);
-
-  const next = useCallback(() => {
-    setIndex((i) => (i + 1) % photos.length);
-  }, [photos.length]);
+  const step = useCallback(
+    (by) => setIndex((i) => (i + by + photos.length) % photos.length),
+    [photos.length],
+  );
+  const choose = (change) => {
+    setStopped(true);
+    change();
+  };
 
   useEffect(() => {
-    if (paused || photos.length <= 1) return;
-    const id = setInterval(next, AUTO_SCROLL_MS);
+    if (paused || stopped || photos.length <= 1) return;
+    const id = setInterval(() => step(1), AUTO_SCROLL_MS);
     return () => clearInterval(id);
-  }, [paused, next, photos.length]);
+  }, [paused, stopped, step, photos.length]);
 
   // CityDetail only renders the gallery for cities that have photos.
   if (!photos.length) return null;
@@ -41,6 +47,8 @@ export default function CityPhotoGallery({ slug }) {
         className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full sm:min-h-[320px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
       >
         {photos.map(({ src }, i) => (
           <div
@@ -74,7 +82,7 @@ export default function CityPhotoGallery({ slug }) {
                 size="icon-sm"
                 variant="secondary"
                 className="h-10 w-10 bg-white/80 shadow-sm hover:bg-white sm:h-8 sm:w-8"
-                onClick={prev}
+                onClick={() => choose(() => step(-1))}
                 aria-label="Previous photo"
               >
                 <ChevronLeft />
@@ -85,7 +93,7 @@ export default function CityPhotoGallery({ slug }) {
                 size="icon-sm"
                 variant="secondary"
                 className="h-10 w-10 bg-white/80 shadow-sm hover:bg-white sm:h-8 sm:w-8"
-                onClick={next}
+                onClick={() => choose(() => step(1))}
                 aria-label="Next photo"
               >
                 <ChevronRight />
@@ -104,8 +112,10 @@ export default function CityPhotoGallery({ slug }) {
                   "h-1.5 rounded-full transition-all duration-300",
                   i === index ? "w-5 bg-white" : "w-1.5 bg-white/50",
                 ].join(" ")}
-                onClick={() => setIndex(i)}
+                type="button"
+                onClick={() => choose(() => setIndex(i))}
                 aria-label={`Go to photo ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
               />
             ))}
           </div>

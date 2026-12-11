@@ -210,6 +210,19 @@ h1, h2, h3 {
   transform: scale(1.04);
 }
 
+/* Reduced motion: no entrance fades, slides or smooth scrolling anywhere. Animations still
+   end in their final state, so nothing that fades in stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tile-photo,
   .group:hover .tile-photo { transition: none; transform: none; }
