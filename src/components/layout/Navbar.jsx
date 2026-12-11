@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { loginState } from "@/lib/routing";
 import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/Button.jsx";
 import BrandMark from "@/components/layout/BrandMark";
@@ -126,7 +127,8 @@ function AvatarMenu({ user, logout }) {
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
 
   // Close the mobile sheet on navigation and on Escape.
   const [lastPath, setLastPath] = useState(pathname);
@@ -161,7 +163,7 @@ export default function Navbar() {
             <AvatarMenu user={user} logout={logout} />
           ) : (
             <Button asChild variant="secondary" size="sm">
-              <NavLink to="/login">Sign in</NavLink>
+              <NavLink to="/login" state={loginState(location)}>Sign in</NavLink>
             </Button>
           )}
         </div>
@@ -232,7 +234,7 @@ export default function Navbar() {
             </>
           ) : (
             <Button asChild variant="primary" className="mt-1 w-full">
-              <NavLink to="/login">Sign in</NavLink>
+              <NavLink to="/login" state={loginState(location)}>Sign in</NavLink>
             </Button>
           )}
         </nav>

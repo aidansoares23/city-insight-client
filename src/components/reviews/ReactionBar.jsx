@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { loginState } from "@/lib/routing";
 import { ThumbsUp, CheckCircle, ThumbsDown } from "lucide-react";
 import { cn } from "@/utils/utils";
 
@@ -16,7 +17,7 @@ const ACTIVE_STYLE = {
 
 /**
  * Three-button reaction bar (Helpful / Agree / Disagree) for a review.
- * - Unauthenticated users are redirected to /login on click.
+ * - Signed-out users go to /login on click, and come back to the reviews after.
  * - Users cannot react to their own review (buttons are visually disabled).
  * - Clicking the active reaction removes it (toggle off).
  */
@@ -30,12 +31,13 @@ export default function ReactionBar({
   disabled = false,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleClick = (type) => {
     if (isOwnReview) return;
 
     if (!currentUserId) {
-      navigate("/login");
+      navigate("/login", { state: loginState(location, { hash: "#reviews" }) });
       return;
     }
 
