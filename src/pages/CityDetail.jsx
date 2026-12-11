@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import LocalTips from "@/components/reviews/LocalTips";
-import { pickLocalTips } from "@/lib/reviewPrompts";
+import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
@@ -135,6 +135,11 @@ export default function CityDetail() {
 
   // averages can be nested under stats.averages or flat on stats
   const avgRatings = stats?.averages ?? stats ?? {};
+  // Tags at least two reviewers picked (the server filters), labelled; at most 8.
+  const topTags = (stats?.topTags ?? [])
+    .map((t) => ({ ...t, label: tagLabel(t.tag) }))
+    .filter((t) => t.label)
+    .slice(0, 8);
 
   usePageTitle(
     city?.name && city?.state ? `${city.name}, ${city.state}` : null,
@@ -605,6 +610,19 @@ export default function CityDetail() {
                   </span>
                 </div>
               )}
+            </div>
+          )}
+
+          {topTags.length > 0 && (
+            <div className="mb-10 max-w-3xl">
+              <h3 className="text-sm font-medium text-ink">What locals agree on</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {topTags.map(({ tag, label, count }) => (
+                  <li key={tag} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-slate-700">
+                    {label} <span className="tabular-nums text-slate-500">· {count}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           <div id="your-review" className="scroll-mt-24">

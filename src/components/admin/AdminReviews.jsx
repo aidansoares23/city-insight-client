@@ -8,7 +8,7 @@ import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import { Loading } from "@/components/ui/Loading.jsx";
 import { Notice, Panel, RowButton } from "./AdminParts";
 import { selectClass } from "./adminStyles";
-import { answeredQuestions, connectionLabel } from "@/lib/reviewPrompts";
+import { answeredQuestions, reviewerLabel, tagLabel } from "@/lib/reviewPrompts";
 
 function ReviewRow({ review, actions }) {
   const overall = review.ratings?.overall;
@@ -41,9 +41,10 @@ function ReviewRow({ review, actions }) {
         </div>
         <div className="flex shrink-0 gap-2">{actions}</div>
       </div>
-      {connectionLabel(review.connection) && (
-        <p className="mt-1 text-xs text-slate-500">{connectionLabel(review.connection)}</p>
-      )}
+      {reviewerLabel(review) && <p className="mt-1 text-xs text-slate-500">{reviewerLabel(review)}</p>}
+      {review.tags?.length ? (
+        <p className="mt-1 text-xs text-slate-500">Tags: {review.tags.map((t) => tagLabel(t) ?? t).join(", ")}</p>
+      ) : null}
       {review.comment ? (
         <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{review.comment}</p>
       ) : answeredQuestions(review).length === 0 ? (

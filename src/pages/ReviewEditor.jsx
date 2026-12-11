@@ -23,7 +23,15 @@ import {
   normalizeReviewToForm,
 } from "@/lib/ratings";
 import { fetchMyReview, upsertMyReview, deleteMyReview } from "@/lib/reviews";
-import { ANSWER_MAX, CONNECTION_OPTIONS, REVIEW_QUESTIONS, answersFromForm } from "@/lib/reviewPrompts";
+import {
+  ANSWER_MAX,
+  CONNECTION_OPTIONS,
+  LIFE_STAGE_OPTIONS,
+  MAX_TAGS,
+  REVIEW_QUESTIONS,
+  REVIEW_TAGS,
+  answersFromForm,
+} from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
 
 const RATING_DESCRIPTIONS = {
@@ -34,6 +42,17 @@ const RATING_DESCRIPTIONS = {
 };
 
 const COMMENT_MAX = 800;
+
+/** Pill styling shared by the single-choice and tick-several rows. */
+function chipClass(selected, disabled = false) {
+  return `rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-wash ${
+    selected
+      ? "cursor-pointer border-ink bg-ink text-white"
+      : disabled
+        ? "cursor-not-allowed border-line bg-white text-slate-400"
+        : "cursor-pointer border-line bg-white text-slate-700 hover:border-slate-400"
+  }`;
+}
 
 /** Review create/edit form — loads an existing review if one exists, then saves or deletes via the API. */
 export default function ReviewEditor() {
@@ -131,6 +150,18 @@ export default function ReviewEditor() {
 
   const setConnection = useCallback((patch) => {
     setForm((prev) => ({ ...prev, connection: { ...prev.connection, ...patch } }));
+  }, []);
+
+  const setLifeStage = useCallback((value) => {
+    setForm((prev) => ({ ...prev, lifeStage: value }));
+  }, []);
+
+  const toggleTag = useCallback((key) => {
+    setForm((prev) => {
+      const has = prev.tags.includes(key);
+      if (!has && prev.tags.length >= MAX_TAGS) return prev;
+      return { ...prev, tags: has ? prev.tags.filter((t) => t !== key) : [...prev.tags, key] };
+    });
   }, []);
 
   const onSubmit = useCallback(
@@ -264,12 +295,7 @@ export default function ReviewEditor() {
               {CONNECTION_OPTIONS.map((opt) => {
                 const selected = form.connection.kind === opt.kind;
                 return (
-                  <label
-                    key={opt.kind}
-                    className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-wash ${
-                      selected ? "border-ink bg-ink text-white" : "border-line bg-white text-slate-700 hover:border-slate-400"
-                    }`}
-                  >
+                  <label key={opt.kind} className={chipClass(selected)}>
                     <input
                       type="radio"
                       name="connection"
@@ -299,6 +325,51 @@ export default function ReviewEditor() {
                   years
                 </label>
               )}
+            </div>
+            <p className="mt-6 text-sm font-medium text-ink">And you are…</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {LIFE_STAGE_OPTIONS.map((opt) => {
+                const selected = form.lifeStage === opt.key;
+                return (
+                  <label key={opt.key} className={chipClass(selected)}>
+                    <input
+                      type="radio"
+                      name="lifeStage"
+                      value={opt.key}
+                      checked={selected}
+                      onChange={() => setLifeStage(opt.key)}
+                      onClick={() => selected && setLifeStage("")}
+                      className="sr-only"
+                    />
+                    {opt.label}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-12">
+            <legend className="text-2xl font-semibold text-ink">What's true of it?</legend>
+            <p className="mt-1 text-slate-500">
+              Optional. Pick up to {MAX_TAGS}. When a few people agree, it shows on the city page.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {REVIEW_TAGS.map((tag) => {
+                const selected = form.tags.includes(tag.key);
+                const disabled = !selected && form.tags.length >= MAX_TAGS;
+                return (
+                  <label key={tag.key} className={chipClass(selected, disabled)}>
+                    <input
+                      type="checkbox"
+                      checked={selected}
+                      disabled={disabled}
+                      onChange={() => toggleTag(tag.key)}
+                      className="sr-only"
+                    />
+                    {tag.label}
+                  </label>
+                );
+              })}
             </div>
           </fieldset>
 
