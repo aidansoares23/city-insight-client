@@ -16,7 +16,7 @@ import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
 import CityMap from "@/components/city/CityMap";
-import { mapsUrl } from "@/lib/maps";
+import { mapsUrl, numberedPlaces, placeId } from "@/lib/maps";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
@@ -121,6 +121,8 @@ export default function CityDetail() {
   const attractions = attractionsResource.data;
   const isAttractionsLoading = attractionsResource.loading;
   const [activeAttractionCategory, setActiveAttractionCategory] = useState("attractions");
+  // The place whose card and map pin are highlighted together.
+  const [activePlaceId, setActivePlaceId] = useState(null);
 
   const summaryResource = useApiResource(
     () => api.get(apiPath`/cities/${slug}/summary`).then((res) => res.data),
@@ -261,6 +263,10 @@ export default function CityDetail() {
     ATTRACTION_CATEGORIES.some(
       (c) => (attractions?.categories?.[c.key]?.length ?? 0) > 0,
     );
+  const hasCoords = Number.isFinite(cityLat) && Number.isFinite(cityLng);
+  // With places to show, the map moves into "Things to do" and gets their pins.
+  const mapInPlaces = hasPlaces && hasCoords;
+  const activePlaces = attractions?.categories?.[activeAttractionCategory] ?? [];
 
   // Action shown in the reviews header
   let myReviewAction = null;
@@ -287,7 +293,7 @@ export default function CityDetail() {
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
     { href: "#numbers", label: "Numbers" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
-    { href: "#location", label: "Map" },
+    ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
     ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
@@ -503,45 +509,59 @@ export default function CityDetail() {
           </PageSection>
         )}
 
-        {/* Map */}
-        <PageSection
-          id="location"
-          title="Where it is"
-          aside={
-            Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-              <a
-                href={mapsUrl(cityLat, cityLng)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={SOURCE_LINK}
-              >
-                Open in Google Maps
-              </a>
-            ) : null
-          }
-        >
-          {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <CityMap
-                cityName={city.name}
-                state={city.state}
-                lat={cityLat}
-                lng={cityLng}
-              />
-            </div>
-          ) : (
-            <p className="text-slate-500">
-              We don’t have a map location for this city yet.
-            </p>
-          )}
-        </PageSection>
+        {/* Map (on its own only when there are no places to pin) */}
+        {!mapInPlaces && (
+          <PageSection
+            id="location"
+            title="Where it is"
+            aside={
+              hasCoords ? (
+                <a
+                  href={mapsUrl(cityLat, cityLng)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={SOURCE_LINK}
+                >
+                  Open in Google Maps
+                </a>
+              ) : null
+            }
+          >
+            {hasCoords ? (
+              <div className="overflow-hidden rounded-3xl border border-line">
+                <CityMap
+                  cityName={city.name}
+                  state={city.state}
+                  lat={cityLat}
+                  lng={cityLng}
+                />
+              </div>
+            ) : (
+              <p className="text-slate-500">
+                We don’t have a map location for this city yet.
+              </p>
+            )}
+          </PageSection>
+        )}
 
-        {/* Things to do */}
+        {/* Things to do, with the map and a numbered pin for each place */}
         {hasPlaces && (
           <PageSection
             id="things-to-do"
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
+            aside={
+              hasCoords ? (
+                <a
+                  href={mapsUrl(cityLat, cityLng)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={SOURCE_LINK}
+                >
+                  Open in Google Maps
+                </a>
+              ) : null
+            }
           >
             <div className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-0.5 scrollbar-none">
               {ATTRACTION_CATEGORIES.map((category) => (
@@ -549,7 +569,10 @@ export default function CityDetail() {
                   key={category.key}
                   type="button"
                   aria-pressed={activeAttractionCategory === category.key}
-                  onClick={() => setActiveAttractionCategory(category.key)}
+                  onClick={() => {
+                    setActiveAttractionCategory(category.key);
+                    setActivePlaceId(null);
+                  }}
                   className={
                     activeAttractionCategory === category.key
                       ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3.5 text-sm sm:px-4 font-medium text-white"
@@ -561,25 +584,43 @@ export default function CityDetail() {
               ))}
             </div>
 
+            {mapInPlaces && (
+              <div className="mb-5 overflow-hidden rounded-3xl border border-line">
+                <CityMap
+                  cityName={city.name}
+                  state={city.state}
+                  lat={cityLat}
+                  lng={cityLng}
+                  places={numberedPlaces(activePlaces)}
+                  activeId={activePlaceId}
+                  onSelect={setActivePlaceId}
+                />
+              </div>
+            )}
+
             {isAttractionsLoading ? (
               <Loading label="Loading places…" />
+            ) : activePlaces.length === 0 ? (
+              <p className="text-slate-500">Nothing here yet.</p>
             ) : (
-              (() => {
-                const activePlaces =
-                  attractions?.categories?.[activeAttractionCategory] ?? [];
-                return activePlaces.length === 0 ? (
-                  <p className="text-slate-500">Nothing here yet.</p>
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {activePlaces.map((place) => (
-                      <AttractionCard
-                        key={place.fsqId ?? place.name}
-                        place={place}
-                      />
-                    ))}
-                  </div>
-                );
-              })()
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {activePlaces.map((place, i) => {
+                  const id = placeId(place);
+                  // Only a place with a pin gets its number, so every number on a card is on the map.
+                  const pinned = mapInPlaces && Number.isFinite(place.lat) && Number.isFinite(place.lng);
+                  return (
+                    <AttractionCard
+                      key={id}
+                      place={place}
+                      cityName={city.name}
+                      number={pinned ? i + 1 : null}
+                      active={id === activePlaceId}
+                      onActivate={() => setActivePlaceId(id)}
+                      onDeactivate={() => setActivePlaceId((cur) => (cur === id ? null : cur))}
+                    />
+                  );
+                })}
+              </div>
             )}
           </PageSection>
         )}
