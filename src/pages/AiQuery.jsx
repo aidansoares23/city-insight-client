@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import api from "@/services/api";
+import { useAiStatus } from "@/hooks/useAiStatus";
+import { updateAiStatus } from "@/state/aiStatus";
 import { streamAsk } from "@/services/askStream";
 import { sanitizeAiQuery } from "@/lib/sanitize";
 import { fetchAllCities } from "@/lib/cities";
@@ -352,13 +354,7 @@ export default function AiQuery() {
   const [error, setError] = useState("");
   const [failedQuery, setFailedQuery] = useState(null);
   const [remainingToday, setRemainingToday] = useState(null);
-  // Assume Ask is on until the server says otherwise; off if the check fails.
-  const aiStatus = useApiResource(
-    () => api.get("/ai/status").then((res) => res.data?.enabled !== false),
-    [],
-    { initial: true },
-  );
-  const backendEnabled = aiStatus.error ? false : aiStatus.data;
+  const { ask: backendEnabled } = useAiStatus();
   // For the starter questions; they fall back to generic ones if this fails.
   const cities = useApiResource(fetchAllCities, [], { initial: [] }).data;
   const [pastChats, setPastChats] = useState([]);
@@ -514,6 +510,8 @@ export default function AiQuery() {
       setMessages((prev) => (prev.at(-1)?.role === "assistant" ? prev.slice(0, -1) : prev));
       const { status = 0, code = null, message = "", requestId = null } = err ?? {};
       if (code === "DAILY_AI_LIMIT") setRemainingToday(0);
+      // Switched off since the page loaded: show the page's off state from now on.
+      if (code === "AI_DISABLED") updateAiStatus({ ask: false });
       const text =
         ["DAILY_AI_LIMIT", "AI_BUDGET_REACHED", "AI_UNAVAILABLE", "AI_DISABLED"].includes(code)
           ? message
@@ -527,7 +525,7 @@ export default function AiQuery() {
       // Server failures show a short ref so a bug report can point at the request.
       setError(status >= 500 ? withSupportRef(text, requestId) : text);
       // No "try again" when retrying can't help before tomorrow.
-      if (code !== "DAILY_AI_LIMIT" && code !== "AI_BUDGET_REACHED" && status !== 401) setFailedQuery(q);
+      if (!["DAILY_AI_LIMIT", "AI_BUDGET_REACHED", "AI_DISABLED"].includes(code) && status !== 401) setFailedQuery(q);
     } finally {
       abortRef.current = null;
       setWorking(false);
@@ -575,16 +573,27 @@ export default function AiQuery() {
           <Sparkles className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-3xl font-semibold text-ink sm:text-4xl">Ask about any city</h1>
-        <p className="mt-3 text-slate-500">
-          Ask in plain words, like “Which is cheaper, Fresno or Sacramento?”, and get an answer from our data and
-          residents’ reviews. Sign in to start.
-        </p>
-        <Button asChild variant="primary" size="lg" className="mt-8">
-          <Link to="/login" state={{ returnTo: "/ask" }}>
-            <LogIn className="mr-1.5 h-4 w-4" />
-            Sign in to ask
-          </Link>
-        </Button>
+        {backendEnabled ? (
+          <>
+            <p className="mt-3 text-slate-500">
+              Ask in plain words, like “Which is cheaper, Fresno or Sacramento?”, and get an answer from our data
+              and residents’ reviews. Sign in to start.
+            </p>
+            <Button asChild variant="primary" size="lg" className="mt-8">
+              <Link to="/login" state={{ returnTo: "/ask" }}>
+                <LogIn className="mr-1.5 h-4 w-4" />
+                Sign in to ask
+              </Link>
+            </Button>
+          </>
+        ) : (
+          <>
+            <p className="mt-3 text-slate-500">Ask is switched off right now. Everything else works as usual.</p>
+            <Button asChild variant="primary" size="lg" className="mt-8">
+              <Link to="/cities">Browse cities</Link>
+            </Button>
+          </>
+        )}
       </div>
     );
   }
@@ -604,7 +613,7 @@ export default function AiQuery() {
 
           {!backendEnabled && (
             <p className="mt-6 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              Ask is switched off right now. Please check back later.
+              Ask is switched off right now. Your past chats are still here to read.
             </p>
           )}
 
@@ -614,11 +623,13 @@ export default function AiQuery() {
 
           {error && <p className="mt-4 text-sm text-rose-700">{error}</p>}
 
-          <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            {starters.map((s) => (
-              <StarterCard key={s.text} starter={s} onPick={(text) => backendEnabled && send(text)} />
-            ))}
-          </div>
+          {backendEnabled && (
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {starters.map((s) => (
+                <StarterCard key={s.text} starter={s} onPick={(text) => send(text)} />
+              ))}
+            </div>
+          )}
 
           <PastChats
             sessions={pastChats}

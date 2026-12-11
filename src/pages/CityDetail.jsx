@@ -127,7 +127,8 @@ export default function CityDetail() {
   );
   const summary = summaryResource.data;
   const isSummaryLoading = summaryResource.loading;
-  const summaryError = Boolean(summaryResource.error);
+  // No summary (none written, AI off, or the request failed): the overview is just the score.
+  const showSummary = isSummaryLoading || Boolean(summary?.summary);
 
   const city = cityData?.city ?? null;
   const stats = cityData?.stats ?? null;
@@ -353,59 +354,52 @@ export default function CityDetail() {
         {/* At a glance: the snapshot, the score, and what it's like. The nav already says "Overview". */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12">
-            <div>
-              {isSummaryLoading ? (
-                <div className="space-y-3">
-                  <div className="h-4 w-full animate-pulse rounded-full bg-slate-100" />
-                  <div className="h-4 w-11/12 animate-pulse rounded-full bg-slate-100" />
-                  <div className="h-4 w-4/6 animate-pulse rounded-full bg-slate-100" />
-                </div>
-              ) : summaryError ? (
-                <p className="text-slate-500">
-                  The overview didn’t load. The numbers below are still up to
-                  date.
-                </p>
-              ) : summary?.summary ? (
-                <div>
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      ...SAFE_MARKDOWN,
-                      p: ({ children }) => (
-                        <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
-                          {children}
-                        </p>
-                      ),
-                      strong: ({ children }) => (
-                        <strong className="font-semibold text-ink">
-                          {children}
-                        </strong>
-                      ),
-                      ul: ({ children }) => (
-                        <ul className="mb-4 ml-5 list-disc space-y-1 text-[17px] leading-[1.75] text-slate-700">
-                          {children}
-                        </ul>
-                      ),
-                      li: ({ children }) => <li>{children}</li>,
-                    }}
-                  >
-                    {stripSummaryHeader(summary.summary, city.name)}
-                  </ReactMarkdown>
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Written by AI from this page’s data and reviews
-                    {summary.generatedAt
-                      ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
-                      : ""}
-                  </p>
-                </div>
-              ) : (
-                <p className="text-slate-500">
-                  An overview for this city isn’t ready yet.
-                </p>
-              )}
-            </div>
+          <div className={showSummary ? "grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12" : "max-w-md"}>
+            {showSummary && (
+              <div>
+                {isSummaryLoading ? (
+                  <div className="space-y-3">
+                    <div className="h-4 w-full animate-pulse rounded-full bg-slate-100" />
+                    <div className="h-4 w-11/12 animate-pulse rounded-full bg-slate-100" />
+                    <div className="h-4 w-4/6 animate-pulse rounded-full bg-slate-100" />
+                  </div>
+                ) : (
+                  <div>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        ...SAFE_MARKDOWN,
+                        p: ({ children }) => (
+                          <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
+                            {children}
+                          </p>
+                        ),
+                        strong: ({ children }) => (
+                          <strong className="font-semibold text-ink">
+                            {children}
+                          </strong>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="mb-4 ml-5 list-disc space-y-1 text-[17px] leading-[1.75] text-slate-700">
+                            {children}
+                          </ul>
+                        ),
+                        li: ({ children }) => <li>{children}</li>,
+                      }}
+                    >
+                      {stripSummaryHeader(summary.summary, city.name)}
+                    </ReactMarkdown>
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Written by AI from this page’s data and reviews
+                      {summary.generatedAt
+                        ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
+                        : ""}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
             <LivabilityPanel
               score={livabilityScore}
               reviewCount={reviewCount}

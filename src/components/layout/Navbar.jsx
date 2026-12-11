@@ -7,15 +7,14 @@ import BrandMark from "@/components/layout/BrandMark";
 import { initialsFromUser } from "@/lib/format";
 import { Menu, X, UserCircle, LogOut, ShieldCheck } from "lucide-react";
 import { cn } from "@/utils/utils";
-
-const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
+import { useAiStatus } from "@/hooks/useAiStatus";
 
 const NAV_ITEMS = [
   { to: "/cities", label: "Explore" },
   { to: "/compare", label: "Compare" },
   { to: "/quiz", label: "City Match" },
   { to: "/ask", label: "Ask", aiOnly: true },
-].filter((item) => !item.aiOnly || AI_ENABLED);
+];
 
 /** Closes a popover on outside pointer-down or Escape. */
 function useDismiss(open, setOpen, ref) {
@@ -126,6 +125,8 @@ function AvatarMenu({ user, logout }) {
 /** Sticky top bar: logo, four destinations, and account controls; a simple sheet on mobile. */
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
+  const { ask } = useAiStatus();
+  const navItems = NAV_ITEMS.filter((item) => !item.aiOnly || ask);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
   const location = useLocation();
@@ -155,7 +156,7 @@ export default function Navbar() {
         <BrandMark />
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map(({ to, label }) => (
+          {navItems.map(({ to, label }) => (
             <TopNavLink key={to} to={to}>
               {label}
             </TopNavLink>
@@ -201,7 +202,7 @@ export default function Navbar() {
         inert={!open}
       >
         <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-col px-4 py-3">
-          {NAV_ITEMS.map(({ to, label }) => (
+          {navItems.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}

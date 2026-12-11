@@ -25,8 +25,6 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Admin = lazy(() => import("./pages/Admin"));
 
-const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
-
 /** Route guard that redirects unauthenticated users to `/login`, preserving the intended path in router state. */
 function RequireAuth({ children }) {
   const { user, loading } = useAuth();
@@ -90,7 +88,7 @@ export default function App() {
             />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/compare" element={<Compare />} />
-            {AI_ENABLED && <Route path="/ask" element={<AiQuery />} />}
+            <Route path="/ask" element={<AiQuery />} />
             <Route path="/quiz" element={<Quiz />} />
 
             <Route path="/privacy" element={<PrivacyPolicy />} />

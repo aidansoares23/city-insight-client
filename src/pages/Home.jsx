@@ -7,9 +7,9 @@ import { FLOATING_PINS } from "@/lib/floating-pins";
 import { CITIES_WITH_PHOTOS } from "@/lib/city-photos";
 import { fetchAllCities, prettyCityFromSlug } from "@/lib/cities";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useAiStatus } from "@/hooks/useAiStatus";
 import { pickFeatured } from "@/lib/browse";
 
-const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
 const FEATURED_COUNT = 8;
 
 /** A few drifting city pins behind the hero (a brand motif; kept sparse). */
@@ -59,6 +59,7 @@ function WayIn({ to, title, children }) {
 
 export default function Home() {
   usePageTitle(null);
+  const { ask } = useAiStatus();
   const [cities, setCities] = useState([]);
 
   useEffect(() => {
@@ -150,7 +151,7 @@ export default function Home() {
           <WayIn to="/compare" title="Put two cities side by side">
             Rent, safety, air and reviews for up to four cities at once.
           </WayIn>
-          {AI_ENABLED ? (
+          {ask ? (
             <WayIn to="/ask" title="Just ask">
               “Where’s affordable and walkable near the coast?” Ask in plain words.
             </WayIn>
