@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { safeReturnTo } from "./routing";
+import { friendlyReturnTo, safeReturnTo } from "./routing";
 
 describe("safeReturnTo", () => {
   it("allows valid internal paths", () => {
@@ -35,5 +35,37 @@ describe("safeReturnTo", () => {
   it("rejects protocol-relative URLs to prevent open redirect", () => {
     expect(safeReturnTo("//evil.com")).toBe(null);
     expect(safeReturnTo("//evil.com/steal-tokens")).toBe(null);
+  });
+});
+
+describe("friendlyReturnTo", () => {
+  it("names pages the way the nav does", () => {
+    expect(friendlyReturnTo("/account")).toBe("your account");
+    expect(friendlyReturnTo("/cities")).toBe("Explore");
+    expect(friendlyReturnTo("/quiz")).toBe("City Match");
+    expect(friendlyReturnTo("/methodology")).toBe("How it works");
+  });
+
+  it("ignores the query string and a trailing slash", () => {
+    expect(friendlyReturnTo("/cities?sort=livability_desc")).toBe("Explore");
+    expect(friendlyReturnTo("/compare/")).toBe("Compare");
+  });
+
+  it("names a city, and the section when the hash is one it knows", () => {
+    expect(friendlyReturnTo("/cities/redding-ca")).toBe("Redding, CA");
+    expect(friendlyReturnTo("/cities/redding-ca#reviews")).toBe("reviews of Redding, CA");
+    expect(friendlyReturnTo("/cities/san-luis-obispo-ca?x=1#photos")).toBe("photos of San Luis Obispo, CA");
+    expect(friendlyReturnTo("/cities/redding-ca#nonsense")).toBe("Redding, CA");
+  });
+
+  it("names the review editor", () => {
+    expect(friendlyReturnTo("/cities/redding-ca/review")).toBe("your review of Redding, CA");
+  });
+
+  it("never shows a raw path", () => {
+    expect(friendlyReturnTo("/somewhere/odd")).toBe("where you left off");
+    expect(friendlyReturnTo("")).toBe("where you left off");
+    expect(friendlyReturnTo(undefined)).toBe("where you left off");
+    expect(friendlyReturnTo("/cities/%E0%A4%A")).not.toContain("%");
   });
 });
