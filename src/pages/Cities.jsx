@@ -218,16 +218,16 @@ export default function Cities() {
           </div>
         </div>
         <PhotoCredit credit={EXPLORE_PHOTO.credit} className="mt-2 text-right" />
-        <div className="mt-6">
-          {loading ? (
-            <div className="flex gap-2 overflow-hidden sm:flex-wrap" aria-hidden="true">
-              {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-slate-100" />
-              ))}
-            </div>
-          ) : (
-            !error &&
-            regions.length > 1 && (
+        {(loading || (!error && regions.length > 1)) && (
+          <div className="mt-6">
+            <h2 className="mb-3 text-sm font-medium text-slate-500">Browse by region</h2>
+            {loading ? (
+              <div className="flex gap-2 overflow-hidden sm:flex-wrap" aria-hidden="true">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <div key={i} className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-slate-100" />
+                ))}
+              </div>
+            ) : (
               <RegionPicker
                 regions={regions}
                 counts={regionCounts}
@@ -235,14 +235,17 @@ export default function Cities() {
                 active={region}
                 onChange={goToRegion}
               />
-            )
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </section>
 
-      {/* Find, sort and view: quieter tools under the regions. On phones the
-          search shares a row with the view toggle and the sorts get their own. */}
-      <div ref={resultsTop} className="mt-8 flex scroll-mt-4 flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-5">
+      {/* Find, sort and view: a ruled band between choosing and browsing. On phones
+          the search shares a row with the view toggle and the sorts get their own. */}
+      <div
+        ref={resultsTop}
+        className="mt-10 flex scroll-mt-4 flex-wrap items-center gap-3 border-y border-line py-3 sm:flex-nowrap sm:gap-5"
+      >
         <div className="relative min-w-0 flex-1 sm:w-60 sm:flex-none">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
@@ -281,7 +284,7 @@ export default function Cities() {
       {/* Keyed so each region or sort fades in fresh instead of swapping in place. */}
       <div
         key={`${region}|${activeSort}|${view}`}
-        className="pt-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500"
+        className="pt-12 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500"
       >
         {region && !loading && <RegionIntro region={region} cities={regionCities} />}
 
