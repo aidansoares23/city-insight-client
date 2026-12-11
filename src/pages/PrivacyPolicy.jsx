@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
               Your questions and the answers, so a conversation can continue. If you’re signed in, the
               conversation is linked to your account, and we count questions to keep usage within a daily
               limit. We also keep a log of questions and answers to fix problems and watch costs; it’s deleted
-              with your account, and automatically after 90 days.
+              with your account.
             </Item>
             <Item title="One cookie">
               A sign-in cookie that keeps you signed in for up to 7 days. It can’t be read by scripts on the
@@ -95,7 +95,7 @@ export default function PrivacyPolicy() {
               Like most sites, our hosting providers record basic request details such as IP address and
               browser. We also use IP addresses briefly to rate-limit abuse. If the site breaks in your browser,
               it sends us the error, the page and which version of the site you had, without your IP address
-              or account, and we delete these after 30 days.
+              or account, and only use it to fix the problem.
             </Item>
           </dl>
         </PageSection>
