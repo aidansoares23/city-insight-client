@@ -29,55 +29,66 @@ const QUIPS = [
   { title: "Access denied, {name}.", body: "No amount of refreshing will make you an admin. We checked." },
 ];
 
+/** What "Let me in anyway" gets, one press at a time; the last one repeats. */
+const REPLIES = [
+  "No.",
+  "Still no.",
+  "Pressing harder doesn't help.",
+  "The answer has not changed.",
+  "You can keep going. So can we.",
+];
+
 function NotAnAdmin({ user }) {
   const [quip] = useState(() => QUIPS[Math.floor(Math.random() * QUIPS.length)]);
+  const [presses, setPresses] = useState(0);
   const name = (user?.displayName || user?.name || "").trim().split(/\s+/)[0] || "friend";
+  const reply = presses > 0 ? REPLIES[Math.min(presses, REPLIES.length) - 1] : "";
+
   return (
-    <div className="mx-auto max-w-md py-24 text-center">
-      <p className="text-5xl" aria-hidden="true">🙅</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{quip.title.replace("{name}", name)}</h1>
-      <p className="mt-3 text-slate-600">{quip.body}</p>
-      <p className="mt-1 text-sm text-slate-400">(The server checks too, so poking around won't help.)</p>
-      <Link to="/cities" className={cn(buttonVariants({ variant: "primary" }), "mt-8")}>
-        Fine, back to the cities
-      </Link>
+    <div className="mx-auto max-w-md py-20 text-center">
+      {/* Re-keyed on every press, so the stamp slams down again and the card jolts. */}
+      <div key={presses} className="denied-card relative rounded-3xl border border-line bg-white px-6 pb-8 pt-12 shadow-sm">
+        <span
+          aria-hidden="true"
+          className="denied-stamp absolute -top-5 right-4 rounded-lg border-4 border-rose-600 bg-white/90 px-3 py-1 font-mono text-2xl font-bold uppercase tracking-[0.2em] text-rose-600"
+        >
+          Denied
+        </span>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">{quip.title.replace("{name}", name)}</h1>
+        <p className="mt-3 text-slate-600">{quip.body}</p>
+        <p className="mt-1 text-sm text-slate-500">The server checks too, so poking around won't help.</p>
+      </div>
+
+      <p aria-live="polite" className="mt-6 h-6 font-medium text-rose-600">
+        {reply}
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={() => setPresses((n) => n + 1)} className={buttonVariants({ variant: "secondary" })}>
+          Let me in anyway
+        </button>
+        <Link to="/cities" className={buttonVariants({ variant: "primary" })}>
+          Fine, back to the cities
+        </Link>
+      </div>
     </div>
   );
 }
 
-const CAUTION_TAPE = {
-  backgroundImage: "repeating-linear-gradient(-45deg, #fbbf24 0 14px, #0f172a 14px 28px)",
-};
-
-function greeting(hour = new Date().getHours()) {
-  if (hour < 5) return "Up late";
-  if (hour < 12) return "Morning";
-  if (hour < 18) return "Afternoon";
-  return "Evening";
-}
-
-/** The dark "control room" header that makes it obvious you're on the admin side. */
-function AdminBanner({ user }) {
-  const name = (user?.displayName || user?.name || "").trim().split(/\s+/)[0] || "boss";
+/** Plain console header: says you're in admin, as whom, and against which environment. */
+function AdminHeader({ user }) {
+  const env = import.meta.env.PROD ? "production" : "local";
   return (
-    <header className="overflow-hidden rounded-3xl bg-ink text-white shadow-lg">
-      <div className="h-3" style={CAUTION_TAPE} aria-hidden="true" />
-      <div className="flex flex-wrap items-end justify-between gap-6 px-6 py-7 sm:px-8">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Admin mode
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {greeting()}, {name}. 🛠️
-          </h1>
-          <p className="mt-1 text-slate-300">You have the keys. Keep an eye on the site, its reviews and its data.</p>
-        </div>
-        <p className="font-mono text-xs text-slate-400">changes here are real · be nice</p>
+    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <div className="flex items-center gap-3">
+        <span className="rounded bg-ink px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-white">
+          Admin
+        </span>
+        <h1 className="text-2xl font-semibold text-ink">Site console</h1>
       </div>
+      <p className="font-mono text-xs text-slate-500">
+        {user?.email} · {env}
+      </p>
     </header>
   );
 }
@@ -93,12 +104,9 @@ export default function Admin() {
 
   return (
     <div className="pb-16 pt-2">
-      <AdminBanner user={user} />
+      <AdminHeader user={user} />
 
-      <nav
-        aria-label="Admin sections"
-        className="mt-6 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/15 bg-white p-1 shadow-sm"
-      >
+      <nav aria-label="Admin sections" className="mt-5 flex gap-6 overflow-x-auto border-b border-line">
         {TABS.map((tab) => (
           <button
             key={tab.key}
@@ -106,8 +114,10 @@ export default function Admin() {
             aria-current={tab.key === active.key ? "page" : undefined}
             onClick={() => setParams(tab.key === "overview" ? {} : { tab: tab.key }, { replace: true })}
             className={cn(
-              "whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-colors",
-              tab.key === active.key ? "bg-amber-300 font-medium text-ink" : "text-slate-600 hover:bg-canvas hover:text-ink",
+              "-mb-px whitespace-nowrap border-b-2 pb-2.5 text-sm transition-colors",
+              tab.key === active.key
+                ? "border-ink font-medium text-ink"
+                : "border-transparent text-slate-500 hover:text-ink",
             )}
           >
             {tab.label}

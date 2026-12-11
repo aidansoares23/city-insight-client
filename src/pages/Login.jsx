@@ -118,12 +118,11 @@ export default function Login() {
               <ErrorMessage message={error || (cookiesDisabled() ? COOKIES_BLOCKED_MESSAGE : "")} className="mt-4" />
 
               <p className="mt-6 text-sm leading-relaxed text-slate-500">
-                New here? An account is made for you the first time you sign in. Afterwards you’ll go to{" "}
-                {friendlyReturnTo(returnTo)}. See the{" "}
+                No account yet? Signing in creates one. After that you’ll go to {friendlyReturnTo(returnTo)}. The{" "}
                 <Link to="/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
                   privacy policy
                 </Link>{" "}
-                for what we keep.
+                says what we keep.
               </p>
             </>
           )}

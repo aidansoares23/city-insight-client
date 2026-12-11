@@ -5,6 +5,7 @@ import Layout from "./components/layout/Layout";
 import { useApiStatus } from "./hooks/useApiStatus";
 import ApiOverlay from "./components/layout/ApiOverlay";
 import { retryWakeNow } from "./services/api";
+import { loginState } from "@/lib/routing";
 import { useAuth } from "./auth/authContext";
 import { Loading } from "./components/ui/Loading.jsx";
 import { isCitySlug } from "./lib/apiPath";
@@ -38,7 +39,7 @@ function RequireAuth({ children }) {
     <Navigate
       to="/login"
       replace
-      state={{ returnTo: location.pathname + location.search }}
+      state={loginState(location)}
     />
   );
 }

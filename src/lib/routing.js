@@ -16,40 +16,76 @@ export function safeReturnTo(value) {
   return value;
 }
 
-const STATIC_LABELS = {
+/**
+ * Router state for a link or redirect to /login, so signing in returns to the
+ * current page (path, query and hash). Pass `hash` to point at a section instead,
+ * e.g. "#reviews" after a signed-out reaction. Returns undefined on /login itself,
+ * so the login page keeps whatever destination it already had.
+ * @param {{ pathname: string, search?: string, hash?: string }} location
+ * @param {{ hash?: string }} [options]
+ */
+export function loginState(location, { hash } = {}) {
+  if (!location?.pathname || location.pathname === "/login") return undefined;
+  return { returnTo: `${location.pathname}${location.search ?? ""}${hash ?? location.hash ?? ""}` };
+}
+
+/** Page names as the nav shows them. */
+const PAGE_LABELS = {
   "/": "the home page",
-  "/account": "your account page",
-  "/cities": "the cities list",
-  "/compare": "the city comparison tool",
-  "/quiz": "the city quiz",
-  "/ask": "the AI city explorer",
-  "/methodology": "the methodology page",
+  "/account": "your account",
+  "/cities": "Explore",
+  "/compare": "Compare",
+  "/quiz": "City Match",
+  "/ask": "Ask",
+  "/methodology": "How it works",
   "/privacy": "the privacy policy",
-  "/terms": "the terms of service",
+  "/terms": "the terms",
+  "/admin": "the admin page",
 };
 
+/** City page sections (the #anchors in its section nav), as a phrase built around the city name. */
+const CITY_SECTIONS = {
+  like: (city) => `what ${city} is like`,
+  numbers: (city) => `the numbers for ${city}`,
+  locals: (city) => `locals vs data for ${city}`,
+  photos: (city) => `photos of ${city}`,
+  location: (city) => `the map of ${city}`,
+  "things-to-do": (city) => `things to do in ${city}`,
+  reviews: (city) => `reviews of ${city}`,
+};
+
+/** "redding-ca" → "Redding, CA"; anything a slug can't contain is dropped first. */
+function cityName(rawSlug) {
+  let slug = rawSlug;
+  try {
+    slug = decodeURIComponent(rawSlug);
+  } catch {
+    // Malformed %-escape: fall through and strip it below.
+  }
+  return prettyCityFromSlug(slug.replace(/[^a-z0-9-]/gi, ""));
+}
+
 /**
- * Converts a return-to path into a human-readable destination label.
- * Falls back to the raw path if no friendly name is known.
- * @param {string} path
- * @returns {string}
+ * Where a return-to path leads, in words, for "You'll go to …" and "Continue to …".
+ * Ignores the query string; uses a city page's #section when it knows it.
+ * @param {string} path e.g. "/cities/redding-ca#reviews"
+ * @returns {string} e.g. "reviews of Redding, CA"
  */
 export function friendlyReturnTo(path) {
-  if (!path) return "your destination";
+  if (typeof path !== "string" || !path) return "where you left off";
+  const [beforeHash, hash = ""] = path.split("#");
+  const pathname = beforeHash.split("?")[0].replace(/\/+$/, "") || "/";
 
-  if (STATIC_LABELS[path]) return STATIC_LABELS[path];
+  if (PAGE_LABELS[pathname]) return PAGE_LABELS[pathname];
 
-  // /cities/:slug/review
-  const reviewMatch = path.match(/^\/cities\/([^/]+)\/review$/);
-  if (reviewMatch) {
-    return `your review for ${prettyCityFromSlug(reviewMatch[1])}`;
+  const review = pathname.match(/^\/cities\/([^/]+)\/review$/);
+  if (review) return `your review of ${cityName(review[1])}`;
+
+  const city = pathname.match(/^\/cities\/([^/]+)$/);
+  if (city) {
+    const name = cityName(city[1]);
+    return CITY_SECTIONS[hash]?.(name) ?? name;
   }
 
-  // /cities/:slug
-  const cityMatch = path.match(/^\/cities\/([^/]+)$/);
-  if (cityMatch) {
-    return prettyCityFromSlug(cityMatch[1]);
-  }
-
-  return path;
+  return "where you left off";
 }

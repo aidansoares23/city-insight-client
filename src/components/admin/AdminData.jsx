@@ -70,21 +70,48 @@ function LivabilityTool() {
 const SOURCES = [
   { key: "census", label: "Census", note: "population, rent, income" },
   { key: "fbi", label: "FBI", note: "crime → safety score" },
+  { key: "air", label: "Air", note: "OpenAQ PM2.5 → AQI" },
 ];
 
-function ResyncTool() {
-  const [cities, setCities] = useState([]);
-  const [cityId, setCityId] = useState("");
-  const [source, setSource] = useState("census");
-  const [preview, setPreview] = useState(null);
-  const [busy, setBusy] = useState("");
-  const [notice, setNotice] = useState({ kind: "ok", text: "" });
+const NOT_FOUND = {
+  census: "This city wasn't found in the Census data.",
+  fbi: "No FBI agency or recent crime data matched this city.",
+  air: "No OpenAQ sensors with a full recent year of data near this city.",
+};
 
+/** Every city, A to Z, for the pickers below. */
+function useCityOptions() {
+  const [cities, setCities] = useState([]);
   useEffect(() => {
     fetchAllCities()
       .then((list) => setCities([...list].sort((a, b) => String(a.name).localeCompare(String(b.name)))))
       .catch(() => {});
   }, []);
+  return cities;
+}
+
+function CitySelect({ cities, value, onChange }) {
+  return (
+    <label>
+      <span className="sr-only">City</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={selectClass}>
+        <option value="">Choose a city</option>
+        {cities.map((c) => (
+          <option key={c.slug} value={c.slug}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function ResyncTool({ cities }) {
+  const [cityId, setCityId] = useState("");
+  const [source, setSource] = useState("census");
+  const [preview, setPreview] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [notice, setNotice] = useState({ kind: "ok", text: "" });
 
   // A preview belongs to one city + source.
   useEffect(() => {
@@ -116,19 +143,9 @@ function ResyncTool() {
   const canApply = preview?.found && preview.changes.length > 0;
 
   return (
-    <Panel title="Re-sync a city" note="Fetch one city again from its public source. Preview first; nothing is saved until you apply.">
+    <Panel title="Re-sync a city" note="Fetch one city again from a public source. Preview first; nothing is saved until you apply.">
       <div className="flex flex-wrap items-center gap-3">
-        <label>
-          <span className="sr-only">City</span>
-          <select value={cityId} onChange={(e) => setCityId(e.target.value)} className={selectClass}>
-            <option value="">Choose a city</option>
-            {cities.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <CitySelect cities={cities} value={cityId} onChange={setCityId} />
         <div role="radiogroup" aria-label="Source" className="inline-flex rounded-full border border-line p-1">
           {SOURCES.map((s) => (
             <button
@@ -160,9 +177,7 @@ function ResyncTool() {
       {preview && (
         <div className="mt-4 text-sm">
           {!preview.found ? (
-            <p className="text-amber-700">
-              {source === "fbi" ? "No FBI agency or recent crime data matched this city." : "This city wasn't found in the Census data."}
-            </p>
+            <p className="text-amber-700">{NOT_FOUND[source]}</p>
           ) : preview.changes.length === 0 ? (
             <p className="text-slate-700">Already up to date. Nothing would change.</p>
           ) : (
@@ -193,10 +208,105 @@ function ResyncTool() {
   );
 }
 
+/** One button per city that runs straight away (no preview), with a busy state and a result. */
+function useCityAction(action) {
+  const [cityId, setCityIdRaw] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+
+  function setCityId(id) {
+    setCityIdRaw(id);
+    setResult(null);
+    setError("");
+  }
+
+  async function run() {
+    setBusy(true);
+    setResult(null);
+    setError("");
+    try {
+      setResult(await action(cityId));
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return { cityId, setCityId, busy, result, error, run };
+}
+
+function SummaryTool({ cities }) {
+  const { cityId, setCityId, busy, result, error, run } = useCityAction(adminApi.summary);
+  return (
+    <Panel
+      title="Rewrite AI summary"
+      note="Writes a fresh snapshot for one city from its current data and reviews, and replaces the old one. One model call, a fraction of a cent."
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <CitySelect cities={cities} value={cityId} onChange={setCityId} />
+        <Button size="sm" onClick={run} disabled={!cityId || busy}>
+          {busy ? "Writing…" : "Rewrite"}
+        </Button>
+      </div>
+      {result && (
+        <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Before</p>
+            <p className="mt-1 leading-relaxed text-slate-500">{result.before || "No summary yet."}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Now</p>
+            <p className="mt-1 leading-relaxed text-ink">{result.after}</p>
+          </div>
+        </div>
+      )}
+      <Notice kind="error">{error}</Notice>
+    </Panel>
+  );
+}
+
+const CATEGORY_LABELS = { attractions: "Attractions", restaurants: "Restaurants", outdoors: "Outdoors", nightlife: "Nightlife" };
+
+function AttractionsTool({ cities }) {
+  const { cityId, setCityId, busy, result, error, run } = useCityAction(adminApi.attractions);
+  return (
+    <Panel
+      title="Refresh things to do"
+      note="Fetches one city's places from OpenStreetMap again and saves them. Often takes 30 to 60 seconds."
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <CitySelect cities={cities} value={cityId} onChange={setCityId} />
+        <Button size="sm" onClick={run} disabled={!cityId || busy}>
+          {busy ? "Fetching…" : "Refresh"}
+        </Button>
+      </div>
+      {result && (
+        <table className="mt-4 w-full max-w-xs text-sm">
+          <tbody className="divide-y divide-line/70 tabular-nums">
+            {Object.keys(result.after || {}).map((key) => (
+              <tr key={key}>
+                <td className="py-1.5 text-slate-600">{CATEGORY_LABELS[key] || key}</td>
+                <td className="py-1.5 text-right text-slate-500">{result.before?.[key] ?? "—"}</td>
+                <td className="py-1.5 text-right font-medium text-ink">→ {result.after[key]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <Notice kind="error">{error}</Notice>
+    </Panel>
+  );
+}
+
 export default function AdminData() {
+  const cities = useCityOptions();
   return (
     <div className="max-w-3xl space-y-6">
-      <ResyncTool />
+      <ResyncTool cities={cities} />
+      <SummaryTool cities={cities} />
+      <AttractionsTool cities={cities} />
       <LivabilityTool />
     </div>
   );

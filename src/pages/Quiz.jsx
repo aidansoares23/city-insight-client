@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { loginState } from "@/lib/routing";
 import { ArrowLeft, ArrowRight, GitCompareArrows, RotateCcw } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useApiResource } from "@/hooks/useApiResource";
@@ -294,7 +295,7 @@ export default function Quiz() {
 
           <p className="mt-12 max-w-2xl text-sm text-slate-500">
             Your two trade-offs also set your livability priorities, so “Your fit” across the site follows them.{" "}
-            <Link to={signedIn ? "/account#priorities" : "/login"} className="underline underline-offset-4 hover:text-ink">
+            <Link to={signedIn ? "/account#priorities" : "/login"} state={signedIn ? undefined : loginState({ pathname: "/quiz" })} className="underline underline-offset-4 hover:text-ink">
               {signedIn ? "Fine-tune them in your account" : "Sign in"}
             </Link>
             {signedIn ? "." : " to keep them on every device; for now they’re saved in this browser."}

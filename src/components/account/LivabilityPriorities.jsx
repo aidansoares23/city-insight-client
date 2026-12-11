@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { loginState } from "@/lib/routing";
 import { Button } from "@/components/ui/Button.jsx";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import { BALANCED, WEIGHT_KEYS, WEIGHT_LABELS, sameWeights } from "@/lib/personalFit";
@@ -13,6 +14,7 @@ const levelFor = (n) => LEVELS[Math.min(LEVELS.length - 1, Math.floor(n / 2.5))]
  */
 export default function LivabilityPriorities({ onDone, compact = false }) {
   const { weights, setWeights, signedIn } = useLivabilityWeights();
+  const location = useLocation();
   const [draft, setDraft] = useState(null); // null: showing what's saved
   const [status, setStatus] = useState({ saving: false, error: "", saved: false });
   const current = draft ?? weights ?? BALANCED;
@@ -42,7 +44,7 @@ export default function LivabilityPriorities({ onDone, compact = false }) {
         {signedIn ? null : (
           <>
             Saved in this browser;{" "}
-            <Link to="/login" className="underline underline-offset-4">sign in</Link> to keep them on every device.{" "}
+            <Link to="/login" state={loginState(location)} className="underline underline-offset-4">sign in</Link> to keep them on every device.{" "}
           </>
         )}
         Prefer questions? <Link to="/quiz" className="underline underline-offset-4">Take City Match</Link>.
