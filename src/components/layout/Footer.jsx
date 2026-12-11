@@ -9,6 +9,9 @@ const LINKS = [
   { to: "/terms", label: "Terms" },
 ];
 
+/** Full-height tap targets on phones; inline text links on wider screens. */
+const LINK_CLASS = "inline-flex min-h-11 items-center transition-colors hover:text-ink sm:min-h-0";
+
 export default function Footer() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   return (
@@ -21,16 +24,16 @@ export default function Footer() {
             <br className="hidden sm:block" /> © {new Date().getFullYear()} · For educational purposes only.
           </p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 text-sm sm:gap-y-2 text-slate-600">
           {LINKS.map(({ to, label }) => (
-            <Link key={to} to={to} className="transition-colors hover:text-ink">
+            <Link key={to} to={to} className={LINK_CLASS}>
               {label}
             </Link>
           ))}
           <button
             type="button"
             onClick={() => setFeedbackOpen(true)}
-            className="transition-colors hover:text-ink"
+            className={LINK_CLASS}
           >
             Send feedback
           </button>
