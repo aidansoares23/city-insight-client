@@ -105,7 +105,6 @@ export function RatingRow({ label, value, objective, polarity = "higher_is_bette
   );
 }
 
-/** Single place in "Things to do": name, category, rating, address. */
 /**
  * One place in "Things to do", linking to a Google Maps search. With `number` it shows
  * the matching map pin's number; `active` highlights it while its pin is.

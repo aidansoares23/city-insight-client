@@ -597,12 +597,14 @@ export default function CityDetail() {
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {activePlaces.map((place, i) => {
                   const id = placeId(place);
+                  // Only a place with a pin gets its number, so every number on a card is on the map.
+                  const pinned = mapInPlaces && Number.isFinite(place.lat) && Number.isFinite(place.lng);
                   return (
                     <AttractionCard
                       key={id}
                       place={place}
                       cityName={city.name}
-                      number={mapInPlaces ? i + 1 : null}
+                      number={pinned ? i + 1 : null}
                       active={id === activePlaceId}
                       onActivate={() => setActivePlaceId(id)}
                       onDeactivate={() => setActivePlaceId((cur) => (cur === id ? null : cur))}
