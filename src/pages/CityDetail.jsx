@@ -557,7 +557,7 @@ export default function CityDetail() {
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
           >
-            <div className="mb-5 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white p-0.5">
+            <div className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-0.5 scrollbar-none">
               {ATTRACTION_CATEGORIES.map((category) => (
                 <button
                   key={category.key}
@@ -566,8 +566,8 @@ export default function CityDetail() {
                   onClick={() => setActiveAttractionCategory(category.key)}
                   className={
                     activeAttractionCategory === category.key
-                      ? "h-9 rounded-full bg-ink px-4 text-sm font-medium text-white"
-                      : "h-9 rounded-full px-4 text-sm font-medium text-slate-600 hover:text-ink"
+                      ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3.5 text-sm sm:px-4 font-medium text-white"
+                      : "h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-slate-600 sm:px-4 hover:text-ink"
                   }
                 >
                   {category.label}

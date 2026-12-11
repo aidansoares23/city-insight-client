@@ -38,7 +38,7 @@ export default function CityPhotoGallery({ slug }) {
       contentClassName="p-0 flex-1"
     >
       <div
-        className="relative h-full min-h-[320px] overflow-hidden rounded-2xl"
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full sm:min-h-[320px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -73,7 +73,7 @@ export default function CityPhotoGallery({ slug }) {
               <Button
                 size="icon-sm"
                 variant="secondary"
-                className="bg-white/80 hover:bg-white shadow-sm"
+                className="h-10 w-10 bg-white/80 shadow-sm hover:bg-white sm:h-8 sm:w-8"
                 onClick={prev}
                 aria-label="Previous photo"
               >
@@ -84,7 +84,7 @@ export default function CityPhotoGallery({ slug }) {
               <Button
                 size="icon-sm"
                 variant="secondary"
-                className="bg-white/80 hover:bg-white shadow-sm"
+                className="h-10 w-10 bg-white/80 shadow-sm hover:bg-white sm:h-8 sm:w-8"
                 onClick={next}
                 aria-label="Next photo"
               >

@@ -81,7 +81,7 @@ export default function PageNav({ items = [], backLink, label = "Jump to:" }) {
             key={href}
             href={href}
             className={[
-              "shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150",
+              "shrink-0 rounded-full px-3 py-2 text-[13px] sm:py-1.5 font-medium transition-colors duration-150",
               isActive
                 ? "bg-ink text-white"
                 : "text-slate-600 hover:bg-canvas hover:text-ink",
