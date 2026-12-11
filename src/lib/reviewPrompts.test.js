@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answersFromForm, answersToForm, connectionLabel, pickLocalTips } from "./reviewPrompts";
+import { MAX_TAGS, REVIEW_TAGS, answersFromForm, answersToForm, connectionLabel, pickLocalTips, reviewerLabel } from "./reviewPrompts";
 
 describe("connectionLabel", () => {
   it("reads naturally", () => {
@@ -20,12 +20,36 @@ describe("review form answers", () => {
     expect(answersFromForm({ ...form, answers: { ...form.answers, surprise: "  " } })).toEqual({
       answers: { hiddenGem: "Bishop Peak" },
       connection: { kind: "live", years: 6 },
+      tags: [],
+      lifeStage: null,
     });
     expect(answersFromForm({ answers: {}, connection: { kind: "visited", years: "4" } })).toEqual({
       answers: null,
       connection: { kind: "visited", years: null },
+      tags: [],
+      lifeStage: null,
     });
     expect(answersFromForm({ answers: {}, connection: { kind: "", years: "" } }).connection).toBeNull();
+  });
+});
+
+describe("review form tags and life stage", () => {
+  it("keep known values only, in the list's order, capped", () => {
+    const form = answersToForm({ tags: ["foggy", "dragons", "carNeeded"], lifeStage: "family" });
+    expect(form.tags).toEqual(["foggy", "carNeeded"]);
+    expect(form.lifeStage).toBe("family");
+    const out = answersFromForm(form);
+    expect(out.tags).toEqual(["carNeeded", "foggy"]);
+    expect(out.lifeStage).toBe("family");
+    const many = answersFromForm({ tags: REVIEW_TAGS.map((t) => t.key) });
+    expect(many.tags).toHaveLength(MAX_TAGS);
+    expect(answersToForm({ lifeStage: "wizard" }).lifeStage).toBe("");
+  });
+
+  it("reviewerLabel joins connection and life stage", () => {
+    expect(reviewerLabel({ connection: { kind: "live", years: 6 }, lifeStage: "family" })).toBe("Lives here · 6 years · Family with kids");
+    expect(reviewerLabel({ lifeStage: "retired" })).toBe("Retired");
+    expect(reviewerLabel({})).toBeNull();
   });
 });
 
