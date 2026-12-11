@@ -29,7 +29,7 @@ export default function Layout() {
   }, [pathname]);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-white text-ink">
+    <div className="h-dvh overflow-hidden flex flex-col bg-white text-ink">
       <Navbar />
       <div ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto flex flex-col">
         <main
