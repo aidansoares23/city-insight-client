@@ -45,7 +45,8 @@ const COMMENT_MAX = 800;
 
 /** Pill styling shared by the single-choice and tick-several rows. */
 function chipClass(selected, disabled = false) {
-  return `rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-wash ${
+  // relative: keeps each sr-only input inside its chip, so focusing it doesn't scroll the page.
+  return `relative rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky-wash ${
     selected
       ? "cursor-pointer border-ink bg-ink text-white"
       : disabled
