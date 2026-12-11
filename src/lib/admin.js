@@ -12,6 +12,7 @@ export const adminApi = {
   unhideReview: (id) => api.post(apiPath`/admin/reviews/${id}/unhide`).then((r) => r.data),
   deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
+  reload: () => api.post("/admin/data/reload").then((r) => r.data),
   // These can be slow (OpenAQ retries, a model call, OpenStreetMap often 30–60s), so no client timeout.
   resync: (body) => api.post("/admin/data/resync", body, { timeout: 0 }).then((r) => r.data),
   summary: (cityId) => api.post("/admin/data/summary", { cityId }, { timeout: 0 }).then((r) => r.data),

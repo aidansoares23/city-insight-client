@@ -1,18 +1,18 @@
 /**
- * Keeps the API server awake, and wakes it when it isn't.
+ * Waits out API restarts and outages without every request failing on its own.
  *
- * The API runs on Render's free tier, which puts the server to sleep after
- * ~15 idle minutes and takes roughly 30–60s to boot again. This module:
+ * The API runs on Render's Starter plan: it doesn't sleep, but it restarts on
+ * every deploy (a few seconds to a minute). This module:
  *
  *  - pings `/api/health` as soon as the app loads, whatever route was opened,
- *    so the server starts booting while the page is still rendering;
+ *    so a restarting server is noticed before the page asks for data;
  *  - lets API requests wait for an in-flight wake instead of each one timing
  *    out on its own (see `beforeRequest`, used by the axios interceptor);
  *  - shows the "waking" notice only when something is actually waiting and
  *    only after a short grace period, so a warm server never flashes it;
  *  - re-checks when the tab becomes visible again after a long break, and
- *    sends a light heartbeat while the tab is visible so an active visitor
- *    doesn't hit a cold server mid-session.
+ *    sends a light heartbeat while the tab is visible, so a restart during a
+ *    visit shows the notice instead of a failed request.
  *
  * Built as a factory with injectable fetch/clock so it can be unit-tested.
  */

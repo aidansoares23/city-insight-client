@@ -187,7 +187,7 @@ export default function Methodology() {
         <PageSection
           id="scores"
           title="How the livability score works"
-          subtitle="Five signals, each scored 0–100, then blended with these weights. Safety, rent, climate and air quality are scored against every other city (best gets 100, worst gets 0); the resident rating is scored on its own 1–10 scale."
+          subtitle="Five signals, each scored 0–100, then blended with these weights. Each is scored on a fixed scale, not against the other cities, so a city’s score moves only when its own data does. The resident rating uses its own 1–10 scale."
         >
           <WeightStrip />
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-slate-600">
@@ -327,7 +327,8 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
                 <p>
                   Each review rates four categories with whole numbers from 1 to 10. Its overall score is the
                   average of the four, rounded. A city’s averages are recalculated on every new, edited or
-                  deleted review. Written comments can be up to 800 characters.
+                  deleted review. Written comments can be up to 800 characters, and the optional questions (a spot
+                  most people miss, what surprised you, who it suits) up to 300 each. Answers don’t change any score.
                 </p>
               }
             >

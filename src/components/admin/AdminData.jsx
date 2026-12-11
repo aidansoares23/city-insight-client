@@ -67,6 +67,36 @@ function LivabilityTool() {
   );
 }
 
+function ReloadTool() {
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState({ kind: "ok", text: "" });
+
+  async function run() {
+    setBusy(true);
+    setNotice({ kind: "ok", text: "" });
+    try {
+      await adminApi.reload();
+      setNotice({ kind: "ok", text: "Done. The next visit to each page loads fresh data." });
+    } catch (err) {
+      setNotice({ kind: "error", text: errorText(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Panel
+      title="Reload data"
+      note="After a data run from the command line, the server keeps showing its saved copy for up to 6 hours. This drops it. Pages can still take up to an hour to update while the CDN copy expires."
+    >
+      <Button size="sm" variant="secondary" onClick={run} disabled={busy}>
+        {busy ? "Reloading…" : "Reload"}
+      </Button>
+      <Notice kind={notice.kind}>{notice.text}</Notice>
+    </Panel>
+  );
+}
+
 const SOURCES = [
   { key: "census", label: "Census", note: "population, rent, income" },
   { key: "fbi", label: "FBI", note: "crime → safety score" },
@@ -308,6 +338,7 @@ export default function AdminData() {
       <SummaryTool cities={cities} />
       <AttractionsTool cities={cities} />
       <LivabilityTool />
+      <ReloadTool />
     </div>
   );
 }

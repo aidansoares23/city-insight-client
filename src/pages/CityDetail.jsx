@@ -8,6 +8,8 @@ import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
+import LocalTips from "@/components/reviews/LocalTips";
+import { pickLocalTips } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
@@ -192,6 +194,9 @@ export default function CityDetail() {
     return publicReviews.filter((review) => review?.id !== myReview.id);
   }, [publicReviews, myReview]);
 
+  // From the reviews already loaded (the first page), so it costs no extra request.
+  const localTips = useMemo(() => pickLocalTips(publicReviews), [publicReviews]);
+
   /** Opens the delete confirmation dialog. */
   const openDeleteConfirm = useCallback(() => {
     setIsConfirmDeleteOpen(true);
@@ -272,6 +277,7 @@ export default function CityDetail() {
   const traits = cityTraits(metrics);
   const navItems = [
     { href: "#overview", label: "Overview" },
+    ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
     { href: "#numbers", label: "Numbers" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     { href: "#location", label: "Map" },
@@ -418,6 +424,12 @@ export default function CityDetail() {
             </div>
           )}
         </section>
+
+        {localTips.length > 0 && (
+          <PageSection id="from-locals" title="From locals" subtitle="Things you won't find in the numbers, from people who live here or have been.">
+            <LocalTips tips={localTips} />
+          </PageSection>
+        )}
 
         {/* Numbers */}
         <PageSection
