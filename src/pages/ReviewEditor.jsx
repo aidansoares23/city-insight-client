@@ -85,21 +85,20 @@ export default function ReviewEditor() {
 
   usePageTitle(pageTitle);
 
-  useEffect(() => {
-    if (authLoading) return;
-    if (!slug) return;
-
-    if (!user) {
-      setMode("create");
-      setForm(makeEmptyReviewForm());
-      setIsLoading(false);
-      setError("");
-      return;
-    }
-
-    let alive = true;
+  // Another city's review (or another account): show loading again. Adjusted during
+  // render so the effect below only fetches. The route needs sign-in (RequireAuth).
+  const reviewKey = `${user?.sub ?? ""}:${slug ?? ""}`;
+  const [loadedKey, setLoadedKey] = useState(reviewKey);
+  if (reviewKey !== loadedKey) {
+    setLoadedKey(reviewKey);
     setIsLoading(true);
     setError("");
+  }
+
+  useEffect(() => {
+    if (authLoading || !slug || !user) return;
+
+    let alive = true;
 
     fetchMyReview(slug)
       .then((review) => {

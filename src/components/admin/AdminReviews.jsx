@@ -89,34 +89,33 @@ export default function AdminReviews() {
       .catch(() => {});
   }, []);
 
-  const load = useCallback(async (params) => {
-    setLoading(true);
-    try {
-      setData(await adminApi.reviews(params));
-    } catch (err) {
-      setNotice({ kind: "error", text: errorText(err, "Couldn't load reviews.") });
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  // State changes only once the request settles; callers that show a spinner set `loading` first.
+  const load = useCallback(
+    (params) =>
+      adminApi
+        .reviews(params)
+        .then(setData, (err) => setNotice({ kind: "error", text: errorText(err, "Couldn't load reviews.") }))
+        .finally(() => setLoading(false)),
+    [],
+  );
 
   // Reports don't depend on the search, and listing them reads every report, so they
   // load when the page opens and after an action, not on each search.
-  const loadReports = useCallback(async () => {
-    try {
-      setReports(await adminApi.reports());
-    } catch (err) {
-      setNotice({ kind: "error", text: errorText(err, "Couldn't load reports.") });
-    }
-  }, []);
+  const loadReports = useCallback(
+    () =>
+      adminApi
+        .reports()
+        .then(setReports, (err) => setNotice({ kind: "error", text: errorText(err, "Couldn't load reports.") })),
+    [],
+  );
 
   useEffect(() => {
     loadReports();
   }, [loadReports]);
 
+  // A new city starts a fresh search (the select's handler clears the box and shows the spinner).
   useEffect(() => {
     load({ cityId, q: "" });
-    setQ("");
   }, [cityId, load]);
 
   async function act(id, fn, done) {
@@ -139,6 +138,7 @@ export default function AdminReviews() {
         className="flex flex-wrap gap-3"
         onSubmit={(e) => {
           e.preventDefault();
+          setLoading(true);
           load({ cityId, q });
         }}
       >
@@ -154,7 +154,11 @@ export default function AdminReviews() {
         </label>
         <label>
           <span className="sr-only">City</span>
-          <select value={cityId} onChange={(e) => setCityId(e.target.value)} className={selectClass}>
+          <select value={cityId} onChange={(e) => {
+              setCityId(e.target.value);
+              setQ("");
+              setLoading(true);
+            }} className={selectClass}>
             <option value="">All cities</option>
             {cities.map((c) => (
               <option key={c.slug} value={c.slug}>

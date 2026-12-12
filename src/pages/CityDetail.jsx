@@ -177,7 +177,8 @@ export default function CityDetail() {
     }
   }, [user, slug, isFavorited, goLoginAndReturn, setIsFavorited]);
 
-  const hasMyReview = !!myReview?.id;
+  const myReviewId = myReview?.id ?? null;
+  const hasMyReview = Boolean(myReviewId);
 
   /**
    * Derived state enum for the "Your Review" section.
@@ -212,15 +213,13 @@ export default function CityDetail() {
 
     try {
       await deleteMyReviewApi(slug);
-      const deletedReviewId = myReview?.id;
       setMyReview(null);
-
-      removeReview(deletedReviewId);
+      removeReview(myReviewId);
     } catch (err) {
       console.error(err);
       setDeleteError("Couldn’t delete your review. Try again.");
     }
-  }, [slug, myReview?.id, setMyReview, removeReview]);
+  }, [slug, myReviewId, setMyReview, removeReview]);
 
   // ---------------------------------------------------------------------------
   // Render

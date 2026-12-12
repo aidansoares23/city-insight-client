@@ -32,20 +32,27 @@ export default function AdminOverview() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  async function load() {
-    setLoading(true);
-    setError("");
-    try {
-      setData(await adminApi.overview());
-    } catch (err) {
-      setError(errorText(err, "Couldn't load the overview."));
-    } finally {
-      setLoading(false);
-    }
+  // State changes only once the request settles, so the effect can call it on open.
+  function fetchOverview() {
+    return adminApi
+      .overview()
+      .then(
+        (next) => {
+          setData(next);
+          setError("");
+        },
+        (err) => setError(errorText(err, "Couldn't load the overview.")),
+      )
+      .finally(() => setLoading(false));
   }
   useEffect(() => {
-    load();
+    fetchOverview();
   }, []);
+
+  function refresh() {
+    setLoading(true);
+    fetchOverview();
+  }
 
   if (loading && !data) return <Loading />;
   if (error && !data) return <ErrorMessage message={error} />;
@@ -56,7 +63,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
-        <RowButton onClick={load} disabled={loading} className="inline-flex items-center gap-1.5">
+        <RowButton onClick={refresh} disabled={loading} className="inline-flex items-center gap-1.5">
           <RefreshCw className={loading ? "h-3.5 w-3.5 animate-spin" : "h-3.5 w-3.5"} />
           Refresh
         </RowButton>

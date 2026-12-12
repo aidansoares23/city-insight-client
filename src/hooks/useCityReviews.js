@@ -41,7 +41,7 @@ export function applyReaction(entry, type) {
  */
 export function useCityReviews(slug) {
   const [reviews, setReviews] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(Boolean(slug));
   const [error, setError] = useState("");
   const [nextCursor, setNextCursor] = useState(null);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -50,13 +50,19 @@ export function useCityReviews(slug) {
   // reviewIds with a reaction request in flight
   const [reactingIds, setReactingIds] = useState(() => new Set());
 
-  useEffect(() => {
-    if (!slug) return undefined;
-    let active = true;
-    setIsLoading(true);
+  // A new city starts from an empty list (adjusted during render, so the effect only fetches).
+  const [shownSlug, setShownSlug] = useState(slug);
+  if (slug !== shownSlug) {
+    setShownSlug(slug);
+    setIsLoading(Boolean(slug));
     setReviews([]);
     setNextCursor(null);
     setError("");
+  }
+
+  useEffect(() => {
+    if (!slug) return undefined;
+    let active = true;
 
     api
       .get(`${reviewsPath(slug)}?${buildReviewsQuery({ pageSize: REVIEW_PAGE_SIZE })}`)
