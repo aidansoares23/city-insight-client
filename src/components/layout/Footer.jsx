@@ -21,7 +21,7 @@ export default function Footer() {
           <BrandMark />
           <p className="text-sm text-slate-500">
             California cities, through data and the people who live there.
-            <br className="hidden sm:block" /> © {new Date().getFullYear()} · For educational purposes only.
+            <br className="hidden sm:block" /> © {new Date().getFullYear()} · Built on public data. Not financial or real estate advice.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 text-sm sm:gap-y-2 text-slate-600">
