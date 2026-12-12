@@ -24,12 +24,12 @@ export default function AdminUsers() {
   const [notice, setNotice] = useState({ kind: "ok", text: "" });
   const [confirm, setConfirm] = useState(null);
 
-  async function load() {
-    try {
-      setUsers((await adminApi.users()).users);
-    } catch (err) {
-      setNotice({ kind: "error", text: errorText(err, "Couldn't load users.") });
-    }
+  // State changes only once the request settles (no synchronous setState when called from the effect).
+  function load() {
+    return adminApi.users().then(
+      (res) => setUsers(res.users),
+      (err) => setNotice({ kind: "error", text: errorText(err, "Couldn't load users.") }),
+    );
   }
   useEffect(() => {
     load();

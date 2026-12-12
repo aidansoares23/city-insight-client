@@ -144,10 +144,12 @@ function ConfirmDialog({
 }) {
   const [inputValue, setInputValue] = React.useState("");
 
-  // Reset input when dialog opens/closes
-  React.useEffect(() => {
+  // Clear the typed confirmation when the dialog closes (adjusted during render, not in an effect).
+  const [wasOpen, setWasOpen] = React.useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (!open) setInputValue("");
-  }, [open]);
+  }
 
   const confirmed =
     !requireConfirmText ||

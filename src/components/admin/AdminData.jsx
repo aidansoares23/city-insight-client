@@ -144,11 +144,12 @@ function ResyncTool({ cities }) {
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState({ kind: "ok", text: "" });
 
-  // A preview belongs to one city + source.
-  useEffect(() => {
+  // A preview belongs to one city + source, so changing either clears it.
+  const clearing = (set) => (value) => {
+    set(value);
     setPreview(null);
     setNotice({ kind: "ok", text: "" });
-  }, [cityId, source]);
+  };
 
   async function run(dryRun) {
     setBusy(dryRun ? "preview" : "apply");
@@ -176,7 +177,7 @@ function ResyncTool({ cities }) {
   return (
     <Panel title="Re-sync a city" note="Fetch one city again from a public source. Preview first; nothing is saved until you apply.">
       <div className="flex flex-wrap items-center gap-3">
-        <CitySelect cities={cities} value={cityId} onChange={setCityId} />
+        <CitySelect cities={cities} value={cityId} onChange={clearing(setCityId)} />
         <div role="radiogroup" aria-label="Source" className="inline-flex rounded-full border border-line p-1">
           {SOURCES.map((s) => (
             <button
@@ -185,7 +186,7 @@ function ResyncTool({ cities }) {
               role="radio"
               aria-checked={source === s.key}
               title={s.note}
-              onClick={() => setSource(s.key)}
+              onClick={() => clearing(setSource)(s.key)}
               className={
                 source === s.key
                   ? "rounded-full bg-ink px-3 py-1 text-sm text-white"

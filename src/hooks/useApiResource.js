@@ -15,13 +15,19 @@ import { useCallback, useEffect, useState } from "react";
 export function useApiResource(load, deps, { enabled = true, initial = null } = {}) {
   const [state, setState] = useState({ data: initial, error: null, loading: enabled });
 
+  // When the inputs change, start over from `initial`. Done during render (React's
+  // "previous value" pattern) so the effect below only fetches and never sets state
+  // synchronously.
+  const key = [enabled, ...deps];
+  const [prevKey, setPrevKey] = useState(key);
+  if (key.length !== prevKey.length || key.some((value, i) => !Object.is(value, prevKey[i]))) {
+    setPrevKey(key);
+    setState({ data: initial, error: null, loading: enabled });
+  }
+
   useEffect(() => {
-    if (!enabled) {
-      setState({ data: initial, error: null, loading: false });
-      return undefined;
-    }
+    if (!enabled) return undefined;
     let active = true;
-    setState({ data: initial, error: null, loading: true });
     Promise.resolve()
       .then(load)
       .then(
