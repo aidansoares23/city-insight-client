@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { to: "/cities", label: "Explore" },
   { to: "/compare", label: "Compare" },
   { to: "/quiz", label: "City Match" },
+  { to: "/your-city", label: "Your city" },
   { to: "/ask", label: "Ask", aiOnly: true },
 ];
 

@@ -40,6 +40,9 @@ import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews"
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import { personalScore } from "@/lib/personalFit";
 import { apiPath } from "@/lib/apiPath";
+import AskLocals from "@/components/reviews/AskLocals";
+import { fetchQuestions } from "@/lib/questions";
+import { getYourCity, setYourCity } from "@/lib/yourCity";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
@@ -204,6 +207,8 @@ export default function CityDetail() {
 
   // From the reviews already loaded (the first page), so it costs no extra request.
   const localTips = useMemo(() => pickLocalTips(publicReviews), [publicReviews]);
+  const questionsRes = useApiResource(() => fetchQuestions(slug), [slug], { initial: [] });
+  const [isYourCity, setIsYourCity] = useState(() => getYourCity() === slug);
 
   /** Opens the delete confirmation dialog. */
   const openDeleteConfirm = useCallback(() => {
@@ -303,6 +308,7 @@ export default function CityDetail() {
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
     ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
+    { href: "#ask-a-local", label: "Ask a local" },
   ];
 
   return (
@@ -739,6 +745,43 @@ export default function CityDetail() {
               </Button>
             </div>
           ) : null}
+        </PageSection>
+
+        {/* Ask a local: questions from people deciding, answered by residents */}
+        <PageSection
+          id="ask-a-local"
+          title="Ask a local"
+          subtitle={
+            questionsRes.data?.length
+              ? "Questions from people thinking of moving here, answered by people who live here."
+              : "Something the numbers don't answer? People who live here can."
+          }
+          aside={
+            isYourCity ? (
+              <Link to="/your-city" className="text-sm font-medium text-sky-deep underline-offset-4 hover:underline">
+                This is your city
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setYourCity(slug);
+                  setIsYourCity(true);
+                }}
+                className="text-sm font-medium text-slate-500 underline-offset-4 hover:text-ink hover:underline"
+              >
+                Live here? Make it your city
+              </button>
+            )
+          }
+        >
+          <AskLocals
+            slug={slug}
+            cityName={city.name}
+            questions={questionsRes.data}
+            onQuestionsChange={questionsRes.setData}
+            limit={5}
+          />
         </PageSection>
       </div>
     </div>

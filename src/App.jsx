@@ -24,6 +24,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Admin = lazy(() => import("./pages/Admin"));
+const YourCity = lazy(() => import("./pages/YourCity"));
 
 /** Route guard that redirects unauthenticated users to `/login`, preserving the intended path in router state. */
 function RequireAuth({ children }) {
@@ -90,6 +91,7 @@ export default function App() {
             <Route path="/compare" element={<Compare />} />
             <Route path="/ask" element={<AiQuery />} />
             <Route path="/quiz" element={<Quiz />} />
+            <Route path="/your-city" element={<YourCity />} />
 
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<Terms />} />

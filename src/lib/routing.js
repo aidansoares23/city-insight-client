@@ -36,6 +36,7 @@ const PAGE_LABELS = {
   "/cities": "Explore",
   "/compare": "Compare",
   "/quiz": "City Match",
+  "/your-city": "Your city",
   "/ask": "Ask",
   "/methodology": "How it works",
   "/privacy": "the privacy policy",
