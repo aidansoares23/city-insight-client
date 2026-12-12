@@ -19,14 +19,19 @@ export default defineConfig({
     extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Only React gets a named chunk (it rarely changes, so it stays cached across deploys).
         // Charts, map and markdown are left to Vite, which ships each with the lazy page that
         // uses it. Naming them here made every page load them: a named chunk also takes the
         // small helpers they share with the app (clsx, jsx-runtime), so the entry imported it.
-        manualChunks: {
-          "vendor-react": ["react", "react/jsx-runtime", "react-dom", "react-dom/client", "react-router-dom"],
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor-react",
+              test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            },
+          ],
         },
       },
     },
