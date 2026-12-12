@@ -1,4 +1,4 @@
-import { connectionLabel } from "@/lib/reviewPrompts";
+import { reviewerLabel } from "@/lib/reviewPrompts";
 
 /**
  * "From locals": a few short answers from reviews (a spot people miss, what
@@ -8,7 +8,7 @@ export default function LocalTips({ tips }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {tips.map(({ review, answer }) => {
-        const who = connectionLabel(review.connection);
+        const who = reviewerLabel(review);
         return (
           <li key={review.id} className="rounded-2xl bg-canvas px-5 py-5">
             <p className="text-xs font-medium text-slate-500">{answer.label}</p>

@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import api from "@/services/api";
-import { FALLBACK_NORMS, scoreCity, toCalculatorNorms } from "@/lib/livabilityNorms";
+import { useState } from "react";
+import { scoreCity } from "@/lib/livabilityNorms";
 import { Star, Shield, DollarSign, Wind, Info, Users, Wallet, Sun } from "lucide-react";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
 import { toOutOf10, clamp01 } from "@/lib/format";
@@ -8,23 +7,6 @@ import { cn } from "@/utils/utils";
 
 // A typical city: the median of each public signal (2026-12-08), with a few good reviews.
 const DEFAULTS = { review: 7, reviews: 3, safety: 7.6, rent: 2100, income: 97000, aqi: 32, comfy: 264 };
-
-/** The live ranges, starting from the fallback until they load. */
-function useLivabilityNorms() {
-  const [norms, setNorms] = useState(FALLBACK_NORMS);
-  useEffect(() => {
-    let active = true;
-    api
-      .get("/livability/norms")
-      .then(({ data }) => active && data?.norms && setNorms(toCalculatorNorms(data.norms)))
-      .catch(() => {}); // the fallback is close enough for a demo
-    return () => {
-      active = false;
-    };
-  }, []);
-  return norms;
-}
-
 
 function ScoreRing({ score100 }) {
   const r = 72;
@@ -169,7 +151,6 @@ function SliderInput({ icon: Icon, label, description, value, min, max, step, on
 // ---------------------------------------------------------------------------
 
 export default function LivabilityBreakdown() {
-  const norms = useLivabilityNorms();
   const [review,  setReview]  = useState(DEFAULTS.review);
   const [reviews, setReviews] = useState(DEFAULTS.reviews);
   const [safety,  setSafety]  = useState(DEFAULTS.safety);
@@ -180,7 +161,6 @@ export default function LivabilityBreakdown() {
 
   const { reviewScore, safetyScore, rentScore, aqiScore, climateScore, livability, shares, rentShare } = scoreCity(
     { review, reviews, safety, rent, income, aqi, comfy },
-    norms,
   );
 
   return (

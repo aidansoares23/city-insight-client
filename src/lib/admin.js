@@ -11,6 +11,8 @@ export const adminApi = {
   hideReview: (id) => api.post(apiPath`/admin/reviews/${id}/hide`).then((r) => r.data),
   unhideReview: (id) => api.post(apiPath`/admin/reviews/${id}/unhide`).then((r) => r.data),
   deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
+  reports: () => api.get("/admin/reports").then((r) => r.data?.reports ?? []),
+  dismissReports: (id) => api.post(apiPath`/admin/reports/${id}/dismiss`).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
   reload: () => api.post("/admin/data/reload").then((r) => r.data),
   // These can be slow (OpenAQ retries, a model call, OpenStreetMap often 30–60s), so no client timeout.
@@ -19,6 +21,8 @@ export const adminApi = {
   attractions: (cityId) => api.post("/admin/data/attractions", { cityId }, { timeout: 0 }).then((r) => r.data),
   dataRuns: () => api.get("/admin/data/runs").then((r) => r.data?.runs ?? []),
   cityHistory: (slug) => api.get(apiPath`/admin/data/history/${slug}`).then((r) => r.data),
+  aiSettings: () => api.get("/admin/settings/ai").then((r) => r.data),
+  setAiSettings: (patch) => api.put("/admin/settings/ai", patch).then((r) => r.data),
   users: () => api.get("/admin/users").then((r) => r.data),
   resetQuota: (uid) => api.post(apiPath`/admin/users/${uid}/quota-reset`).then((r) => r.data),
   suspend: (uid, suspended) =>

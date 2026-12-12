@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { factLine, factParts, matchCities, filterAndSort, groupByRegion, pickFeatured, previewCities, regionBlurb, regionFacts, regionOf, regionsPresent, SORTS } from "./browse";
+import { factParts, matchCities, filterAndSort, groupByRegion, pickFeatured, previewCities, regionBlurb, regionFacts, regionOf, regionsPresent, SORTS } from "./browse";
 
 const cities = [
   { slug: "san-jose-ca", name: "San Jose", state: "CA", medianRent: 3000, safetyScore: 6, population: 970000 },
@@ -130,7 +130,13 @@ describe("pickFeatured", () => {
   });
 });
 
-describe("factLine", () => {
+// How the city list joins the parts: "lead · rest".
+const factLine = (city, sort = "name") => {
+  const { lead, rest } = factParts(city, sort);
+  return [lead, rest].filter(Boolean).join(" · ");
+};
+
+describe("factParts, joined", () => {
   const city = { medianRent: 1324, population: 93000, safetyScore: 6.04, livabilityScore: 62.6, reviewCount: 1 };
   it("shows rent and population by default", () => {
     expect(factLine(city)).toBe("$1,324/mo · 93K people");

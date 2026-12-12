@@ -1,5 +1,5 @@
 import { useNavigate, useParams, useLocation, Link } from "react-router-dom";
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import api from "@/services/api";
@@ -9,14 +9,14 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import LocalTips from "@/components/reviews/LocalTips";
-import { pickLocalTips } from "@/lib/reviewPrompts";
+import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
 import CityMap from "@/components/city/CityMap";
-import { mapsUrl } from "@/lib/maps";
+import { mapsUrl, numberedPlaces, placeId } from "@/lib/maps";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
@@ -30,7 +30,8 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait } from "@/components/city/CityDetailParts";
+import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait, GettingAway } from "@/components/city/CityDetailParts";
+import { gettingAway } from "@/lib/nearby";
 import { cityTraits } from "@/lib/traits";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
@@ -40,11 +41,6 @@ import { apiPath } from "@/lib/apiPath";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
-
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
 
 const ATTRACTION_CATEGORIES = [
   { key: "attractions", label: "Attractions" },
@@ -93,7 +89,6 @@ export default function CityDetail() {
     reviews: publicReviews,
     isLoading: isPublicLoading,
     error: reviewsError,
-    setError: setReviewsError,
     nextCursor: nextPageCursor,
     isLoadingMore,
     loadMore,
@@ -103,6 +98,8 @@ export default function CityDetail() {
     removeReview,
   } = useCityReviews(slug);
   const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
+  // Its own message, so a failed delete doesn't hide everyone else's reviews.
+  const [deleteError, setDeleteError] = useState("");
 
   const favoriteResource = useApiResource(
     () => fetchIsFavorite(slug),
@@ -112,6 +109,7 @@ export default function CityDetail() {
   const isFavorited = Boolean(favoriteResource.data);
   const setIsFavorited = favoriteResource.setData;
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
+  const [favoriteError, setFavoriteError] = useState("");
 
   const attractionsResource = useApiResource(
     () => api.get(apiPath`/cities/${slug}/attractions`).then((res) => res.data),
@@ -120,6 +118,8 @@ export default function CityDetail() {
   const attractions = attractionsResource.data;
   const isAttractionsLoading = attractionsResource.loading;
   const [activeAttractionCategory, setActiveAttractionCategory] = useState("attractions");
+  // The place whose card and map pin are highlighted together.
+  const [activePlaceId, setActivePlaceId] = useState(null);
 
   const summaryResource = useApiResource(
     () => api.get(apiPath`/cities/${slug}/summary`).then((res) => res.data),
@@ -127,7 +127,8 @@ export default function CityDetail() {
   );
   const summary = summaryResource.data;
   const isSummaryLoading = summaryResource.loading;
-  const summaryError = Boolean(summaryResource.error);
+  // No summary (none written, AI off, or the request failed): the overview is just the score.
+  const showSummary = isSummaryLoading || Boolean(summary?.summary);
 
   const city = cityData?.city ?? null;
   const stats = cityData?.stats ?? null;
@@ -135,6 +136,11 @@ export default function CityDetail() {
 
   // averages can be nested under stats.averages or flat on stats
   const avgRatings = stats?.averages ?? stats ?? {};
+  // Tags at least two reviewers picked (the server filters), labelled; at most 8.
+  const topTags = (stats?.topTags ?? [])
+    .map((t) => ({ ...t, label: tagLabel(t.tag) }))
+    .filter((t) => t.label)
+    .slice(0, 8);
 
   usePageTitle(
     city?.name && city?.state ? `${city.name}, ${city.state}` : null,
@@ -145,10 +151,6 @@ export default function CityDetail() {
     navigate("/login", { state: { returnTo } });
   }, [navigate, returnTo]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]); // scroll to top of page when a new page is loaded
-
   /** Toggles this city's favorite status. Redirects to login if the user is signed out. */
   const toggleFavorite = useCallback(async () => {
     if (!user) {
@@ -157,6 +159,7 @@ export default function CityDetail() {
     }
 
     setIsFavoriteLoading(true);
+    setFavoriteError("");
 
     try {
       if (isFavorited) {
@@ -168,6 +171,7 @@ export default function CityDetail() {
       }
     } catch (err) {
       console.error(err);
+      setFavoriteError(isFavorited ? "Couldn’t remove this from your favorites. Try again." : "Couldn’t save this to your favorites. Try again.");
     } finally {
       setIsFavoriteLoading(false);
     }
@@ -204,6 +208,7 @@ export default function CityDetail() {
   /** Calls the API to permanently delete the current user's review, then removes it from local state. */
   const executeDelete = useCallback(async () => {
     if (!slug) return;
+    setDeleteError("");
 
     try {
       await deleteMyReviewApi(slug);
@@ -213,9 +218,9 @@ export default function CityDetail() {
       removeReview(deletedReviewId);
     } catch (err) {
       console.error(err);
-      setReviewsError("Failed to delete review.");
+      setDeleteError("Couldn’t delete your review. Try again.");
     }
-  }, [slug, myReview?.id, setMyReview, removeReview, setReviewsError]);
+  }, [slug, myReview?.id, setMyReview, removeReview]);
 
   // ---------------------------------------------------------------------------
   // Render
@@ -248,11 +253,22 @@ export default function CityDetail() {
   const hasGallery = getCityPhotos(slug).length > 0;
   const fromCompare = location.state?.from === "compare";
   // Hide "Things to do" entirely once we know a city has no places at all.
+  // Nearest parks, skiing and airports; null without coordinates.
+  const getaways = gettingAway(cityLat, cityLng);
   const hasPlaces =
     isAttractionsLoading ||
     ATTRACTION_CATEGORIES.some(
       (c) => (attractions?.categories?.[c.key]?.length ?? 0) > 0,
     );
+  const hasCoords = Number.isFinite(cityLat) && Number.isFinite(cityLng);
+  // With places to show, the map moves into "Things to do" and gets their pins.
+  const mapInPlaces = hasPlaces && hasCoords;
+  const activePlaces = attractions?.categories?.[activeAttractionCategory] ?? [];
+  const mapsLink = hasCoords ? (
+    <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>
+      Open in Google Maps
+    </a>
+  ) : null;
 
   // Action shown in the reviews header
   let myReviewAction = null;
@@ -279,8 +295,9 @@ export default function CityDetail() {
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
     { href: "#numbers", label: "Numbers" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
-    { href: "#location", label: "Map" },
+    ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
+    ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
   ];
 
@@ -346,6 +363,11 @@ export default function CityDetail() {
           </Button>
         </div>
       </div>
+      {favoriteError ? (
+        <p role="alert" className="mt-2 text-sm text-rose-700 sm:text-right">
+          {favoriteError}
+        </p>
+      ) : null}
 
       <PageNav items={navItems} label="" className="mt-8" />
 
@@ -353,59 +375,52 @@ export default function CityDetail() {
         {/* At a glance: the snapshot, the score, and what it's like. The nav already says "Overview". */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12">
-            <div>
-              {isSummaryLoading ? (
-                <div className="space-y-3">
-                  <div className="h-4 w-full animate-pulse rounded-full bg-slate-100" />
-                  <div className="h-4 w-11/12 animate-pulse rounded-full bg-slate-100" />
-                  <div className="h-4 w-4/6 animate-pulse rounded-full bg-slate-100" />
-                </div>
-              ) : summaryError ? (
-                <p className="text-slate-500">
-                  The overview didn’t load. The numbers below are still up to
-                  date.
-                </p>
-              ) : summary?.summary ? (
-                <div>
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      ...SAFE_MARKDOWN,
-                      p: ({ children }) => (
-                        <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
-                          {children}
-                        </p>
-                      ),
-                      strong: ({ children }) => (
-                        <strong className="font-semibold text-ink">
-                          {children}
-                        </strong>
-                      ),
-                      ul: ({ children }) => (
-                        <ul className="mb-4 ml-5 list-disc space-y-1 text-[17px] leading-[1.75] text-slate-700">
-                          {children}
-                        </ul>
-                      ),
-                      li: ({ children }) => <li>{children}</li>,
-                    }}
-                  >
-                    {stripSummaryHeader(summary.summary, city.name)}
-                  </ReactMarkdown>
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Written by AI from this page’s data and reviews
-                    {summary.generatedAt
-                      ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
-                      : ""}
-                  </p>
-                </div>
-              ) : (
-                <p className="text-slate-500">
-                  An overview for this city isn’t ready yet.
-                </p>
-              )}
-            </div>
+          <div className={showSummary ? "grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12" : "max-w-md"}>
+            {showSummary && (
+              <div>
+                {isSummaryLoading ? (
+                  <div className="space-y-3">
+                    <div className="h-4 w-full animate-pulse rounded-full bg-slate-100" />
+                    <div className="h-4 w-11/12 animate-pulse rounded-full bg-slate-100" />
+                    <div className="h-4 w-4/6 animate-pulse rounded-full bg-slate-100" />
+                  </div>
+                ) : (
+                  <div>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        ...SAFE_MARKDOWN,
+                        p: ({ children }) => (
+                          <p className="mb-4 text-[17px] leading-[1.75] text-slate-700 last:mb-0">
+                            {children}
+                          </p>
+                        ),
+                        strong: ({ children }) => (
+                          <strong className="font-semibold text-ink">
+                            {children}
+                          </strong>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="mb-4 ml-5 list-disc space-y-1 text-[17px] leading-[1.75] text-slate-700">
+                            {children}
+                          </ul>
+                        ),
+                        li: ({ children }) => <li>{children}</li>,
+                      }}
+                    >
+                      {stripSummaryHeader(summary.summary, city.name)}
+                    </ReactMarkdown>
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Written by AI from this page’s data and reviews
+                      {summary.generatedAt
+                        ? ` · ${new Date(summary.generatedAt).toLocaleDateString()}`
+                        : ""}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
             <LivabilityPanel
               score={livabilityScore}
               reviewCount={reviewCount}
@@ -494,45 +509,37 @@ export default function CityDetail() {
           </PageSection>
         )}
 
-        {/* Map */}
-        <PageSection
-          id="location"
-          title="Where it is"
-          aside={
-            Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-              <a
-                href={mapsUrl(cityLat, cityLng)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={SOURCE_LINK}
-              >
-                Open in Google Maps
-              </a>
-            ) : null
-          }
-        >
-          {Number.isFinite(cityLat) && Number.isFinite(cityLng) ? (
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <CityMap
-                cityName={city.name}
-                state={city.state}
-                lat={cityLat}
-                lng={cityLng}
-              />
-            </div>
-          ) : (
-            <p className="text-slate-500">
-              We don’t have a map location for this city yet.
-            </p>
-          )}
-        </PageSection>
+        {/* Map (on its own only when there are no places to pin) */}
+        {!mapInPlaces && (
+          <PageSection
+            id="location"
+            title="Where it is"
+            aside={mapsLink}
+          >
+            {hasCoords ? (
+              <div className="overflow-hidden rounded-3xl border border-line">
+                <CityMap
+                  cityName={city.name}
+                  state={city.state}
+                  lat={cityLat}
+                  lng={cityLng}
+                />
+              </div>
+            ) : (
+              <p className="text-slate-500">
+                We don’t have a map location for this city yet.
+              </p>
+            )}
+          </PageSection>
+        )}
 
-        {/* Things to do */}
+        {/* Things to do, with the map and a numbered pin for each place */}
         {hasPlaces && (
           <PageSection
             id="things-to-do"
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
+            aside={mapsLink}
           >
             <div className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-0.5 scrollbar-none">
               {ATTRACTION_CATEGORIES.map((category) => (
@@ -540,7 +547,10 @@ export default function CityDetail() {
                   key={category.key}
                   type="button"
                   aria-pressed={activeAttractionCategory === category.key}
-                  onClick={() => setActiveAttractionCategory(category.key)}
+                  onClick={() => {
+                    setActiveAttractionCategory(category.key);
+                    setActivePlaceId(null);
+                  }}
                   className={
                     activeAttractionCategory === category.key
                       ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3.5 text-sm sm:px-4 font-medium text-white"
@@ -552,26 +562,55 @@ export default function CityDetail() {
               ))}
             </div>
 
+            {mapInPlaces && (
+              <div className="mb-5 overflow-hidden rounded-3xl border border-line">
+                <CityMap
+                  cityName={city.name}
+                  state={city.state}
+                  lat={cityLat}
+                  lng={cityLng}
+                  places={numberedPlaces(activePlaces)}
+                  activeId={activePlaceId}
+                  onSelect={setActivePlaceId}
+                />
+              </div>
+            )}
+
             {isAttractionsLoading ? (
               <Loading label="Loading places…" />
+            ) : activePlaces.length === 0 ? (
+              <p className="text-slate-500">Nothing here yet.</p>
             ) : (
-              (() => {
-                const activePlaces =
-                  attractions?.categories?.[activeAttractionCategory] ?? [];
-                return activePlaces.length === 0 ? (
-                  <p className="text-slate-500">Nothing here yet.</p>
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {activePlaces.map((place) => (
-                      <AttractionCard
-                        key={place.fsqId ?? place.name}
-                        place={place}
-                      />
-                    ))}
-                  </div>
-                );
-              })()
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {activePlaces.map((place, i) => {
+                  const id = placeId(place);
+                  // Only a place with a pin gets its number, so every number on a card is on the map.
+                  const pinned = mapInPlaces && Number.isFinite(place.lat) && Number.isFinite(place.lng);
+                  return (
+                    <AttractionCard
+                      key={id}
+                      place={place}
+                      cityName={city.name}
+                      number={pinned ? i + 1 : null}
+                      active={id === activePlaceId}
+                      onActivate={() => setActivePlaceId(id)}
+                      onDeactivate={() => setActivePlaceId((cur) => (cur === id ? null : cur))}
+                    />
+                  );
+                })}
+              </div>
             )}
+          </PageSection>
+        )}
+
+        {/* Getting away: its own section, so it stays put wherever the map is */}
+        {getaways && (
+          <PageSection
+            id="getting-away"
+            title="Getting away"
+            subtitle="The nearest parks, skiing and airports. Straight-line distances, as the crow flies; drives are longer."
+          >
+            <GettingAway places={getaways} />
           </PageSection>
         )}
 
@@ -607,6 +646,19 @@ export default function CityDetail() {
               )}
             </div>
           )}
+
+          {topTags.length > 0 && (
+            <div className="mb-10 max-w-3xl">
+              <h3 className="text-sm font-medium text-ink">What locals agree on</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {topTags.map(({ tag, label, count }) => (
+                  <li key={tag} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-slate-700">
+                    {label} <span className="tabular-nums text-slate-500">· {count}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div id="your-review" className="scroll-mt-24">
             {myReviewState === "review_loading" ? (
               <Loading label="Loading your review…" />
@@ -620,6 +672,7 @@ export default function CityDetail() {
                   editTo={`/cities/${slug}/review`}
                   onDelete={openDeleteConfirm}
                 />
+                <ErrorMessage className="mt-3" message={deleteError} />
               </div>
             ) : null}
           </div>
@@ -662,6 +715,7 @@ export default function CityDetail() {
                     isOwnReview={false}
                     onReactionChange={handleReactionChange}
                     reactionsDisabled={reactingReviewIds.has(review?.id)}
+                    reportable
                   />
                 );
               })}

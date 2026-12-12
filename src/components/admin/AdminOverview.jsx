@@ -5,6 +5,7 @@ import { fmtDateTime } from "@/lib/datetime";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { DayBars, Panel, RowButton, Stat } from "./AdminParts";
+import AiSwitches from "./AdminAiSwitches";
 
 const FEEDBACK_KIND = { bug: "Broken", data: "Wrong data", idea: "Idea", other: "Other" };
 const FEEDBACK_IMPACT = { minor: "Minor", annoying: "Annoying", blocking: "Stops them" };
@@ -19,6 +20,7 @@ const ACTION_LABELS = {
   "user.quota_reset": "Reset an Ask quota",
   "user.suspend": "Suspended a user",
   "user.unsuspend": "Unsuspended a user",
+  "settings.ai": "Changed the AI switches",
 };
 
 /** Over this, a data source is worth a look. */
@@ -65,7 +67,12 @@ export default function AdminOverview() {
         <Stat
           label="Reviews"
           value={totals.reviews.toLocaleString()}
-          hint={totals.hiddenReviews ? `${totals.hiddenReviews} hidden` : null}
+          hint={
+            [totals.reports ? `${totals.reports} open ${totals.reports === 1 ? "report" : "reports"}` : null,
+              totals.hiddenReviews ? `${totals.hiddenReviews} hidden` : null]
+              .filter(Boolean)
+              .join(" · ") || null
+          }
         />
         <Stat label="Ask questions" value={totals.asks.toLocaleString()} />
         <Stat
@@ -78,6 +85,8 @@ export default function AdminOverview() {
           }
         />
       </div>
+
+      <AiSwitches />
 
       <Panel title="Activity" note="Per day, last two weeks (UTC).">
         <div className="grid gap-6 md:grid-cols-3">

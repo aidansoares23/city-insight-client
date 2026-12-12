@@ -8,17 +8,17 @@ import { Button } from "@/components/ui/Button.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useAiStatus } from "@/hooks/useAiStatus";
 import { safeReturnTo, friendlyReturnTo } from "@/lib/routing";
 import { COOKIES_BLOCKED_MESSAGE, cookiesDisabled, signInErrorMessage } from "@/lib/signInErrors";
 
-const AI_ENABLED = import.meta.env.VITE_AI_ENABLED !== "false";
 const PHOTO_SLUG = "san-francisco-ca";
 
 const PERKS = [
   "Review cities you’ve lived in. Reviews show without your name or photo.",
   "Save cities to come back to.",
-  ...(AI_ENABLED ? ["Ask questions about any city."] : []),
 ];
+const ASK_PERK = "Ask questions about any city.";
 
 const linkClass = "text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
@@ -36,6 +36,8 @@ function SidePhoto() {
 
 export default function Login() {
   const { user, loginWithGoogleIdToken, logout } = useAuth();
+  const { ask } = useAiStatus();
+  const perks = ask ? [...PERKS, ASK_PERK] : PERKS;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -83,7 +85,7 @@ export default function Login() {
               </p>
 
               <ul className="mt-6 divide-y divide-line border-y border-line">
-                {PERKS.map((perk) => (
+                {perks.map((perk) => (
                   <li key={perk} className="py-3 text-[15px] leading-relaxed text-slate-600">
                     {perk}
                   </li>
