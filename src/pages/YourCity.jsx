@@ -12,9 +12,8 @@ import { fetchAllCities } from "@/lib/cities";
 import { matchCities } from "@/lib/browse";
 import { formatMiles } from "@/lib/nearby";
 import { fetchQuestions } from "@/lib/questions";
+import { usePersonal } from "@/auth/personal";
 import {
-  getYourCity,
-  setYourCity,
   fetchMonthlyClimate,
   thisMonth,
   getaways,
@@ -23,7 +22,7 @@ import {
 } from "@/lib/yourCity";
 
 /** Pick a home city: a search box with a short list of matches. */
-function CityPicker({ cities, onPick }) {
+function CityPicker({ cities, onPick, signed }) {
   const [query, setQuery] = useState("");
   const matches = useMemo(() => (query.trim() ? matchCities(cities, query).slice(0, 6) : []), [cities, query]);
   return (
@@ -50,7 +49,7 @@ function CityPicker({ cities, onPick }) {
           ))}
         </ul>
       )}
-      <p className="mt-3 text-xs text-slate-500">Saved in this browser only.</p>
+      <p className="mt-3 text-xs text-slate-500">{signed ? "Saved to your account." : "Saved in this browser. Sign in to keep it everywhere."}</p>
     </div>
   );
 }
@@ -83,6 +82,9 @@ function GetawayCard({ g }) {
           {monthWords(g.row)} · {formatMiles(g.miles)}
         </p>
         <p className="mt-1 text-sm leading-snug text-slate-500">{g.reason}</p>
+        {g.matches?.length > 0 && (
+          <p className="mt-1 text-sm font-medium leading-snug text-sky-deep">{g.matches.map((m) => m.text).join(" · ")}</p>
+        )}
       </div>
     </Link>
   );
@@ -90,7 +92,7 @@ function GetawayCard({ g }) {
 
 export default function YourCity() {
   usePageTitle("Your city");
-  const [slug, setSlug] = useState(() => getYourCity());
+  const { homeCity: slug, setHomeCity, interests, signedIn } = usePersonal();
   const monthIndex = new Date().getMonth();
 
   const citiesRes = useApiResource(fetchAllCities, [], { initial: [] });
@@ -102,15 +104,14 @@ export default function YourCity() {
   const monthly = useMemo(() => climateRes.data ?? {}, [climateRes.data]);
   const info = home ? thisMonth(monthly[home.slug], monthIndex) : null;
   const trips = useMemo(
-    () => (home ? getaways({ home, cities, monthly, monthIndex }) : []),
-    [home, cities, monthly, monthIndex],
+    () => (home ? getaways({ home, cities, monthly, monthIndex, interests }) : []),
+    [home, cities, monthly, monthIndex, interests],
   );
   const farther = home ? inSeason(home.lat, home.lng, monthIndex) : [];
   const waiting = (questionsRes.data ?? []).filter((q) => !q.answers?.length).length;
 
   function pick(next) {
-    setYourCity(next);
-    setSlug(next);
+    setHomeCity(next).catch(() => {});
   }
 
   if (citiesRes.loading) return <Loading variant="page" />;
@@ -123,7 +124,7 @@ export default function YourCity() {
           title="Your city"
           description="Already settled? Tell us where, and this page shows what the weather's doing this month, good day trips right now, and questions from people thinking of moving there."
         />
-        <CityPicker cities={cities} onPick={pick} />
+        <CityPicker cities={cities} onPick={pick} signed={signedIn} />
       </div>
     );
   }
@@ -157,7 +158,12 @@ export default function YourCity() {
       <PageSection
         id="getaways"
         title="Day trips this month"
-        subtitle={`Places within about 150 miles where ${info?.month ?? "this month"}'s weather is at its best.`}
+        subtitle={`Places within about 150 miles where ${info?.month ?? "this month"}'s weather is at its best${interests.length ? ", leaning toward what you like" : ""}.`}
+        aside={
+          <Link to="/account#interests" className="text-sm font-medium text-slate-500 underline-offset-4 hover:text-ink hover:underline">
+            {interests.length ? "Edit interests" : "Pick interests"}
+          </Link>
+        }
       >
         {trips.length ? (
           <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3">

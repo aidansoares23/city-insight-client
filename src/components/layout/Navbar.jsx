@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { loginState } from "@/lib/routing";
+import { usePersonal } from "@/auth/personal";
 import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/Button.jsx";
 import BrandMark from "@/components/layout/BrandMark";
@@ -54,9 +55,19 @@ function TopNavLink({ to, children }) {
   );
 }
 
+/** "2 new" next to My account when locals have answered your questions. */
+function NewAnswersBadge() {
+  const { unreadAnswers } = usePersonal();
+  if (!unreadAnswers) return null;
+  return (
+    <span className="ml-auto rounded-full bg-sky-wash px-2 py-0.5 text-xs font-medium text-sky-deep">{unreadAnswers} new</span>
+  );
+}
+
 /** Circular avatar button with initials + dropdown (My Account / Sign out). */
 function AvatarMenu({ user, logout }) {
   const [open, setOpen] = useState(false);
+  const { unreadAnswers } = usePersonal();
   const ref = useRef(null);
   const navigate = useNavigate();
   useDismiss(open, setOpen, ref);
@@ -69,15 +80,18 @@ function AvatarMenu({ user, logout }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Account menu"
+        aria-label={unreadAnswers ? `Account menu, ${unreadAnswers} new ${unreadAnswers === 1 ? "answer" : "answers"}` : "Account menu"}
         aria-expanded={open}
         className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white",
+          "relative flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white",
           "outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2",
           open && "ring-2 ring-sky-soft ring-offset-2",
         )}
       >
         {initialsFromUser(user)}
+        {unreadAnswers > 0 && (
+          <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-sky-deep ring-2 ring-white" />
+        )}
       </button>
 
       {open && (
@@ -87,11 +101,12 @@ function AvatarMenu({ user, logout }) {
             className={itemClass}
             onClick={() => {
               setOpen(false);
-              navigate("/account");
+              navigate(unreadAnswers ? "/account#questions" : "/account");
             }}
           >
             <UserCircle className="h-4 w-4 text-slate-500" />
             My account
+            <NewAnswersBadge />
           </button>
           {user?.isAdmin && (
             <button
@@ -222,8 +237,9 @@ export default function Navbar() {
 
           {loading ? null : user ? (
             <>
-              <NavLink to="/account" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
+              <NavLink to="/account" className="flex items-center rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
                 My account
+                <NewAnswersBadge />
               </NavLink>
               {user.isAdmin && (
                 <NavLink to="/admin" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">

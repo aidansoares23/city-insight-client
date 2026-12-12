@@ -42,7 +42,8 @@ import { personalScore } from "@/lib/personalFit";
 import { apiPath } from "@/lib/apiPath";
 import AskLocals from "@/components/reviews/AskLocals";
 import { fetchQuestions } from "@/lib/questions";
-import { getYourCity, setYourCity } from "@/lib/yourCity";
+import { usePersonal } from "@/auth/personal";
+import { interestMatches } from "@/lib/interests";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
@@ -208,7 +209,8 @@ export default function CityDetail() {
   // From the reviews already loaded (the first page), so it costs no extra request.
   const localTips = useMemo(() => pickLocalTips(publicReviews), [publicReviews]);
   const questionsRes = useApiResource(() => fetchQuestions(slug), [slug], { initial: [] });
-  const [isYourCity, setIsYourCity] = useState(() => getYourCity() === slug);
+  const { homeCity, setHomeCity, interests } = usePersonal();
+  const isYourCity = homeCity === slug;
 
   /** Opens the delete confirmation dialog. */
   const openDeleteConfirm = useCallback(() => {
@@ -299,6 +301,7 @@ export default function CityDetail() {
   }
 
   const traits = cityTraits(metrics);
+  const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
   const navItems = [
     { href: "#overview", label: "Overview" },
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
@@ -438,6 +441,16 @@ export default function CityDetail() {
               fit={fit}
             />
           </div>
+
+          {forYou.length > 0 && (
+            <p className="mt-8 text-[15px] text-slate-600">
+              <span className="font-medium text-ink">For you: </span>
+              {forYou.map((m) => m.text).join(" · ")}
+              <Link to="/account#interests" className="ml-2 text-xs text-slate-500 underline-offset-4 hover:underline">
+                Edit interests
+              </Link>
+            </p>
+          )}
 
           {traits.length > 0 && (
             <div id="like" className="mt-10 scroll-mt-24">
@@ -764,10 +777,7 @@ export default function CityDetail() {
             ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setYourCity(slug);
-                  setIsYourCity(true);
-                }}
+                onClick={() => setHomeCity(slug).catch(() => {})}
                 className="text-sm font-medium text-slate-500 underline-offset-4 hover:text-ink hover:underline"
               >
                 Live here? Make it your city

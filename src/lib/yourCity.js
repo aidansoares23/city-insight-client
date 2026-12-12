@@ -1,36 +1,16 @@
 /**
- * "Your city": things for people who already live somewhere. Their home city (kept in
- * this browser), what the weather usually does this month (NOAA monthly normals), and
+ * "Your city": things for people who already live somewhere. Their home city (see
+ * auth/personal.jsx), what the weather usually does this month (NOAA monthly normals), and
  * cities within a day trip whose weather is good this month.
  */
 import api from "@/services/api";
 import { milesBetween, nearest } from "@/lib/nearby";
-
-const STORAGE_KEY = "ci.yourCity";
+import { interestMatches } from "@/lib/interests";
 
 export const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
-
-/** The saved home city slug, or null. */
-export function getYourCity() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) || null;
-  } catch {
-    return null;
-  }
-}
-
-/** Saves (or with null, forgets) the home city slug. */
-export function setYourCity(slug) {
-  try {
-    if (slug) localStorage.setItem(STORAGE_KEY, slug);
-    else localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Private mode: the choice lasts for this visit only.
-  }
-}
 
 /** `{ [slug]: [[high, low, rainyDays] × 12] }` from the server's NOAA file. */
 export function fetchMonthlyClimate() {
@@ -93,12 +73,16 @@ export function thisMonth(months, monthIndex) {
 /** How far a day trip goes, straight-line. */
 export const DAY_TRIP_MILES = 150;
 
+/** How much one matching interest is worth, in discomfort points (about 3° of heat). */
+const INTEREST_BONUS = 4;
+
 /**
  * Cities within a day trip with good weather this month, most pleasant first, ties to
- * the closer one. Each: `{ city, miles, row, reason }`. Skips the home city and anywhere
- * under 10 miles away (that's just across town).
+ * the closer one; places that match the person's interests move up. Each:
+ * `{ city, miles, row, reason, matches }`. Skips the home city and anywhere under 10
+ * miles away (that's just across town).
  */
-export function getaways({ home, cities, monthly, monthIndex, limit = 6 }) {
+export function getaways({ home, cities, monthly, monthIndex, interests = [], limit = 6 }) {
   const homeRow = monthly?.[home?.slug]?.[monthIndex] ?? null;
   if (!home || !Number.isFinite(home.lat) || !Number.isFinite(home.lng)) return [];
   return (cities ?? [])
@@ -106,12 +90,13 @@ export function getaways({ home, cities, monthly, monthIndex, limit = 6 }) {
     .map((c) => {
       const row = monthly[c.slug][monthIndex];
       const miles = milesBetween(home.lat, home.lng, c.lat, c.lng);
-      return { city: c, miles, row, score: discomfort(row) + miles / 40 };
+      const matches = interestMatches(c, interests);
+      return { city: c, miles, row, matches, score: discomfort(row) + miles / 40 - matches.length * INTEREST_BONUS };
     })
     .filter((g) => g.miles >= 10 && g.miles <= DAY_TRIP_MILES)
     .sort((a, b) => a.score - b.score)
     .slice(0, limit)
-    .map(({ city, miles, row }) => ({ city, miles, row, reason: getawayReason(row, homeRow) }));
+    .map(({ city, miles, row, matches }) => ({ city, miles, row, matches, reason: getawayReason(row, homeRow) }));
 }
 
 /** "Highs around 72°, dry" plus how it compares with home when that's the point. */
