@@ -331,9 +331,9 @@ export default function CityDetail() {
       <PhotoCredit slug={slug} className="mt-2 text-right" />
 
       {/* Title row */}
-      <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-5 flex items-start justify-between gap-3 sm:items-end sm:gap-4">
         <div className="min-w-0">
-          <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+          <h1 className="text-3xl font-semibold leading-tight text-ink sm:text-5xl">
             {city.name}
             {city.state && (
               <span className="ml-2 text-2xl font-medium text-slate-500 sm:text-3xl">
@@ -342,22 +342,23 @@ export default function CityDetail() {
             )}
           </h1>
           {city.tagline ? (
-            <p className="mt-2 max-w-2xl text-lg text-slate-500">
+            <p className="mt-2 max-w-2xl text-base text-slate-500 sm:text-lg">
               {city.tagline}
             </p>
           ) : null}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 pt-0.5 sm:pt-0">
           <FavoriteButton
             isFavorited={isFavorited}
             loading={isFavoriteLoading}
             onToggle={toggleFavorite}
             variant="secondary"
+            compact
           />
-          <Button variant="secondary" asChild>
-            <Link to={`/compare?a=${slug}`}>
+          <Button variant="secondary" className="w-10 has-[>svg]:px-0 sm:w-auto sm:has-[>svg]:px-4" asChild>
+            <Link to={`/compare?a=${slug}`} aria-label={`Compare ${city.name} with another city`}>
               <GitCompareArrows className="h-4 w-4" />
-              Compare
+              <span className="hidden sm:inline">Compare</span>
             </Link>
           </Button>
         </div>
