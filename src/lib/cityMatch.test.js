@@ -3,7 +3,6 @@ import {
   QUESTIONS,
   askedFor,
   availableQuestions,
-  catchFor,
   catches,
   examplesFor,
   livabilityWeightsFrom,
@@ -88,7 +87,7 @@ describe("words", () => {
     const answers = { ...NONE, budget: "2400", ocean: "beach", weather: "mild" };
     const [best] = rankCities(ALL, answers).filter((c) => c.name === "Coastal");
     expect(reasons(best, answers).join(" ")).toMatch(/beach|coast/i);
-    expect(catchFor(best, answers)).toBe("Typical rent is about $200 over your budget");
+    expect(catches(best, answers, 1)[0]).toBe("Typical rent is about $200 over your budget");
   });
 
   it("doesn't call a city walkable or cool unless the data says so", () => {
@@ -97,7 +96,7 @@ describe("words", () => {
     const text = (name) => reasons(ranked.find((c) => c.name === name), answers, 5).join(" | ");
     expect(text("Coastal")).toContain("Very walkable");
     expect(text("Coastal")).toContain("Cool summers");
-    expect(catchFor(ranked.find((c) => c.name === "Valley"), answers)).toMatch(/car-dependent|Hot summers/);
+    expect(catches(ranked.find((c) => c.name === "Valley"), answers, 1)[0]).toMatch(/car-dependent|Hot summers/);
   });
 
   it("lists what the person asked for, skipping no-preference answers", () => {

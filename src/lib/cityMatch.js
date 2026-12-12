@@ -341,11 +341,6 @@ export function catches(city, answers, limit = 2) {
     .map((k) => BAD[k](city, answers));
 }
 
-/** The biggest catch for this person, or null when there isn't a real one. */
-export function catchFor(city, answers) {
-  return catches(city, answers, 1)[0] ?? null;
-}
-
 /** "Under $2,400 · near the beach · mild weather": what the person asked for, in their words. */
 export function askedFor(answers, questions = QUESTIONS) {
   return questions

@@ -225,7 +225,7 @@ export default function Methodology() {
         <PageSection
           id="calculator"
           title="Try it yourself"
-          subtitle="Move the sliders to see how each signal moves the score. It uses the same math and ranges as the real scores, loaded live."
+          subtitle="Move the sliders to see how each signal moves the score. It uses the same math and fixed scales as the real scores."
         >
           <LivabilityBreakdown />
         </PageSection>

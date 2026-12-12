@@ -1,40 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FALLBACK_NORMS, reviewShare, scoreCity, toCalculatorNorms } from "./livabilityNorms";
-
-describe("toCalculatorNorms", () => {
-  it("maps the server's ranges", () => {
-    const norms = toCalculatorNorms({
-      reviewOverall: { min: 4, max: 7, count: 9 },
-      safetyScore: { min: 1, max: 9 },
-      medianRent: { min: 1200, max: 3000 },
-      rentToIncome: { min: 0.2, max: 0.35 },
-      aqiValue: { min: 5, max: 70 },
-      comfortableDays: { min: 140, max: 340 },
-      reviewPrior: { mean: 5.5, weight: 5 },
-    });
-    // reviewOverall is ignored: ratings are scored on their own 1–10 scale.
-    expect(norms).toEqual({
-      safety: { min: 1, max: 9 },
-      rent: { min: 1200, max: 3000 },
-      rentShare: { min: 0.2, max: 0.35 },
-      aqi: { min: 5, max: 70 },
-      comfy: { min: 140, max: 340 },
-    });
-  });
-
-  it("keeps the fallback for a missing or empty range (e.g. an older server)", () => {
-    const norms = toCalculatorNorms({ reviewOverall: null, aqiValue: { min: 5, max: 5 } });
-    expect(norms.aqi).toEqual(FALLBACK_NORMS.aqi);
-    expect(norms.rentShare).toEqual(FALLBACK_NORMS.rentShare);
-    expect(norms.comfy).toEqual(FALLBACK_NORMS.comfy);
-  });
-});
+import { FIXED_NORMS, reviewShare, scoreCity } from "./livabilityNorms";
 
 describe("scoreCity", () => {
   const typical = { review: 5.6, reviews: 10, safety: 7.6, rent: 2100, income: 97000, aqi: 32, comfy: 264 };
 
   it("a typical city lands near the real median (61)", () => {
-    const { livability } = scoreCity(typical, FALLBACK_NORMS);
+    const { livability } = scoreCity(typical, FIXED_NORMS);
     expect(livability).toBeGreaterThanOrEqual(56);
     expect(livability).toBeLessThanOrEqual(66);
   });
@@ -44,46 +15,50 @@ describe("scoreCity", () => {
     expect(reviewShare(1)).toBeCloseTo(9 / 23 / 6);
     expect(reviewShare(5)).toBeCloseTo(9 / 23 / 2);
     expect(reviewShare(200)).toBeGreaterThan(0.38);
-    const { shares } = scoreCity({ ...typical, reviews: 1 }, FALLBACK_NORMS);
+    const { shares } = scoreCity({ ...typical, reviews: 1 }, FIXED_NORMS);
     expect(shares.review + shares.safety + shares.rent + shares.aqi + shares.climate).toBeCloseTo(1);
   });
 
   it("more comfortable days score higher", () => {
-    const hot = scoreCity({ ...typical, comfy: 150 }, FALLBACK_NORMS);
-    const mild = scoreCity({ ...typical, comfy: 330 }, FALLBACK_NORMS);
+    const hot = scoreCity({ ...typical, comfy: 150 }, FIXED_NORMS);
+    const mild = scoreCity({ ...typical, comfy: 330 }, FIXED_NORMS);
     expect(mild.livability - hot.livability).toBeGreaterThanOrEqual(10);
     expect(mild.climateScore).toBeGreaterThan(90);
   });
 
   it("a perfect first review nudges the score up; a bad one can't sink it", () => {
-    const none = scoreCity({ ...typical, reviews: 0 }, FALLBACK_NORMS).livability;
-    expect(scoreCity({ ...typical, review: 10, reviews: 1 }, FALLBACK_NORMS).livability).toBeGreaterThanOrEqual(none);
-    expect(none - scoreCity({ ...typical, review: 1, reviews: 1 }, FALLBACK_NORMS).livability).toBeLessThanOrEqual(6);
+    const none = scoreCity({ ...typical, reviews: 0 }, FIXED_NORMS).livability;
+    expect(scoreCity({ ...typical, review: 10, reviews: 1 }, FIXED_NORMS).livability).toBeGreaterThanOrEqual(none);
+    expect(none - scoreCity({ ...typical, review: 1, reviews: 1 }, FIXED_NORMS).livability).toBeLessThanOrEqual(6);
   });
 
   it("scores ratings on the 1–10 scale (8 → 78)", () => {
-    expect(Math.round(scoreCity({ ...typical, review: 8 }, FALLBACK_NORMS).reviewScore)).toBe(78);
-    expect(scoreCity({ ...typical, review: 10 }, FALLBACK_NORMS).reviewScore).toBe(100);
-    expect(scoreCity({ ...typical, review: 1 }, FALLBACK_NORMS).reviewScore).toBe(0);
+    expect(Math.round(scoreCity({ ...typical, review: 8 }, FIXED_NORMS).reviewScore)).toBe(78);
+    expect(scoreCity({ ...typical, review: 10 }, FIXED_NORMS).reviewScore).toBe(100);
+    expect(scoreCity({ ...typical, review: 1 }, FIXED_NORMS).reviewScore).toBe(0);
   });
 
   it("the same rent is more affordable where incomes are higher", () => {
-    const low = scoreCity({ ...typical, income: 60000 }, FALLBACK_NORMS).rentScore;
-    const high = scoreCity({ ...typical, income: 150000 }, FALLBACK_NORMS).rentScore;
+    const low = scoreCity({ ...typical, income: 60000 }, FIXED_NORMS).rentScore;
+    const high = scoreCity({ ...typical, income: 150000 }, FIXED_NORMS).rentScore;
     expect(high).toBeGreaterThan(low);
   });
 });
 
 describe("v7 fixed scales", () => {
-  it("uses the fixed anchors whenever the server says so, ignoring its ranges", () => {
-    const norms = toCalculatorNorms({ scales: "fixed", safetyScore: { min: 3, max: 9 }, medianRent: { min: 1300, max: 3100 } });
-    expect(norms.safety).toEqual({ min: 0, max: 9 });
-    expect(norms.rent).toEqual({ min: 1300, max: 3400 });
+  it("matches the server's FIXED_SCALES (city-insight-server cityStats.js)", () => {
+    // Update both together: the server scores cities on these, the calculator explains them.
+    expect(FIXED_NORMS).toEqual({
+      safety: { min: 0, max: 9 },
+      rent: { min: 1300, max: 3400 },
+      rentShare: { min: 0.12, max: 0.32 },
+      aqi: { min: 20, max: 65 },
+      comfy: { min: 140, max: 340 },
+    });
   });
 
   it("scores parts straight off the anchors", () => {
-    const norms = toCalculatorNorms({ scales: "fixed" });
-    const r = scoreCity({ review: 5, reviews: 0, safety: 7, rent: 2000, income: 100000, aqi: 30, comfy: 250 }, norms);
+    const r = scoreCity({ review: 5, reviews: 0, safety: 7, rent: 2000, income: 100000, aqi: 30, comfy: 250 });
     expect(r.safetyScore).toBeCloseTo(77.8, 1);
     expect(r.aqiScore).toBeCloseTo(77.8, 1);
     expect(r.rentScore).toBeCloseTo(53.3, 1);
