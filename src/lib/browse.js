@@ -93,12 +93,6 @@ export function factParts(city, sort = "name") {
   return { lead: parts.join(" · "), rest: null };
 }
 
-/** factParts as one string. */
-export function factLine(city, sort = "name") {
-  const { lead, rest } = factParts(city, sort);
-  return [lead, rest].filter(Boolean).join(" · ");
-}
-
 export const DEFAULT_SORT = SORTS[0].value;
 
 /**

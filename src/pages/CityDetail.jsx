@@ -1,5 +1,5 @@
 import { useNavigate, useParams, useLocation, Link } from "react-router-dom";
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import api from "@/services/api";
@@ -41,11 +41,6 @@ import { apiPath } from "@/lib/apiPath";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
-
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
 
 const ATTRACTION_CATEGORIES = [
   { key: "attractions", label: "Attractions" },
@@ -94,7 +89,6 @@ export default function CityDetail() {
     reviews: publicReviews,
     isLoading: isPublicLoading,
     error: reviewsError,
-    setError: setReviewsError,
     nextCursor: nextPageCursor,
     isLoadingMore,
     loadMore,
@@ -104,6 +98,8 @@ export default function CityDetail() {
     removeReview,
   } = useCityReviews(slug);
   const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
+  // Its own message, so a failed delete doesn't hide everyone else's reviews.
+  const [deleteError, setDeleteError] = useState("");
 
   const favoriteResource = useApiResource(
     () => fetchIsFavorite(slug),
@@ -113,6 +109,7 @@ export default function CityDetail() {
   const isFavorited = Boolean(favoriteResource.data);
   const setIsFavorited = favoriteResource.setData;
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
+  const [favoriteError, setFavoriteError] = useState("");
 
   const attractionsResource = useApiResource(
     () => api.get(apiPath`/cities/${slug}/attractions`).then((res) => res.data),
@@ -154,10 +151,6 @@ export default function CityDetail() {
     navigate("/login", { state: { returnTo } });
   }, [navigate, returnTo]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]); // scroll to top of page when a new page is loaded
-
   /** Toggles this city's favorite status. Redirects to login if the user is signed out. */
   const toggleFavorite = useCallback(async () => {
     if (!user) {
@@ -166,6 +159,7 @@ export default function CityDetail() {
     }
 
     setIsFavoriteLoading(true);
+    setFavoriteError("");
 
     try {
       if (isFavorited) {
@@ -177,6 +171,7 @@ export default function CityDetail() {
       }
     } catch (err) {
       console.error(err);
+      setFavoriteError(isFavorited ? "Couldn’t remove this from your favorites. Try again." : "Couldn’t save this to your favorites. Try again.");
     } finally {
       setIsFavoriteLoading(false);
     }
@@ -213,6 +208,7 @@ export default function CityDetail() {
   /** Calls the API to permanently delete the current user's review, then removes it from local state. */
   const executeDelete = useCallback(async () => {
     if (!slug) return;
+    setDeleteError("");
 
     try {
       await deleteMyReviewApi(slug);
@@ -222,9 +218,9 @@ export default function CityDetail() {
       removeReview(deletedReviewId);
     } catch (err) {
       console.error(err);
-      setReviewsError("Failed to delete review.");
+      setDeleteError("Couldn’t delete your review. Try again.");
     }
-  }, [slug, myReview?.id, setMyReview, removeReview, setReviewsError]);
+  }, [slug, myReview?.id, setMyReview, removeReview]);
 
   // ---------------------------------------------------------------------------
   // Render
@@ -268,6 +264,11 @@ export default function CityDetail() {
   // With places to show, the map moves into "Things to do" and gets their pins.
   const mapInPlaces = hasPlaces && hasCoords;
   const activePlaces = attractions?.categories?.[activeAttractionCategory] ?? [];
+  const mapsLink = hasCoords ? (
+    <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>
+      Open in Google Maps
+    </a>
+  ) : null;
 
   // Action shown in the reviews header
   let myReviewAction = null;
@@ -362,6 +363,11 @@ export default function CityDetail() {
           </Button>
         </div>
       </div>
+      {favoriteError ? (
+        <p role="alert" className="mt-2 text-sm text-rose-700 sm:text-right">
+          {favoriteError}
+        </p>
+      ) : null}
 
       <PageNav items={navItems} label="" className="mt-8" />
 
@@ -508,18 +514,7 @@ export default function CityDetail() {
           <PageSection
             id="location"
             title="Where it is"
-            aside={
-              hasCoords ? (
-                <a
-                  href={mapsUrl(cityLat, cityLng)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={SOURCE_LINK}
-                >
-                  Open in Google Maps
-                </a>
-              ) : null
-            }
+            aside={mapsLink}
           >
             {hasCoords ? (
               <div className="overflow-hidden rounded-3xl border border-line">
@@ -544,18 +539,7 @@ export default function CityDetail() {
             id="things-to-do"
             title="Things to do"
             subtitle="Popular spots nearby, from OpenStreetMap contributors."
-            aside={
-              hasCoords ? (
-                <a
-                  href={mapsUrl(cityLat, cityLng)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={SOURCE_LINK}
-                >
-                  Open in Google Maps
-                </a>
-              ) : null
-            }
+            aside={mapsLink}
           >
             <div className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-0.5 scrollbar-none">
               {ATTRACTION_CATEGORIES.map((category) => (
@@ -688,6 +672,7 @@ export default function CityDetail() {
                   editTo={`/cities/${slug}/review`}
                   onDelete={openDeleteConfirm}
                 />
+                <ErrorMessage className="mt-3" message={deleteError} />
               </div>
             ) : null}
           </div>
