@@ -21,6 +21,8 @@ export const adminApi = {
   attractions: (cityId) => api.post("/admin/data/attractions", { cityId }, { timeout: 0 }).then((r) => r.data),
   dataRuns: () => api.get("/admin/data/runs").then((r) => r.data?.runs ?? []),
   cityHistory: (slug) => api.get(apiPath`/admin/data/history/${slug}`).then((r) => r.data),
+  aiSettings: () => api.get("/admin/settings/ai").then((r) => r.data),
+  setAiSettings: (patch) => api.put("/admin/settings/ai", patch).then((r) => r.data),
   users: () => api.get("/admin/users").then((r) => r.data),
   resetQuota: (uid) => api.post(apiPath`/admin/users/${uid}/quota-reset`).then((r) => r.data),
   suspend: (uid, suspended) =>

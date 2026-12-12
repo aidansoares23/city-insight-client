@@ -37,12 +37,12 @@ The API is `city-insight-server` (its README has the endpoints, Firestore collec
 - **Compare cities** — 2–4 cities side by side: radar chart, metric table with per-row winners, traits, and "What rent would take" (real rent and income only); shareable via URL (`?a=slug&b=slug&c=…&d=…`)
 - **City Match** (`/quiz`) — six quick questions (rent budget, ocean, weather, walkable / quiet / big city, plus two trade-offs); cities are compared by percentile in the browser (`src/lib/cityMatch.js`), with at most two results per region, reasons and catches for each, and a stretch pick. The answers also set "Your fit"
 - **Your fit** — personal livability priorities (reviews, safety, affordability, air, climate) set from City Match or the Account sliders; signed-out visitors keep them in the browser, signed-in ones on their account. Explore and city pages show the personal score next to the balanced one (`src/lib/personalFit.js`)
-- **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen (reopen or delete) and in a "Past chats" menu inside a conversation; referenced-city chips and a compare shortcut; enabled unless `VITE_AI_ENABLED=false`; signed-out users see an in-page sign-in prompt
+- **Ask** — natural-language questions about the cities (e.g. "Which city is the safest?"), answered by Claude from the site's data; answers stream in as they are written with progress steps and a Stop button; multi-turn follow-ups; **past chats** listed on the start screen (reopen or delete) and in a "Past chats" menu inside a conversation; referenced-city chips and a compare shortcut; shown while the server's Ask switch is on (admin page); signed-out users see an in-page sign-in prompt
 - **Account page** — view, edit, and delete your own reviews across all cities; manage your saved favorites; sign out on every device at once; option to delete your account entirely
 - **Google OAuth** — sign in via Google; auth is backed by an httpOnly session cookie with no tokens in localStorage
 - **Send feedback** — footer link opening a dialog: a message, optional details (kind, impact, steps, device info only if ticked) and optional contact
 - **How it works** (`/methodology`) — how every score is calculated, an interactive livability calculator that mirrors the server's v6 formula and loads the live ranges from `/api/livability/norms`, data sources, and photo credits
-- **Admin** (`/admin`, allowlisted accounts only) — Overview (activity, AI spend, data freshness, server errors, browser errors, feedback, admin actions); Reviews (hide, restore, delete); Data (dry-run-first livability recompute, Census/FBI/air re-sync for one city, rewrite a summary, refresh things to do); History (what each data sync changed); Users (Ask usage, quota reset, suspension)
+- **Admin** (`/admin`, allowlisted accounts only) — Overview (AI switches for Ask and city summaries, activity, AI spend, data freshness, server errors, browser errors, feedback, admin actions); Reviews (hide, restore, delete); Data (dry-run-first livability recompute, Census/FBI/air re-sync for one city, rewrite a summary, refresh things to do); History (what each data sync changed); Users (Ask usage, quota reset, suspension)
 - **Privacy and terms** (`/privacy`, `/terms`) — plain-language policy; keep it in step with what the server stores
 
 ---
@@ -166,9 +166,6 @@ Copy `.env.example` to `.env` in the `city-insight-client/` directory and fill i
 ```env
 # Your Google OAuth client ID (required for sign-in to work)
 VITE_GOOGLE_CLIENT_ID=your-google-client-id-here
-
-# Optional — show the Ask AI page and nav link (default: enabled)
-# VITE_AI_ENABLED=true
 ```
 
 > **Note:** In development the Vite dev server proxies `/api/*` and `/health` to `localhost:3000` (see `vite.config.js`), so cookies work on the same origin. In production, `middleware.js` forwards `/api/*` to Render (see [How the app reaches the API](#how-the-app-reaches-the-api)).
@@ -195,7 +192,6 @@ npm run preview    # serve the production build locally
 | Variable                | Required | Description                                                                                                                                                                                     |
 | ----------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_GOOGLE_CLIENT_ID` | Yes      | Google OAuth 2.0 client ID. Used by `@react-oauth/google` to render the sign-in button.                                                                                                         |
-| `VITE_AI_ENABLED`       | No       | Set to `false` to hide the **Ask AI** nav link and `/ask` route (default: enabled). The backend must also have AI enabled; the app falls back gracefully if the `/api/ai/status` endpoint returns `enabled: false`. |
 
 > No API URL env var: the Vite dev proxy (`vite.config.js`) handles `/api` in development and `middleware.js` in production (Render's URL is in that file).
 >
@@ -213,7 +209,7 @@ npm run preview    # serve the production build locally
 | `/cities/:slug/review` | ReviewEditor | Required | Create or edit a review for this city                      |
 | `/compare`             | Compare      | —        | Side-by-side comparison of 2–4 cities                      |
 | `/quiz`                | Quiz         | —        | City Match: six questions, matches, sets Your fit          |
-| `/ask`                 | AiQuery      | — (page gate) | Ask (hidden if `VITE_AI_ENABLED=false`); signed-out users see an in-page sign-in prompt |
+| `/ask`                 | AiQuery      | — (page gate) | Ask (link hidden and page shows a notice while the server's Ask switch is off); signed-out users see an in-page sign-in prompt |
 | `/login`               | Login        | —        | Google OAuth sign-in                                       |
 | `/account`             | Account      | Required | Profile, reviews, favorites, sign out everywhere, account deletion |
 | `/admin`               | Admin        | Required + admin | Overview, reviews, data tools, history, users (server enforces `ADMIN_EMAILS`) |
