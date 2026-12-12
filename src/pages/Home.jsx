@@ -88,7 +88,7 @@ export default function Home() {
       <section className="relative z-20 -mx-4 overflow-visible px-4 pb-16 pt-10 sm:-mx-6 sm:px-6 sm:pt-16 lg:-mx-10 lg:px-10">
         <FloatingCityPins />
         <div className="relative mx-auto max-w-2xl text-center">
-          <p className="home-enter-1 eyebrow">{cities.length || 100}+ California cities</p>
+          <p className="home-enter-1 eyebrow">100+ California cities</p>
           <h1 className="home-enter-2 mt-4 text-4xl font-semibold leading-[1.08] text-ink sm:text-6xl">
             Find a city that
             <br />
