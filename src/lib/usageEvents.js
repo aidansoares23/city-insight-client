@@ -2,6 +2,10 @@
  * Product analytics events, named once here (taxonomy and reasons:
  * docs/commercialization/06-analytics.md in the workspace).
  *
+ * The file name avoids "analytics", "track" and similar words on purpose: ad and
+ * tracker blockers refuse script URLs containing them, and a blocked chunk crashes
+ * every page that imports it.
+ *
  * `track()` sends nothing until a provider is connected with `setAnalyticsSink()`;
  * no provider is connected yet. Every event has a fixed list of properties of fixed
  * types, and anything else is dropped before it leaves this file, so no free text

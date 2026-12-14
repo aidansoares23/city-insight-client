@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanEvent, EVENTS, setAnalyticsSink, track } from "./analytics";
+import { cleanEvent, EVENTS, setAnalyticsSink, track } from "./usageEvents";
 
 afterEach(() => setAnalyticsSink(null));
 

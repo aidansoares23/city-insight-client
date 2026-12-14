@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/usageEvents";
 import { LayoutGrid, Map as MapIcon, Search, X } from "lucide-react";
 import CityCard from "@/components/city/CityCard";
 import CitiesMap from "@/components/city/CitiesMap";

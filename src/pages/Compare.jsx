@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/usageEvents";
 
 import CityRadarChart from "@/components/city/CityRadarChart";
 import CityImage from "@/components/city/CityImage";

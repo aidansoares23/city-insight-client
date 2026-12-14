@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { loginState } from "@/lib/routing";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/usageEvents";
 import { ArrowLeft, ArrowRight, GitCompareArrows, RotateCcw } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useApiResource } from "@/hooks/useApiResource";

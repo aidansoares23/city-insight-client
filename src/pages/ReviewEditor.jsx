@@ -9,7 +9,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { RatingSlider } from "@/components/ui/RatingSlider.jsx";
 import CityImage from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/usageEvents";
 
 import { Trash2 } from "lucide-react";
 

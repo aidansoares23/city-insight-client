@@ -13,7 +13,7 @@ import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { cityMetaDescription } from "@/lib/seo";
 import { acsPeriod } from "@/lib/rent";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/usageEvents";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
