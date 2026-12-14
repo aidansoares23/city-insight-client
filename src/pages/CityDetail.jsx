@@ -36,6 +36,7 @@ import { aqiCategory } from "@/lib/aqi";
 import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait, GettingAway } from "@/components/city/CityDetailParts";
 import { gettingAway } from "@/lib/nearby";
 import { cityTraits } from "@/lib/traits";
+import { cityChips } from "@/lib/cityChips";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
@@ -335,6 +336,7 @@ export default function CityDetail() {
       .filter((c) => c.value != null),
   })).filter((def) => def.cities.some((c) => c.slug === slug));
   const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
+  const chips = cityChips({ highlights: city.highlights, topTags: stats?.topTags, metrics });
   const navItems = [
     { href: "#overview", label: "Overview" },
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
@@ -416,6 +418,21 @@ export default function CityDetail() {
           {favoriteError}
         </p>
       ) : null}
+
+      {chips.length > 0 && (
+        <ul aria-label={`${city.name} at a glance`} className="mt-4 flex flex-wrap gap-2">
+          {chips.map(({ label, count }) => (
+            <li
+              key={label}
+              title={count ? `${count} locals say so` : undefined}
+              className="rounded-full border border-line bg-white px-3 py-1 text-sm text-slate-700"
+            >
+              {label}
+              {count ? <span className="tabular-nums text-slate-400"> · {count}</span> : null}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <PageNav items={navItems} label="" className="mt-8" />
 
