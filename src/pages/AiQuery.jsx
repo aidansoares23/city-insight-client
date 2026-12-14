@@ -4,6 +4,7 @@ import api from "@/services/api";
 import { useAiStatus } from "@/hooks/useAiStatus";
 import { updateAiStatus } from "@/state/aiStatus";
 import { streamAsk } from "@/services/askStream";
+import { track } from "@/lib/analytics";
 import { sanitizeAiQuery } from "@/lib/sanitize";
 import { fetchAllCities } from "@/lib/cities";
 import { pickFeatured } from "@/lib/browse";
@@ -166,6 +167,8 @@ export default function AiQuery() {
     setFailedQuery(null);
     setWorking(true);
     followRef.current = true;
+    // That a question was asked, never what it was.
+    track("ask_question_submitted");
 
     setMessages((prev) => [
       ...prev,

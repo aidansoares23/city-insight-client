@@ -9,6 +9,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { RatingSlider } from "@/components/ui/RatingSlider.jsx";
 import CityImage from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { track } from "@/lib/analytics";
 
 import { Trash2 } from "lucide-react";
 
@@ -135,6 +136,14 @@ export default function ReviewEditor() {
 
   usePageTitle(pageTitle, { noindex: true });
 
+  // Once the form is ready: whether this is a new review or an edit of one.
+  const startedFor = !authLoading && !isLoading && !loadError && slug ? `${slug}:${mode}` : "";
+  useEffect(() => {
+    if (!startedFor) return;
+    const [city, startedMode] = startedFor.split(":");
+    track("review_started", { city, is_edit: startedMode === "edit" });
+  }, [startedFor]);
+
   // Another city's review (or another account): show loading again. Adjusted during
   // render so the effect below only fetches. The route needs sign-in (RequireAuth).
   const reviewKey = `${user?.sub ?? ""}:${slug ?? ""}`;
@@ -233,6 +242,7 @@ export default function ReviewEditor() {
 
         const res = await upsertMyReview(slug, payload);
         const created = !!res?.data?.created;
+        track("review_submitted", { city: slug, is_edit: !created });
 
         navigate(returnTo, {
           replace: true,

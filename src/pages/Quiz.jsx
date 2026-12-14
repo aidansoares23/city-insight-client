@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { loginState } from "@/lib/routing";
+import { track } from "@/lib/analytics";
 import { ArrowLeft, ArrowRight, GitCompareArrows, RotateCcw } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useApiResource } from "@/hooks/useApiResource";
@@ -83,11 +84,12 @@ function Question({ step, total, title, note, children, onBack, footer }) {
   );
 }
 
-function MatchTile({ city, answers }) {
+function MatchTile({ city, answers, onSelect }) {
   const [why] = reasons(city, answers, 1, { standout: true }).concat(reasons(city, answers, 1));
   return (
     <Link
       to={`/cities/${city.slug}`}
+      onClick={onSelect}
       className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4"
     >
       <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sky-wash">
@@ -147,6 +149,7 @@ export default function Quiz() {
     if (advancing.current) return;
     advancing.current = true;
     const next = { ...answers, [key]: value };
+    if (step === 0) track("city_match_started");
     setAnswers(next);
     setTimeout(() => {
       advancing.current = false;
@@ -163,6 +166,13 @@ export default function Quiz() {
       setSaveError("Your matches are below, but we couldn’t save your priorities. Try again from your account.");
     }
   }
+
+  // Once per finished run (starting over and finishing again counts again).
+  const matchCount = matches.length;
+  useEffect(() => {
+    if (onResults && questions.length > 0) track("city_match_completed", { results: matchCount });
+  }, [onResults, questions.length, matchCount]);
+  const selected = (city, rank) => () => track("recommendation_selected", { city: city.slug, rank });
 
   function startOver() {
     setAnswers({});
@@ -241,6 +251,7 @@ export default function Quiz() {
             <>
               <Link
                 to={`/cities/${best.slug}`}
+                onClick={selected(best, 1)}
                 className="group grid items-center gap-6 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-4 md:grid-cols-2 md:gap-10"
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-sky-wash">
@@ -272,9 +283,9 @@ export default function Quiz() {
                 <div className="mt-16">
                   <h2 className="text-2xl font-semibold text-ink">Also worth a look</h2>
                   <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-                    {others.map((city) => (
+                    {others.map((city, i) => (
                       <li key={city.slug}>
-                        <MatchTile city={city} answers={answers} />
+                        <MatchTile city={city} answers={answers} onSelect={selected(city, i + 2)} />
                       </li>
                     ))}
                   </ul>
@@ -284,7 +295,10 @@ export default function Quiz() {
               {stretch && (
                 <p className="mt-12 max-w-2xl text-[15px] text-slate-600">
                   If you can stretch on rent,{" "}
-                  <Link to={`/cities/${stretch.city.slug}`} className="font-medium text-ink underline underline-offset-4">
+                  <Link
+                    to={`/cities/${stretch.city.slug}`}
+                    onClick={selected(stretch.city, matches.length + 1)}
+                    className="font-medium text-ink underline underline-offset-4">
                     {stretch.city.name}
                   </Link>{" "}
                   fits you even better. Its median rent is about {fmtMoney(stretch.over)} over your budget.

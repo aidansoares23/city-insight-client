@@ -1,5 +1,5 @@
 import { useNavigate, useParams, useLocation, Link } from "react-router-dom";
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import api from "@/services/api";
@@ -13,6 +13,7 @@ import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { cityMetaDescription } from "@/lib/seo";
 import { acsPeriod } from "@/lib/rent";
+import { track } from "@/lib/analytics";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -150,6 +151,12 @@ export default function CityDetail() {
     noindex: cityResource.error?.response?.status === 404,
   });
 
+  // Once per city, when its data has loaded.
+  const loadedCitySlug = city ? slug : null;
+  useEffect(() => {
+    if (loadedCitySlug) track("city_viewed", { city: loadedCitySlug });
+  }, [loadedCitySlug]);
+
   /** Redirects to /login with a `returnTo` state so the user lands back here after signing in. */
   const goLoginAndReturn = useCallback(() => {
     navigate("/login", { state: { returnTo } });
@@ -172,6 +179,7 @@ export default function CityDetail() {
       } else {
         await addFavorite(slug);
         setIsFavorited(true);
+        track("favorite_added", { city: slug });
       }
     } catch (err) {
       console.error(err);

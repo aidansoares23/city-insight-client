@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { track } from "@/lib/analytics";
 
 import CityRadarChart from "@/components/city/CityRadarChart";
 import CityImage from "@/components/city/CityImage";
@@ -273,6 +274,21 @@ export default function Compare() {
     .filter((c) => c.slug && c.data);
 
   const canShowResults = loadedCities.length >= 2 && !hasDuplicates;
+
+  // Started: the first city picked on this visit. Completed: each new set of 2+ cities shown.
+  const hasAnyCity = activeSlugs.length > 0;
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (!hasAnyCity || startedRef.current) return;
+    startedRef.current = true;
+    track("comparison_started", { count: activeSlugs.length });
+  }, [hasAnyCity, activeSlugs.length]);
+  const comparedKey = canShowResults ? loadedCities.map((c) => c.slug).sort().join(",") : "";
+  useEffect(() => {
+    if (!comparedKey) return;
+    const cities = comparedKey.split(",");
+    track("comparison_completed", { cities, count: cities.length });
+  }, [comparedKey]);
 
   const radarCities = loadedCities.map((c) => ({
     averages: c.data?.stats?.averages ?? {},
