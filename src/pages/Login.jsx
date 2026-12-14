@@ -44,7 +44,7 @@ export default function Login() {
   const returnTo = safeReturnTo(location.state?.returnTo) || "/account";
   const [error, setError] = useState("");
 
-  usePageTitle(user ? "Signed in" : "Sign in");
+  usePageTitle(user ? "Signed in" : "Sign in", { noindex: true });
 
   return (
     <div className="animate-in fade-in duration-300">

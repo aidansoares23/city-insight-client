@@ -1,0 +1,537 @@
+[
+  {
+    "slug": "alhambra-ca",
+    "name": "Alhambra",
+    "state": "CA"
+  },
+  {
+    "slug": "anaheim-ca",
+    "name": "Anaheim",
+    "state": "CA"
+  },
+  {
+    "slug": "antioch-ca",
+    "name": "Antioch",
+    "state": "CA"
+  },
+  {
+    "slug": "bakersfield-ca",
+    "name": "Bakersfield",
+    "state": "CA"
+  },
+  {
+    "slug": "baldwin-park-ca",
+    "name": "Baldwin Park",
+    "state": "CA"
+  },
+  {
+    "slug": "berkeley-ca",
+    "name": "Berkeley",
+    "state": "CA"
+  },
+  {
+    "slug": "buena-park-ca",
+    "name": "Buena Park",
+    "state": "CA"
+  },
+  {
+    "slug": "burbank-ca",
+    "name": "Burbank",
+    "state": "CA"
+  },
+  {
+    "slug": "camarillo-ca",
+    "name": "Camarillo",
+    "state": "CA"
+  },
+  {
+    "slug": "carlsbad-ca",
+    "name": "Carlsbad",
+    "state": "CA"
+  },
+  {
+    "slug": "carson-ca",
+    "name": "Carson",
+    "state": "CA"
+  },
+  {
+    "slug": "chico-ca",
+    "name": "Chico",
+    "state": "CA"
+  },
+  {
+    "slug": "chula-vista-ca",
+    "name": "Chula Vista",
+    "state": "CA"
+  },
+  {
+    "slug": "citrus-heights-ca",
+    "name": "Citrus Heights",
+    "state": "CA"
+  },
+  {
+    "slug": "clovis-ca",
+    "name": "Clovis",
+    "state": "CA"
+  },
+  {
+    "slug": "compton-ca",
+    "name": "Compton",
+    "state": "CA"
+  },
+  {
+    "slug": "concord-ca",
+    "name": "Concord",
+    "state": "CA"
+  },
+  {
+    "slug": "corona-ca",
+    "name": "Corona",
+    "state": "CA"
+  },
+  {
+    "slug": "costa-mesa-ca",
+    "name": "Costa Mesa",
+    "state": "CA"
+  },
+  {
+    "slug": "daly-city-ca",
+    "name": "Daly City",
+    "state": "CA"
+  },
+  {
+    "slug": "downey-ca",
+    "name": "Downey",
+    "state": "CA"
+  },
+  {
+    "slug": "el-cajon-ca",
+    "name": "El Cajon",
+    "state": "CA"
+  },
+  {
+    "slug": "el-monte-ca",
+    "name": "El Monte",
+    "state": "CA"
+  },
+  {
+    "slug": "elk-grove-ca",
+    "name": "Elk Grove",
+    "state": "CA"
+  },
+  {
+    "slug": "escondido-ca",
+    "name": "Escondido",
+    "state": "CA"
+  },
+  {
+    "slug": "fairfield-ca",
+    "name": "Fairfield",
+    "state": "CA"
+  },
+  {
+    "slug": "folsom-ca",
+    "name": "Folsom",
+    "state": "CA"
+  },
+  {
+    "slug": "fontana-ca",
+    "name": "Fontana",
+    "state": "CA"
+  },
+  {
+    "slug": "fremont-ca",
+    "name": "Fremont",
+    "state": "CA"
+  },
+  {
+    "slug": "fresno-ca",
+    "name": "Fresno",
+    "state": "CA"
+  },
+  {
+    "slug": "fullerton-ca",
+    "name": "Fullerton",
+    "state": "CA"
+  },
+  {
+    "slug": "garden-grove-ca",
+    "name": "Garden Grove",
+    "state": "CA"
+  },
+  {
+    "slug": "glendale-ca",
+    "name": "Glendale",
+    "state": "CA"
+  },
+  {
+    "slug": "hawthorne-ca",
+    "name": "Hawthorne",
+    "state": "CA"
+  },
+  {
+    "slug": "hayward-ca",
+    "name": "Hayward",
+    "state": "CA"
+  },
+  {
+    "slug": "hemet-ca",
+    "name": "Hemet",
+    "state": "CA"
+  },
+  {
+    "slug": "hesperia-ca",
+    "name": "Hesperia",
+    "state": "CA"
+  },
+  {
+    "slug": "huntington-beach-ca",
+    "name": "Huntington Beach",
+    "state": "CA"
+  },
+  {
+    "slug": "indio-ca",
+    "name": "Indio",
+    "state": "CA"
+  },
+  {
+    "slug": "inglewood-ca",
+    "name": "Inglewood",
+    "state": "CA"
+  },
+  {
+    "slug": "irvine-ca",
+    "name": "Irvine",
+    "state": "CA"
+  },
+  {
+    "slug": "jurupa-valley-ca",
+    "name": "Jurupa Valley",
+    "state": "CA"
+  },
+  {
+    "slug": "lakewood-ca",
+    "name": "Lakewood",
+    "state": "CA"
+  },
+  {
+    "slug": "lancaster-ca",
+    "name": "Lancaster",
+    "state": "CA"
+  },
+  {
+    "slug": "livermore-ca",
+    "name": "Livermore",
+    "state": "CA"
+  },
+  {
+    "slug": "long-beach-ca",
+    "name": "Long Beach",
+    "state": "CA"
+  },
+  {
+    "slug": "los-angeles-ca",
+    "name": "Los Angeles",
+    "state": "CA"
+  },
+  {
+    "slug": "menifee-ca",
+    "name": "Menifee",
+    "state": "CA"
+  },
+  {
+    "slug": "mission-viejo-ca",
+    "name": "Mission Viejo",
+    "state": "CA"
+  },
+  {
+    "slug": "modesto-ca",
+    "name": "Modesto",
+    "state": "CA"
+  },
+  {
+    "slug": "moreno-valley-ca",
+    "name": "Moreno Valley",
+    "state": "CA"
+  },
+  {
+    "slug": "murrieta-ca",
+    "name": "Murrieta",
+    "state": "CA"
+  },
+  {
+    "slug": "newport-beach-ca",
+    "name": "Newport Beach",
+    "state": "CA"
+  },
+  {
+    "slug": "norwalk-ca",
+    "name": "Norwalk",
+    "state": "CA"
+  },
+  {
+    "slug": "oakland-ca",
+    "name": "Oakland",
+    "state": "CA"
+  },
+  {
+    "slug": "oceanside-ca",
+    "name": "Oceanside",
+    "state": "CA"
+  },
+  {
+    "slug": "ontario-ca",
+    "name": "Ontario",
+    "state": "CA"
+  },
+  {
+    "slug": "orange-ca",
+    "name": "Orange",
+    "state": "CA"
+  },
+  {
+    "slug": "oxnard-ca",
+    "name": "Oxnard",
+    "state": "CA"
+  },
+  {
+    "slug": "palmdale-ca",
+    "name": "Palmdale",
+    "state": "CA"
+  },
+  {
+    "slug": "pasadena-ca",
+    "name": "Pasadena",
+    "state": "CA"
+  },
+  {
+    "slug": "petaluma-ca",
+    "name": "Petaluma",
+    "state": "CA"
+  },
+  {
+    "slug": "pomona-ca",
+    "name": "Pomona",
+    "state": "CA"
+  },
+  {
+    "slug": "rancho-cucamonga-ca",
+    "name": "Rancho Cucamonga",
+    "state": "CA"
+  },
+  {
+    "slug": "redding-ca",
+    "name": "Redding",
+    "state": "CA"
+  },
+  {
+    "slug": "redlands-ca",
+    "name": "Redlands",
+    "state": "CA"
+  },
+  {
+    "slug": "rialto-ca",
+    "name": "Rialto",
+    "state": "CA"
+  },
+  {
+    "slug": "richmond-ca",
+    "name": "Richmond",
+    "state": "CA"
+  },
+  {
+    "slug": "riverside-ca",
+    "name": "Riverside",
+    "state": "CA"
+  },
+  {
+    "slug": "rocklin-ca",
+    "name": "Rocklin",
+    "state": "CA"
+  },
+  {
+    "slug": "rosemead-ca",
+    "name": "Rosemead",
+    "state": "CA"
+  },
+  {
+    "slug": "roseville-ca",
+    "name": "Roseville",
+    "state": "CA"
+  },
+  {
+    "slug": "sacramento-ca",
+    "name": "Sacramento",
+    "state": "CA"
+  },
+  {
+    "slug": "salinas-ca",
+    "name": "Salinas",
+    "state": "CA"
+  },
+  {
+    "slug": "san-bernardino-ca",
+    "name": "San Bernardino",
+    "state": "CA"
+  },
+  {
+    "slug": "san-diego-ca",
+    "name": "San Diego",
+    "state": "CA"
+  },
+  {
+    "slug": "san-francisco-ca",
+    "name": "San Francisco",
+    "state": "CA"
+  },
+  {
+    "slug": "san-jose-ca",
+    "name": "San Jose",
+    "state": "CA"
+  },
+  {
+    "slug": "san-leandro-ca",
+    "name": "San Leandro",
+    "state": "CA"
+  },
+  {
+    "slug": "san-luis-obispo-ca",
+    "name": "San Luis Obispo",
+    "state": "CA"
+  },
+  {
+    "slug": "san-marcos-ca",
+    "name": "San Marcos",
+    "state": "CA"
+  },
+  {
+    "slug": "san-mateo-ca",
+    "name": "San Mateo",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-ana-ca",
+    "name": "Santa Ana",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-barbara-ca",
+    "name": "Santa Barbara",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-clara-ca",
+    "name": "Santa Clara",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-clarita-ca",
+    "name": "Santa Clarita",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-maria-ca",
+    "name": "Santa Maria",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-monica-ca",
+    "name": "Santa Monica",
+    "state": "CA"
+  },
+  {
+    "slug": "santa-rosa-ca",
+    "name": "Santa Rosa",
+    "state": "CA"
+  },
+  {
+    "slug": "simi-valley-ca",
+    "name": "Simi Valley",
+    "state": "CA"
+  },
+  {
+    "slug": "south-gate-ca",
+    "name": "South Gate",
+    "state": "CA"
+  },
+  {
+    "slug": "south-san-francisco-ca",
+    "name": "South San Francisco",
+    "state": "CA"
+  },
+  {
+    "slug": "stockton-ca",
+    "name": "Stockton",
+    "state": "CA"
+  },
+  {
+    "slug": "sunnyvale-ca",
+    "name": "Sunnyvale",
+    "state": "CA"
+  },
+  {
+    "slug": "temecula-ca",
+    "name": "Temecula",
+    "state": "CA"
+  },
+  {
+    "slug": "thousand-oaks-ca",
+    "name": "Thousand Oaks",
+    "state": "CA"
+  },
+  {
+    "slug": "torrance-ca",
+    "name": "Torrance",
+    "state": "CA"
+  },
+  {
+    "slug": "vacaville-ca",
+    "name": "Vacaville",
+    "state": "CA"
+  },
+  {
+    "slug": "vallejo-ca",
+    "name": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "slug": "ventura-ca",
+    "name": "Ventura",
+    "state": "CA"
+  },
+  {
+    "slug": "victorville-ca",
+    "name": "Victorville",
+    "state": "CA"
+  },
+  {
+    "slug": "visalia-ca",
+    "name": "Visalia",
+    "state": "CA"
+  },
+  {
+    "slug": "vista-ca",
+    "name": "Vista",
+    "state": "CA"
+  },
+  {
+    "slug": "west-covina-ca",
+    "name": "West Covina",
+    "state": "CA"
+  },
+  {
+    "slug": "west-sacramento-ca",
+    "name": "West Sacramento",
+    "state": "CA"
+  },
+  {
+    "slug": "westminster-ca",
+    "name": "Westminster",
+    "state": "CA"
+  },
+  {
+    "slug": "whittier-ca",
+    "name": "Whittier",
+    "state": "CA"
+  }
+]

@@ -11,6 +11,7 @@ import ReviewCard from "@/components/reviews/ReviewCard";
 import LocalTips from "@/components/reviews/LocalTips";
 import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { cityMetaDescription } from "@/lib/seo";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -142,9 +143,11 @@ export default function CityDetail() {
     .filter((t) => t.label)
     .slice(0, 8);
 
-  usePageTitle(
-    city?.name && city?.state ? `${city.name}, ${city.state}` : null,
-  );
+  usePageTitle(city?.name && city?.state ? `${city.name}, ${city.state}` : null, {
+    description: city ? cityMetaDescription(city, metrics ?? {}) : undefined,
+    // A city the API doesn't know: keep the error page out of search results.
+    noindex: cityResource.error?.response?.status === 404,
+  });
 
   /** Redirects to /login with a `returnTo` state so the user lands back here after signing in. */
   const goLoginAndReturn = useCallback(() => {

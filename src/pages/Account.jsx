@@ -118,7 +118,7 @@ export default function Account() {
   // Review sort
   const [reviewSort, setReviewSort] = useState("newest");
 
-  usePageTitle(authLoading ? "Account" : user ? "Account" : "Sign in");
+  usePageTitle(authLoading ? "Account" : user ? "Account" : "Sign in", { noindex: true });
 
   // Focus input when entering name edit mode
   useEffect(() => {

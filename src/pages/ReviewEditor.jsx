@@ -34,6 +34,8 @@ import {
 } from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
 import { cn } from "@/utils/utils";
+import { useBlockedWords } from "@/hooks/useWordFilter";
+import BlockedWordNote, { BLOCKED_FIELD } from "@/components/ui/BlockedWordNote";
 
 const RATING_DESCRIPTIONS = {
   safety: "How safe did you feel day to day?",
@@ -87,7 +89,7 @@ export default function ReviewEditor() {
       ? "Review"
       : `${mode === "edit" ? "Edit Review" : "Write Review"} — ${cityLabel}`;
 
-  usePageTitle(pageTitle);
+  usePageTitle(pageTitle, { noindex: true });
 
   // Another city's review (or another account): show loading again. Adjusted during
   // render so the effect below only fetches. The route needs sign-in (RequireAuth).
@@ -383,25 +385,7 @@ export default function ReviewEditor() {
             <p className="mt-1 text-slate-500">Optional. Answer any that you have something for. The best answers show near the top of the city page.</p>
             <div className="mt-6 space-y-6">
               {REVIEW_QUESTIONS.map((q) => (
-                <div key={q.key}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <label htmlFor={`answer-${q.key}`} className="font-medium text-ink">
-                      {q.label}
-                    </label>
-                    <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-500">
-                      {form.answers[q.key].length}&thinsp;/&thinsp;{ANSWER_MAX}
-                    </span>
-                  </div>
-                  <textarea
-                    id={`answer-${q.key}`}
-                    className="mt-2 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
-                    value={form.answers[q.key]}
-                    onChange={(e) => setAnswer(q.key, e.target.value)}
-                    rows={2}
-                    placeholder={q.placeholder}
-                    maxLength={ANSWER_MAX}
-                  />
-                </div>
+                <AnswerField key={q.key} question={q} value={form.answers[q.key]} onChange={setAnswer} />
               ))}
             </div>
           </fieldset>
@@ -418,13 +402,16 @@ export default function ReviewEditor() {
             <p className="mt-1 text-slate-500">Optional. What would you tell a friend thinking of moving there?</p>
             <textarea
               id="review-comment"
-              className="mt-4 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+              className={cn(TEXT_FIELD, "mt-4", commentBlocked && BLOCKED_FIELD)}
+              aria-invalid={commentBlocked || undefined}
+              aria-describedby="review-comment-note"
               value={form.comment}
               onChange={(e) => setComment(e.target.value)}
               rows={5}
               placeholder="The farmers market on Saturdays is the best thing about living here…"
               maxLength={COMMENT_MAX}
             />
+            <BlockedWordNote id="review-comment-note" show={commentBlocked} />
           </div>
 
           {error ? <ErrorMessage message={error} className="mt-10" /> : null}

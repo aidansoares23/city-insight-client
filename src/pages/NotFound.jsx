@@ -114,7 +114,7 @@ function LostPin() {
 export default function NotFound() {
   const location = useLocation();
   const path = nicePathname(location?.pathname);
-  usePageTitle("Page not found");
+  usePageTitle("Page not found", { noindex: true });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
