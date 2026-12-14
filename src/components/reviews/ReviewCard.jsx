@@ -21,9 +21,12 @@ import { cn } from "@/utils/utils";
 import { initialsFromName } from "@/lib/format";
 import { answeredQuestions, reviewerLabel, tagLabel } from "@/lib/reviewPrompts";
 
-/** The writer's answers to the optional questions, question above answer. */
-function AnswerList({ review }) {
-  const answers = answeredQuestions(review);
+/**
+ * The writer's answers to the optional questions, question above answer. `skipKey` leaves
+ * out the one the page already quotes (the "From locals" strip), so it isn't shown twice.
+ */
+function AnswerList({ review, skipKey = null }) {
+  const answers = answeredQuestions(review).filter((a) => a.key !== skipKey);
   if (!answers.length) return null;
   return (
     <dl className="space-y-3">
@@ -152,6 +155,7 @@ export default function ReviewCard({
   onReactionChange = null,
   reactionsDisabled = false,
   reportable = false,
+  quotedAnswerKey = null,
 }) {
   const displayTitle = title || (variant === "account" ? "You" : "Anonymous");
   const citySlug = review?.cityId ?? null;
@@ -216,7 +220,7 @@ export default function ReviewCard({
             )}
           </div>
           {review?.comment?.trim() ? <CommentBlock text={review.comment} clampChars={280} /> : null}
-          <AnswerList review={review} />
+          <AnswerList review={review} skipKey={quotedAnswerKey} />
           <TagList tags={review?.tags} />
           <CategoryLine ratings={review?.ratings} />
           {(editTo || canDelete) && (
@@ -314,7 +318,7 @@ export default function ReviewCard({
 
         {/* ── Comment, then the category scores ── */}
         <CommentBlock text={review?.comment} clampChars={280} hasAnswers={answeredQuestions(review).length > 0} />
-        <AnswerList review={review} />
+        <AnswerList review={review} skipKey={quotedAnswerKey} />
         <CategoryLine ratings={review?.ratings} />
 
         {/* ── Footer: reactions + actions ── */}

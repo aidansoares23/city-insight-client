@@ -232,6 +232,11 @@ export default function CityDetail() {
   const questionsRes = useApiResource(() => fetchQuestions(slug), [slug], { initial: [] });
   const { homeCity, setHomeCity, interests } = usePersonal();
   const isYourCity = homeCity === slug;
+  // Answers quoted in "From locals", by review, so the review cards don't repeat them.
+  const quotedAnswerKeys = useMemo(
+    () => new Map(localTips.map(({ review, answer }) => [review.id, answer.key])),
+    [localTips],
+  );
 
   /** Opens the delete confirmation dialog. */
   const openDeleteConfirm = useCallback(() => {
@@ -831,6 +836,7 @@ export default function CityDetail() {
                     isOwnReview={false}
                     onReactionChange={handleReactionChange}
                     reactionsDisabled={reactingReviewIds.has(review?.id)}
+                    quotedAnswerKey={quotedAnswerKeys.get(review?.id) ?? null}
                     reportable
                   />
                 );

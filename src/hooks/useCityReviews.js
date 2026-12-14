@@ -70,7 +70,8 @@ export function useCityReviews(slug) {
         if (!active) return;
         const page = res.data?.reviews ?? [];
         setReviews(page);
-        setNextCursor(res.data?.nextCursor ?? null);
+        // A short page is the last one, whatever the server says (older APIs sent a cursor anyway).
+        setNextCursor(page.length < REVIEW_PAGE_SIZE ? null : (res.data?.nextCursor ?? null));
         setReactionState((prev) => mergeReactionsIntoState(prev, page));
       })
       .catch((err) => {
@@ -96,7 +97,8 @@ export function useCityReviews(slug) {
       const shown = new Set(reviews.map((r) => r?.id).filter(Boolean));
       const fresh = (res.data?.reviews ?? []).filter((r) => !r?.id || !shown.has(r.id));
       setReviews((prev) => [...prev, ...fresh]);
-      setNextCursor(fresh.length > 0 ? (res.data?.nextCursor ?? null) : null);
+      const pageLength = res.data?.reviews?.length ?? 0;
+      setNextCursor(fresh.length > 0 && pageLength >= REVIEW_PAGE_SIZE ? (res.data?.nextCursor ?? null) : null);
       setReactionState((prev) => mergeReactionsIntoState(prev, fresh));
     } catch (err) {
       console.error(err);
