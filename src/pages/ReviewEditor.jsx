@@ -34,8 +34,8 @@ import {
 } from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
 import { cn } from "@/utils/utils";
-import { useBlockedWords } from "@/hooks/useWordFilter";
-import BlockedWordNote, { BLOCKED_FIELD } from "@/components/ui/BlockedWordNote";
+import { BLOCKED_FIELD, useBlockedWords } from "@/hooks/useWordFilter";
+import BlockedWordNote from "@/components/ui/BlockedWordNote";
 
 const RATING_DESCRIPTIONS = {
   safety: "How safe did you feel day to day?",
@@ -45,6 +45,49 @@ const RATING_DESCRIPTIONS = {
 };
 
 const COMMENT_MAX = 800;
+
+const TEXT_FIELD =
+  "w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash";
+
+/** One of the optional short-answer boxes, with its live word check. */
+function AnswerField({ question, value, onChange }) {
+  const id = `answer-${question.key}`;
+  const blocked = useBlockedWords(value);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4">
+        <label htmlFor={id} className="font-medium text-ink">
+          {question.label}
+        </label>
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-500">
+          {value.length}&thinsp;/&thinsp;{ANSWER_MAX}
+        </span>
+      </div>
+      <textarea
+        id={id}
+        className={cn(TEXT_FIELD, "mt-2", blocked && BLOCKED_FIELD)}
+        aria-invalid={blocked || undefined}
+        aria-describedby={`${id}-note`}
+        value={value}
+        onChange={(e) => onChange(question.key, e.target.value)}
+        rows={2}
+        placeholder={question.placeholder}
+        maxLength={ANSWER_MAX}
+      />
+      <BlockedWordNote id={`${id}-note`} show={blocked} />
+    </div>
+  );
+}
+
+/** The form's field id for a server field name ("comment", "answers.hiddenGem"). */
+const fieldIdFor = (name) => (name === "comment" ? "review-comment" : `answer-${String(name).replace(/^answers\./, "")}`);
+
+/** Puts the cursor in the first refused field; focusing scrolls it into view. */
+function focusField(name) {
+  const el = document.getElementById(fieldIdFor(name));
+  el?.focus();
+  el?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 
 /** Pill styling shared by the single-choice and tick-several rows. */
 function chipClass(selected, disabled = false) {
@@ -80,6 +123,7 @@ export default function ReviewEditor() {
   // where the person is looking when they press Post (the form is long).
   const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
+  const commentBlocked = useBlockedWords(form.comment);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -195,9 +239,10 @@ export default function ReviewEditor() {
           state: { reviewSaved: true, created, citySlug: slug },
         });
       } catch (err) {
-        setError(
-          errorText(err, "Failed to save review."),
-        );
+        setError(errorText(err, "Failed to save review."));
+        // A refused word: take the person to the box it's in.
+        const fields = err?.response?.data?.error?.details?.fields;
+        if (err?.response?.data?.error?.code === "TEXT_NOT_ALLOWED" && fields?.length) focusField(fields[0]);
       } finally {
         setIsSaving(false);
       }

@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 
+/** Border for a text box this hook flags: overrides the usual line color (merge with `cn`). */
+export const BLOCKED_FIELD = "border-rose-400 focus:border-rose-500 focus:ring-rose-100";
+
 let loading;
 const loadFilter = () => (loading ??= import("@/lib/textFilter"));
 
@@ -13,13 +16,16 @@ export function useBlockedWords(text, { strict = false, delayMs = 400 } = {}) {
   const [filter, setFilter] = useState(null);
   const [settled, setSettled] = useState(text);
 
+  // Fetch the word list once there's something to check, not on every page with a box.
+  const hasText = !!text?.trim();
   useEffect(() => {
+    if (!hasText || filter) return undefined;
     let alive = true;
     loadFilter().then((mod) => alive && setFilter(mod), () => {});
     return () => {
       alive = false;
     };
-  }, []);
+  }, [hasText, filter]);
 
   useEffect(() => {
     const id = setTimeout(() => setSettled(text), delayMs);
@@ -27,6 +33,6 @@ export function useBlockedWords(text, { strict = false, delayMs = 400 } = {}) {
   }, [text, delayMs]);
 
   // An emptied box clears at once; only new warnings wait for the pause.
-  if (!filter || !text?.trim()) return false;
+  if (!filter || !hasText) return false;
   return strict ? filter.hasBlockedWordsInName(settled) : filter.hasBlockedWords(settled);
 }

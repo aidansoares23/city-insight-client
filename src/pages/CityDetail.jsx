@@ -12,6 +12,7 @@ import LocalTips from "@/components/reviews/LocalTips";
 import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { cityMetaDescription } from "@/lib/seo";
+import { acsPeriod } from "@/lib/rent";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -246,6 +247,7 @@ export default function CityDetail() {
     return <div className="text-sm text-slate-600">City not found.</div>;
   }
 
+  const censusYears = acsPeriod(metrics?.meta?.metricsSync?.source);
   const cityLat = safeNumOrNull(city.lat);
   const cityLng = safeNumOrNull(city.lng);
   const { label: aqiLabel, color: aqiColor } = aqiCategory(metrics?.aqiValue);
@@ -470,13 +472,14 @@ export default function CityDetail() {
               note="From crime data"
             />
             <Figure
-              label="Typical rent"
+              label="Median rent"
               value={
                 metrics?.medianRent != null
                   ? fmtMoney(metrics.medianRent)
                   : "N/A"
               }
-              note="Median, per month"
+              // What all renters paid, long-time tenants included: new leases usually cost more.
+              note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
             />
             <Figure
               label="Population"
@@ -485,7 +488,7 @@ export default function CityDetail() {
                   ? Number(metrics.population).toLocaleString()
                   : "N/A"
               }
-              note="Latest estimate"
+              note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
             />
             <Figure
               label="Air quality"

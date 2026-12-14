@@ -35,3 +35,14 @@ export function rentGap(items) {
   const priciest = sorted.at(-1);
   return { cheapest, priciest, perYear: (priciest.rent - cheapest.rent) * 12 };
 }
+
+/**
+ * The years an ACS 5-year release covers, from the sync source the API reports
+ * (`metrics.meta.metricsSync.source`, e.g. "acs:2024" -> "2020–24"). Null when unknown.
+ * @param {string|undefined} source
+ */
+export function acsPeriod(source) {
+  const year = Number(String(source ?? "").match(/^acs:(\d{4})/)?.[1]);
+  if (!Number.isInteger(year) || year < 2009) return null;
+  return `${year - 4}–${String(year).slice(-2)}`;
+}

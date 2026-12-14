@@ -87,7 +87,7 @@ describe("words", () => {
     const answers = { ...NONE, budget: "2400", ocean: "beach", weather: "mild" };
     const [best] = rankCities(ALL, answers).filter((c) => c.name === "Coastal");
     expect(reasons(best, answers).join(" ")).toMatch(/beach|coast/i);
-    expect(catches(best, answers, 1)[0]).toBe("Typical rent is about $200 over your budget");
+    expect(catches(best, answers, 1)[0]).toBe("Median rent is about $200 over your budget");
   });
 
   it("doesn't call a city walkable or cool unless the data says so", () => {

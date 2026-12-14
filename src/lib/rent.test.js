@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rentGap, rentPicture } from "./rent";
+import { acsPeriod, rentGap, rentPicture } from "./rent";
 
 describe("rentPicture", () => {
   it("shares of your income and of the local family income", () => {
@@ -21,5 +21,18 @@ describe("rentGap", () => {
     expect(g.priciest.name).toBe("B");
     expect(g.perYear).toBe(7200);
     expect(rentGap([{ rent: 1 }])).toBeNull();
+  });
+});
+
+describe("acsPeriod", () => {
+  it("turns the ACS release year into the five years it covers", () => {
+    expect(acsPeriod("acs:2024")).toBe("2020–24");
+    expect(acsPeriod("acs:2025:v1")).toBe("2021–25");
+  });
+
+  it("is null for anything else", () => {
+    expect(acsPeriod(undefined)).toBeNull();
+    expect(acsPeriod("census")).toBeNull();
+    expect(acsPeriod("acs:19")).toBeNull();
   });
 });

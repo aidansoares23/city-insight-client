@@ -332,7 +332,7 @@ export default function Compare() {
           render: (v) => fmtOutOf10Plain(v),
         },
         {
-          metric: "Typical rent",
+          metric: "Median rent",
           values: loadedCities.map((c) => c.data?.metrics?.medianRent),
           dir: "lower",
           group: "The numbers",
@@ -535,7 +535,7 @@ export default function Compare() {
           {/* Money */}
           <PageSection
             title="What rent would take"
-            subtitle="Typical rent in each city, against your income and against what locals earn."
+            subtitle="Median rent in each city, against your income and against what locals earn."
           >
             <CostCalculator cities={loadedCities} />
           </PageSection>

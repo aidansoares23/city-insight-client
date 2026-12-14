@@ -10,7 +10,7 @@ import PageSection from "@/components/layout/PageSection";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The five livability signals. Weights are the balanced priorities 9/6/3/2/3 (server: computeLivabilityFromNorms, v6). */
+/** The five livability signals. Weights are the balanced priorities 9/6/3/2/3 (server: computeLivabilityFromNorms, v7). */
 const SIGNALS = [
   { name: "What residents say", weight: 39, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). Reviews earn this weight as they come in: one review counts for about 7% of the score, five for about 20%, and it takes dozens to reach the full 39%, with public data carrying the rest. So a single review nudges a score rather than deciding it." },
   { name: "Safety", weight: 26, color: "#40576d", detail: "The crime-based safety score (0–10)." },
@@ -22,7 +22,7 @@ const SIGNALS = [
 const SOURCES = [
   {
     name: "U.S. Census Bureau",
-    gives: "Population, median rent and median household and family income (ACS 5-year estimates, tables B01003, B25064, B19013 and B19113).",
+    gives: "Population, median rent and median household and family income (ACS 5-year estimates, tables B01003, B25064, B19013 and B19113). This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
     href: "https://www.census.gov/programs-surveys/acs",
   },
   {
@@ -209,7 +209,7 @@ export default function Methodology() {
         >
           <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">
             <p>
-              Four questions are about what you want: a rent budget (against each city’s typical rent), how close
+              Four questions are about what you want: a rent budget (against each city’s median rent), how close
               to the ocean (miles to the open Pacific from the city center), the weather (comfortable days or summer
               highs) and how everyday life feels (walkability and city size). Two are trade-offs: safety or air
               quality against rent. “No preference” leaves that part out.
@@ -260,8 +260,12 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
               How much crime is reported, adjusted for population.
             </Metric>
 
-            <Metric name="Typical rent" scale="$ per month">
-              The Census median gross rent: half of rentals cost more, half cost less. In livability it counts
+            <Metric name="Median rent" scale="$ per month">
+              The Census median gross rent (rent plus utilities) from the five-year American Community Survey:
+              half of renters pay more, half pay less. It covers everyone renting, including people who have
+              been in the same place for years, averaged over five years, so it runs below what a new lease
+              costs today, often well below in tight markets. Use it to compare cities with each other, not as
+              a quote for your budget. In livability it counts
               twice over: once as rent, and once as a share of the city’s median family income. We use family
               income because household income counts students and roommates as separate low-income households,
               which makes college towns like San Luis Obispo look far less affordable than they are.

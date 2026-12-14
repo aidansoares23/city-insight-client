@@ -9,6 +9,3 @@ export default function BlockedWordNote({ id, show }) {
     </p>
   );
 }
-
-/** Border for a text box with a blocked word: overrides the usual line color. */
-export const BLOCKED_FIELD = "border-rose-400 focus:border-rose-500 focus:ring-rose-100";

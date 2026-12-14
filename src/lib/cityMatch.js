@@ -257,8 +257,8 @@ const deg = (f) => `${Math.round(f)}°F`;
 const GOOD = {
   budget: (c, a) =>
     num(c.medianRent) <= num(a.budget)
-      ? `Typical rent ${fmtMoney(c.medianRent)}, within your budget`
-      : `Typical rent ${fmtMoney(c.medianRent)}, right around your budget`,
+      ? `Median rent ${fmtMoney(c.medianRent)}, within your budget`
+      : `Median rent ${fmtMoney(c.medianRent)}, right around your budget`,
   ocean: (c) => miles(num(c.oceanMiles)),
   weather: (c, a) =>
     a.weather === "mild"
@@ -281,7 +281,7 @@ const GOOD = {
 
 /** What each part sounds like when it's the catch. */
 const BAD = {
-  budget: (c, a) => `Typical rent is about ${fmtMoney(overBudget(c, a))} over your budget`,
+  budget: (c, a) => `Median rent is about ${fmtMoney(overBudget(c, a))} over your budget`,
   ocean: (c) => `${Math.round(num(c.oceanMiles))} miles from the coast`,
   weather: (c, a) =>
     a.weather === "mild"
@@ -324,7 +324,7 @@ export function reasons(city, answers, limit = 3, { standout = false } = {}) {
     .map((k) => GOOD[k](city, answers));
 }
 
-/** Dollars a city's typical rent is over the budget (rounded to $50), or 0. */
+/** Dollars a city's median rent is over the budget (rounded to $50), or 0. */
 function overBudget(city, answers) {
   const cap = num(answers.budget);
   const rent = num(city.medianRent);

@@ -110,13 +110,13 @@ function noteFor(question, cities, premiums) {
     const premium = premiums[question.trade];
     if (!premium) return null;
     const who = question.trade === "safety" ? "safest" : "cleanest-air";
-    return `In our cities, the ${who} third has typical rent about ${fmtMoney(premium)} a month higher than the rest.`;
+    return `In our cities, the ${who} third has median rent about ${fmtMoney(premium)} a month higher than the rest.`;
   }
   if (question.key === "budget") {
     const rents = cities.map((c) => Number(c.medianRent)).filter((n) => n > 0);
     if (rents.length < 2) return null;
     const round = (n) => Math.round(n / 100) * 100;
-    return `Typical rent across our cities runs from ${fmtMoney(round(Math.min(...rents)))} to ${fmtMoney(round(Math.max(...rents)))} a month.`;
+    return `Median rent across our cities runs from ${fmtMoney(round(Math.min(...rents)))} to ${fmtMoney(round(Math.max(...rents)))} a month. That’s what current renters pay; a new lease usually costs more, so leave some room.`;
   }
   return null;
 }
@@ -287,7 +287,7 @@ export default function Quiz() {
                   <Link to={`/cities/${stretch.city.slug}`} className="font-medium text-ink underline underline-offset-4">
                     {stretch.city.name}
                   </Link>{" "}
-                  fits you even better. Its typical rent is about {fmtMoney(stretch.over)} over your budget.
+                  fits you even better. Its median rent is about {fmtMoney(stretch.over)} over your budget.
                 </p>
               )}
             </>
