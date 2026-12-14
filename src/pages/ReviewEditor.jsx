@@ -33,6 +33,7 @@ import {
   answersFromForm,
 } from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
+import { cn } from "@/utils/utils";
 
 const RATING_DESCRIPTIONS = {
   safety: "How safe did you feel day to day?",
@@ -73,6 +74,9 @@ export default function ReviewEditor() {
 
   const [form, setForm] = useState(() => makeEmptyReviewForm());
   const [isLoading, setIsLoading] = useState(true);
+  // Loading problems show above the form; save and delete problems show by the buttons,
+  // where the person is looking when they press Post (the form is long).
+  const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -93,6 +97,7 @@ export default function ReviewEditor() {
     setLoadedKey(reviewKey);
     setIsLoading(true);
     setError("");
+    setLoadError("");
   }
 
   useEffect(() => {
@@ -116,9 +121,7 @@ export default function ReviewEditor() {
       .catch((e) => {
         console.error(e);
         if (!alive) return;
-        setError(
-          errorText(e, "Failed to load your review."),
-        );
+        setLoadError(errorText(e, "Failed to load your review."));
       })
       .finally(() => {
         if (!alive) return;
@@ -257,9 +260,9 @@ export default function ReviewEditor() {
         </aside>
 
         <form onSubmit={onSubmit} className="min-w-0">
-          {error ? (
+          {loadError ? (
             <div className="mb-6">
-              <ErrorMessage message={error} />
+              <ErrorMessage message={loadError} />
             </div>
           ) : null}
 
@@ -424,7 +427,9 @@ export default function ReviewEditor() {
             />
           </div>
 
-          <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
+          {error ? <ErrorMessage message={error} className="mt-10" /> : null}
+
+          <div className={cn("flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center", error ? "mt-4" : "mt-10")}>
             {mode === "edit" ? (
               <Button type="button" variant="ghost" onClick={onDelete} disabled={isBusy} className="text-rose-600 hover:bg-rose-50 hover:text-rose-700">
                 <Trash2 />
