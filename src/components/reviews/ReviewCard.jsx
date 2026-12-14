@@ -323,7 +323,7 @@ export default function ReviewCard({
 
         {/* ── Footer: reactions + actions ── */}
         {(reactions !== null || editTo || canDelete) && (
-          <div className="flex items-center justify-between gap-2 border-t border-line/70 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-line/70 pt-3">
             <div className="min-w-0">
               {variant !== "account" && reactions !== null && (
                 <ReactionBar

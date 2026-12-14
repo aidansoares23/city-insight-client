@@ -72,10 +72,11 @@ export default function ReportButton({ what = "review", send, currentUserId, ret
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-canvas hover:text-ink"
+        className="inline-flex min-h-9 min-w-9 items-center justify-center gap-1 rounded-full px-2 text-xs text-slate-500 transition-colors hover:bg-canvas hover:text-ink sm:min-h-8"
       >
-        <Flag className="h-3 w-3" aria-hidden="true" />
-        Report
+        <Flag className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+        {/* Icon only on phones, so the reactions and Report share one line. */}
+        <span className="sr-only sm:not-sr-only">Report</span>
       </button>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent>

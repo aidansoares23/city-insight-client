@@ -83,7 +83,10 @@ export default function PageNav({ items = [], backLink, label = "Jump to:", clas
       ref={navRef}
       aria-label="Page sections"
       className={cn(
-        "sticky top-3 z-10 mb-8 flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-white/85 px-1.5 py-1.5 shadow-sm shadow-slate-900/5 scrollbar-none backdrop-blur-xl",
+        // Phones: a full-width strip pinned under the navbar, so no content shows above it.
+        // From sm: a floating pill.
+        "sticky top-0 z-10 -mx-4 mb-8 flex items-center gap-0.5 overflow-x-auto border-b border-line/80 bg-white/95 px-3 py-1.5 scrollbar-none backdrop-blur-xl",
+        "sm:top-3 sm:mx-0 sm:w-fit sm:max-w-full sm:rounded-full sm:border sm:bg-white/95 sm:px-1.5 sm:shadow-sm sm:shadow-slate-900/5",
         className,
       )}
     >

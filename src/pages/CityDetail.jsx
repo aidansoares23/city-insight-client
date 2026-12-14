@@ -436,7 +436,7 @@ export default function CityDetail() {
               className="rounded-full border border-line bg-white px-3 py-1 text-sm text-slate-700"
             >
               {label}
-              {count ? <span className="tabular-nums text-slate-400"> · {count}</span> : null}
+              {count ? <span className="tabular-nums text-slate-500"> · {count}</span> : null}
             </li>
           ))}
         </ul>
@@ -444,7 +444,7 @@ export default function CityDetail() {
 
       <PageNav items={navItems} label="" className="mt-8" />
 
-      <div className="space-y-24">
+      <div className="space-y-16 sm:space-y-24">
         {/* The summary and the score. The chips above already say what it's like. */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>
@@ -568,8 +568,8 @@ export default function CityDetail() {
                   }}
                   className={
                     activeAttractionCategory === category.key
-                      ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3.5 text-sm sm:px-4 font-medium text-white"
-                      : "h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-slate-600 sm:px-4 hover:text-ink"
+                      ? "h-9 shrink-0 whitespace-nowrap rounded-full bg-ink px-3 text-[13px] font-medium text-white sm:px-4 sm:text-sm"
+                      : "h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-slate-600 hover:text-ink sm:px-4 sm:text-sm"
                   }
                 >
                   {category.label}

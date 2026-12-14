@@ -51,7 +51,7 @@ export default function ReactionBar({
   return (
     <div
       className={cn(
-        "flex items-center gap-2",
+        "flex flex-wrap items-center gap-1.5 sm:gap-2",
         isOwnReview && "pointer-events-none opacity-40",
       )}
       title={isOwnReview ? "You can't react to your own review" : undefined}
@@ -66,7 +66,7 @@ export default function ReactionBar({
             onClick={() => handleClick(type)}
             disabled={disabled && !isOwnReview}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5 sm:py-1",
+              "inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition-colors sm:min-h-8 sm:gap-1.5 sm:px-2.5",
               isActive
                 ? ACTIVE_STYLE[type]
                 : "border-line bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300",

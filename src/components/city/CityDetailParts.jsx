@@ -147,7 +147,7 @@ export function GettingAway({ places, coast = null }) {
               {rest.length ? (
                 <dd className="mt-2 space-y-0.5 text-sm text-slate-500">
                   {rest.map((p) => (
-                    <p key={p.name} className="truncate">
+                    <p key={p.name} className="lg:truncate">
                       {placeName(p, key)} <span className="tabular-nums">· {formatMiles(p.miles)}</span>
                     </p>
                   ))}
