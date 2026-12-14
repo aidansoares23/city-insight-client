@@ -7,6 +7,8 @@ import { errorText } from "@/lib/errors";
 import { connectionLabel } from "@/lib/reviewPrompts";
 import { QUESTION_MAX, ANSWER_MAX, askQuestion, answerQuestion, mergeQuestion, reportQuestionPost } from "@/lib/questions";
 import ReportButton from "@/components/reviews/ReportButton";
+import BlockedWordNote from "@/components/ui/BlockedWordNote";
+import { BLOCKED_FIELD, useBlockedWords } from "@/hooks/useWordFilter";
 import { cn } from "@/utils/utils";
 
 const FIELD =
@@ -46,6 +48,7 @@ function AnswerForm({ slug, question, onSaved, onCancel }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const id = `answer-${question.id}`;
+  const blocked = useBlockedWords(text);
 
   async function submit(e) {
     e.preventDefault();
@@ -63,7 +66,17 @@ function AnswerForm({ slug, question, onSaved, onCancel }) {
   return (
     <form onSubmit={submit} className="mt-4 space-y-3">
       <label htmlFor={id} className="sr-only">Your answer</label>
-      <textarea id={id} className={FIELD} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="What would you tell a friend?" />
+      <textarea
+        id={id}
+        className={cn(FIELD, blocked && BLOCKED_FIELD)}
+        aria-invalid={blocked || undefined}
+        aria-describedby={`${id}-note`}
+        rows={3}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="What would you tell a friend?"
+      />
+      <BlockedWordNote id={`${id}-note`} show={blocked} />
       <div className="flex flex-wrap items-center gap-2">
         {CONNECTIONS.map((c) => (
           <button key={c.kind} type="button" className={chip(kind === c.kind)} aria-pressed={kind === c.kind} onClick={() => setKind(c.kind)}>
@@ -89,7 +102,7 @@ function AnswerForm({ slug, question, onSaved, onCancel }) {
       </div>
       {error && <p className="text-sm text-rose-700">{error}</p>}
       <div className="flex items-center gap-3">
-        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > ANSWER_MAX}>
+        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > ANSWER_MAX || blocked}>
           {saving ? "Saving…" : "Post answer"}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
@@ -175,6 +188,7 @@ function AskForm({ slug, cityName, onAsked }) {
   const [error, setError] = useState(null);
   const location = useLocation();
   const { user } = useAuth();
+  const blocked = useBlockedWords(text);
 
   if (!user) {
     return (
@@ -208,15 +222,18 @@ function AskForm({ slug, cityName, onAsked }) {
       </label>
       <textarea
         id="ask-local"
-        className={FIELD}
+        className={cn(FIELD, blocked && BLOCKED_FIELD)}
+        aria-invalid={blocked || undefined}
+        aria-describedby="ask-local-note"
         rows={2}
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Is downtown lively on weeknights? How bad is the summer heat really?"
       />
+      <BlockedWordNote id="ask-local-note" show={blocked} />
       {error && <p className="text-sm text-rose-700">{error}</p>}
       <div className="flex items-center gap-3">
-        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > QUESTION_MAX}>
+        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > QUESTION_MAX || blocked}>
           {saving ? "Posting…" : "Ask"}
         </Button>
         <Counter value={text.length} max={QUESTION_MAX} />
