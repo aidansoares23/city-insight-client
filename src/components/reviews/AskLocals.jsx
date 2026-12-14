@@ -5,7 +5,8 @@ import { useAuth } from "@/auth/authContext";
 import { loginState } from "@/lib/routing";
 import { errorText } from "@/lib/errors";
 import { connectionLabel } from "@/lib/reviewPrompts";
-import { QUESTION_MAX, ANSWER_MAX, askQuestion, answerQuestion, mergeQuestion } from "@/lib/questions";
+import { QUESTION_MAX, ANSWER_MAX, askQuestion, answerQuestion, mergeQuestion, reportQuestionPost } from "@/lib/questions";
+import ReportButton from "@/components/reviews/ReportButton";
 import { cn } from "@/utils/utils";
 
 const FIELD =
@@ -109,19 +110,35 @@ function QuestionItem({ slug, question, canAnswer, onChange }) {
   return (
     <li className="rounded-2xl bg-canvas px-5 py-5">
       <p className="text-[17px] font-medium leading-snug text-ink">{question.text}</p>
-      <p className="mt-1 text-xs text-slate-500">
-        Asked {ago(question.createdAt)}
-        {answers.length ? ` · ${answers.length} ${answers.length === 1 ? "answer" : "answers"}` : " · No answers yet"}
-      </p>
+      <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
+        <span>
+          Asked {ago(question.createdAt)}
+          {answers.length ? ` · ${answers.length} ${answers.length === 1 ? "answer" : "answers"}` : " · No answers yet"}
+        </span>
+        <ReportButton
+          what="question"
+          send={(report) => reportQuestionPost(slug, { questionId: question.id }, report)}
+          currentUserId={user?.sub ?? null}
+          returnHash="#ask-a-local"
+        />
+      </div>
 
       {answers.length > 0 && (
         <ul className="mt-4 space-y-4 border-l-2 border-sky-soft pl-4">
           {answers.map((a) => (
             <li key={a.id}>
               <p className="whitespace-pre-wrap break-words leading-relaxed text-slate-700">{a.text}</p>
-              {connectionLabel(a.connection) && (
-                <p className="mt-1 text-xs font-medium text-sky-deep">{connectionLabel(a.connection)}</p>
-              )}
+              <div className="mt-1 flex flex-wrap items-center gap-x-2">
+                {connectionLabel(a.connection) && (
+                  <p className="text-xs font-medium text-sky-deep">{connectionLabel(a.connection)}</p>
+                )}
+                <ReportButton
+                  what="answer"
+                  send={(report) => reportQuestionPost(slug, { questionId: question.id, answerId: a.id }, report)}
+                  currentUserId={user?.sub ?? null}
+                  returnHash="#ask-a-local"
+                />
+              </div>
             </li>
           ))}
         </ul>

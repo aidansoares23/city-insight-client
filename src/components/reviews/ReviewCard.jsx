@@ -8,6 +8,7 @@ import { fmtDateTime, fmtDate } from "@/lib/datetime";
 import { Pencil, MapPin, Trash2 } from "lucide-react";
 import ReactionBar from "@/components/reviews/ReactionBar";
 import ReportButton from "@/components/reviews/ReportButton";
+import { reportReview } from "@/lib/reactions";
 import CityImage from "@/components/city/CityImage";
 import {
   RATING_KEYS,
@@ -341,7 +342,10 @@ export default function ReviewCard({
             </div>
 
             {reportable && !isOwnReview && !editTo && !canDelete && (
-              <ReportButton reviewId={review?.id} citySlug={review?.cityId} currentUserId={currentUserId} />
+              <ReportButton
+                send={(report) => reportReview(review?.cityId, review?.id, report)}
+                currentUserId={currentUserId}
+              />
             )}
 
             {(editTo || canDelete) && (

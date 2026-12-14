@@ -22,6 +22,17 @@ export function answerQuestion(slug, questionId, { text, connection }) {
     .then((res) => res.data.question);
 }
 
+/**
+ * Reports a question, or one of its answers when `answerId` is given. The server
+ * refuses your own post (403) with a message the dialog shows.
+ */
+export function reportQuestionPost(slug, { questionId, answerId }, { reason, note }) {
+  const path = answerId
+    ? apiPath`/cities/${slug}/questions/${questionId}/answers/${answerId}/report`
+    : apiPath`/cities/${slug}/questions/${questionId}/report`;
+  return api.post(path, { reason, note: note?.trim() || null });
+}
+
 /** Puts `updated` in place of the question with its id, or first when it's new. */
 export function mergeQuestion(questions, updated) {
   const list = questions ?? [];

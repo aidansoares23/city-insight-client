@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeChange, fmtUsd, timeAgo } from "./admin";
+import { describeChange, fmtUsd, reportSummary, timeAgo } from "./admin";
 
 describe("timeAgo", () => {
   const now = Date.parse("2026-12-08T12:00:00Z");
@@ -43,5 +43,12 @@ describe("data history labels", () => {
     expect(changedFields({ score: 74, version: "v4" }, { score: 85, version: "v5" }).map((f) => f.after)).toEqual(["85", "v5"]);
     expect(sourceLabel("cli: safety-api")).toBe("FBI safety sync");
     expect(sourceLabel("admin resync (fbi)")).toBe("Admin resync (fbi)");
+  });
+});
+
+describe("reportSummary", () => {
+  it("counts reports and lists reasons, most common first", () => {
+    expect(reportSummary({ count: 3, reasons: { spam: 1, offensive: 2 } })).toMatch(/^3 reports: .+ \(2\), .+$/);
+    expect(reportSummary({ count: 1, reasons: { other: 1 } })).toMatch(/^1 report: /);
   });
 });
