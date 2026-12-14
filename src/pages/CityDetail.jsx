@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import LocalTips from "@/components/reviews/LocalTips";
-import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
+import { pickLocalTips } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { cityMetaDescription } from "@/lib/seo";
 import { acsPeriod } from "@/lib/rent";
@@ -33,9 +33,9 @@ import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
 import { aqiCategory } from "@/lib/aqi";
-import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, Trait, GettingAway } from "@/components/city/CityDetailParts";
+import { FactGrid, Figure, RatingRow, AttractionCard, LivabilityPanel, GettingAway, Disclosure } from "@/components/city/CityDetailParts";
 import { gettingAway } from "@/lib/nearby";
-import { cityTraits } from "@/lib/traits";
+import { walkTrait, coastTrait } from "@/lib/traits";
 import { cityChips } from "@/lib/cityChips";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews";
@@ -161,11 +161,6 @@ export default function CityDetail() {
 
   // averages can be nested under stats.averages or flat on stats
   const avgRatings = stats?.averages ?? stats ?? {};
-  // Tags at least two reviewers picked (the server filters), labelled; at most 8.
-  const topTags = (stats?.topTags ?? [])
-    .map((t) => ({ ...t, label: tagLabel(t.tag) }))
-    .filter((t) => t.label)
-    .slice(0, 8);
 
   usePageTitle(city?.name && city?.state ? `${city.name}, ${city.state}` : null, {
     description: city ? cityMetaDescription(city, metrics ?? {}) : undefined,
@@ -326,7 +321,9 @@ export default function CityDetail() {
     );
   }
 
-  const traits = cityTraits(metrics);
+  const walk = walkTrait(metrics);
+  const coastWords = coastTrait(metrics);
+  const coast = coastWords && { headline: coastWords.headline, miles: Number(metrics.oceanMiles) };
   const months = monthlyClimate.data?.[slug];
   const hasWeather = months?.length === 12;
   const strips = RANK_STRIPS.map((def) => ({
@@ -336,19 +333,25 @@ export default function CityDetail() {
       .filter((c) => c.value != null),
   })).filter((def) => def.cities.some((c) => c.slug === slug));
   const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
+  const otherCities = Math.max(0, (cityList.data?.length ?? 0) - 1);
   const chips = cityChips({ highlights: city.highlights, topTags: stats?.topTags, metrics });
+  // Pictures and people first, then the practical things, then the figures.
   const navItems = [
     { href: "#overview", label: "Overview" },
+    ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
+    ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
+    ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
+    ...(getaways && !hasPlaces ? [{ href: "#getting-away", label: "Getting away" }] : []),
     ...(hasWeather ? [{ href: "#weather", label: "Weather" }] : []),
     { href: "#numbers", label: "Numbers" },
-    ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
-    ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
-    ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
-    ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
     { href: "#ask-a-local", label: "Ask a local" },
   ];
+
+  // The coast sits with the other "how far is it" places.
+  const getawayGrid = <GettingAway places={getaways} coast={coast} />;
+  const getawayNote = "Straight-line distances, as the crow flies; drives are longer.";
 
   return (
     <div className="animate-in fade-in duration-300">
@@ -437,7 +440,7 @@ export default function CityDetail() {
       <PageNav items={navItems} label="" className="mt-8" />
 
       <div className="space-y-24">
-        {/* At a glance: the snapshot, the score, and what it's like. The nav already says "Overview". */}
+        {/* The summary and the score. The chips above already say what it's like. */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>
           <div className={showSummary ? "grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12" : "max-w-md"}>
@@ -502,123 +505,17 @@ export default function CityDetail() {
               </Link>
             </p>
           )}
-
-          {traits.length > 0 && (
-            <div id="like" className="mt-10 scroll-mt-24">
-              <FactGrid kind="traits">
-                {traits.map((t) => (
-                  <Trait key={t.label} {...t} />
-                ))}
-              </FactGrid>
-            </div>
-          )}
         </section>
-
-        {localTips.length > 0 && (
-          <PageSection id="from-locals" title="From locals" subtitle="Things you won't find in the numbers, from people who live here or have been.">
-            <LocalTips tips={localTips} />
-          </PageSection>
-        )}
-
-        {hasWeather && (
-          <PageSection id="weather" title="A year of weather" subtitle={weatherSentence(months)}>
-            <div className="max-w-3xl">
-              <YearOfWeather months={months} name={city.name} />
-              <p className="mt-4 text-xs text-slate-500">
-                NOAA 1991–2020 averages from the nearest weather station. A rainy day has at least 0.1 inches of rain.
-              </p>
-            </div>
-          </PageSection>
-        )}
-
-        {/* Numbers */}
-        <PageSection
-          id="numbers"
-          title="The numbers"
-          aside={
-            <Link
-              to="/methodology#sources"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={SOURCE_LINK}
-            >
-              Where these come from
-            </Link>
-          }
-        >
-          {cityList.loading ? (
-            <div className="h-48 animate-pulse rounded-3xl bg-canvas" aria-busy="true" aria-label="Loading the numbers" />
-          ) : strips.length > 0 ? (
-            <>
-              <p className="mb-6 max-w-2xl text-sm text-slate-600">
-                Each gray dot is another California city we cover; {city.name} is in blue. Hover a dot to see which city it is.
-              </p>
-              <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
-                {strips.map((def) => (
-                  <RankStrip
-                    key={def.key}
-                    label={def.label}
-                    cities={def.cities}
-                    slug={slug}
-                    format={def.format}
-                    better={def.better}
-                    beatWord={def.beatWord}
-                    ends={def.ends}
-                    log={def.log}
-                    aside={def.key === "aqiValue" && metrics?.aqiValue != null ? <span className={`text-sm ${aqiColor}`}>{aqiLabel}</span> : null}
-                  />
-                ))}
-              </div>
-            </>
-          ) : (
-            <FactGrid kind="figures">
-              <Figure
-                label="Safety"
-                value={fmtOutOf10(metrics?.safetyScore)}
-                note="From crime data"
-              />
-              <Figure
-                label="Median rent"
-                value={
-                  metrics?.medianRent != null
-                    ? fmtMoney(metrics.medianRent)
-                    : "N/A"
-                }
-                // What all renters paid, long-time tenants included: new leases usually cost more.
-                note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
-              />
-              <Figure
-                label="Population"
-                value={
-                  metrics?.population != null
-                    ? Number(metrics.population).toLocaleString()
-                    : "N/A"
-                }
-                note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
-              />
-              <Figure
-                label="Air quality"
-                value={
-                  metrics?.aqiValue != null ? `${metrics.aqiValue} AQI` : "N/A"
-                }
-                note={
-                  metrics?.aqiValue != null ? (
-                    <span className={aqiColor}>{aqiLabel}</span>
-                  ) : (
-                    "No data yet"
-                  )
-                }
-              />
-            </FactGrid>
-          )}
-          <p className="mt-3 text-xs text-slate-500">
-            Updated {fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}
-          </p>
-        </PageSection>
 
         {hasGallery && (
           <PageSection id="photos" title="Photos">
             <CityPhotoGallery slug={slug} />
+          </PageSection>
+        )}
+
+        {localTips.length > 0 && (
+          <PageSection id="from-locals" title="From locals" subtitle="Things you won't find in the numbers, from people who live here or have been.">
+            <LocalTips tips={localTips} />
           </PageSection>
         )}
 
@@ -646,7 +543,7 @@ export default function CityDetail() {
           </PageSection>
         )}
 
-        {/* Things to do, with the map and a numbered pin for each place */}
+        {/* Things to do, with the map and a numbered pin for each place, then further afield */}
         {hasPlaces && (
           <PageSection
             id="things-to-do"
@@ -713,64 +610,170 @@ export default function CityDetail() {
                 })}
               </div>
             )}
+
+            {getaways && (
+              <div id="getting-away" className="mt-14 scroll-mt-24">
+                <h3 className="text-lg font-semibold text-ink">Further afield</h3>
+                <p className="mt-1 text-sm text-slate-500">{getawayNote}</p>
+                <div className="mt-4">{getawayGrid}</div>
+              </div>
+            )}
           </PageSection>
         )}
 
-        {/* Getting away: its own section, so it stays put wherever the map is */}
-        {getaways && (
+        {/* Getting away on its own, for a city with no places to list */}
+        {getaways && !hasPlaces && (
           <PageSection
             id="getting-away"
             title="Getting away"
-            subtitle="The nearest parks, skiing and airports. Straight-line distances, as the crow flies; drives are longer."
+            subtitle={`The nearest parks, skiing and airports. ${getawayNote}`}
           >
-            <GettingAway places={getaways} />
+            {getawayGrid}
           </PageSection>
         )}
 
-        {/* Reviews (yours first) */}
+        {hasWeather && (
+          <PageSection id="weather" title="A year of weather" subtitle={weatherSentence(months)}>
+            <div className="max-w-3xl">
+              <YearOfWeather months={months} name={city.name} />
+              <p className="mt-4 text-xs text-slate-500">
+                NOAA 1991–2020 averages from the nearest weather station. A rainy day has at least 0.1 inches of rain.
+              </p>
+            </div>
+          </PageSection>
+        )}
+
+        {/* Numbers: the figures, with the charts placing them among every city one click away */}
+        <PageSection
+          id="numbers"
+          title="The numbers"
+          aside={
+            <Link
+              to="/methodology#sources"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={SOURCE_LINK}
+            >
+              Where these come from
+            </Link>
+          }
+        >
+          <FactGrid>
+            <Figure
+              label="Safety"
+              value={fmtOutOf10(metrics?.safetyScore)}
+              note="From crime data"
+            />
+            <Figure
+              label="Median rent"
+              value={
+                metrics?.medianRent != null
+                  ? fmtMoney(metrics.medianRent)
+                  : "N/A"
+              }
+              // What all renters paid, long-time tenants included: new leases usually cost more.
+              note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
+            />
+            <Figure
+              label="Air quality"
+              value={
+                metrics?.aqiValue != null ? `${metrics.aqiValue} AQI` : "N/A"
+              }
+              note={
+                metrics?.aqiValue != null ? (
+                  <span className={aqiColor}>{aqiLabel}</span>
+                ) : (
+                  "No data yet"
+                )
+              }
+            />
+            <Figure
+              label="Population"
+              value={
+                metrics?.population != null
+                  ? Number(metrics.population).toLocaleString()
+                  : "N/A"
+              }
+              note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
+            />
+            {walk && (
+              <Figure
+                label="Walkability"
+                value={`${Number(metrics.walkIndex).toFixed(1)}/20`}
+                note={walk.headline}
+              />
+            )}
+          </FactGrid>
+
+          {strips.length > 0 && (
+            <Disclosure
+              className="mt-6"
+              show={`See where ${city.name} sits among ${otherCities ? `the other ${otherCities}` : "the other"} cities`}
+              hide="Hide the comparison"
+            >
+              <p className="mb-6 max-w-2xl text-sm text-slate-600">
+                Each gray dot is another California city we cover; {city.name} is in blue. Hover a dot to see which city it is.
+              </p>
+              <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+                {strips.map((def) => (
+                  <RankStrip
+                    key={def.key}
+                    label={def.label}
+                    cities={def.cities}
+                    slug={slug}
+                    format={def.format}
+                    better={def.better}
+                    beatWord={def.beatWord}
+                    ends={def.ends}
+                    log={def.log}
+                    aside={def.key === "aqiValue" && metrics?.aqiValue != null ? <span className={`text-sm ${aqiColor}`}>{aqiLabel}</span> : null}
+                  />
+                ))}
+              </div>
+            </Disclosure>
+          )}
+          <p className="mt-4 text-xs text-slate-500">
+            Updated {fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}
+          </p>
+        </PageSection>
+
+        {/* Reviews (yours first); the ratings breakdown is one click away */}
         <PageSection
           id="reviews"
           title="What locals say"
           subtitle={
             reviewCount > 0
-              ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}, and how residents' ratings compare with the measured numbers.`
+              ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`
               : "No reviews yet."
           }
           aside={myReviewAction}
         >
           {reviewCount > 0 && (
-            <div id="locals" className="mb-10 max-w-3xl scroll-mt-24 space-y-5">
-              <RatingRow label="Safety" value={avgRatings?.safety} objective={metrics?.safetyScore} />
-              <RatingRow label="Affordability" value={avgRatings?.affordability} objective={metrics?.costScore} />
-              <RatingRow label="Walkability" value={avgRatings?.walkability} />
-              <RatingRow label="Cleanliness" value={avgRatings?.cleanliness} />
-              <RatingRow label="Overall" value={avgRatings?.overall} />
-              {(metrics?.safetyScore != null || metrics?.costScore != null) && (
-                <div className="flex items-center gap-5 pt-1 text-xs text-slate-500">
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2 w-5 rounded-full bg-sky-deep/85" />
-                    Locals say
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-1.5 w-5 rounded-full bg-slate-300" />
-                    Measured
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {topTags.length > 0 && (
-            <div className="mb-10 max-w-3xl">
-              <h3 className="text-sm font-medium text-ink">What locals agree on</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {topTags.map(({ tag, label, count }) => (
-                  <li key={tag} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-slate-700">
-                    {label} <span className="tabular-nums text-slate-500">· {count}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Disclosure
+              className="mb-8"
+              show="How locals rate it, next to the measured numbers"
+              hide="Hide the ratings"
+            >
+              <div id="locals" className="max-w-3xl scroll-mt-24 space-y-5">
+                <RatingRow label="Safety" value={avgRatings?.safety} objective={metrics?.safetyScore} />
+                <RatingRow label="Affordability" value={avgRatings?.affordability} objective={metrics?.costScore} />
+                <RatingRow label="Walkability" value={avgRatings?.walkability} />
+                <RatingRow label="Cleanliness" value={avgRatings?.cleanliness} />
+                <RatingRow label="Overall" value={avgRatings?.overall} />
+                {(metrics?.safetyScore != null || metrics?.costScore != null) && (
+                  <div className="flex items-center gap-5 pt-1 text-xs text-slate-500">
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-2 w-5 rounded-full bg-sky-deep/85" />
+                      Locals say
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-1.5 w-5 rounded-full bg-slate-300" />
+                      Measured
+                    </span>
+                  </div>
+                )}
+              </div>
+            </Disclosure>
           )}
           <div id="your-review" className="scroll-mt-24">
             {myReviewState === "review_loading" ? (

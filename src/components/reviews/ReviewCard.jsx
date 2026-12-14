@@ -16,7 +16,6 @@ import {
   clampRating10,
   avgFromCategories,
   scoreColor,
-  scoreLabel,
 } from "@/lib/ratings";
 import { cn } from "@/utils/utils";
 import { initialsFromName } from "@/lib/format";
@@ -134,8 +133,8 @@ function CategoryLine({ ratings }) {
 }
 
 /**
- * Full review card — header (avatar + author + score), category chips,
- * comment, and footer (reactions + actions).
+ * Full review card: header (author + score), comment, answers, category scores,
+ * and footer (reactions + actions). Tags are left to the city page's summary chips.
  */
 export default function ReviewCard({
   review,
@@ -171,14 +170,15 @@ export default function ReviewCard({
     (derivedAvg == null ? null : Math.round(derivedAvg * 10) / 10);
   const roundedScore = headlineScore == null ? null : Math.round(headlineScore);
 
-  const tone = scoreColor(roundedScore);
-  const label = scoreLabel(roundedScore);
   const canDelete = variant !== "public" && typeof onDelete === "function";
 
   // Avatar: initials for named users, icon for anonymous/account-city variant
   const initials =
     variant === "account" ? null : initialsFromName(displayTitle);
   const isAnon = displayTitle === "Anonymous";
+  // "Lives here · 2 years": an anonymous writer is known by this, not by a placeholder name.
+  const byline = reviewerLabel(review);
+  const bylineAsName = isAnon && !showCity && Boolean(byline);
 
   // Your own reviews on the account page: a city picture, no box, quiet actions.
   if (variant === "account") {
@@ -259,11 +259,7 @@ export default function ReviewCard({
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 border border-slate-200">
                 <MapPin className="h-4 w-4 text-slate-500" />
               </span>
-            ) : isAnon ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-wash text-xs font-semibold text-sky-deep select-none">
-                ?
-              </span>
-            ) : (
+            ) : isAnon ? null : (
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white select-none">
                 {initials}
               </span>
@@ -293,11 +289,11 @@ export default function ReviewCard({
                 </>
               ) : (
                 <span className="block truncate text-sm font-semibold text-slate-900">
-                  {displayTitle}
+                  {bylineAsName ? byline : displayTitle}
                 </span>
               )}
-              {reviewerLabel(review) && (
-                <span className="block text-xs font-medium text-sky-deep">{reviewerLabel(review)}</span>
+              {byline && !bylineAsName && (
+                <span className="block text-xs font-medium text-sky-deep">{byline}</span>
               )}
               <TimestampLine
                 createdAtIso={createdAtIso}
@@ -312,7 +308,6 @@ export default function ReviewCard({
             <div className="shrink-0 text-right">
               <span className="text-lg font-semibold tabular-nums leading-none text-ink">{roundedScore}</span>
               <span className="text-xs text-slate-500">/10</span>
-              {label && <div className={cn("mt-0.5 text-[11px] font-medium", tone.text)}>{label}</div>}
             </div>
           )}
         </div>
@@ -320,7 +315,6 @@ export default function ReviewCard({
         {/* ── Comment, then the category scores ── */}
         <CommentBlock text={review?.comment} clampChars={280} hasAnswers={answeredQuestions(review).length > 0} />
         <AnswerList review={review} />
-        <TagList tags={review?.tags} />
         <CategoryLine ratings={review?.ratings} />
 
         {/* ── Footer: reactions + actions ── */}
