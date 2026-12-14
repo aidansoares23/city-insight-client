@@ -1,22 +1,9 @@
 /**
- * Chart color constants — these values match the --chart-1 through --chart-4
- * tokens defined in src/styles/theme.css and are the single source of truth
- * for all Recharts components.
- *
- * Recharts requires concrete color strings (not CSS variable references),
- * so we define them here and keep them in sync with theme.css manually.
+ * One color per city wherever cities are drawn side by side (Compare's rows and weather
+ * charts), in slot order: sky, terracotta, pine, violet. Checked with a color-blindness
+ * validator as a set of four: every pair stays apart for normal vision, and the closest
+ * pair for protanopia (pine and terracotta) is why each dot also gets the city's name
+ * and value beside it. The logo navy is kept for text: it reads as gray next to these.
+ * Matches --chart-1 … --chart-4 in src/styles/theme.css.
  */
-
-/** Multi-city comparison colors, matching --chart-1 … --chart-4 */
-export const CHART_COLORS = [
-  "hsl(210 33% 20%)", // --chart-1: logo navy
-  "hsl(201 50% 52%)", // --chart-2: logo sky, deepened
-  "hsl(18 52% 55%)",  // --chart-3: terracotta
-  "hsl(146 24% 47%)", // --chart-4: sage
-];
-
-/** PolarGrid and tooltip border — matches --border */
-export const CHART_GRID_COLOR    = "hsl(208 22% 90%)";
-
-/** Axis tick fill color — matches --muted-foreground */
-export const CHART_TICK_NORMAL   = "hsl(208 16% 42%)";
+export const CHART_COLORS = ["#4797c2", "#c87451", "#21763c", "#6f4fa1"];

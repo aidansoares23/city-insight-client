@@ -41,9 +41,21 @@ import { useCityReviews, DEFAULT_REVIEW_REACTION } from "@/hooks/useCityReviews"
 import { useLivabilityWeights } from "@/auth/livabilityWeights";
 import { personalScore } from "@/lib/personalFit";
 import { apiPath } from "@/lib/apiPath";
+import { fetchAllCities } from "@/lib/cities";
+import { fetchMonthlyClimate, weatherSentence } from "@/lib/charts";
+import RankStrip from "@/components/charts/RankStrip";
+import YearOfWeather from "@/components/charts/YearOfWeather";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
+
+/** "The numbers": each one shown among every city in the list. `better` words the sentence. */
+const RANK_STRIPS = [
+  { key: "safetyScore", label: "Safety", better: "high", beatWord: "Safer than", ends: ["Less safe", "Safer"], format: fmtOutOf10 },
+  { key: "medianRent", label: "Median rent", better: "low", beatWord: "Cheaper than", ends: ["Cheaper", "Pricier"], format: fmtMoney },
+  { key: "aqiValue", label: "Air quality", better: "low", beatWord: "Cleaner air than", ends: ["Cleaner", "Dirtier"], format: (v) => `${v} AQI` },
+  { key: "population", label: "Population", better: "high", beatWord: "Bigger than", ends: ["Smaller", "Bigger"], format: (v) => Number(v).toLocaleString(), log: true },
+];
 
 const ATTRACTION_CATEGORIES = [
   { key: "attractions", label: "Attractions" },
@@ -132,6 +144,11 @@ export default function CityDetail() {
   const isSummaryLoading = summaryResource.loading;
   // No summary (none written, AI off, or the request failed): the overview is just the score.
   const showSummary = isSummaryLoading || Boolean(summary?.summary);
+
+  // Every city's numbers, to place this one among them, and the monthly weather normals.
+  // Both come from cached, read-only endpoints; the charts fall back to plain figures without them.
+  const cityList = useApiResource(fetchAllCities, []);
+  const monthlyClimate = useApiResource(fetchMonthlyClimate, [], { initial: {} });
 
   const city = cityData?.city ?? null;
   const stats = cityData?.stats ?? null;
@@ -302,9 +319,18 @@ export default function CityDetail() {
   }
 
   const traits = cityTraits(metrics);
+  const months = monthlyClimate.data?.[slug];
+  const hasWeather = months?.length === 12;
+  const strips = RANK_STRIPS.map((def) => ({
+    ...def,
+    cities: (cityList.data ?? [])
+      .map((c) => ({ slug: c.slug, name: c.name, value: safeNumOrNull(c[def.key]) }))
+      .filter((c) => c.value != null),
+  })).filter((def) => def.cities.some((c) => c.slug === slug));
   const navItems = [
     { href: "#overview", label: "Overview" },
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
+    ...(hasWeather ? [{ href: "#weather", label: "Weather" }] : []),
     { href: "#numbers", label: "Numbers" },
     ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
     ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
@@ -458,6 +484,17 @@ export default function CityDetail() {
           </PageSection>
         )}
 
+        {hasWeather && (
+          <PageSection id="weather" title="A year of weather" subtitle={weatherSentence(months)}>
+            <div className="max-w-3xl">
+              <YearOfWeather months={months} name={city.name} />
+              <p className="mt-4 text-xs text-slate-500">
+                NOAA 1991–2020 averages from the nearest weather station. A rainy day has at least 0.1 inches of rain.
+              </p>
+            </div>
+          </PageSection>
+        )}
+
         {/* Numbers */}
         <PageSection
           id="numbers"
@@ -473,45 +510,71 @@ export default function CityDetail() {
             </Link>
           }
         >
-          <FactGrid kind="figures">
-            <Figure
-              label="Safety"
-              value={fmtOutOf10(metrics?.safetyScore)}
-              note="From crime data"
-            />
-            <Figure
-              label="Median rent"
-              value={
-                metrics?.medianRent != null
-                  ? fmtMoney(metrics.medianRent)
-                  : "N/A"
-              }
-              // What all renters paid, long-time tenants included: new leases usually cost more.
-              note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
-            />
-            <Figure
-              label="Population"
-              value={
-                metrics?.population != null
-                  ? Number(metrics.population).toLocaleString()
-                  : "N/A"
-              }
-              note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
-            />
-            <Figure
-              label="Air quality"
-              value={
-                metrics?.aqiValue != null ? `${metrics.aqiValue} AQI` : "N/A"
-              }
-              note={
-                metrics?.aqiValue != null ? (
-                  <span className={aqiColor}>{aqiLabel}</span>
-                ) : (
-                  "No data yet"
-                )
-              }
-            />
-          </FactGrid>
+          {cityList.loading ? (
+            <div className="h-48 animate-pulse rounded-3xl bg-canvas" aria-busy="true" aria-label="Loading the numbers" />
+          ) : strips.length > 0 ? (
+            <>
+              <p className="mb-6 max-w-2xl text-sm text-slate-600">
+                Each gray dot is another California city we cover; {city.name} is in blue. Hover a dot to see which city it is.
+              </p>
+              <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+                {strips.map((def) => (
+                  <RankStrip
+                    key={def.key}
+                    label={def.label}
+                    cities={def.cities}
+                    slug={slug}
+                    format={def.format}
+                    better={def.better}
+                    beatWord={def.beatWord}
+                    ends={def.ends}
+                    log={def.log}
+                    aside={def.key === "aqiValue" && metrics?.aqiValue != null ? <span className={`text-sm ${aqiColor}`}>{aqiLabel}</span> : null}
+                  />
+                ))}
+              </div>
+            </>
+          ) : (
+            <FactGrid kind="figures">
+              <Figure
+                label="Safety"
+                value={fmtOutOf10(metrics?.safetyScore)}
+                note="From crime data"
+              />
+              <Figure
+                label="Median rent"
+                value={
+                  metrics?.medianRent != null
+                    ? fmtMoney(metrics.medianRent)
+                    : "N/A"
+                }
+                // What all renters paid, long-time tenants included: new leases usually cost more.
+                note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
+              />
+              <Figure
+                label="Population"
+                value={
+                  metrics?.population != null
+                    ? Number(metrics.population).toLocaleString()
+                    : "N/A"
+                }
+                note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
+              />
+              <Figure
+                label="Air quality"
+                value={
+                  metrics?.aqiValue != null ? `${metrics.aqiValue} AQI` : "N/A"
+                }
+                note={
+                  metrics?.aqiValue != null ? (
+                    <span className={aqiColor}>{aqiLabel}</span>
+                  ) : (
+                    "No data yet"
+                  )
+                }
+              />
+            </FactGrid>
+          )}
           <p className="mt-3 text-xs text-slate-500">
             Updated {fmtDateTime(metrics?.meta?.metricsSync?.syncedAtIso)}
           </p>
