@@ -106,11 +106,11 @@ h1, h2, h3 {
   --score-neutral: 210 12% 43%;
   --score-neutral-subtle: 210 20% 94%;
 
-  /* Chart / multi-city colors (used in CityRadarChart, Compare) */
-  --chart-1: 210 33% 20%; /* navy */
-  --chart-2: 201 50% 52%; /* sky */
-  --chart-3: 18 52% 55%; /* terracotta */
-  --chart-4: 146 24% 47%; /* sage */
+  /* Chart / multi-city colors (Compare, weather charts); same values as lib/chartColors.js */
+  --chart-1: 201 50% 52%; /* sky #4797c2 */
+  --chart-2: 18 52% 55%; /* terracotta #c87451 */
+  --chart-3: 138 56% 30%; /* pine #21763c */
+  --chart-4: 266 34% 47%; /* violet #6f4fa1 */
 
   --radius-card: 1rem;
 }

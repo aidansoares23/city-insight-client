@@ -3,11 +3,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { track } from "@/lib/usageEvents";
 
-import CityRadarChart from "@/components/city/CityRadarChart";
+import CompareRows from "@/components/charts/CompareRows";
+import YearOfWeather from "@/components/charts/YearOfWeather";
 import CityImage from "@/components/city/CityImage";
 import CostCalculator from "@/components/city/CostCalculator";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { fetchAllCities } from "@/lib/cities";
+import { bestIndex, fetchMonthlyClimate, temperatureRange, weatherSentence } from "@/lib/charts";
+import { useApiResource } from "@/hooks/useApiResource";
 import { CHART_COLORS } from "@/lib/chartColors";
 import PageHero from "@/components/layout/PageHero";
 
@@ -23,7 +26,7 @@ const PARAM_KEYS = ["a", "b", "c", "d"];
 const MAX_CITIES = 4;
 const MIN_CITIES = 2;
 
-/** One colour per slot (navy, sky, terracotta, sage); matches --chart-1…4. */
+/** One colour per slot (sky, terracotta, pine, violet); matches --chart-1…4. */
 const CITY_COLORS = CHART_COLORS.map((stroke) => ({ stroke }));
 
 /** Pairs offered when nothing is picked yet. */
@@ -31,6 +34,19 @@ const SUGGESTED_PAIRS = [
   ["san-francisco-ca", "oakland-ca"],
   ["los-angeles-ca", "san-diego-ca"],
   ["sacramento-ca", "fresno-ca"],
+];
+
+/** The measured rows of "Side by side", read from the city list. `better` turns the row so better is on the right. */
+const COMPARE_ROWS = [
+  { key: "livabilityScore", label: "Livability", ends: ["Lower", "Higher"], better: "high", format: (v) => `${Math.round(v)} / 100` },
+  { key: "medianRent", label: "Typical rent", ends: ["Pricier", "Cheaper"], better: "low", format: (v) => `${fmtMoney(v)}/mo` },
+  { key: "comfortableDays", label: "Comfortable days", ends: ["Fewer", "More"], better: "high", format: (v) => `${Math.round(v)} a year` },
+  // Hotter isn't better or worse for everyone, so this row keeps its natural direction.
+  { key: "summerHighF", label: "Summer high", ends: ["Cooler", "Hotter"], better: null, format: (v) => `${Math.round(v)}°F` },
+  { key: "safetyScore", label: "Safety", ends: ["Less safe", "Safer"], better: "high", format: (v) => `${v.toFixed(1)} / 10` },
+  { key: "aqiValue", label: "Air quality", ends: ["Dirtier", "Cleaner"], better: "low", format: (v) => `AQI ${Math.round(v)}` },
+  { key: "oceanMiles", label: "To the ocean", ends: ["Farther", "Closer"], better: "low", format: (v) => `${v < 10 ? v.toFixed(1) : Math.round(v)} mi` },
+  { key: "walkIndex", label: "Walkability", ends: ["Less", "More"], better: "high", format: (v) => `${v.toFixed(1)} / 20` },
 ];
 
 const fmtOutOf10Plain = (v) => {
@@ -191,18 +207,6 @@ function CitySlot({ index, slug, city, loading, error, allCities, onSelect, onRe
   );
 }
 
-/** Returns the index of the best value, or null on tie / insufficient data. */
-function findWinner(values, dir = "higher") {
-  const nums = values.map((v) => safeNumOrNull(v));
-  const valid = nums.filter((n) => n != null);
-  if (valid.length < 2) return null;
-  const best = dir === "higher" ? Math.max(...valid) : Math.min(...valid);
-  if (nums.filter((n) => n === best).length > 1) return null; // tie
-  return nums.findIndex((n) => n === best);
-}
-
-/** Calm results section heading. */
-
 export default function Compare() {
   usePageTitle("Compare");
 
@@ -290,12 +294,6 @@ export default function Compare() {
     track("comparison_completed", { cities, count: cities.length });
   }, [comparedKey]);
 
-  const radarCities = loadedCities.map((c) => ({
-    averages: c.data?.stats?.averages ?? {},
-    label: c.data?.city?.name || "",
-    color: c.color.stroke,
-  }));
-
   const tableRows = canShowResults
     ? [
         {
@@ -306,14 +304,14 @@ export default function Compare() {
               c.data?.stats?.livabilityScore ??
               null,
           ),
-          dir: "higher",
+          dir: "high",
           group: "Livability",
           render: (v) => fmtLivability(v),
         },
         {
           metric: "Safety",
           values: loadedCities.map((c) => c.data?.stats?.averages?.safety),
-          dir: "higher",
+          dir: "high",
           group: "What residents say",
           render: (v) => fmtOutOf10Plain(v),
         },
@@ -322,49 +320,49 @@ export default function Compare() {
           values: loadedCities.map(
             (c) => c.data?.stats?.averages?.affordability,
           ),
-          dir: "higher",
+          dir: "high",
           group: "What residents say",
           render: (v) => fmtOutOf10Plain(v),
         },
         {
           metric: "Walkability",
           values: loadedCities.map((c) => c.data?.stats?.averages?.walkability),
-          dir: "higher",
+          dir: "high",
           group: "What residents say",
           render: (v) => fmtOutOf10Plain(v),
         },
         {
           metric: "Cleanliness",
           values: loadedCities.map((c) => c.data?.stats?.averages?.cleanliness),
-          dir: "higher",
+          dir: "high",
           group: "What residents say",
           render: (v) => fmtOutOf10Plain(v),
         },
         {
           metric: "Overall",
           values: loadedCities.map((c) => c.data?.stats?.averages?.overall),
-          dir: "higher",
+          dir: "high",
           group: "What residents say",
           render: (v) => fmtOutOf10Plain(v),
         },
         {
           metric: "Median rent",
           values: loadedCities.map((c) => c.data?.metrics?.medianRent),
-          dir: "lower",
+          dir: "low",
           group: "The numbers",
           render: (v) => fmtMoney(v),
         },
         {
           metric: "Air quality",
           values: loadedCities.map((c) => c.data?.metrics?.aqiValue ?? null),
-          dir: "lower",
+          dir: "low",
           group: "The numbers",
           render: (v) => (v != null ? `${v} AQI` : "N/A"),
         },
         {
           metric: "Comfortable days",
           values: loadedCities.map((c) => c.data?.metrics?.comfortableDays ?? null),
-          dir: "higher",
+          dir: "high",
           group: "What it’s like",
           render: (v) => (v != null ? `${Math.round(v)} a year` : "N/A"),
         },
@@ -378,7 +376,7 @@ export default function Compare() {
         {
           metric: "Walkability (EPA)",
           values: loadedCities.map((c) => c.data?.metrics?.walkIndex ?? null),
-          dir: "higher",
+          dir: "high",
           group: "What it’s like",
           render: (v) => (v != null ? `${Number(v).toFixed(1)} / 20` : "N/A"),
         },
@@ -391,6 +389,27 @@ export default function Compare() {
         },
       ]
     : [];
+
+  // The rows chart reads each pick from the city list, so its scales and values share one source.
+  const listBySlug = useMemo(() => new Map(allCities.map((c) => [c.slug, c])), [allCities]);
+  const rowCities = loadedCities.map((c) => ({ slug: c.slug, name: c.data?.city?.name ?? c.slug, color: c.color.stroke }));
+  const compareRows = canShowResults
+    ? COMPARE_ROWS.map((def) => {
+        const all = allCities.map((c) => safeNumOrNull(c[def.key])).filter((v) => v != null);
+        return {
+          ...def,
+          min: Math.min(...all),
+          max: Math.max(...all),
+          values: loadedCities.map((c) => safeNumOrNull(listBySlug.get(c.slug)?.[def.key])),
+        };
+      }).filter((row) => row.values.some((v) => v != null))
+    : [];
+
+  const climate = useApiResource(fetchMonthlyClimate, [], { enabled: canShowResults, initial: {} });
+  const weatherCities = rowCities
+    .map((c) => ({ ...c, months: climate.data?.[c.slug] }))
+    .filter((c) => c.months?.length === 12);
+  const weatherRange = temperatureRange(weatherCities.map((c) => c.months));
 
   const gridCols =
     slotCount + (slotCount < MAX_CITIES ? 1 : 0) >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
@@ -475,78 +494,34 @@ export default function Compare() {
 
       {canShowResults && (
         <div className="mt-16 space-y-20">
-          {/* Side by side */}
-          <PageSection title="Side by side" subtitle="A check marks the best of the group on each line.">
-            {/* Four cities can be wider than a phone: the table scrolls sideways and the labels stay put. */}
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[20rem] text-sm">
-                <thead>
-                  <tr className="border-b border-line">
-                    <th className="sticky left-0 z-10 w-28 bg-white pb-3 text-left font-normal text-slate-500 sm:w-40">
-                      <span className="sr-only">Measure</span>
-                    </th>
-                    {loadedCities.map((c) => (
-                      <th key={c.slug} className="pb-3 pl-4 text-right font-semibold text-ink">
-                        <span className="inline-flex items-center gap-2">
-                          <Dot color={c.color.stroke} />
-                          <span className="max-w-[9rem] truncate">{c.data?.city?.name}</span>
-                        </span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                {groups.map((group) => (
-                  <tbody key={group}>
-                    {group !== "Livability" && (
-                      <tr>
-                        <th colSpan={loadedCities.length + 1} className="pb-2 pt-7 text-left">
-                          <span className="eyebrow">{group}</span>
-                        </th>
-                      </tr>
-                    )}
-                    {tableRows
-                      .filter((row) => row.group === group)
-                      .map((row) => {
-                        const winner = row.dir ? findWinner(row.values, row.dir) : null;
-                        const isHeadline = group === "Livability";
-                        return (
-                          <tr key={row.metric} className="border-b border-line/70">
-                            <td className={cn("sticky left-0 z-10 bg-white py-3 pr-2 text-slate-600", isHeadline && "font-medium text-ink")}>
-                              {row.metric}
-                              {isHeadline && <span className="ml-1 text-xs font-normal text-slate-500">/100</span>}
-                            </td>
-                            {row.values.map((value, i) => (
-                              <td
-                                key={i}
-                                className={cn(
-                                  "whitespace-nowrap py-3 pl-4 text-right tabular-nums",
-                                  isHeadline ? "text-2xl font-semibold text-ink" : "text-ink",
-                                  winner === i && !isHeadline && "font-semibold",
-                                )}
-                              >
-                                <span className="inline-flex items-center justify-end gap-1.5">
-                                  {winner === i && (
-                                    <Check className="h-3.5 w-3.5 text-sky-deep" aria-label="Best" />
-                                  )}
-                                  {row.render(value)}
-                                </span>
-                              </td>
-                            ))}
-                          </tr>
-                        );
-                      })}
-                  </tbody>
-                ))}
-              </table>
-            </div>
+          {/* Side by side, on the state's scale */}
+          <PageSection
+            title="Side by side"
+            subtitle="The gray track runs from the lowest to the highest of all the cities we cover. Further right is better."
+          >
+            <CompareRows rows={compareRows} cities={rowCities} />
           </PageSection>
 
-          {/* Shape */}
-          <PageSection title="How residents rate them" subtitle="Each line is a city; further out is better.">
-            <div className="rounded-3xl bg-canvas p-4 sm:p-6">
-              <CityRadarChart cities={radarCities} height={340} />
-            </div>
-          </PageSection>
+          {/* Weather, one chart per city on one shared scale */}
+          {weatherCities.length > 0 && (
+            <PageSection
+              title="A year of weather"
+              subtitle="Average high and low for each month, with rainy days underneath. NOAA 1991–2020 averages."
+            >
+              <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
+                {weatherCities.map((c) => (
+                  <div key={c.slug}>
+                    <h3 className="flex items-center gap-2 font-semibold text-ink">
+                      <Dot color={c.color} />
+                      {c.name}
+                    </h3>
+                    <p className="mb-4 mt-1 text-sm text-slate-600">{weatherSentence(c.months)}</p>
+                    <YearOfWeather months={c.months} color={c.color} name={c.name} range={weatherRange} />
+                  </div>
+                ))}
+              </div>
+            </PageSection>
+          )}
 
           {/* Money */}
           <PageSection
@@ -554,6 +529,80 @@ export default function Compare() {
             subtitle="Median rent in each city, against your income and against what locals earn."
           >
             <CostCalculator cities={loadedCities} />
+          </PageSection>
+
+          {/* Every figure, including what residents rate them */}
+          <PageSection title="All the numbers" subtitle="Every figure in one table, including how residents rate each city. A check marks the best on each line.">
+            <details className="group">
+              <summary className="inline-flex cursor-pointer list-none items-center rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas">
+                <span className="group-open:hidden">Show the table</span>
+                <span className="hidden group-open:inline">Hide the table</span>
+              </summary>
+              <div className="mt-6">
+                {/* Four cities can be wider than a phone: the table scrolls sideways and the labels stay put. */}
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[20rem] text-sm">
+                    <thead>
+                      <tr className="border-b border-line">
+                        <th className="sticky left-0 z-10 w-28 bg-white pb-3 text-left font-normal text-slate-500 sm:w-40">
+                          <span className="sr-only">Measure</span>
+                        </th>
+                        {loadedCities.map((c) => (
+                          <th key={c.slug} className="pb-3 pl-4 text-right font-semibold text-ink">
+                            <span className="inline-flex items-center gap-2">
+                              <Dot color={c.color.stroke} />
+                              <span className="max-w-[9rem] truncate">{c.data?.city?.name}</span>
+                            </span>
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    {groups.map((group) => (
+                      <tbody key={group}>
+                        {group !== "Livability" && (
+                          <tr>
+                            <th colSpan={loadedCities.length + 1} className="pb-2 pt-7 text-left">
+                              <span className="eyebrow">{group}</span>
+                            </th>
+                          </tr>
+                        )}
+                        {tableRows
+                          .filter((row) => row.group === group)
+                          .map((row) => {
+                            const winner = bestIndex(row.values, row.dir);
+                            const isHeadline = group === "Livability";
+                            return (
+                              <tr key={row.metric} className="border-b border-line/70">
+                                <td className={cn("sticky left-0 z-10 bg-white py-3 pr-2 text-slate-600", isHeadline && "font-medium text-ink")}>
+                                  {row.metric}
+                                  {isHeadline && <span className="ml-1 text-xs font-normal text-slate-500">/100</span>}
+                                </td>
+                                {row.values.map((value, i) => (
+                                  <td
+                                    key={i}
+                                    className={cn(
+                                      "whitespace-nowrap py-3 pl-4 text-right tabular-nums",
+                                      isHeadline ? "text-2xl font-semibold text-ink" : "text-ink",
+                                      winner === i && !isHeadline && "font-semibold",
+                                    )}
+                                  >
+                                    <span className="inline-flex items-center justify-end gap-1.5">
+                                      {winner === i && (
+                                        <Check className="h-3.5 w-3.5 text-sky-deep" aria-label="Best" />
+                                      )}
+                                      {row.render(value)}
+                                    </span>
+                                  </td>
+                                ))}
+                              </tr>
+                            );
+                          })}
+                      </tbody>
+                    ))}
+                  </table>
+                </div>
+              </div>
+            </details>
           </PageSection>
         </div>
       )}
