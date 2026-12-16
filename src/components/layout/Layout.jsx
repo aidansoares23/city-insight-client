@@ -37,7 +37,10 @@ export default function Layout() {
         Skip to content
       </a>
       <Navbar />
-      <div ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto flex flex-col">
+      {/* `relative` keeps absolutely positioned content (sr-only text, chart labels) inside the
+          scroll area. Without it Firefox sizes the page around them, so scrolling past the
+          bottom moves the whole page, navbar included. */}
+      <div ref={scrollRef} className="relative flex-1 overflow-x-hidden overflow-y-auto flex flex-col">
         <main
           id="main"
           tabIndex={-1}
