@@ -9,6 +9,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import { RatingSlider } from "@/components/ui/RatingSlider.jsx";
 import CityImage from "@/components/city/CityImage";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { track } from "@/lib/usageEvents";
 
 import { Trash2 } from "lucide-react";
 
@@ -34,6 +35,8 @@ import {
 } from "@/lib/reviewPrompts";
 import { errorText } from "@/lib/errors";
 import { cn } from "@/utils/utils";
+import { BLOCKED_FIELD, useBlockedWords } from "@/hooks/useWordFilter";
+import BlockedWordNote from "@/components/ui/BlockedWordNote";
 
 const RATING_DESCRIPTIONS = {
   safety: "How safe did you feel day to day?",
@@ -43,6 +46,49 @@ const RATING_DESCRIPTIONS = {
 };
 
 const COMMENT_MAX = 800;
+
+const TEXT_FIELD =
+  "w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash";
+
+/** One of the optional short-answer boxes, with its live word check. */
+function AnswerField({ question, value, onChange }) {
+  const id = `answer-${question.key}`;
+  const blocked = useBlockedWords(value);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4">
+        <label htmlFor={id} className="font-medium text-ink">
+          {question.label}
+        </label>
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-500">
+          {value.length}&thinsp;/&thinsp;{ANSWER_MAX}
+        </span>
+      </div>
+      <textarea
+        id={id}
+        className={cn(TEXT_FIELD, "mt-2", blocked && BLOCKED_FIELD)}
+        aria-invalid={blocked || undefined}
+        aria-describedby={`${id}-note`}
+        value={value}
+        onChange={(e) => onChange(question.key, e.target.value)}
+        rows={2}
+        placeholder={question.placeholder}
+        maxLength={ANSWER_MAX}
+      />
+      <BlockedWordNote id={`${id}-note`} show={blocked} />
+    </div>
+  );
+}
+
+/** The form's field id for a server field name ("comment", "answers.hiddenGem"). */
+const fieldIdFor = (name) => (name === "comment" ? "review-comment" : `answer-${String(name).replace(/^answers\./, "")}`);
+
+/** Puts the cursor in the first refused field; focusing scrolls it into view. */
+function focusField(name) {
+  const el = document.getElementById(fieldIdFor(name));
+  el?.focus();
+  el?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 
 /** Pill styling shared by the single-choice and tick-several rows. */
 function chipClass(selected, disabled = false) {
@@ -78,6 +124,7 @@ export default function ReviewEditor() {
   // where the person is looking when they press Post (the form is long).
   const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
+  const commentBlocked = useBlockedWords(form.comment);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -87,7 +134,15 @@ export default function ReviewEditor() {
       ? "Review"
       : `${mode === "edit" ? "Edit Review" : "Write Review"} — ${cityLabel}`;
 
-  usePageTitle(pageTitle);
+  usePageTitle(pageTitle, { noindex: true });
+
+  // Once the form is ready: whether this is a new review or an edit of one.
+  const startedFor = !authLoading && !isLoading && !loadError && slug ? `${slug}:${mode}` : "";
+  useEffect(() => {
+    if (!startedFor) return;
+    const [city, startedMode] = startedFor.split(":");
+    track("review_started", { city, is_edit: startedMode === "edit" });
+  }, [startedFor]);
 
   // Another city's review (or another account): show loading again. Adjusted during
   // render so the effect below only fetches. The route needs sign-in (RequireAuth).
@@ -187,15 +242,17 @@ export default function ReviewEditor() {
 
         const res = await upsertMyReview(slug, payload);
         const created = !!res?.data?.created;
+        track("review_submitted", { city: slug, is_edit: !created });
 
         navigate(returnTo, {
           replace: true,
           state: { reviewSaved: true, created, citySlug: slug },
         });
       } catch (err) {
-        setError(
-          errorText(err, "Failed to save review."),
-        );
+        setError(errorText(err, "Failed to save review."));
+        // A refused word: take the person to the box it's in.
+        const fields = err?.response?.data?.error?.details?.fields;
+        if (err?.response?.data?.error?.code === "TEXT_NOT_ALLOWED" && fields?.length) focusField(fields[0]);
       } finally {
         setIsSaving(false);
       }
@@ -383,25 +440,7 @@ export default function ReviewEditor() {
             <p className="mt-1 text-slate-500">Optional. Answer any that you have something for. The best answers show near the top of the city page.</p>
             <div className="mt-6 space-y-6">
               {REVIEW_QUESTIONS.map((q) => (
-                <div key={q.key}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <label htmlFor={`answer-${q.key}`} className="font-medium text-ink">
-                      {q.label}
-                    </label>
-                    <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-500">
-                      {form.answers[q.key].length}&thinsp;/&thinsp;{ANSWER_MAX}
-                    </span>
-                  </div>
-                  <textarea
-                    id={`answer-${q.key}`}
-                    className="mt-2 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
-                    value={form.answers[q.key]}
-                    onChange={(e) => setAnswer(q.key, e.target.value)}
-                    rows={2}
-                    placeholder={q.placeholder}
-                    maxLength={ANSWER_MAX}
-                  />
-                </div>
+                <AnswerField key={q.key} question={q} value={form.answers[q.key]} onChange={setAnswer} />
               ))}
             </div>
           </fieldset>
@@ -418,13 +457,16 @@ export default function ReviewEditor() {
             <p className="mt-1 text-slate-500">Optional. What would you tell a friend thinking of moving there?</p>
             <textarea
               id="review-comment"
-              className="mt-4 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash"
+              className={cn(TEXT_FIELD, "mt-4", commentBlocked && BLOCKED_FIELD)}
+              aria-invalid={commentBlocked || undefined}
+              aria-describedby="review-comment-note"
               value={form.comment}
               onChange={(e) => setComment(e.target.value)}
               rows={5}
               placeholder="The farmers market on Saturdays is the best thing about living here…"
               maxLength={COMMENT_MAX}
             />
+            <BlockedWordNote id="review-comment-note" show={commentBlocked} />
           </div>
 
           {error ? <ErrorMessage message={error} className="mt-10" /> : null}

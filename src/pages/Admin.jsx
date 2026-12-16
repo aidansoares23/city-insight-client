@@ -95,7 +95,7 @@ function AdminHeader({ user }) {
 
 /** Admin tools. Shown only to allowlisted accounts; the server enforces it on every call. */
 export default function Admin() {
-  usePageTitle("Admin");
+  usePageTitle("Admin", { noindex: true });
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const active = TABS.find((t) => t.key === params.get("tab")) ?? TABS[0];

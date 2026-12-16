@@ -67,7 +67,7 @@ export default function CostCalculator({ cities }) {
                   {fmtMoney(c.rent)}
                   <span className="ml-1 text-base font-normal text-slate-500">/mo</span>
                 </p>
-                <p className="text-xs text-slate-500">Typical rent, utilities included</p>
+                <p className="text-xs text-slate-500">Median rent, utilities included</p>
                 {c.yourShare != null ? (
                   <div className="mt-4">
                     <p className="text-[15px] text-ink">

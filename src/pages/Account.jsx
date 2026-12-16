@@ -22,6 +22,9 @@ import { updateMyProfile } from "@/lib/me";
 import { sanitizeDisplayName } from "@/lib/sanitize";
 import { RATING_KEYS, derivedOverall } from "@/lib/ratings";
 import { errorText } from "@/lib/errors";
+import { cn } from "@/utils/utils";
+import { BLOCKED_FIELD, useBlockedWords } from "@/hooks/useWordFilter";
+import BlockedWordNote from "@/components/ui/BlockedWordNote";
 import PageSection from "@/components/layout/PageSection";
 import LivabilityPriorities from "@/components/account/LivabilityPriorities";
 import { useApiResource } from "@/hooks/useApiResource";
@@ -113,12 +116,13 @@ export default function Account() {
   const [nameValue, setNameValue] = useState("");
   const [nameSaving, setNameSaving] = useState(false);
   const [nameError, setNameError] = useState("");
+  const nameBlocked = useBlockedWords(editingName ? nameValue : "", { strict: true });
   const nameInputRef = useRef(null);
 
   // Review sort
   const [reviewSort, setReviewSort] = useState("newest");
 
-  usePageTitle(authLoading ? "Account" : user ? "Account" : "Sign in");
+  usePageTitle(authLoading ? "Account" : user ? "Account" : "Sign in", { noindex: true });
 
   // Focus input when entering name edit mode
   useEffect(() => {
@@ -345,8 +349,14 @@ export default function Account() {
                   onKeyDown={handleNameKeyDown}
                   maxLength={50}
                   disabled={nameSaving}
-                  className="h-11 w-full rounded-full border border-line bg-white px-4 text-lg font-semibold text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash disabled:opacity-50"
+                  aria-invalid={nameBlocked || undefined}
+                  aria-describedby="display-name-note"
+                  className={cn(
+                    "h-11 w-full rounded-full border border-line bg-white px-4 text-lg font-semibold text-ink outline-none focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash disabled:opacity-50",
+                    nameBlocked && BLOCKED_FIELD,
+                  )}
                 />
+                <BlockedWordNote id="display-name-note" show={nameBlocked && !nameError} />
                 <div className="flex items-center gap-2">
                   <Button size="sm" onClick={commitNameEdit} disabled={nameSaving}>
                     <Check className="mr-1.5 h-4 w-4" />

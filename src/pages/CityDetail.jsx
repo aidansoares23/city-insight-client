@@ -1,5 +1,5 @@
 import { useNavigate, useParams, useLocation, Link } from "react-router-dom";
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import api from "@/services/api";
@@ -11,6 +11,9 @@ import ReviewCard from "@/components/reviews/ReviewCard";
 import LocalTips from "@/components/reviews/LocalTips";
 import { pickLocalTips, tagLabel } from "@/lib/reviewPrompts";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { cityMetaDescription } from "@/lib/seo";
+import { acsPeriod } from "@/lib/rent";
+import { track } from "@/lib/usageEvents";
 import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -142,9 +145,17 @@ export default function CityDetail() {
     .filter((t) => t.label)
     .slice(0, 8);
 
-  usePageTitle(
-    city?.name && city?.state ? `${city.name}, ${city.state}` : null,
-  );
+  usePageTitle(city?.name && city?.state ? `${city.name}, ${city.state}` : null, {
+    description: city ? cityMetaDescription(city, metrics ?? {}) : undefined,
+    // A city the API doesn't know: keep the error page out of search results.
+    noindex: cityResource.error?.response?.status === 404,
+  });
+
+  // Once per city, when its data has loaded.
+  const loadedCitySlug = city ? slug : null;
+  useEffect(() => {
+    if (loadedCitySlug) track("city_viewed", { city: loadedCitySlug });
+  }, [loadedCitySlug]);
 
   /** Redirects to /login with a `returnTo` state so the user lands back here after signing in. */
   const goLoginAndReturn = useCallback(() => {
@@ -168,6 +179,7 @@ export default function CityDetail() {
       } else {
         await addFavorite(slug);
         setIsFavorited(true);
+        track("favorite_added", { city: slug });
       }
     } catch (err) {
       console.error(err);
@@ -243,6 +255,7 @@ export default function CityDetail() {
     return <div className="text-sm text-slate-600">City not found.</div>;
   }
 
+  const censusYears = acsPeriod(metrics?.meta?.metricsSync?.source);
   const cityLat = safeNumOrNull(city.lat);
   const cityLng = safeNumOrNull(city.lng);
   const { label: aqiLabel, color: aqiColor } = aqiCategory(metrics?.aqiValue);
@@ -467,13 +480,14 @@ export default function CityDetail() {
               note="From crime data"
             />
             <Figure
-              label="Typical rent"
+              label="Median rent"
               value={
                 metrics?.medianRent != null
                   ? fmtMoney(metrics.medianRent)
                   : "N/A"
               }
-              note="Median, per month"
+              // What all renters paid, long-time tenants included: new leases usually cost more.
+              note={censusYears ? `What renters paid, ${censusYears}` : "What renters paid (Census)"}
             />
             <Figure
               label="Population"
@@ -482,7 +496,7 @@ export default function CityDetail() {
                   ? Number(metrics.population).toLocaleString()
                   : "N/A"
               }
-              note="Latest estimate"
+              note={censusYears ? `Census, ${censusYears}` : "Latest estimate"}
             />
             <Figure
               label="Air quality"

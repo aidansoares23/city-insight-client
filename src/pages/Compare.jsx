@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { track } from "@/lib/usageEvents";
 
 import CityRadarChart from "@/components/city/CityRadarChart";
 import CityImage from "@/components/city/CityImage";
@@ -274,6 +275,21 @@ export default function Compare() {
 
   const canShowResults = loadedCities.length >= 2 && !hasDuplicates;
 
+  // Started: the first city picked on this visit. Completed: each new set of 2+ cities shown.
+  const hasAnyCity = activeSlugs.length > 0;
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (!hasAnyCity || startedRef.current) return;
+    startedRef.current = true;
+    track("comparison_started", { count: activeSlugs.length });
+  }, [hasAnyCity, activeSlugs.length]);
+  const comparedKey = canShowResults ? loadedCities.map((c) => c.slug).sort().join(",") : "";
+  useEffect(() => {
+    if (!comparedKey) return;
+    const cities = comparedKey.split(",");
+    track("comparison_completed", { cities, count: cities.length });
+  }, [comparedKey]);
+
   const radarCities = loadedCities.map((c) => ({
     averages: c.data?.stats?.averages ?? {},
     label: c.data?.city?.name || "",
@@ -332,7 +348,7 @@ export default function Compare() {
           render: (v) => fmtOutOf10Plain(v),
         },
         {
-          metric: "Typical rent",
+          metric: "Median rent",
           values: loadedCities.map((c) => c.data?.metrics?.medianRent),
           dir: "lower",
           group: "The numbers",
@@ -535,7 +551,7 @@ export default function Compare() {
           {/* Money */}
           <PageSection
             title="What rent would take"
-            subtitle="Typical rent in each city, against your income and against what locals earn."
+            subtitle="Median rent in each city, against your income and against what locals earn."
           >
             <CostCalculator cities={loadedCities} />
           </PageSection>

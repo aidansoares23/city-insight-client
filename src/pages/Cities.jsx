@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { track } from "@/lib/usageEvents";
 import { LayoutGrid, Map as MapIcon, Search, X } from "lucide-react";
 import CityCard from "@/components/city/CityCard";
 import CitiesMap from "@/components/city/CitiesMap";
@@ -189,6 +190,18 @@ export default function Cities() {
   const chapters = overview ? groupByRegion(filtered) : null;
 
   const n = filtered.length;
+
+  // One search event once typing pauses; only the query's length and the result count, never the text.
+  const searchLength = query.trim().length;
+  useEffect(() => {
+    if (loading || searchLength === 0) return;
+    const timer = setTimeout(() => {
+      track("city_searched", { results: n, length: searchLength });
+      if (n === 0) track("city_search_no_results", { length: searchLength });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [loading, searchLength, n]);
+
   const cityCount = `${n} ${n === 1 ? "city" : "cities"}`;
   // A region's header already counts its cities.
   const countLine = region ? null : cityCount;

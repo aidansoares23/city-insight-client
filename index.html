@@ -12,20 +12,29 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>City Insight | Compare Cities by Livability</title>
+    <title>City Insight | Compare California Cities</title>
 
+    <!-- Defaults for every page. hooks/usePageTitle.jsx sets title, description,
+         canonical and og:title/og:url per page (no canonical here: this one file is
+         served for every URL). The absolute URLs below use the site origin in
+         src/lib/seo.js (DEFAULT_SITE_URL): change both together. -->
     <meta
       name="description"
-      content="City Insight helps you compare California cities using safety, cost of living, traffic, cleanliness, and real community reviews."
+      content="Compare California cities on rent, safety, weather, air quality and reviews from locals, all from public data with the sources shown."
     />
 
-    <meta property="og:title" content="City Insight" />
+    <meta property="og:site_name" content="City Insight" />
+    <meta property="og:title" content="City Insight | Compare California Cities" />
     <meta
       property="og:description"
-      content="Compare cities by livability and real reviews."
+      content="Compare California cities on rent, safety, weather and reviews from locals."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://city-insight-client.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="City Insight logo" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
 
   <body class="bg-slate-50">
