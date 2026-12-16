@@ -100,6 +100,11 @@
     "state": "CA"
   },
   {
+    "slug": "davis-ca",
+    "name": "Davis",
+    "state": "CA"
+  },
+  {
     "slug": "downey-ca",
     "name": "Downey",
     "state": "CA"
