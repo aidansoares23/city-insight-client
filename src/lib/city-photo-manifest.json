@@ -114,6 +114,12 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Daily_City_Beach_-_panoramio.jpg"
   },
+  "davis-ca": {
+   "artist": "Miles530",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Davis1_2008.JPG"
+  },
   "downey-ca": {
    "artist": "Josh Lim (Sky Harbor)",
    "license": "CC BY-SA 4.0",
@@ -1228,6 +1234,62 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Gellert_Park,_Daly_City,_California,_US.jpg"
+    }
+   }
+  ],
+  "davis-ca": [
+   {
+    "src": "/city-photos/davis-ca/g1.webp",
+    "credit": {
+     "artist": "UC Davis College of Engineering",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cycling_On_Campus_-_53661678442.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/davis-ca/g2.webp",
+    "credit": {
+     "artist": "Vince Migliore",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Central_Park,_Davis,_CA_96_-_panoramio.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/davis-ca/g3.webp",
+    "credit": {
+     "artist": "Ken Lund",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Davis,_California_(34363320030).jpg"
+    }
+   },
+   {
+    "src": "/city-photos/davis-ca/g4.webp",
+    "credit": {
+     "artist": "Missvain",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Davis_Amtrak_station_-_June_2022_-_Sarah_Stierch.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/davis-ca/g5.webp",
+    "credit": {
+     "artist": "Fastily",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:University_of_California,_Davis_campus_4_2024-03-26.jpg"
+    }
+   },
+   {
+    "src": "/city-photos/davis-ca/g6.webp",
+    "credit": {
+     "artist": "Ken Lund",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Davis,_California_(33939142563).jpg"
     }
    }
   ],
