@@ -14,7 +14,6 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { cityMetaDescription } from "@/lib/seo";
 import { acsPeriod } from "@/lib/rent";
 import { track } from "@/lib/usageEvents";
-import PageNav from "@/components/layout/PageNav";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 
@@ -340,20 +339,6 @@ export default function CityDetail() {
   const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
   const otherCities = Math.max(0, (cityList.data?.length ?? 0) - 1);
   const chips = cityChips({ highlights: city.highlights, topTags: stats?.topTags, metrics });
-  // Pictures and people first, then the practical things, then the figures.
-  const navItems = [
-    { href: "#overview", label: "Overview" },
-    ...(hasGallery ? [{ href: "#photos", label: "Photos" }] : []),
-    ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
-    ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
-    ...(mapInPlaces ? [] : [{ href: "#location", label: "Map" }]),
-    ...(getaways && !hasPlaces ? [{ href: "#getting-away", label: "Getting away" }] : []),
-    ...(hasWeather ? [{ href: "#weather", label: "Weather" }] : []),
-    { href: "#numbers", label: "Numbers" },
-    { href: "#reviews", label: "Reviews" },
-    { href: "#ask-a-local", label: "Ask a local" },
-  ];
-
   // The coast sits with the other "how far is it" places.
   const getawayGrid = <GettingAway places={getaways} coast={coast} />;
   const getawayNote = "Straight-line distances, as the crow flies; drives are longer.";
@@ -442,9 +427,7 @@ export default function CityDetail() {
         </ul>
       )}
 
-      <PageNav items={navItems} label="" className="mt-8" />
-
-      <div className="space-y-16 sm:space-y-24">
+      <div className="mt-10 space-y-16 sm:space-y-24">
         {/* The summary and the score. The chips above already say what it's like. */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import PageNav from "@/components/layout/PageNav";
 import CityImage from "@/components/city/CityImage";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -413,19 +412,7 @@ export default function Account() {
           <YourCityCard />
         </div>
 
-        <PageNav
-          className="mt-8"
-          label=""
-          items={[
-            { href: "#questions", label: "Questions" },
-            { href: "#saved", label: "Saved cities" },
-            { href: "#interests", label: "Interests" },
-            { href: "#reviews", label: "Your reviews" },
-            { href: "#settings", label: "Settings" },
-          ]}
-        />
-
-        <div className="mt-4 space-y-20">
+        <div className="mt-16 space-y-20">
           {/* Ask a local: what you asked and answered */}
           <PageSection id="questions" title="Your questions" subtitle="What you've asked locals, and what you've answered.">
             <MyQuestions />

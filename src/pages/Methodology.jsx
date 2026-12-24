@@ -148,16 +148,6 @@ export default function Methodology() {
       <PageHero
         title="How it works"
         description="Every number on City Insight comes from public data or from people who live there. Here’s where each one comes from and how it’s put together."
-        nav={[
-          { href: "#glance", label: "The short version" },
-          { href: "#scores", label: "Livability" },
-          { href: "#city-match", label: "City Match" },
-          { href: "#calculator", label: "Try it" },
-          { href: "#metrics", label: "Each number" },
-          { href: "#sources", label: "Sources" },
-          { href: "#photo-credits", label: "Photo credits" },
-        ]}
-        navLabel=""
       />
 
       <div className="space-y-20">

@@ -23,14 +23,6 @@ export default function PrivacyPolicy() {
       <PageHero
         title="Privacy"
         description="Last updated December 11, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
-        nav={[
-          { href: "#short", label: "The short version" },
-          { href: "#collect", label: "What we keep" },
-          { href: "#others", label: "Who else sees it" },
-          { href: "#delete", label: "Deleting it" },
-          { href: "#contact", label: "Contact" },
-        ]}
-        navLabel=""
       />
 
       <div className="space-y-16">

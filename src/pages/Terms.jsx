@@ -15,14 +15,6 @@ export default function Terms() {
       <PageHero
         title="Terms of use"
         description="Last updated December 8, 2026. By using City Insight you agree to these terms. City Insight is an independent site, built and maintained by one person; “we” below means that person."
-        nav={[
-          { href: "#use", label: "Using the site" },
-          { href: "#content", label: "Your reviews" },
-          { href: "#data", label: "About the data" },
-          { href: "#disclaimer", label: "Disclaimer" },
-          { href: "#contact", label: "Contact" },
-        ]}
-        navLabel=""
       />
 
       <div className="space-y-16">

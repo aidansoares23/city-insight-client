@@ -139,11 +139,6 @@ export default function YourCity() {
             Change
           </button>
         }
-        nav={[
-          { href: "#this-month", label: "This month" },
-          { href: "#getaways", label: "Day trips" },
-          { href: "#questions", label: waiting ? `Questions (${waiting})` : "Questions" },
-        ]}
       />
 
       <section id="this-month" aria-label="This month" className="scroll-mt-24">
@@ -191,7 +186,7 @@ export default function YourCity() {
       <PageSection
         id="questions"
         title={`Questions about ${home.name}`}
-        subtitle="From people thinking of moving here. Answer what you know; one good sentence helps."
+        subtitle={`From people thinking of moving here.${waiting ? ` ${waiting} waiting for an answer.` : ""} Answer what you know; one good sentence helps.`}
       >
         {questionsRes.loading ? (
           <Loading />
