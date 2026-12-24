@@ -53,7 +53,7 @@ export default function MyQuestions() {
           <ul className="mt-3 space-y-4">
             {asked.map((q) => (
               <li key={q.id} className="rounded-2xl bg-canvas px-5 py-5">
-                <p className="text-[17px] font-medium leading-snug text-ink">{q.text}</p>
+                <p className="whitespace-pre-wrap break-words text-[17px] font-medium leading-snug text-ink">{q.text}</p>
                 <p className="mt-1 text-xs text-slate-500">
                   <Link to={`/cities/${q.cityId}#ask-a-local`} className={cityLink}>
                     {prettyCityFromSlug(q.cityId)}
@@ -84,7 +84,7 @@ export default function MyQuestions() {
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {answered.map((a) => (
               <li key={`${a.cityId}:${a.questionId}`} className="py-4">
-                <p className="font-medium text-ink">{a.question}</p>
+                <p className="whitespace-pre-wrap break-words font-medium text-ink">{a.question}</p>
                 <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{a.answer}</p>
                 <p className="mt-1 text-xs text-slate-500">
                   <Link to={`/cities/${a.cityId}#ask-a-local`} className={cityLink}>

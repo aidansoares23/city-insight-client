@@ -60,7 +60,7 @@ export default function AdminQuestionReports() {
             <li key={keyOf(rep)} className="py-4">
               <p className="text-sm font-medium text-rose-700">{reportSummary(rep)}</p>
               {rep.notes?.map((n, i) => (
-                <p key={i} className="mt-1 text-xs text-slate-500">
+                <p key={i} className="mt-1 break-words text-xs text-slate-500">
                   “{n}”
                 </p>
               ))}
@@ -105,9 +105,9 @@ export default function AdminQuestionReports() {
                   )}
                 </div>
               </div>
-              {rep.question && <p className="mt-2 text-xs text-slate-500">In reply to: {rep.question}</p>}
+              {rep.question && <p className="mt-2 break-words text-xs text-slate-500">In reply to: {rep.question}</p>}
               {rep.post ? (
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{rep.post.text}</p>
+                <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-slate-700">{rep.post.text}</p>
               ) : (
                 <p className="mt-2 text-sm text-slate-500">Already gone (deleted by its author or with its question).</p>
               )}

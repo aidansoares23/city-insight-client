@@ -5,7 +5,7 @@ import { useAuth } from "@/auth/authContext";
 import { loginState } from "@/lib/routing";
 import { errorText } from "@/lib/errors";
 import { connectionLabel } from "@/lib/reviewPrompts";
-import { QUESTION_MAX, ANSWER_MAX, askQuestion, answerQuestion, mergeQuestion, reportQuestionPost } from "@/lib/questions";
+import { QUESTION_MAX, ANSWER_MAX, askQuestion, answerQuestion, mergeQuestion, parseYears, reportQuestionPost } from "@/lib/questions";
 import ReportButton from "@/components/reviews/ReportButton";
 import BlockedWordNote from "@/components/ui/BlockedWordNote";
 import { BLOCKED_FIELD, useBlockedWords } from "@/hooks/useWordFilter";
@@ -49,13 +49,15 @@ function AnswerForm({ slug, question, onSaved, onCancel }) {
   const [error, setError] = useState(null);
   const id = `answer-${question.id}`;
   const blocked = useBlockedWords(text);
+  const y = kind === "visited" ? null : parseYears(years);
+  const badYears = Number.isNaN(y);
 
   async function submit(e) {
     e.preventDefault();
+    if (badYears) return;
     setSaving(true);
     setError(null);
     try {
-      const y = kind !== "visited" && years !== "" ? Number(years) : null;
       onSaved(await answerQuestion(slug, question.id, { text, connection: { kind, years: y } }));
     } catch (err) {
       setError(errorText(err, "Couldn't save your answer."));
@@ -95,20 +97,22 @@ function AnswerForm({ slug, question, onSaved, onCancel }) {
               value={years}
               onChange={(e) => setYears(e.target.value)}
               aria-label="Years"
+              aria-invalid={badYears || undefined}
             />
             years
           </label>
         )}
       </div>
+      {badYears && <p className="text-sm text-rose-700">Years should be a whole number from 0 to 99.</p>}
       {error && <p className="text-sm text-rose-700">{error}</p>}
       <div className="flex items-center gap-3">
-        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > ANSWER_MAX || blocked}>
+        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.trim().length > ANSWER_MAX || blocked || badYears}>
           {saving ? "Saving…" : "Post answer"}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
-        <Counter value={text.length} max={ANSWER_MAX} />
+        <Counter value={text.trim().length} max={ANSWER_MAX} />
       </div>
     </form>
   );
@@ -122,7 +126,7 @@ function QuestionItem({ slug, question, canAnswer, onChange }) {
 
   return (
     <li className="rounded-2xl bg-canvas px-5 py-5">
-      <p className="text-[17px] font-medium leading-snug text-ink">{question.text}</p>
+      <p className="whitespace-pre-wrap break-words text-[17px] font-medium leading-snug text-ink">{question.text}</p>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
         <span>
           Asked {ago(question.createdAt)}
@@ -233,10 +237,10 @@ function AskForm({ slug, cityName, onAsked }) {
       <BlockedWordNote id="ask-local-note" show={blocked} />
       {error && <p className="text-sm text-rose-700">{error}</p>}
       <div className="flex items-center gap-3">
-        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.length > QUESTION_MAX || blocked}>
+        <Button type="submit" size="sm" disabled={saving || !text.trim() || text.trim().length > QUESTION_MAX || blocked}>
           {saving ? "Posting…" : "Ask"}
         </Button>
-        <Counter value={text.length} max={QUESTION_MAX} />
+        <Counter value={text.trim().length} max={QUESTION_MAX} />
       </div>
     </form>
   );
