@@ -32,6 +32,17 @@ export function fetchMyReview(citySlug) {
     .then((res) => res.data?.review ?? null);
 }
 
+/**
+ * The current user's review for a city and whether a moderator took their last one down
+ * (then they can't post a new one): `{ review: object|null, takenDown: boolean }`.
+ */
+export function fetchMyReviewStatus(citySlug) {
+  if (!citySlug) throw new Error("fetchMyReviewStatus: missing citySlug");
+  return api
+    .get(apiPath`/cities/${citySlug}/reviews/me`)
+    .then((res) => ({ review: res.data?.review ?? null, takenDown: res.data?.takenDown === true }));
+}
+
 /** Creates or updates the current user's review for a city with the given payload. */
 export function upsertMyReview(citySlug, payload) {
   if (!citySlug) throw new Error("upsertMyReview: missing citySlug");
