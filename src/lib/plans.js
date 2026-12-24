@@ -53,6 +53,10 @@ export const EMPTY_INTAKE = {
   housing: "rent",
   monthlyBudget: "",
   currentMonthlyHousing: "",
+  // Sharing a rental now: the whole place's rent, and whether the next place is shared the same way.
+  sharesNow: false,
+  currentWholeRent: "",
+  shareNewPlace: true,
   household: { adults: 1, kids: 0 },
   priorities: [],
   interests: [],
@@ -74,6 +78,12 @@ export function intakeProblem(intake) {
   if (Number.isNaN(budget) || budget < 500 || budget > 20000) return "The budget should be between $500 and $20,000 a month.";
   const today = parseDollars(intake.currentMonthlyHousing);
   if (Number.isNaN(today) || today > 20000) return "What you pay now should be a dollar amount.";
+  if (intake.sharesNow) {
+    const whole = parseDollars(intake.currentWholeRent);
+    if (today == null) return "Add what you pay now, so we can work out your share.";
+    if (whole == null || Number.isNaN(whole) || whole < 1) return "Add the whole place's rent, or switch to “Just me”.";
+    if (whole < today) return "The whole place's rent can't be less than your part.";
+  }
   if (intake.notes.trim().length > NOTES_MAX) return `Notes can be up to ${NOTES_MAX} characters.`;
   return "";
 }
@@ -81,6 +91,8 @@ export function intakeProblem(intake) {
 /** The intake as the server wants it. */
 export function toRequest(intake) {
   const today = parseDollars(intake.currentMonthlyHousing);
+  const whole = intake.sharesNow ? parseDollars(intake.currentWholeRent) : null;
+  const sharing = Number.isFinite(whole) && whole > 0;
   return {
     currentCity: intake.currentCity || null,
     workCity: intake.workCity || null,
@@ -88,6 +100,8 @@ export function toRequest(intake) {
     housing: intake.housing,
     monthlyBudget: parseDollars(intake.monthlyBudget),
     currentMonthlyHousing: Number.isFinite(today) ? today : null,
+    currentWholeRent: sharing ? whole : null,
+    shareNewPlace: sharing && intake.housing === "rent" && intake.shareNewPlace,
     household: { adults: intake.household.adults, kids: intake.household.kids },
     priorities: intake.priorities,
     interests: intake.interests,
@@ -103,6 +117,9 @@ export function fromSaved(intake = {}) {
     ...intake,
     monthlyBudget: intake.monthlyBudget != null ? String(intake.monthlyBudget) : "",
     currentMonthlyHousing: intake.currentMonthlyHousing != null ? String(intake.currentMonthlyHousing) : "",
+    sharesNow: intake.currentWholeRent != null,
+    currentWholeRent: intake.currentWholeRent != null ? String(intake.currentWholeRent) : "",
+    shareNewPlace: intake.currentWholeRent != null ? Boolean(intake.shareNewPlace) : true,
     household: { ...EMPTY_INTAKE.household, ...(intake.household ?? {}) },
     notes: intake.notes ?? "",
   };

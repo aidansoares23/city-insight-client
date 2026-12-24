@@ -45,6 +45,30 @@ describe("intake", () => {
   });
 });
 
+describe("shared rent", () => {
+  it("needs your part and the whole rent, whole not less than your part", () => {
+    expect(intakeProblem(intake({ sharesNow: true, currentWholeRent: "3000" }))).toMatch(/what you pay now/);
+    expect(intakeProblem(intake({ sharesNow: true, currentMonthlyHousing: "1000" }))).toMatch(/whole place/);
+    expect(intakeProblem(intake({ sharesNow: true, currentMonthlyHousing: "1000", currentWholeRent: "800" }))).toMatch(/less than/);
+    expect(intakeProblem(intake({ sharesNow: true, currentMonthlyHousing: "1000", currentWholeRent: "3000" }))).toBe("");
+  });
+
+  it("sends the whole rent only when sharing, and shareNewPlace only for renting", () => {
+    const base = { currentMonthlyHousing: "1000", currentWholeRent: "3,000" };
+    expect(toRequest(intake({ ...base, sharesNow: true }))).toMatchObject({ currentWholeRent: 3000, shareNewPlace: true });
+    expect(toRequest(intake({ ...base, sharesNow: true, shareNewPlace: false })).shareNewPlace).toBe(false);
+    expect(toRequest(intake({ ...base, sharesNow: true, housing: "buy" })).shareNewPlace).toBe(false);
+    expect(toRequest(intake({ ...base, sharesNow: false }))).toMatchObject({ currentWholeRent: null, shareNewPlace: false });
+  });
+
+  it("round-trips through a saved plan", () => {
+    const saved = toRequest(intake({ sharesNow: true, currentMonthlyHousing: "1000", currentWholeRent: "3000", shareNewPlace: false }));
+    const form = fromSaved(saved);
+    expect(form.sharesNow).toBe(true);
+    expect(toRequest(form)).toEqual(saved);
+  });
+});
+
 describe("plan page helpers", () => {
   it("describes cost against today", () => {
     expect(vsTodayLabel(420)).toBe("+$420 vs. now");

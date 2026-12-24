@@ -225,7 +225,32 @@ export default function Plan() {
         <Question step={1} total={STEPS} title="Where are you now, and where’s work?" note="Both optional. Work sets the commute; your city is what we compare costs against." onBack={back} footer={next}>
           <div className="space-y-6">
             <CityPicker cities={cities} value={intake.currentCity} onChange={(v) => set({ currentCity: v })} label="I live in" placeholder="Type a city, like Chico or SLO" />
-            <DollarInput id="plan-today" label="What I pay for housing now (optional)" value={intake.currentMonthlyHousing} onChange={(v) => set({ currentMonthlyHousing: v })} note="Without it, we compare against your city’s median." />
+            <div className="space-y-3">
+              <DollarInput
+                id="plan-today"
+                label={intake.sharesNow ? "What I pay now (my part)" : "What I pay for housing now (optional)"}
+                value={intake.currentMonthlyHousing}
+                onChange={(v) => set({ currentMonthlyHousing: v })}
+                note={intake.sharesNow ? null : "Without it, we compare against your city’s median."}
+              />
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Do you share your place?">
+                <Chip on={!intake.sharesNow} onClick={() => set({ sharesNow: false })}>
+                  Just me
+                </Chip>
+                <Chip on={intake.sharesNow} onClick={() => set({ sharesNow: true })}>
+                  I split rent with roommates or a partner
+                </Chip>
+              </div>
+              {intake.sharesNow && (
+                <DollarInput
+                  id="plan-whole"
+                  label="Rent for the whole place"
+                  value={intake.currentWholeRent}
+                  onChange={(v) => set({ currentWholeRent: v })}
+                  note="So we can work out your share, like $1,000 of $3,000."
+                />
+              )}
+            </div>
             <CityPicker cities={cities} value={intake.workCity} onChange={(v) => set({ workCity: v })} label="I work in (leave empty if remote)" placeholder="Type a city" />
             {intake.workCity && (
               <div>
@@ -250,9 +275,21 @@ export default function Plan() {
               <Choice selected={intake.housing === "rent"} onClick={() => set({ housing: "rent" })} label="Renting" sub="Compared on median rent" />
               <Choice selected={intake.housing === "buy"} onClick={() => set({ housing: "buy" })} label="Buying" sub="Monthly cost of a median home" />
             </div>
+            {intake.housing === "rent" && intake.sharesNow && (
+              <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Sharing the new place?">
+                <Choice selected={intake.shareNewPlace} onClick={() => set({ shareNewPlace: true })} label="Sharing again" sub="Split the same way as now" />
+                <Choice selected={!intake.shareNewPlace} onClick={() => set({ shareNewPlace: false })} label="On my own" sub="I’ll pay the whole rent" />
+              </div>
+            )}
             <DollarInput
               id="plan-budget"
-              label={intake.housing === "buy" ? "Most I’d spend a month on a mortgage, tax and insurance" : "Most I’d spend on rent a month"}
+              label={
+                intake.housing === "buy"
+                  ? "Most I’d spend a month on a mortgage, tax and insurance"
+                  : intake.sharesNow && intake.shareNewPlace
+                    ? "Most I’d pay a month (my part of the rent)"
+                    : "Most I’d spend on rent a month"
+              }
               value={intake.monthlyBudget}
               onChange={(v) => set({ monthlyBudget: v })}
             />

@@ -53,7 +53,11 @@ function ShortlistCard({ city, rank, housing }) {
         </h3>
 
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-          <Fact label={housing === "buy" ? "Owning a median home" : "Median rent"} value={f.housingCost != null ? `${fmtMoney(f.housingCost)}/mo` : null} sub={vsTodayLabel(f.vsToday)} />
+          <Fact
+            label={housing === "buy" ? "Owning a median home" : f.shared ? "Your share of rent" : "Median rent"}
+            value={f.housingCost != null ? `${fmtMoney(f.housingCost)}/mo` : null}
+            sub={[vsTodayLabel(f.vsToday), f.shared && f.medianRent != null ? `of ${fmtMoney(f.medianRent)} median` : null].filter(Boolean).join(" · ")}
+          />
           <Fact label="Commute" value={commuteLabel(f)} />
           <Fact label="Safety" value={f.safetyScore != null ? `${f.safetyScore.toFixed(1)} / 10` : null} />
           <Fact label="Livability" value={f.livabilityScore != null ? `${Math.round(f.livabilityScore)} / 100` : null} />
@@ -98,7 +102,7 @@ function CostTable({ shortlist, today, housing }) {
         <thead className="text-xs text-slate-500">
           <tr className="border-b border-line">
             <th className="py-2 pr-4 font-medium">City</th>
-            <th className="py-2 pr-4 font-medium">{housing === "buy" ? "Owning / mo" : "Rent / mo"}</th>
+            <th className="py-2 pr-4 font-medium">{housing === "buy" ? "Owning / mo" : shortlist.some((c) => c.facts?.shared) ? "Your share / mo" : "Rent / mo"}</th>
             <th className="py-2 pr-4 font-medium">vs. today</th>
             {anyCommute && <th className="py-2 pr-4 font-medium">Commute</th>}
             <th className="py-2 pr-4 font-medium">Rent share of income</th>
@@ -107,7 +111,7 @@ function CostTable({ shortlist, today, housing }) {
         <tbody>
           {today && (
             <tr className="border-b border-line text-slate-500">
-              <td className="py-3 pr-4">{today.source === "you" ? "What you pay now" : `${today.name} (now)`}</td>
+              <td className="py-3 pr-4">{today.source === "you" ? (shortlist.some((c) => c.facts?.shared) ? "Your part now" : "What you pay now") : `${today.name} (now)`}</td>
               <td className="py-3 pr-4 tabular-nums">{fmtMoney(today.cost)}</td>
               <td className="py-3 pr-4">—</td>
               {anyCommute && <td className="py-3 pr-4" />}

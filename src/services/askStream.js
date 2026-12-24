@@ -1,4 +1,5 @@
 import { serverWake } from "@/services/api";
+import { getDevUser } from "@/lib/devUser";
 
 /**
  * Splits a stream of text chunks into lines of JSON (NDJSON) and calls `onLine`
@@ -55,6 +56,8 @@ export async function postNdjson(url, body, { onEvent = () => {}, signal } = {})
       "Content-Type": "application/json",
       Accept: "application/x-ndjson, application/json",
       "X-Requested-With": "XMLHttpRequest",
+      // Local dev sign-in (the axios client adds this too); getDevUser is null outside dev.
+      ...(getDevUser() ? { "x-dev-user": getDevUser() } : {}),
     },
     body: JSON.stringify(body),
     signal,
