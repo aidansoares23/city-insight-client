@@ -187,10 +187,11 @@ function QuestionItem({ slug, question, canAnswer, onChange }) {
 
 /** The ask box: a sentence and a button. */
 function AskForm({ slug, cityName, onAsked }) {
-  const [text, setText] = useState("");
+  const location = useLocation();
+  // The move planner links here with a question to ask (?ask=...): start with it filled in.
+  const [text, setText] = useState(() => (new URLSearchParams(location.search).get("ask") ?? "").slice(0, QUESTION_MAX));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
-  const location = useLocation();
   const { user } = useAuth();
   const blocked = useBlockedWords(text);
 

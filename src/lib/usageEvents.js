@@ -43,6 +43,9 @@ export const EVENTS = Object.freeze({
   favorite_added: { city: "slug" },
   ask_question_submitted: {},
   city_shared: { city: "slug", method: "method" },
+  plan_started: {},
+  plan_completed: { cities: "count", fallback: "bool" },
+  plan_city_opened: { city: "slug", rank: "count" },
   // Defined for features that don't exist yet; nothing calls these today.
   affordability_calculator_completed: { cities: "count" },
   relocation_report_previewed: {},

@@ -29,6 +29,7 @@ import LivabilityPriorities from "@/components/account/LivabilityPriorities";
 import { useApiResource } from "@/hooks/useApiResource";
 import YourCityCard from "@/components/account/YourCityCard";
 import MyQuestions from "@/components/account/MyQuestions";
+import MovePlans from "@/components/account/MovePlans";
 import InterestsPicker from "@/components/account/InterestsPicker";
 import { fetchAllCities } from "@/lib/cities";
 import { savedChanges } from "@/lib/me";
@@ -413,6 +414,11 @@ export default function Account() {
         </div>
 
         <div className="mt-16 space-y-20">
+          {/* Move planner: saved plans */}
+          <PageSection id="plans" title="Your move plans" subtitle="Shortlists, costs and checklists you've made.">
+            <MovePlans />
+          </PageSection>
+
           {/* Ask a local: what you asked and answered */}
           <PageSection id="questions" title="Your questions" subtitle="What you've asked locals, and what you've answered.">
             <MyQuestions />

@@ -25,6 +25,8 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Admin = lazy(() => import("./pages/Admin"));
 const YourCity = lazy(() => import("./pages/YourCity"));
+const Plan = lazy(() => import("./pages/Plan"));
+const PlanView = lazy(() => import("./pages/PlanView"));
 
 /** Route guard that redirects unauthenticated users to `/login`, preserving the intended path in router state. */
 function RequireAuth({ children }) {
@@ -92,6 +94,15 @@ export default function App() {
             <Route path="/ask" element={<AiQuery />} />
             <Route path="/quiz" element={<Quiz />} />
             <Route path="/your-city" element={<YourCity />} />
+            <Route path="/plan" element={<Plan />} />
+            <Route
+              path="/plans/:id"
+              element={
+                <RequireAuth>
+                  <PlanView />
+                </RequireAuth>
+              }
+            />
 
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<Terms />} />
