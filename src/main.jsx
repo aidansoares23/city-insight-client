@@ -5,6 +5,7 @@ import App from "./App";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider } from "./auth/authContext";
 import { LivabilityWeightsProvider } from "./auth/livabilityWeights";
+import { PersonalProvider } from "./auth/personal";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { serverWake } from "./services/api";
 import { reloadOnceForStaleChunk } from "./lib/staleChunk";
@@ -28,9 +29,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <AuthProvider>
         <LivabilityWeightsProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <PersonalProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </PersonalProvider>
         </LivabilityWeightsProvider>
       </AuthProvider>
     </GoogleOAuthProvider>

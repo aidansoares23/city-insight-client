@@ -63,8 +63,19 @@ export default function PrivacyPolicy() {
               photo, and they feed the city’s average ratings.
             </Item>
             <Item title="Saved cities and reactions">
-              The cities you save and the reviews you react to, so we can show them back to you and count
+              The cities you save (with the city’s review count and rent on the day you saved it, so we can
+              tell you what’s changed) and the reviews you react to, so we can show them back to you and count
               reactions.
+            </Item>
+            <Item title="Questions and answers">
+              Questions you ask locals and answers you write, with how you know the city if you say. They appear
+              publicly on the city page without your name or photo. We keep that they came from your account so
+              you can see them on your account page and so the asker can be told about new answers.
+            </Item>
+            <Item title="Your city and interests">
+              The city you say you live in and the interests you pick, kept with your account to tailor day trips
+              and city pages. If you’re not signed in, they stay in your browser only, and move to your account if
+              you sign in.
             </Item>
             <Item title="Reports">
               If you report a review, we keep the reason, any note you add and that it came from your account,

@@ -45,6 +45,10 @@ import { fetchAllCities } from "@/lib/cities";
 import { fetchMonthlyClimate, weatherSentence } from "@/lib/charts";
 import RankStrip from "@/components/charts/RankStrip";
 import YearOfWeather from "@/components/charts/YearOfWeather";
+import AskLocals from "@/components/reviews/AskLocals";
+import { fetchQuestions } from "@/lib/questions";
+import { usePersonal } from "@/auth/personal";
+import { interestMatches } from "@/lib/interests";
 
 const SOURCE_LINK =
   "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
@@ -229,6 +233,9 @@ export default function CityDetail() {
 
   // From the reviews already loaded (the first page), so it costs no extra request.
   const localTips = useMemo(() => pickLocalTips(publicReviews), [publicReviews]);
+  const questionsRes = useApiResource(() => fetchQuestions(slug), [slug], { initial: [] });
+  const { homeCity, setHomeCity, interests } = usePersonal();
+  const isYourCity = homeCity === slug;
 
   /** Opens the delete confirmation dialog. */
   const openDeleteConfirm = useCallback(() => {
@@ -327,6 +334,7 @@ export default function CityDetail() {
       .map((c) => ({ slug: c.slug, name: c.name, value: safeNumOrNull(c[def.key]) }))
       .filter((c) => c.value != null),
   })).filter((def) => def.cities.some((c) => c.slug === slug));
+  const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
   const navItems = [
     { href: "#overview", label: "Overview" },
     ...(localTips.length ? [{ href: "#from-locals", label: "From locals" }] : []),
@@ -337,6 +345,7 @@ export default function CityDetail() {
     ...(hasPlaces ? [{ href: "#things-to-do", label: "Things to do" }] : []),
     ...(getaways ? [{ href: "#getting-away", label: "Getting away" }] : []),
     { href: "#reviews", label: "Reviews" },
+    { href: "#ask-a-local", label: "Ask a local" },
   ];
 
   return (
@@ -466,6 +475,16 @@ export default function CityDetail() {
               fit={fit}
             />
           </div>
+
+          {forYou.length > 0 && (
+            <p className="mt-8 text-[15px] text-slate-600">
+              <span className="font-medium text-ink">For you: </span>
+              {forYou.map((m) => m.text).join(" · ")}
+              <Link to="/account#interests" className="ml-2 text-xs text-slate-500 underline-offset-4 hover:underline">
+                Edit interests
+              </Link>
+            </p>
+          )}
 
           {traits.length > 0 && (
             <div id="like" className="mt-10 scroll-mt-24">
@@ -810,6 +829,40 @@ export default function CityDetail() {
               </Button>
             </div>
           ) : null}
+        </PageSection>
+
+        {/* Ask a local: questions from people deciding, answered by residents */}
+        <PageSection
+          id="ask-a-local"
+          title="Ask a local"
+          subtitle={
+            questionsRes.data?.length
+              ? "Questions from people thinking of moving here, answered by people who live here."
+              : "Something the numbers don't answer? People who live here can."
+          }
+          aside={
+            isYourCity ? (
+              <Link to="/your-city" className="text-sm font-medium text-sky-deep underline-offset-4 hover:underline">
+                This is your city
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setHomeCity(slug).catch(() => {})}
+                className="text-sm font-medium text-slate-500 underline-offset-4 hover:text-ink hover:underline"
+              >
+                Live here? Make it your city
+              </button>
+            )
+          }
+        >
+          <AskLocals
+            slug={slug}
+            cityName={city.name}
+            questions={questionsRes.data}
+            onQuestionsChange={questionsRes.setData}
+            limit={5}
+          />
         </PageSection>
       </div>
     </div>

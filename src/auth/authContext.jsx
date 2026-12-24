@@ -1,3 +1,4 @@
+import { setDevUser } from "@/lib/devUser";
 import {
   createContext,
   useContext,
@@ -80,6 +81,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/auth/logout");
     } finally {
+      if (import.meta.env.DEV) setDevUser(null);
       clearAskSession();
       if (!didUnmountRef.current) setSessionUser(null);
     }
