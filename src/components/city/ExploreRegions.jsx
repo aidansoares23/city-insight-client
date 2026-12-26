@@ -67,7 +67,7 @@ export function RegionPicker({ regions, counts, total, active, onChange }) {
         ref={picker}
         role="group"
         aria-label="Region"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
       >
         {items.map(({ value, label, count }) => (
           <button

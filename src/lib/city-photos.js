@@ -3,8 +3,8 @@ import manifest from "./city-photo-manifest.json";
 /**
  * City photos, all self-hosted under /public/city-photos/{slug}/.
  *
- * Lead photo (one per city): commons-1600.webp and commons-640.webp, used on tiles, the home page and
- * the city page banner. Gallery photos: g1.webp, g2.webp, ... shown in the city page's Photos section.
+ * Lead photo (one per city), in three widths: commons-640.webp for tiles, commons-1000.webp for the city
+ * page banner on phones (made by `npm run banner-photos`) and commons-1600.webp for it on wider screens. Gallery photos: g1.webp, g2.webp, ... shown in the city page's Photos section.
  *
  * Every photo keeps its credit (artist, license, license link, source page) in city-photo-manifest.json:
  * CC BY / BY-SA require attribution. Cities without a lead show <CityArt> instead (components/city/CityArt.jsx).
@@ -17,12 +17,13 @@ const GALLERIES = manifest.galleries;
 /**
  * The city's lead photo, or null when it has none.
  * @param {string} slug
- * @returns {{ src: string, small: string, credit: PhotoCredit } | null}
+ * @returns {{ src: string, medium: string, small: string, credit: PhotoCredit } | null}
  */
 export function getCityPhoto(slug) {
   const credit = LEAD_CREDITS[slug];
   if (!credit) return null;
-  return { src: `/city-photos/${slug}/commons-1600.webp`, small: `/city-photos/${slug}/commons-640.webp`, credit };
+  const dir = `/city-photos/${slug}`;
+  return { src: `${dir}/commons-1600.webp`, medium: `${dir}/commons-1000.webp`, small: `${dir}/commons-640.webp`, credit };
 }
 
 /** Slugs of every city with a lead photo. */

@@ -22,7 +22,7 @@ import { mapsUrl, numberedPlaces, placeId } from "@/lib/maps";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
-import { Sparkles, MessageCircle, ChevronLeft, GitCompareArrows } from "lucide-react";
+import { Sparkles, MessageCircle, ChevronLeft, ExternalLink, GitCompareArrows } from "lucide-react";
 
 import { fmtMoney, fmtOutOf10, safeNumOrNull, stripSummaryHeader } from "@/lib/format";
 import { fmtDateTime } from "@/lib/datetime";
@@ -50,8 +50,6 @@ import { fetchQuestions } from "@/lib/questions";
 import { usePersonal } from "@/auth/personal";
 import { interestMatches } from "@/lib/interests";
 
-const SOURCE_LINK =
-  "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
 /** "The numbers": each one shown among every city in the list. `better` words the sentence. */
 const RANK_STRIPS = [
@@ -262,8 +260,9 @@ export default function CityDetail() {
   // ---------------------------------------------------------------------------
 
   if (isCityLoading) {
+    // A screen tall, so the footer isn't in view only to be pushed away when the city loads.
     return (
-      <div aria-busy="true" aria-label="Loading city">
+      <div className="min-h-dvh" aria-busy="true" aria-label="Loading city">
         <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
         <div className="mt-4 aspect-[4/3] animate-pulse rounded-3xl bg-sky-wash/70 sm:aspect-[21/9]" />
         <div className="mt-6 h-10 w-64 animate-pulse rounded-full bg-slate-100" />
@@ -301,9 +300,12 @@ export default function CityDetail() {
   const mapInPlaces = hasPlaces && hasCoords;
   const activePlaces = attractions?.categories?.[activeAttractionCategory] ?? [];
   const mapsLink = hasCoords ? (
-    <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>
-      Open in Google Maps
-    </a>
+    <Button variant="secondary" asChild>
+      <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer">
+        <ExternalLink aria-hidden="true" />
+        Open in Google Maps
+      </a>
+    </Button>
   ) : null;
 
   // Action shown in the reviews header
@@ -636,14 +638,11 @@ export default function CityDetail() {
           id="numbers"
           title="The numbers"
           aside={
-            <Link
-              to="/methodology#sources"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={SOURCE_LINK}
-            >
-              Where these come from
-            </Link>
+            <Button variant="secondary" asChild>
+              <Link to="/methodology#sources" target="_blank" rel="noopener noreferrer">
+                Where these come from
+              </Link>
+            </Button>
           }
         >
           <FactGrid>

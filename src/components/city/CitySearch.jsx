@@ -70,14 +70,14 @@ export default function CitySearch({ cities = [], className, autoFocus = false }
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKeyDown}
-          placeholder="Search a city, like Pasadena or SLO"
+          placeholder="Try Pasadena or SLO"
           aria-label="Search cities"
           role="combobox"
           aria-expanded={showList}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-slate-500"
+          className="h-11 min-w-0 flex-1 text-ellipsis bg-transparent text-base text-ink outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
