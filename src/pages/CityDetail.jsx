@@ -23,7 +23,7 @@ import { mapsUrl, numberedPlaces, placeId } from "@/lib/maps";
 import CityPhotoGallery from "@/components/city/CityPhotoGallery";
 import CityImage, { PhotoCredit } from "@/components/city/CityImage";
 import { getCityPhotos } from "@/lib/city-photos";
-import { Sparkles, MessageCircle, ChevronLeft, GitCompareArrows } from "lucide-react";
+import { Sparkles, MessageCircle, ChevronLeft, ExternalLink, GitCompareArrows } from "lucide-react";
 
 import { fmtMoney, fmtOutOf10, safeNumOrNull, stripSummaryHeader } from "@/lib/format";
 import { fmtDateTime } from "@/lib/datetime";
@@ -46,8 +46,6 @@ import { fetchMonthlyClimate, weatherSentence } from "@/lib/charts";
 import RankStrip from "@/components/charts/RankStrip";
 import YearOfWeather from "@/components/charts/YearOfWeather";
 
-const SOURCE_LINK =
-  "text-sm font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink";
 
 /** "The numbers": each one shown among every city in the list. `better` words the sentence. */
 const RANK_STRIPS = [
@@ -295,9 +293,12 @@ export default function CityDetail() {
   const mapInPlaces = hasPlaces && hasCoords;
   const activePlaces = attractions?.categories?.[activeAttractionCategory] ?? [];
   const mapsLink = hasCoords ? (
-    <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer" className={SOURCE_LINK}>
-      Open in Google Maps
-    </a>
+    <Button variant="secondary" asChild>
+      <a href={mapsUrl(cityLat, cityLng)} target="_blank" rel="noopener noreferrer">
+        <ExternalLink aria-hidden="true" />
+        Open in Google Maps
+      </a>
+    </Button>
   ) : null;
 
   // Action shown in the reviews header
@@ -501,14 +502,11 @@ export default function CityDetail() {
           id="numbers"
           title="The numbers"
           aside={
-            <Link
-              to="/methodology#sources"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={SOURCE_LINK}
-            >
-              Where these come from
-            </Link>
+            <Button variant="secondary" asChild>
+              <Link to="/methodology#sources" target="_blank" rel="noopener noreferrer">
+                Where these come from
+              </Link>
+            </Button>
           }
         >
           {cityList.loading ? (

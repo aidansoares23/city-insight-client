@@ -1,6 +1,6 @@
 // Pieces of the city page (pages/CityDetail.jsx).
 import { Link } from "react-router-dom";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { cn } from "@/utils/utils";
 import { toOutOf10, clamp01, safeNumOrNull } from "@/lib/format";
 import { scoreColor, scoreLabel } from "@/lib/ratings";
@@ -137,7 +137,7 @@ export function GettingAway({ places }) {
               {rest.length ? (
                 <dd className="mt-2 space-y-0.5 text-sm text-slate-500">
                   {rest.map((p) => (
-                    <p key={p.name} className="truncate">
+                    <p key={p.name} className="lg:truncate">
                       {placeName(p, key)} <span className="tabular-nums">· {formatMiles(p.miles)}</span>
                     </p>
                   ))}
@@ -212,6 +212,10 @@ export function AttractionCard({ place, cityName, number, active = false, onActi
 }
 
 /** The one place the livability score lives: number, word, and how it's made. */
+/** A full-width row link at the foot of the livability card. */
+const PANEL_LINK =
+  "flex min-h-11 items-center justify-between gap-3 text-sm font-medium text-ink transition-colors hover:text-sky-deep";
+
 /**
  * The livability score; with personal priorities (`fit` set), the person's fit leads
  * and the site's balanced score sits underneath.
@@ -264,27 +268,20 @@ export function LivabilityPanel({ score, reviewCount, fit = null }) {
         {reviewCount > 0
           ? `${reviewCount} resident ${reviewCount === 1 ? "review" : "reviews"}`
           : "resident reviews"}
-        .{" "}
-        <Link
-          to="/methodology#scores"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
-        >
+        .
+      </p>
+      <div className="-mb-3 mt-4 divide-y divide-line border-t border-line">
+        <Link to="/methodology#scores" target="_blank" rel="noopener noreferrer" className={PANEL_LINK}>
           How it’s scored
+          <ArrowUpRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
         </Link>
         {personal ? null : (
-          <>
-            {" · "}
-            <Link
-              to="/quiz"
-              className="font-medium text-ink underline decoration-sky-soft decoration-2 underline-offset-4 hover:decoration-ink"
-            >
-              Weigh what matters to you
-            </Link>
-          </>
+          <Link to="/quiz" className={PANEL_LINK}>
+            Weigh what matters to you
+            <ArrowRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
+          </Link>
         )}
-      </p>
+      </div>
     </div>
   );
 }

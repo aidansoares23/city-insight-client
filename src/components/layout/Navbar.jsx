@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { loginState } from "@/lib/routing";
 import { useAuth } from "@/auth/authContext";
@@ -151,7 +152,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-xl max-md:has-[#mobile-nav:not([inert])]:bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-10">
         <BrandMark />
 
@@ -190,13 +191,15 @@ export default function Navbar() {
         </Button>
       </div>
 
-      {/* Mobile sheet */}
+      {/* Mobile menu: a solid panel over the page */}
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden border-line/70 md:hidden",
+          "absolute inset-x-0 top-full overflow-x-hidden border-line bg-white md:hidden",
           "transition-[max-height,opacity] duration-400 ease-[cubic-bezier(0.32,0.72,0,1)]",
-          open ? "max-h-[28rem] border-t opacity-100" : "max-h-0 opacity-0",
+          open
+            ? "max-h-[min(28rem,calc(100dvh-4rem))] overflow-y-auto border-y opacity-100 shadow-xl shadow-slate-900/15"
+            : "max-h-0 overflow-y-hidden opacity-0",
         )}
         aria-hidden={!open}
         inert={!open}
@@ -209,7 +212,7 @@ export default function Navbar() {
               className={({ isActive }) =>
                 cn(
                   "rounded-xl px-3 py-3 text-base font-medium",
-                  isActive ? "bg-sky-wash text-ink" : "text-slate-700 hover:bg-canvas",
+                  isActive ? "bg-sky-wash text-ink" : "text-ink hover:bg-canvas",
                 )
               }
             >
@@ -221,11 +224,11 @@ export default function Navbar() {
 
           {loading ? null : user ? (
             <>
-              <NavLink to="/account" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
+              <NavLink to="/account" className="rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-canvas">
                 My account
               </NavLink>
               {user.isAdmin && (
-                <NavLink to="/admin" className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-canvas">
+                <NavLink to="/admin" className="rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-canvas">
                   Admin
                 </NavLink>
               )}
@@ -235,7 +238,7 @@ export default function Navbar() {
                   setOpen(false);
                   logout();
                 }}
-                className="rounded-xl px-3 py-3 text-left text-base font-medium text-slate-700 hover:bg-canvas"
+                className="rounded-xl px-3 py-3 text-left text-base font-medium text-ink hover:bg-canvas"
               >
                 Sign out
               </button>
@@ -247,6 +250,19 @@ export default function Navbar() {
           )}
         </nav>
       </div>
+      {/* Dims the page behind the open mobile menu; a tap closes it. Rendered into <body>
+          because the header's backdrop blur would trap a fixed layer inside the bar. */}
+      {createPortal(
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className={cn(
+            "fixed inset-0 z-[45] bg-ink/40 transition-opacity duration-300 motion-reduce:transition-none md:hidden",
+            open ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
+        />,
+        document.body,
+      )}
     </header>
   );
 }

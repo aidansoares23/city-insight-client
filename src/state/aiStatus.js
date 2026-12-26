@@ -45,7 +45,7 @@ export function subscribeAiStatus(fn) {
   if (!requested) {
     requested = true;
     api
-      .get("/ai/status")
+      .get("/ai/status", { background: true })
       .then((res) => set({ ask: res.data?.ask !== false, summaries: res.data?.summaries !== false }))
       .catch(() => {});
   }

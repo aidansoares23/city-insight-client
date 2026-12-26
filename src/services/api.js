@@ -62,7 +62,8 @@ api.interceptors.response.use(
       // Server failures get a short "ref" from the request id, for bug reports.
       addRefToAxiosError(error);
 
-      if (error.response?.status === 429) {
+      // `background: true` marks a request the visitor didn't ask for: no message if it's refused.
+      if (error.response?.status === 429 && !original?.background) {
         const retryAfter = parseInt(error.response.headers["retry-after"] || "60", 10);
         setApiStatus({
           status: "rate-limited",

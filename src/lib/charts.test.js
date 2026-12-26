@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestIndex, countBeaten, rowOffset, swarmRows, temperatureRange, unitPosition, weatherSentence } from "./charts";
+import { bestIndex, countBeaten, rankSentence, rowOffset, swarmRows, temperatureRange, unitPosition, weatherSentence } from "./charts";
 
 const SLO = [[65,44,6.5],[65,44,6.8],[67,46,5.3],[69,47,2.7],[72,49,1.1],[76,52,0.4],[78,54,0.1],[80,55,0],[80,54,0.2],[78,52,1.6],[71,47,3.2],[64,44,5.3]];
 
@@ -39,6 +39,27 @@ describe("countBeaten", () => {
   });
   it("is null without a value", () => {
     expect(countBeaten([1, 2], null, "low")).toBeNull();
+  });
+});
+
+describe("rankSentence", () => {
+  const upTo = (n) => Array.from({ length: n }, (_, i) => i + 1);
+  it("gives a share of the other cities", () => {
+    expect(rankSentence(upTo(5), 3, "high", "Safer than")).toBe("Safer than 50% of the cities we cover");
+    expect(rankSentence(upTo(5), 2, "low", "Cheaper than")).toBe("Cheaper than 75% of the cities we cover");
+  });
+  it("says so when it beats every other city", () => {
+    expect(rankSentence(upTo(5), 5, "high", "Safer than")).toBe("Safer than every other city we cover");
+  });
+  it("never claims 100% when a tie keeps it from first, or 0% when it beats one", () => {
+    expect(rankSentence([...upTo(299), 299], 299, "high", "Safer than")).toBe("Safer than 99% of the cities we cover");
+    expect(rankSentence(upTo(300), 2, "high", "Safer than")).toBe("Safer than 1% of the cities we cover");
+  });
+  it("is null in last place, without a value or without a direction", () => {
+    expect(rankSentence(upTo(5), 1, "high", "Safer than")).toBeNull();
+    expect(rankSentence(upTo(5), null, "high", "Safer than")).toBeNull();
+    expect(rankSentence(upTo(5), 3, null, "Safer than")).toBeNull();
+    expect(rankSentence([3], 3, "high", "Safer than")).toBeNull();
   });
 });
 
