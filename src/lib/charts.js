@@ -50,6 +50,20 @@ export function countBeaten(values, value, better) {
   return values.filter((v) => Number.isFinite(v) && (better === "low" ? v > value : v < value)).length;
 }
 
+/**
+ * "Safer than 57% of the cities we cover": where one value sits among all of them
+ * (`values` includes its own). A share, not a count, so it doesn't change meaning as
+ * cities are added. Null when it beats none, or there's nothing to compare.
+ */
+export function rankSentence(values, value, better, beatWord) {
+  const beaten = better ? countBeaten(values, value, better) : null;
+  if (!beaten) return null;
+  const others = values.filter((v) => Number.isFinite(v)).length - 1;
+  if (beaten === others) return `${beatWord} every other city we cover`;
+  const percent = Math.min(99, Math.max(1, Math.round((beaten / others) * 100)));
+  return `${beatWord} ${percent}% of the cities we cover`;
+}
+
 /** Index of the single best value ("low" or "high" is better), or null on a tie, too little data or no direction. */
 export function bestIndex(values, better) {
   if (!better) return null;

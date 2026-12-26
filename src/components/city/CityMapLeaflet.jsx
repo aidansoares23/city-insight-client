@@ -22,15 +22,19 @@ function pinIcon(number, active) {
   });
 }
 
+// Space kept clear around the pins, [x, y] px. On phones the top holds the expand button.
+const PIN_MARGIN = { padding: [40, 40] };
+const PIN_MARGIN_PHONE = { paddingTopLeft: [40, 68], paddingBottomRight: [40, 34] };
+
 /** Frames the map around the pins whenever the set of places (or the map's size) changes. */
-function FitToPlaces({ places, sizeKey }) {
+function FitToPlaces({ places, sizeKey, margin }) {
   const map = useMap();
   const key = places.map((p) => p.id).join(",");
   useEffect(() => {
-    if (places.length) map.fitBounds(places.map((p) => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 14 });
+    if (places.length) map.fitBounds(places.map((p) => [p.lat, p.lng]), { ...margin, maxZoom: 14 });
     // The ids say when the set changed; the array itself is new every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, key, sizeKey]);
+  }, [map, key, sizeKey, margin]);
   return null;
 }
 
@@ -54,7 +58,8 @@ function SyncInteraction({ locked }) {
 }
 
 const OVERLAY_BUTTON =
-  "absolute bottom-3 right-3 z-[500] inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3.5 py-2 text-sm font-medium text-ink shadow-sm";
+  // Top corner: the bottom right holds the OpenStreetMap credit, which must stay readable.
+  "absolute right-3 top-3 z-[500] inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-3.5 py-2 text-sm font-medium text-ink shadow-sm";
 
 /**
  * Single-city Leaflet map. Needs finite coordinates; CityMap.jsx checks that and loads this file.
@@ -92,7 +97,7 @@ export default function CityMapLeaflet({ cityName, state, lat, lng, zoom = 11, p
 
           {places.length ? (
             <>
-              <FitToPlaces places={places} sizeKey={compact ? "compact" : "full"} />
+              <FitToPlaces places={places} sizeKey={compact ? "compact" : "full"} margin={isPhone ? PIN_MARGIN_PHONE : PIN_MARGIN} />
               {places.map((place) => (
                 <Marker
                   key={place.id}

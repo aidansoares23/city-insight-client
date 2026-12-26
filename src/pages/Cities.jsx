@@ -59,7 +59,7 @@ function SortChips({ sorts, active, onChange }) {
             onClick={() => onChange(s.value)}
             aria-pressed={active === s.value}
             className={cn(
-              "h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors sm:h-8",
+              "h-11 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors sm:h-8",
               active === s.value ? "bg-ink text-white" : "text-slate-600 hover:bg-slate-100 hover:text-ink",
             )}
           >
@@ -78,7 +78,7 @@ function ViewToggle({ view, setView }) {
       onClick={() => setView(value)}
       aria-pressed={view === value}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors sm:h-8",
+        "inline-flex items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors sm:h-8",
         view === value ? "bg-ink text-white" : "text-slate-600 hover:text-ink",
       )}
     >
@@ -87,7 +87,7 @@ function ViewToggle({ view, setView }) {
     </button>
   );
   return (
-    <div className="inline-flex shrink-0 rounded-full border border-line bg-white p-0.5">
+    <div className="inline-flex h-11 shrink-0 rounded-full border border-line bg-white p-0.5 sm:h-auto">
       {option("grid", LayoutGrid, "Photos")}
       {option("map", MapIcon, "Map")}
     </div>
@@ -267,7 +267,7 @@ export default function Cities() {
             onChange={(e) => searchFor(e.target.value)}
             placeholder="Find a city"
             aria-label="Find a city or region"
-            className="h-9 w-full rounded-full border border-line bg-white pl-10 pr-9 text-[13px] text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full rounded-full border border-line bg-white pl-10 pr-9 text-[13px] sm:h-9 text-ink outline-none transition placeholder:text-slate-500 focus:border-[hsl(var(--ring))] focus:ring-4 focus:ring-sky-wash [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button

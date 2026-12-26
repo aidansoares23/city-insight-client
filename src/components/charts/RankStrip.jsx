@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { countBeaten, rowOffset, swarmRows, unitPosition } from "@/lib/charts";
+import { rankSentence, rowOffset, swarmRows, unitPosition } from "@/lib/charts";
 
 const DOT = 8; // px, every other city
 const HOME_DOT = 14; // px, this city
@@ -50,14 +50,7 @@ export default function RankStrip({ label, cities, slug, format, better = null, 
     return { xs, rows, height, step };
   }, [cities, width, min, max, log]);
 
-  const others = cities.length - 1;
-  const beaten = home && better ? countBeaten(values, home.value, better) : null;
-  const sentence =
-    beaten == null || beaten === 0
-      ? null
-      : beaten === others
-        ? `${beatWord} every other city we cover`
-        : `${beatWord} ${beaten} of the other ${others} cities`;
+  const sentence = rankSentence(values, home?.value, better, beatWord);
   const tip = hover != null ? cities[hover] : null;
 
   return (
