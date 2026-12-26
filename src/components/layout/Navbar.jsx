@@ -6,6 +6,8 @@ import { usePersonal } from "@/auth/personal";
 import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/Button.jsx";
 import BrandMark from "@/components/layout/BrandMark";
+import { BarTitleButton } from "@/components/layout/BarTitle";
+import { useBarTitle } from "@/state/barTitle";
 import { initialsFromUser } from "@/lib/format";
 import { Menu, X, UserCircle, LogOut, ShieldCheck } from "lucide-react";
 import { cn } from "@/utils/utils";
@@ -145,6 +147,7 @@ export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const { ask } = useAiStatus();
   const navItems = NAV_ITEMS.filter((item) => !item.aiOnly || ask);
+  const barTitle = useBarTitle();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
   const location = useLocation();
@@ -171,7 +174,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-xl max-md:has-[#mobile-nav:not([inert])]:bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-10">
-        <BrandMark />
+        {/* Scrolled down a city page, the city's name takes the wordmark's place; wide screens fit both. */}
+        <div className="flex min-w-0 items-center gap-2 xl:gap-4">
+          <BrandMark className="shrink-0" wordmarkClassName={barTitle ? "max-xl:hidden" : undefined} />
+          <BarTitleButton className="xl:h-6 xl:rounded-none xl:border-l xl:border-line xl:pl-4 xl:text-base xl:font-medium" />
+        </div>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
           {navItems.map(({ to, label }) => (

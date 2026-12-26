@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/utils/utils";
 
-/** The City Insight logo (pin + skyline + rising bars) with the wordmark. */
-export default function BrandMark({ className, compact = false }) {
+/** The City Insight logo (pin + skyline + rising bars) with the wordmark. `wordmarkClassName` can hide the words at some widths. */
+export default function BrandMark({ className, wordmarkClassName, compact = false }) {
   return (
     <Link
       to="/"
@@ -21,7 +21,7 @@ export default function BrandMark({ className, compact = false }) {
         className="h-8 w-auto transition-transform duration-300 group-hover:-translate-y-0.5"
       />
       {!compact && (
-        <span className="text-[19px] font-semibold tracking-[-0.02em] text-ink">
+        <span className={cn("text-[19px] font-semibold tracking-[-0.02em] text-ink", wordmarkClassName)}>
           City Insight
         </span>
       )}
