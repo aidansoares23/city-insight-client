@@ -255,8 +255,9 @@ export default function CityDetail() {
   // ---------------------------------------------------------------------------
 
   if (isCityLoading) {
+    // A screen tall, so the footer isn't in view only to be pushed away when the city loads.
     return (
-      <div aria-busy="true" aria-label="Loading city">
+      <div className="min-h-dvh" aria-busy="true" aria-label="Loading city">
         <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
         <div className="mt-4 aspect-[4/3] animate-pulse rounded-3xl bg-sky-wash/70 sm:aspect-[21/9]" />
         <div className="mt-6 h-10 w-64 animate-pulse rounded-full bg-slate-100" />
