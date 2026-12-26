@@ -430,7 +430,9 @@ export default function CityDetail() {
         </ul>
       )}
 
-      <div className="mt-10 space-y-16 sm:space-y-24">
+      {/* A thin line between sections. The scroll margin is smaller than usual because each
+          section's top padding already keeps a linked heading clear of the top bar. */}
+      <div className="mt-10 divide-y divide-line *:py-10 *:first:pt-0 *:last:pb-0 sm:*:py-14 [&>section]:scroll-mt-14 sm:[&>section]:scroll-mt-10">
         {/* The summary and the score. The chips above already say what it's like. */}
         <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
           <h2 id="overview-title" className="sr-only">Overview</h2>
@@ -603,7 +605,7 @@ export default function CityDetail() {
             )}
 
             {getaways && (
-              <div id="getting-away" className="mt-14 scroll-mt-24">
+              <div id="getting-away" className="mt-10 scroll-mt-24">
                 <h3 className="text-lg font-semibold text-ink">Further afield</h3>
                 <p className="mt-1 text-sm text-slate-500">{getawayNote}</p>
                 <div className="mt-4">{getawayGrid}</div>
