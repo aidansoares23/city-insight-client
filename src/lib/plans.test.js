@@ -7,6 +7,7 @@ import {
   fromSaved,
   groupChecklist,
   intakeProblem,
+  problemStep,
   parseDollars,
   toRequest,
   vsTodayLabel,
@@ -28,6 +29,14 @@ describe("intake", () => {
     expect(intakeProblem(intake({ currentMonthlyHousing: "abc" }))).toMatch(/dollar/);
     expect(intakeProblem(intake({ notes: "x".repeat(501) }))).toMatch(/500/);
     expect(intakeProblem(intake())).toBe("");
+  });
+
+  it("points at the step where the problem can be fixed", () => {
+    expect(problemStep(intake({ monthlyBudget: "" }))).toBe(1);
+    expect(problemStep(intake({ currentMonthlyHousing: "abc" }))).toBe(0);
+    expect(problemStep(intake({ sharesNow: true }))).toBe(0);
+    expect(problemStep(intake({ notes: "x".repeat(501) }))).toBe(4);
+    expect(problemStep(intake())).toBeNull();
   });
 
   it("sends numbers, trims notes, and drops the commute limit without a work city", () => {

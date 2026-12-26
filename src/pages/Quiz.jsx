@@ -24,6 +24,7 @@ import {
   tradeOff,
   listOf,
 } from "@/lib/cityMatch";
+import { scrollToTop } from "@/lib/scrollToTop";
 import { cn } from "@/utils/utils";
 
 const ADVANCE_MS = 220; // long enough to see the choice land
@@ -119,7 +120,7 @@ function MatchTile({ city, answers, onSelect }) {
           {city.name}
           <span className="ml-1.5 text-sm font-normal text-slate-500">{city.state}</span>
         </p>
-        {why ? <p className="mt-0.5 truncate text-sm text-slate-500">{why}</p> : null}
+        {why ? <p className="mt-0.5 text-sm text-slate-500">{why}</p> : null}
       </div>
     </Link>
   );
@@ -263,6 +264,9 @@ export default function Quiz() {
   }, [onResults, questions.length, matchCount]);
   const selected = (city, rank) => () => track("recommendation_selected", { city: city.slug, rank });
 
+  // Each question starts at its heading, not wherever the last one was scrolled to.
+  useEffect(scrollToTop, [step]);
+
   function startOver() {
     setAnswers({});
     setStep(0);
@@ -276,7 +280,7 @@ export default function Quiz() {
 
   return (
     <div className="animate-in fade-in duration-300">
-      {!onResults && (
+      {step === 0 && !onResults && (
         <PageHero
           title="City Match"
           description={`${COUNT_WORDS[questions.length] ?? questions.length} quick questions about how you want to live. We’ll suggest a few cities that fit, and tell you what each one costs you.`}

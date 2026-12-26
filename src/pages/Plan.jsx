@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Check, Loader2, Minus, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Loader2, LogIn, Minus, Plus, Sparkles } from "lucide-react";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useApiResource } from "@/hooks/useApiResource";
 import { useAiStatus } from "@/hooks/useAiStatus";
@@ -21,6 +21,7 @@ import {
   createPlan,
   fromSaved,
   intakeProblem,
+  problemStep,
   parseDollars,
 } from "@/lib/plans";
 import PageHero from "@/components/layout/PageHero";
@@ -29,6 +30,7 @@ import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
 import BlockedWordNote from "@/components/ui/BlockedWordNote.jsx";
 import { Choice, Question } from "@/components/steps/Steps";
 import CityPicker from "@/components/steps/CityPicker";
+import { scrollToTop } from "@/lib/scrollToTop";
 import { cn } from "@/utils/utils";
 
 const STEPS = 5;
@@ -54,14 +56,14 @@ function Chip({ on, onClick, children, disabled }) {
 
 function Stepper({ label, value, min, max, onChange }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-4 py-3">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white py-2 pl-4 pr-3">
       <span className="text-[15px] text-ink">{label}</span>
       <span className="flex items-center gap-3">
-        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="rounded-full border border-line p-1.5 disabled:opacity-40" aria-label={`Fewer ${label.toLowerCase()}`}>
+        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="rounded-full border border-line p-3 disabled:opacity-40" aria-label={`Fewer ${label.toLowerCase()}`}>
           <Minus className="h-4 w-4" aria-hidden="true" />
         </button>
         <span className="w-5 text-center tabular-nums" aria-live="polite">{value}</span>
-        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="rounded-full border border-line p-1.5 disabled:opacity-40" aria-label={`More ${label.toLowerCase()}`}>
+        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="rounded-full border border-line p-3 disabled:opacity-40" aria-label={`More ${label.toLowerCase()}`}>
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
       </span>
@@ -139,6 +141,10 @@ export default function Plan() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // Each step starts at its heading, not wherever the last one was scrolled to.
+  const building = Boolean(lines);
+  useEffect(scrollToTop, [step, building]);
+
   const set = (patch) => setIntake((i) => ({ ...i, ...patch }));
   const toggle = (key, value, max = Infinity) =>
     setIntake((i) => {
@@ -148,14 +154,18 @@ export default function Plan() {
 
   if (!user) {
     return (
-      <div>
-        <PageHero title="Plan a move" description="Tell us your budget, work and what matters. We’ll shortlist cities that fit, with costs, commutes, what locals say and a checklist." />
-        <p className="mt-8 text-[15px] text-slate-600">
-          <Link to="/login" state={loginState(location)} className="font-medium text-sky-deep underline-offset-4 hover:underline">
-            Sign in
-          </Link>{" "}
-          to make a plan. It’s saved to your account so you can come back to it.
+      <div className="mx-auto max-w-md py-16 text-center animate-in fade-in duration-300">
+        <h1 className="text-3xl font-semibold text-ink sm:text-4xl">Plan a move</h1>
+        <p className="mt-3 text-slate-500">
+          Tell us your budget, work and what matters. We’ll shortlist cities that fit, with costs, commutes, what locals
+          say and a checklist, and save it to your account.
         </p>
+        <Button asChild variant="primary" size="lg" className="mt-8">
+          <Link to="/login" state={loginState(location)}>
+            <LogIn className="mr-1.5 h-4 w-4" />
+            Sign in to make a plan
+          </Link>
+        </Button>
       </div>
     );
   }
@@ -172,20 +182,23 @@ export default function Plan() {
   if (lines) {
     return (
       <div>
-        <Building lines={lines} />
-        <ErrorMessage message={error} className="mx-auto mt-6 max-w-2xl" />
-        {error && (
-          <div className="mx-auto mt-4 max-w-2xl">
-            <Button variant="secondary" onClick={() => setLines(null)}>
+        {error ? (
+          <div className="mx-auto max-w-2xl pt-10">
+            <h2 className="text-2xl font-semibold text-ink">Your plan didn’t finish</h2>
+            <ErrorMessage message={error} className="mt-6" />
+            <Button variant="secondary" className="mt-4" onClick={() => setLines(null)}>
               Back to your answers
             </Button>
           </div>
+        ) : (
+          <Building lines={lines} />
         )}
       </div>
     );
   }
 
   const problem = intakeProblem(intake);
+  const fixAt = problemStep(intake);
 
   async function build() {
     if (problem || blocked) return;
@@ -378,7 +391,16 @@ export default function Plan() {
             <span className={cn("text-xs tabular-nums", intake.notes.trim().length > NOTES_MAX ? "text-rose-700" : "text-slate-500")}>{NOTES_MAX - intake.notes.trim().length}</span>
           </div>
           <BlockedWordNote id="plan-notes-blocked" show={blocked} />
-          {problem ? <p className="mt-3 text-sm text-rose-700">{problem}</p> : null}
+          {problem ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="text-sm text-rose-700">{problem}</p>
+              {fixAt !== step ? (
+                <Button variant="secondary" onClick={() => setStep(fixAt)}>
+                  Go to step {fixAt + 1}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
           <p className="mt-6 text-xs text-slate-500">You can make 3 plans a day. Each uses public data and AI; check details before you decide.</p>
         </Question>
       )}

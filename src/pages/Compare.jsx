@@ -167,7 +167,7 @@ function CitySlot({ index, slug, city, loading, error, allCities, onSelect, onRe
             <Link
               to={`/cities/${slug}`}
               state={{ from: "compare" }}
-              className="truncate font-semibold text-ink underline-offset-4 hover:underline"
+              className="min-w-0 font-semibold leading-snug text-ink underline-offset-4 hover:underline sm:truncate"
             >
               {name}
               <span className="ml-1 font-normal text-slate-500">{city.city?.state}</span>

@@ -31,7 +31,12 @@ function FitToPlaces({ places, sizeKey, margin }) {
   const map = useMap();
   const key = places.map((p) => p.id).join(",");
   useEffect(() => {
-    if (places.length) map.fitBounds(places.map((p) => [p.lat, p.lng]), { ...margin, maxZoom: 14 });
+    if (!places.length) return undefined;
+    const fit = () => map.fitBounds(places.map((p) => [p.lat, p.lng]), { ...margin, maxZoom: 14 });
+    fit();
+    // The new height can land after this runs (it does with Reduce Motion on), so fit again then.
+    map.once("resize", fit);
+    return () => map.off("resize", fit);
     // The ids say when the set changed; the array itself is new every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, key, sizeKey, margin]);
@@ -44,6 +49,12 @@ function FitToPlaces({ places, sizeKey, margin }) {
  */
 function SyncInteraction({ locked }) {
   const map = useMap();
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
   useEffect(() => {
     map.invalidateSize();
     for (const handler of [map.dragging, map.touchZoom, map.doubleClickZoom, map.boxZoom, map.keyboard]) {

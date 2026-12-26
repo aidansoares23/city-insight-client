@@ -87,7 +87,7 @@ export default function CityDetail() {
   );
   const cityData = cityResource.data;
   const isCityLoading = cityResource.loading;
-  const cityLoadError = cityResource.error ? "Failed to load city details." : "";
+  const cityLoadError = cityResource.error ? "We couldn’t load this city. Try refreshing the page." : "";
 
   // The signed-in user's own review of this city (null when none).
   const myReviewResource = useApiResource(
@@ -267,6 +267,18 @@ export default function CityDetail() {
         <div className="h-4 w-24 animate-pulse rounded-full bg-slate-100" />
         <div className="mt-4 aspect-[4/3] animate-pulse rounded-3xl bg-sky-wash/70 sm:aspect-[21/9]" />
         <div className="mt-6 h-10 w-64 animate-pulse rounded-full bg-slate-100" />
+      </div>
+    );
+  }
+
+  if (cityResource.error?.response?.status === 404) {
+    return (
+      <div className="mx-auto max-w-md py-16 text-center">
+        <h1 className="text-3xl font-semibold text-ink sm:text-4xl">We don’t cover that city yet</h1>
+        <p className="mt-3 text-slate-500">The link may have a typo, or the city isn’t on City Insight.</p>
+        <Button asChild variant="primary" size="lg" className="mt-8">
+          <Link to="/cities">Explore cities</Link>
+        </Button>
       </div>
     );
   }
@@ -584,7 +596,7 @@ export default function CityDetail() {
             ) : activePlaces.length === 0 ? (
               <p className="text-slate-500">Nothing here yet.</p>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {activePlaces.map((place, i) => {
                   const id = placeId(place);
                   // Only a place with a pin gets its number, so every number on a card is on the map.
@@ -702,7 +714,7 @@ export default function CityDetail() {
               hide="Hide the comparison"
             >
               <p className="mb-6 max-w-2xl text-sm text-slate-600">
-                Each gray dot is another California city we cover; {city.name} is in blue. Hover a dot to see which city it is.
+                Each gray dot is another California city we cover; {city.name} is in blue. Tap or point at a dot to see which city it is.
               </p>
               <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
                 {strips.map((def) => (
