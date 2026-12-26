@@ -88,6 +88,14 @@ export function intakeProblem(intake) {
   return "";
 }
 
+/** The step (from 0) where `intakeProblem` can be fixed: today's housing, the budget, or the notes. */
+export function problemStep(intake) {
+  if (!intakeProblem(intake)) return null;
+  const budget = parseDollars(intake.monthlyBudget);
+  if (budget == null || Number.isNaN(budget) || budget < 500 || budget > 20000) return 1;
+  return intakeProblem({ ...intake, notes: "" }) ? 0 : 4;
+}
+
 /** The intake as the server wants it. */
 export function toRequest(intake) {
   const today = parseDollars(intake.currentMonthlyHousing);

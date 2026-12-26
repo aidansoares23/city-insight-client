@@ -21,6 +21,7 @@ import {
   createPlan,
   fromSaved,
   intakeProblem,
+  problemStep,
   parseDollars,
 } from "@/lib/plans";
 import PageHero from "@/components/layout/PageHero";
@@ -197,6 +198,7 @@ export default function Plan() {
   }
 
   const problem = intakeProblem(intake);
+  const fixAt = problemStep(intake);
 
   async function build() {
     if (problem || blocked) return;
@@ -389,7 +391,16 @@ export default function Plan() {
             <span className={cn("text-xs tabular-nums", intake.notes.trim().length > NOTES_MAX ? "text-rose-700" : "text-slate-500")}>{NOTES_MAX - intake.notes.trim().length}</span>
           </div>
           <BlockedWordNote id="plan-notes-blocked" show={blocked} />
-          {problem ? <p className="mt-3 text-sm text-rose-700">{problem}</p> : null}
+          {problem ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="text-sm text-rose-700">{problem}</p>
+              {fixAt !== step ? (
+                <Button variant="secondary" onClick={() => setStep(fixAt)}>
+                  Go to step {fixAt + 1}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
           <p className="mt-6 text-xs text-slate-500">You can make 3 plans a day. Each uses public data and AI; check details before you decide.</p>
         </Question>
       )}

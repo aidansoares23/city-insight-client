@@ -37,7 +37,7 @@ export function Figure({ label, value, note }) {
 export function Disclosure({ show, hide, className, children }) {
   return (
     <details className={cn("group", className)}>
-      <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-white px-5 text-sm font-medium text-ink transition-colors hover:border-slate-300 hover:bg-canvas [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-3xl border border-line bg-white px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-slate-300 hover:bg-canvas [&::-webkit-details-marker]:hidden">
         <span className="group-open:hidden">{show}</span>
         <span className="hidden group-open:inline">{hide}</span>
       </summary>
