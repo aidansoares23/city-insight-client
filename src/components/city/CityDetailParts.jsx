@@ -11,7 +11,7 @@ import { formatMiles } from "@/lib/nearby";
 /** The ruled row "the numbers" sit in: two across on phones, one row of equal columns on wide screens. */
 export function FactGrid({ children }) {
   return (
-    <dl className="grid grid-cols-2 divide-line border-y border-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
+    <dl className="grid grid-cols-2 gap-y-8 divide-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
       {children}
     </dl>
   );
@@ -20,7 +20,7 @@ export function FactGrid({ children }) {
 /** One figure in the "numbers" row: label, value, a short note. */
 export function Figure({ label, value, note }) {
   return (
-    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
+    <div className="min-w-0 py-1 pr-4 lg:px-6 lg:first:pl-0">
       <dt className="text-sm text-slate-500">{label}</dt>
       <dd className="mt-1.5 truncate text-2xl font-semibold tabular-nums text-ink">
         {value}
@@ -128,9 +128,9 @@ export function GettingAway({ places, coast = null }) {
   if (!places) return null;
   return (
     <div>
-      <dl className="grid grid-cols-2 divide-line border-y border-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
+      <dl className="grid grid-cols-2 gap-y-8 divide-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
         {coast ? (
-          <div className="min-w-0 py-5 pr-4 lg:px-6 lg:first:pl-0">
+          <div className="min-w-0 py-1 pr-4 lg:px-6 lg:first:pl-0">
             <dt className="text-sm text-slate-500">The coast</dt>
             <dd className="mt-1.5 text-lg font-semibold leading-snug text-ink">{coast.headline}</dd>
             <dd className="text-sm tabular-nums text-slate-600">{formatMiles(coast.miles)}</dd>
@@ -140,7 +140,7 @@ export function GettingAway({ places, coast = null }) {
           const [first, ...rest] = places[key] ?? [];
           if (!first) return null;
           return (
-            <div key={key} className="min-w-0 py-5 pr-4 lg:px-6 lg:first:pl-0">
+            <div key={key} className="min-w-0 py-1 pr-4 lg:px-6 lg:first:pl-0">
               <dt className="text-sm text-slate-500">{label}</dt>
               <dd className="mt-1.5 text-lg font-semibold leading-snug text-ink">{placeName(first, key)}</dd>
               <dd className="text-sm tabular-nums text-slate-600">{formatMiles(first.miles)}</dd>
