@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
+import { DEV_USERS, setDevUser } from "@/lib/devUser";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -35,7 +36,7 @@ function SidePhoto() {
 }
 
 export default function Login() {
-  const { user, loginWithGoogleIdToken, logout } = useAuth();
+  const { user, loginWithGoogleIdToken, logout, refreshSessionUser } = useAuth();
   const { ask } = useAiStatus();
   const perks = ask ? [...PERKS, ASK_PERK] : PERKS;
   const navigate = useNavigate();
@@ -116,6 +117,29 @@ export default function Login() {
                   logo_alignment="left"
                 />
               </div>
+
+              {import.meta.env.DEV && (
+                <div className="mt-6 rounded-2xl border border-dashed border-line px-5 py-4">
+                  <p className="text-xs font-medium text-slate-500">Local dev only: sign in without Google</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {DEV_USERS.map((u) => (
+                      <Button
+                        key={u.id}
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={async () => {
+                          setDevUser(u.id);
+                          await refreshSessionUser();
+                          navigate(returnTo, { replace: true });
+                        }}
+                      >
+                        {u.label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <ErrorMessage message={error || (cookiesDisabled() ? COOKIES_BLOCKED_MESSAGE : "")} className="mt-4" />
 

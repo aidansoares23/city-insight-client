@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { factParts, matchCities, filterAndSort, groupByRegion, pickFeatured, previewCities, regionBlurb, regionFacts, regionOf, regionsPresent, SORTS } from "./browse";
+import { factParts, matchCities, matchedAlias, normalizeQuery, filterAndSort, groupByRegion, pickFeatured, previewCities, regionBlurb, regionFacts, regionOf, regionsPresent, SORTS } from "./browse";
 
 const cities = [
   { slug: "san-jose-ca", name: "San Jose", state: "CA", medianRent: 3000, safetyScore: 6, population: 970000 },
@@ -16,11 +16,46 @@ describe("matchCities", () => {
   it("returns nothing for a blank query", () => {
     expect(matchCities(cities, "  ")).toEqual([]);
   });
+
+  const withAliases = [
+    { slug: "san-luis-obispo-ca", name: "San Luis Obispo", aliases: ["slo", "sanluisobispo"] },
+    { slug: "santa-monica-ca", name: "Santa Monica", aliases: ["sm", "santamonica"] },
+    { slug: "san-mateo-ca", name: "San Mateo", aliases: ["sm", "sanmateo"] },
+    { slug: "sloat-ca", name: "Sloat" },
+    { slug: "chico-ca", name: "Chico" },
+  ];
+
+  it("finds a city by an alias, however it's typed, before name prefixes", () => {
+    for (const q of ["SLO", "s.l.o.", "slo, CA"]) {
+      expect(matchCities(withAliases, q)[0].slug).toBe("san-luis-obispo-ca");
+    }
+    expect(matchCities(withAliases, "slo").map((c) => c.slug)).toEqual(["san-luis-obispo-ca", "sloat-ca"]);
+  });
+
+  it("returns every city an alias could mean", () => {
+    expect(matchCities(withAliases, "sm").map((c) => c.slug)).toEqual(["san-mateo-ca", "santa-monica-ca"]);
+  });
+
+  it("reports which alias matched, for the suggestion hint", () => {
+    expect(matchedAlias(withAliases[0], "S.L.O.")).toBe("slo");
+    expect(matchedAlias(withAliases[0], "san")).toBeNull();
+    expect(matchedAlias(withAliases[4], "slo")).toBeNull();
+  });
+
+  it("normalizes like the server", () => {
+    expect(normalizeQuery("  L.A., California ")).toBe("la");
+    expect(normalizeQuery("santa-monica")).toBe("santa monica");
+  });
 });
 
 describe("filterAndSort", () => {
   it("breaks ties A to Z", () => {
     expect(filterAndSort(cities, "", "region").map((c) => c.name)).toEqual(["Chico", "Jurupa Valley", "San Diego", "San Jose"]);
+  });
+
+  it("an alias filters Explore too", () => {
+    const list = [...cities, { slug: "san-luis-obispo-ca", name: "San Luis Obispo", aliases: ["slo"] }];
+    expect(filterAndSort(list, "SLO", "region").map((c) => c.slug)).toEqual(["san-luis-obispo-ca"]);
   });
 
   it("sorts lowest rent first with missing values last", () => {

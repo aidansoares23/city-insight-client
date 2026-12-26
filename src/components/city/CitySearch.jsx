@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Search, ArrowRight } from "lucide-react";
 import CityImage from "@/components/city/CityImage";
 import { cn } from "@/utils/utils";
-import { matchCities } from "@/lib/browse";
+import { matchCities, matchedAlias } from "@/lib/browse";
 
 /**
  * Big friendly search box with city suggestions. Choosing a suggestion opens
@@ -70,7 +70,7 @@ export default function CitySearch({ cities = [], className, autoFocus = false }
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKeyDown}
-          placeholder="Search a city, like Pasadena"
+          placeholder="Try Pasadena or SLO"
           aria-label="Search cities"
           role="combobox"
           aria-expanded={showList}
@@ -116,7 +116,9 @@ export default function CitySearch({ cities = [], className, autoFocus = false }
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium text-ink">{city.name}</span>
-                <span className="block text-xs text-slate-500">{city.state}</span>
+                <span className="block text-xs text-slate-500">
+                  {matchedAlias(city, query) ? `Matches “${query.trim()}” · ${city.state}` : city.state}
+                </span>
               </span>
             </li>
           ))}

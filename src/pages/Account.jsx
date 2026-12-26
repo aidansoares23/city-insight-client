@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/Button.jsx";
 import { ConfirmDialog } from "@/components/ui/Dialog.jsx";
 import ReviewCard from "@/components/reviews/ReviewCard";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import PageNav from "@/components/layout/PageNav";
 import CityImage from "@/components/city/CityImage";
 import { Loading } from "@/components/ui/Loading.jsx";
 import ErrorMessage from "@/components/ui/ErrorMessage.jsx";
@@ -28,6 +27,12 @@ import BlockedWordNote from "@/components/ui/BlockedWordNote";
 import PageSection from "@/components/layout/PageSection";
 import LivabilityPriorities from "@/components/account/LivabilityPriorities";
 import { useApiResource } from "@/hooks/useApiResource";
+import YourCityCard from "@/components/account/YourCityCard";
+import MyQuestions from "@/components/account/MyQuestions";
+import MovePlans from "@/components/account/MovePlans";
+import InterestsPicker from "@/components/account/InterestsPicker";
+import { fetchAllCities } from "@/lib/cities";
+import { savedChanges } from "@/lib/me";
 
 /** One quiet label/value line in Settings. */
 function SettingRow({ label, value }) {
@@ -103,6 +108,9 @@ export default function Account() {
     initial: [],
   });
   const myFavorites = favoritesResource.data;
+  // Today's numbers for saved cities, to say what's changed since each was saved.
+  const hasSnapshots = myFavorites.some((f) => f.savedAs);
+  const cityRows = useApiResource(fetchAllCities, [hasSnapshots], { enabled: hasSnapshots, initial: [] }).data;
   const setMyFavorites = favoritesResource.setData;
   const isFavoritesLoading = favoritesResource.loading;
   const [favoritesActionError, setFavoritesError] = useState("");
@@ -401,17 +409,21 @@ export default function Account() {
           Your name and photo stay here. Reviews show up on city pages without them.
         </p>
 
-        <PageNav
-          className="mt-8"
-          label=""
-          items={[
-            { href: "#saved", label: "Saved cities" },
-            { href: "#reviews", label: "Your reviews" },
-            { href: "#settings", label: "Settings" },
-          ]}
-        />
+        <div className="mt-8">
+          <YourCityCard />
+        </div>
 
-        <div className="mt-4 space-y-20">
+        <div className="mt-16 space-y-20">
+          {/* Move planner: saved plans */}
+          <PageSection id="plans" title="Your move plans" subtitle="Shortlists, costs and checklists you've made.">
+            <MovePlans />
+          </PageSection>
+
+          {/* Ask a local: what you asked and answered */}
+          <PageSection id="questions" title="Your questions" subtitle="What you've asked locals, and what you've answered.">
+            <MyQuestions />
+          </PageSection>
+
           {/* Saved cities */}
           <PageSection id="saved" title="Saved cities">
             {isFavoritesLoading ? <TileSkeletons /> : null}
@@ -439,6 +451,12 @@ export default function Account() {
                         <p className="truncate px-1 pt-3 font-semibold text-ink underline-offset-4 decoration-sky-soft decoration-2 group-hover:underline">
                           {label}
                         </p>
+                        {(() => {
+                          const changes = savedChanges(fav.savedAs, cityRows.find((r) => r.slug === slug));
+                          return changes.length ? (
+                            <p className="px-1 text-sm text-sky-deep">{changes.join(" · ")} since you saved it</p>
+                          ) : null;
+                        })()}
                       </Link>
                       <button
                         type="button"
@@ -455,6 +473,11 @@ export default function Account() {
                 })}
               </ul>
             ) : null}
+          </PageSection>
+
+          {/* Interests */}
+          <PageSection id="interests" title="Interests" subtitle="What you like doing. Tap to pick.">
+            <InterestsPicker />
           </PageSection>
 
           {/* Reviews */}

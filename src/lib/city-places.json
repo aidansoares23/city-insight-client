@@ -1,0 +1,1298 @@
+{
+ "source": "OpenStreetMap contributors (ODbL), via Overpass; built 2026-12-17",
+ "cities": {
+  "alhambra-ca": {
+   "eat": 59,
+   "night": 2,
+   "culture": 48,
+   "play": 66,
+   "parks": 51,
+   "peaks": 65,
+   "wild": 183,
+   "campus": {
+    "name": "California Institute of Technology",
+    "km": 4.6
+   }
+  },
+  "anaheim-ca": {
+   "eat": 34,
+   "night": 8,
+   "culture": 52,
+   "play": 71,
+   "parks": 75,
+   "peaks": 22,
+   "wild": 72,
+   "campus": {
+    "name": "California State University Fullerton",
+    "km": 5.8
+   }
+  },
+  "antioch-ca": {
+   "eat": 2,
+   "night": 0,
+   "culture": 2,
+   "play": 29,
+   "parks": 33,
+   "peaks": 32,
+   "wild": 74,
+   "campus": null
+  },
+  "bakersfield-ca": {
+   "eat": 13,
+   "night": 0,
+   "culture": 12,
+   "play": 38,
+   "parks": 43,
+   "peaks": 5,
+   "wild": 5,
+   "campus": {
+    "name": "California State University Bakersfield",
+    "km": 8.2
+   }
+  },
+  "baldwin-park-ca": {
+   "eat": 10,
+   "night": 0,
+   "culture": 6,
+   "play": 17,
+   "parks": 23,
+   "peaks": 59,
+   "wild": 134,
+   "campus": {
+    "name": "California State Polytechnic University, Pomona",
+    "km": 13.7
+   }
+  },
+  "berkeley-ca": {
+   "eat": 191,
+   "night": 27,
+   "culture": 82,
+   "play": 152,
+   "parks": 147,
+   "peaks": 122,
+   "wild": 149,
+   "campus": {
+    "name": "University of California, Berkeley - Clark Kerr Campus",
+    "km": 2.4
+   }
+  },
+  "buena-park-ca": {
+   "eat": 27,
+   "night": 5,
+   "culture": 25,
+   "play": 64,
+   "parks": 71,
+   "peaks": 19,
+   "wild": 66,
+   "campus": {
+    "name": "California State University Fullerton",
+    "km": 10.6
+   }
+  },
+  "burbank-ca": {
+   "eat": 85,
+   "night": 9,
+   "culture": 31,
+   "play": 40,
+   "parks": 48,
+   "peaks": 77,
+   "wild": 350,
+   "campus": null
+  },
+  "camarillo-ca": {
+   "eat": 21,
+   "night": 3,
+   "culture": 12,
+   "play": 29,
+   "parks": 40,
+   "peaks": 31,
+   "wild": 157,
+   "campus": {
+    "name": "California State University Channel Islands",
+    "km": 5.5
+   }
+  },
+  "carlsbad-ca": {
+   "eat": 52,
+   "night": 15,
+   "culture": 18,
+   "play": 25,
+   "parks": 34,
+   "peaks": 22,
+   "wild": 31,
+   "campus": null
+  },
+  "carson-ca": {
+   "eat": 10,
+   "night": 0,
+   "culture": 15,
+   "play": 27,
+   "parks": 40,
+   "peaks": 5,
+   "wild": 71,
+   "campus": {
+    "name": "California State University - Dominguez Hills",
+    "km": 4.1
+   }
+  },
+  "chico-ca": {
+   "eat": 70,
+   "night": 21,
+   "culture": 18,
+   "play": 71,
+   "parks": 38,
+   "peaks": 9,
+   "wild": 5,
+   "campus": {
+    "name": "California State University, Chico",
+    "km": 1
+   }
+  },
+  "chula-vista-ca": {
+   "eat": 43,
+   "night": 17,
+   "culture": 10,
+   "play": 43,
+   "parks": 50,
+   "peaks": 40,
+   "wild": 47,
+   "campus": null
+  },
+  "citrus-heights-ca": {
+   "eat": 3,
+   "night": 1,
+   "culture": 9,
+   "play": 54,
+   "parks": 58,
+   "peaks": 16,
+   "wild": 26,
+   "campus": null
+  },
+  "clovis-ca": {
+   "eat": 15,
+   "night": 1,
+   "culture": 4,
+   "play": 24,
+   "parks": 86,
+   "peaks": 16,
+   "wild": 1,
+   "campus": {
+    "name": "California State University, Fresno",
+    "km": 3.3
+   }
+  },
+  "compton-ca": {
+   "eat": 5,
+   "night": 0,
+   "culture": 4,
+   "play": 36,
+   "parks": 58,
+   "peaks": 18,
+   "wild": 117,
+   "campus": {
+    "name": "California State University - Dominguez Hills",
+    "km": 5.1
+   }
+  },
+  "concord-ca": {
+   "eat": 60,
+   "night": 5,
+   "culture": 11,
+   "play": 71,
+   "parks": 46,
+   "peaks": 76,
+   "wild": 153,
+   "campus": null
+  },
+  "corona-ca": {
+   "eat": 11,
+   "night": 2,
+   "culture": 8,
+   "play": 74,
+   "parks": 79,
+   "peaks": 44,
+   "wild": 46,
+   "campus": null
+  },
+  "costa-mesa-ca": {
+   "eat": 50,
+   "night": 6,
+   "culture": 18,
+   "play": 135,
+   "parks": 80,
+   "peaks": 14,
+   "wild": 29,
+   "campus": {
+    "name": "University of California, Irvine",
+    "km": 7.2
+   }
+  },
+  "daly-city-ca": {
+   "eat": 26,
+   "night": 7,
+   "culture": 18,
+   "play": 108,
+   "parks": 101,
+   "peaks": 69,
+   "wild": 69,
+   "campus": {
+    "name": "San Francisco State University",
+    "km": 2.6
+   }
+  },
+  "davis-ca": {
+   "eat": 89,
+   "night": 11,
+   "culture": 17,
+   "play": 82,
+   "parks": 138,
+   "peaks": 2,
+   "wild": 7,
+   "campus": {
+    "name": "University of California, Davis",
+    "km": 3.1
+   }
+  },
+  "downey-ca": {
+   "eat": 24,
+   "night": 4,
+   "culture": 14,
+   "play": 66,
+   "parks": 57,
+   "peaks": 29,
+   "wild": 74,
+   "campus": {
+    "name": "California State University - Dominguez Hills",
+    "km": 14.3
+   }
+  },
+  "el-cajon-ca": {
+   "eat": 13,
+   "night": 14,
+   "culture": 15,
+   "play": 19,
+   "parks": 25,
+   "peaks": 71,
+   "wild": 54,
+   "campus": null
+  },
+  "el-monte-ca": {
+   "eat": 4,
+   "night": 0,
+   "culture": 5,
+   "play": 36,
+   "parks": 30,
+   "peaks": 59,
+   "wild": 141,
+   "campus": {
+    "name": "California Institute of Technology",
+    "km": 11.8
+   }
+  },
+  "elk-grove-ca": {
+   "eat": 17,
+   "night": 2,
+   "culture": 7,
+   "play": 67,
+   "parks": 67,
+   "peaks": 1,
+   "wild": 10,
+   "campus": null
+  },
+  "escondido-ca": {
+   "eat": 48,
+   "night": 6,
+   "culture": 12,
+   "play": 78,
+   "parks": 40,
+   "peaks": 70,
+   "wild": 51,
+   "campus": {
+    "name": "California State University San Marcos",
+    "km": 6.8
+   }
+  },
+  "fairfield-ca": {
+   "eat": 16,
+   "night": 2,
+   "culture": 2,
+   "play": 96,
+   "parks": 39,
+   "peaks": 24,
+   "wild": 23,
+   "campus": null
+  },
+  "folsom-ca": {
+   "eat": 19,
+   "night": 7,
+   "culture": 13,
+   "play": 49,
+   "parks": 73,
+   "peaks": 23,
+   "wild": 26,
+   "campus": null
+  },
+  "fontana-ca": {
+   "eat": 9,
+   "night": 0,
+   "culture": 14,
+   "play": 34,
+   "parks": 52,
+   "peaks": 59,
+   "wild": 37,
+   "campus": {
+    "name": "California State University, San Bernardino",
+    "km": 14.4
+   }
+  },
+  "fremont-ca": {
+   "eat": 66,
+   "night": 1,
+   "culture": 20,
+   "play": 161,
+   "parks": 67,
+   "peaks": 31,
+   "wild": 51,
+   "campus": {
+    "name": "California State University - East Bay",
+    "km": 13.3
+   }
+  },
+  "fresno-ca": {
+   "eat": 59,
+   "night": 11,
+   "culture": 27,
+   "play": 22,
+   "parks": 46,
+   "peaks": 2,
+   "wild": 1,
+   "campus": {
+    "name": "California State University, Fresno",
+    "km": 10
+   }
+  },
+  "fullerton-ca": {
+   "eat": 69,
+   "night": 8,
+   "culture": 30,
+   "play": 48,
+   "parks": 85,
+   "peaks": 23,
+   "wild": 71,
+   "campus": {
+    "name": "California State University Fullerton",
+    "km": 3.9
+   }
+  },
+  "garden-grove-ca": {
+   "eat": 16,
+   "night": 3,
+   "culture": 39,
+   "play": 100,
+   "parks": 58,
+   "peaks": 21,
+   "wild": 59,
+   "campus": {
+    "name": "Chapman University",
+    "km": 8
+   }
+  },
+  "glendale-ca": {
+   "eat": 84,
+   "night": 13,
+   "culture": 50,
+   "play": 38,
+   "parks": 58,
+   "peaks": 69,
+   "wild": 342,
+   "campus": {
+    "name": "California State University Los Angeles",
+    "km": 11.6
+   }
+  },
+  "hawthorne-ca": {
+   "eat": 7,
+   "night": 3,
+   "culture": 20,
+   "play": 47,
+   "parks": 66,
+   "peaks": 25,
+   "wild": 285,
+   "campus": {
+    "name": "Loyola Marymount University",
+    "km": 8.5
+   }
+  },
+  "hayward-ca": {
+   "eat": 29,
+   "night": 4,
+   "culture": 19,
+   "play": 108,
+   "parks": 94,
+   "peaks": 36,
+   "wild": 71,
+   "campus": {
+    "name": "California State University - East Bay",
+    "km": 2.6
+   }
+  },
+  "hemet-ca": {
+   "eat": 2,
+   "night": 0,
+   "culture": 9,
+   "play": 47,
+   "parks": 49,
+   "peaks": 35,
+   "wild": 49,
+   "campus": null
+  },
+  "hesperia-ca": {
+   "eat": 9,
+   "night": 1,
+   "culture": 2,
+   "play": 4,
+   "parks": 6,
+   "peaks": 39,
+   "wild": 9,
+   "campus": null
+  },
+  "huntington-beach-ca": {
+   "eat": 21,
+   "night": 3,
+   "culture": 7,
+   "play": 67,
+   "parks": 49,
+   "peaks": 11,
+   "wild": 26,
+   "campus": {
+    "name": "University of California, Irvine",
+    "km": 14.7
+   }
+  },
+  "indio-ca": {
+   "eat": 2,
+   "night": 0,
+   "culture": 7,
+   "play": 25,
+   "parks": 30,
+   "peaks": 19,
+   "wild": 31,
+   "campus": null
+  },
+  "inglewood-ca": {
+   "eat": 7,
+   "night": 1,
+   "culture": 17,
+   "play": 29,
+   "parks": 34,
+   "peaks": 33,
+   "wild": 286,
+   "campus": {
+    "name": "Loyola Marymount University",
+    "km": 6.2
+   }
+  },
+  "irvine-ca": {
+   "eat": 25,
+   "night": 2,
+   "culture": 27,
+   "play": 150,
+   "parks": 140,
+   "peaks": 23,
+   "wild": 37,
+   "campus": {
+    "name": "University of California, Irvine",
+    "km": 4.8
+   }
+  },
+  "jurupa-valley-ca": {
+   "eat": 1,
+   "night": 0,
+   "culture": 5,
+   "play": 12,
+   "parks": 36,
+   "peaks": 35,
+   "wild": 41,
+   "campus": {
+    "name": "University of California, Riverside",
+    "km": 14.3
+   }
+  },
+  "lakewood-ca": {
+   "eat": 41,
+   "night": 9,
+   "culture": 8,
+   "play": 29,
+   "parks": 56,
+   "peaks": 15,
+   "wild": 94,
+   "campus": {
+    "name": "California State University, Long Beach",
+    "km": 8.2
+   }
+  },
+  "lancaster-ca": {
+   "eat": 4,
+   "night": 2,
+   "culture": 6,
+   "play": 19,
+   "parks": 14,
+   "peaks": 13,
+   "wild": 6,
+   "campus": null
+  },
+  "livermore-ca": {
+   "eat": 79,
+   "night": 16,
+   "culture": 8,
+   "play": 70,
+   "parks": 77,
+   "peaks": 38,
+   "wild": 63,
+   "campus": null
+  },
+  "long-beach-ca": {
+   "eat": 117,
+   "night": 24,
+   "culture": 21,
+   "play": 22,
+   "parks": 65,
+   "peaks": 5,
+   "wild": 65,
+   "campus": {
+    "name": "California State University, Long Beach",
+    "km": 7.3
+   }
+  },
+  "los-angeles-ca": {
+   "eat": 266,
+   "night": 73,
+   "culture": 136,
+   "play": 82,
+   "parks": 97,
+   "peaks": 50,
+   "wild": 333,
+   "campus": {
+    "name": "University of Southern California",
+    "km": 5.1
+   }
+  },
+  "menifee-ca": {
+   "eat": 0,
+   "night": 0,
+   "culture": 3,
+   "play": 70,
+   "parks": 83,
+   "peaks": 32,
+   "wild": 49,
+   "campus": null
+  },
+  "mission-viejo-ca": {
+   "eat": 7,
+   "night": 1,
+   "culture": 6,
+   "play": 100,
+   "parks": 115,
+   "peaks": 28,
+   "wild": 40,
+   "campus": null
+  },
+  "modesto-ca": {
+   "eat": 32,
+   "night": 8,
+   "culture": 11,
+   "play": 63,
+   "parks": 56,
+   "peaks": 0,
+   "wild": 2,
+   "campus": null
+  },
+  "moreno-valley-ca": {
+   "eat": 5,
+   "night": 0,
+   "culture": 2,
+   "play": 20,
+   "parks": 29,
+   "peaks": 37,
+   "wild": 40,
+   "campus": {
+    "name": "University of California, Riverside",
+    "km": 10.1
+   }
+  },
+  "murrieta-ca": {
+   "eat": 18,
+   "night": 3,
+   "culture": 4,
+   "play": 33,
+   "parks": 50,
+   "peaks": 39,
+   "wild": 51,
+   "campus": null
+  },
+  "newport-beach-ca": {
+   "eat": 68,
+   "night": 10,
+   "culture": 14,
+   "play": 77,
+   "parks": 64,
+   "peaks": 13,
+   "wild": 25,
+   "campus": {
+    "name": "University of California, Irvine",
+    "km": 8.6
+   }
+  },
+  "norwalk-ca": {
+   "eat": 2,
+   "night": 1,
+   "culture": 20,
+   "play": 58,
+   "parks": 62,
+   "peaks": 16,
+   "wild": 59,
+   "campus": {
+    "name": "California State University, Long Beach",
+    "km": 13.7
+   }
+  },
+  "oakland-ca": {
+   "eat": 299,
+   "night": 99,
+   "culture": 112,
+   "play": 193,
+   "parks": 181,
+   "peaks": 101,
+   "wild": 125,
+   "campus": {
+    "name": "University of California, Berkeley - Clark Kerr Campus",
+    "km": 7
+   }
+  },
+  "oceanside-ca": {
+   "eat": 37,
+   "night": 8,
+   "culture": 11,
+   "play": 73,
+   "parks": 21,
+   "peaks": 24,
+   "wild": 24,
+   "campus": null
+  },
+  "ontario-ca": {
+   "eat": 11,
+   "night": 1,
+   "culture": 10,
+   "play": 44,
+   "parks": 43,
+   "peaks": 50,
+   "wild": 58,
+   "campus": {
+    "name": "Claremont McKenna College",
+    "km": 6.5
+   }
+  },
+  "orange-ca": {
+   "eat": 58,
+   "night": 5,
+   "culture": 29,
+   "play": 88,
+   "parks": 53,
+   "peaks": 26,
+   "wild": 63,
+   "campus": {
+    "name": "Chapman University",
+    "km": 0.6
+   }
+  },
+  "oxnard-ca": {
+   "eat": 15,
+   "night": 3,
+   "culture": 9,
+   "play": 49,
+   "parks": 62,
+   "peaks": 24,
+   "wild": 54,
+   "campus": {
+    "name": "California State University Channel Islands",
+    "km": 12.6
+   }
+  },
+  "palmdale-ca": {
+   "eat": 7,
+   "night": 0,
+   "culture": 4,
+   "play": 13,
+   "parks": 16,
+   "peaks": 22,
+   "wild": 12,
+   "campus": null
+  },
+  "pasadena-ca": {
+   "eat": 186,
+   "night": 15,
+   "culture": 49,
+   "play": 40,
+   "parks": 54,
+   "peaks": 75,
+   "wild": 195,
+   "campus": {
+    "name": "California Institute of Technology",
+    "km": 2.1
+   }
+  },
+  "petaluma-ca": {
+   "eat": 37,
+   "night": 3,
+   "culture": 9,
+   "play": 27,
+   "parks": 51,
+   "peaks": 38,
+   "wild": 38,
+   "campus": {
+    "name": "Sonoma State University",
+    "km": 12.5
+   }
+  },
+  "pomona-ca": {
+   "eat": 6,
+   "night": 2,
+   "culture": 15,
+   "play": 34,
+   "parks": 38,
+   "peaks": 42,
+   "wild": 87,
+   "campus": {
+    "name": "Pomona College",
+    "km": 5.9
+   }
+  },
+  "rancho-cucamonga-ca": {
+   "eat": 4,
+   "night": 3,
+   "culture": 16,
+   "play": 49,
+   "parks": 52,
+   "peaks": 61,
+   "wild": 47,
+   "campus": {
+    "name": "Claremont McKenna College",
+    "km": 10.3
+   }
+  },
+  "redding-ca": {
+   "eat": 54,
+   "night": 10,
+   "culture": 14,
+   "play": 67,
+   "parks": 43,
+   "peaks": 32,
+   "wild": 13,
+   "campus": null
+  },
+  "redlands-ca": {
+   "eat": 89,
+   "night": 11,
+   "culture": 20,
+   "play": 91,
+   "parks": 59,
+   "peaks": 51,
+   "wild": 31,
+   "campus": null
+  },
+  "rialto-ca": {
+   "eat": 0,
+   "night": 0,
+   "culture": 13,
+   "play": 28,
+   "parks": 38,
+   "peaks": 52,
+   "wild": 35,
+   "campus": {
+    "name": "California State University, San Bernardino",
+    "km": 9.5
+   }
+  },
+  "richmond-ca": {
+   "eat": 8,
+   "night": 2,
+   "culture": 16,
+   "play": 68,
+   "parks": 84,
+   "peaks": 125,
+   "wild": 185,
+   "campus": {
+    "name": "UC Berkeley - Richmond Field Station",
+    "km": 2.6
+   }
+  },
+  "riverside-ca": {
+   "eat": 33,
+   "night": 3,
+   "culture": 17,
+   "play": 31,
+   "parks": 46,
+   "peaks": 34,
+   "wild": 38,
+   "campus": {
+    "name": "University of California, Riverside",
+    "km": 6.3
+   }
+  },
+  "rocklin-ca": {
+   "eat": 6,
+   "night": 2,
+   "culture": 12,
+   "play": 86,
+   "parks": 56,
+   "peaks": 24,
+   "wild": 24,
+   "campus": null
+  },
+  "rosemead-ca": {
+   "eat": 38,
+   "night": 0,
+   "culture": 18,
+   "play": 65,
+   "parks": 40,
+   "peaks": 70,
+   "wild": 156,
+   "campus": {
+    "name": "California Institute of Technology",
+    "km": 7.9
+   }
+  },
+  "roseville-ca": {
+   "eat": 17,
+   "night": 11,
+   "culture": 13,
+   "play": 66,
+   "parks": 75,
+   "peaks": 19,
+   "wild": 26,
+   "campus": null
+  },
+  "sacramento-ca": {
+   "eat": 125,
+   "night": 57,
+   "culture": 45,
+   "play": 82,
+   "parks": 127,
+   "peaks": 3,
+   "wild": 17,
+   "campus": {
+    "name": "California State University - Sacramento",
+    "km": 6.6
+   }
+  },
+  "salinas-ca": {
+   "eat": 19,
+   "night": 2,
+   "culture": 8,
+   "play": 147,
+   "parks": 57,
+   "peaks": 22,
+   "wild": 24,
+   "campus": {
+    "name": "California State University Monterey Bay",
+    "km": 12.9
+   }
+  },
+  "san-bernardino-ca": {
+   "eat": 5,
+   "night": 4,
+   "culture": 19,
+   "play": 25,
+   "parks": 28,
+   "peaks": 51,
+   "wild": 37,
+   "campus": {
+    "name": "California State University, San Bernardino",
+    "km": 8.7
+   }
+  },
+  "san-diego-ca": {
+   "eat": 292,
+   "night": 95,
+   "culture": 121,
+   "play": 50,
+   "parks": 81,
+   "peaks": 40,
+   "wild": 66,
+   "campus": {
+    "name": "University of San Diego",
+    "km": 6.9
+   }
+  },
+  "san-francisco-ca": {
+   "eat": 355,
+   "night": 322,
+   "culture": 249,
+   "play": 192,
+   "parks": 223,
+   "peaks": 103,
+   "wild": 119,
+   "campus": {
+    "name": "University of San Francisco",
+    "km": 2.8
+   }
+  },
+  "san-jose-ca": {
+   "eat": 185,
+   "night": 70,
+   "culture": 63,
+   "play": 222,
+   "parks": 102,
+   "peaks": 82,
+   "wild": 86,
+   "campus": {
+    "name": "San José State University Main Campus",
+    "km": 0.6
+   }
+  },
+  "san-leandro-ca": {
+   "eat": 40,
+   "night": 6,
+   "culture": 4,
+   "play": 93,
+   "parks": 58,
+   "peaks": 71,
+   "wild": 89,
+   "campus": {
+    "name": "California State University - East Bay",
+    "km": 11.6
+   }
+  },
+  "san-luis-obispo-ca": {
+   "eat": 114,
+   "night": 23,
+   "culture": 21,
+   "play": 49,
+   "parks": 59,
+   "peaks": 52,
+   "wild": 31,
+   "campus": {
+    "name": "California Polytechnic State University",
+    "km": 2.8
+   }
+  },
+  "san-marcos-ca": {
+   "eat": 10,
+   "night": 5,
+   "culture": 4,
+   "play": 49,
+   "parks": 45,
+   "peaks": 55,
+   "wild": 50,
+   "campus": {
+    "name": "California State University San Marcos",
+    "km": 1.7
+   }
+  },
+  "san-mateo-ca": {
+   "eat": 98,
+   "night": 7,
+   "culture": 12,
+   "play": 57,
+   "parks": 82,
+   "peaks": 56,
+   "wild": 70,
+   "campus": null
+  },
+  "santa-ana-ca": {
+   "eat": 29,
+   "night": 6,
+   "culture": 27,
+   "play": 111,
+   "parks": 58,
+   "peaks": 27,
+   "wild": 45,
+   "campus": {
+    "name": "Chapman University",
+    "km": 5.5
+   }
+  },
+  "santa-barbara-ca": {
+   "eat": 188,
+   "night": 40,
+   "culture": 50,
+   "play": 30,
+   "parks": 69,
+   "peaks": 25,
+   "wild": 33,
+   "campus": {
+    "name": "University of California, Santa Barbara",
+    "km": 14.9
+   }
+  },
+  "santa-clara-ca": {
+   "eat": 47,
+   "night": 7,
+   "culture": 40,
+   "play": 199,
+   "parks": 68,
+   "peaks": 72,
+   "wild": 95,
+   "campus": {
+    "name": "Santa Clara University",
+    "km": 1.8
+   }
+  },
+  "santa-clarita-ca": {
+   "eat": 1,
+   "night": 1,
+   "culture": 12,
+   "play": 21,
+   "parks": 56,
+   "peaks": 41,
+   "wild": 157,
+   "campus": null
+  },
+  "santa-maria-ca": {
+   "eat": 23,
+   "night": 1,
+   "culture": 9,
+   "play": 29,
+   "parks": 43,
+   "peaks": 15,
+   "wild": 8,
+   "campus": null
+  },
+  "santa-monica-ca": {
+   "eat": 133,
+   "night": 28,
+   "culture": 45,
+   "play": 69,
+   "parks": 58,
+   "peaks": 38,
+   "wild": 416,
+   "campus": {
+    "name": "University of California, Los Angeles",
+    "km": 6.8
+   }
+  },
+  "santa-rosa-ca": {
+   "eat": 74,
+   "night": 13,
+   "culture": 16,
+   "play": 112,
+   "parks": 85,
+   "peaks": 43,
+   "wild": 28,
+   "campus": {
+    "name": "Sonoma State University",
+    "km": 11.6
+   }
+  },
+  "simi-valley-ca": {
+   "eat": 26,
+   "night": 1,
+   "culture": 12,
+   "play": 64,
+   "parks": 24,
+   "peaks": 55,
+   "wild": 431,
+   "campus": null
+  },
+  "south-gate-ca": {
+   "eat": 7,
+   "night": 1,
+   "culture": 4,
+   "play": 38,
+   "parks": 84,
+   "peaks": 33,
+   "wild": 113,
+   "campus": {
+    "name": "University of Southern California",
+    "km": 10
+   }
+  },
+  "south-san-francisco-ca": {
+   "eat": 31,
+   "night": 4,
+   "culture": 11,
+   "play": 48,
+   "parks": 58,
+   "peaks": 69,
+   "wild": 53,
+   "campus": {
+    "name": "San Francisco State University",
+    "km": 10
+   }
+  },
+  "stockton-ca": {
+   "eat": 8,
+   "night": 1,
+   "culture": 12,
+   "play": 13,
+   "parks": 52,
+   "peaks": 0,
+   "wild": 1,
+   "campus": {
+    "name": "University of the Pacific",
+    "km": 3.2
+   }
+  },
+  "sunnyvale-ca": {
+   "eat": 82,
+   "night": 10,
+   "culture": 27,
+   "play": 256,
+   "parks": 115,
+   "peaks": 68,
+   "wild": 92,
+   "campus": {
+    "name": "Santa Clara University",
+    "km": 9.1
+   }
+  },
+  "temecula-ca": {
+   "eat": 45,
+   "night": 8,
+   "culture": 14,
+   "play": 80,
+   "parks": 111,
+   "peaks": 43,
+   "wild": 47,
+   "campus": null
+  },
+  "thousand-oaks-ca": {
+   "eat": 24,
+   "night": 1,
+   "culture": 16,
+   "play": 32,
+   "parks": 42,
+   "peaks": 56,
+   "wild": 415,
+   "campus": {
+    "name": "Pepperdine University - Calabasas Campus",
+    "km": 12.5
+   }
+  },
+  "torrance-ca": {
+   "eat": 32,
+   "night": 5,
+   "culture": 28,
+   "play": 79,
+   "parks": 91,
+   "peaks": 5,
+   "wild": 71,
+   "campus": {
+    "name": "California State University - Dominguez Hills",
+    "km": 8.2
+   }
+  },
+  "vacaville-ca": {
+   "eat": 39,
+   "night": 5,
+   "culture": 9,
+   "play": 61,
+   "parks": 47,
+   "peaks": 20,
+   "wild": 17,
+   "campus": null
+  },
+  "vallejo-ca": {
+   "eat": 6,
+   "night": 4,
+   "culture": 18,
+   "play": 37,
+   "parks": 32,
+   "peaks": 49,
+   "wild": 98,
+   "campus": null
+  },
+  "ventura-ca": {
+   "eat": 6,
+   "night": 0,
+   "culture": 10,
+   "play": 36,
+   "parks": 37,
+   "peaks": 17,
+   "wild": 29,
+   "campus": null
+  },
+  "victorville-ca": {
+   "eat": 1,
+   "night": 0,
+   "culture": 1,
+   "play": 13,
+   "parks": 13,
+   "peaks": 19,
+   "wild": 4,
+   "campus": null
+  },
+  "visalia-ca": {
+   "eat": 31,
+   "night": 6,
+   "culture": 9,
+   "play": 66,
+   "parks": 57,
+   "peaks": 12,
+   "wild": 1,
+   "campus": null
+  },
+  "vista-ca": {
+   "eat": 27,
+   "night": 4,
+   "culture": 24,
+   "play": 19,
+   "parks": 26,
+   "peaks": 41,
+   "wild": 27,
+   "campus": {
+    "name": "California State University San Marcos",
+    "km": 11
+   }
+  },
+  "west-covina-ca": {
+   "eat": 16,
+   "night": 1,
+   "culture": 9,
+   "play": 21,
+   "parks": 27,
+   "peaks": 52,
+   "wild": 114,
+   "campus": {
+    "name": "California State Polytechnic University, Pomona",
+    "km": 11.3
+   }
+  },
+  "west-sacramento-ca": {
+   "eat": 5,
+   "night": 8,
+   "culture": 40,
+   "play": 49,
+   "parks": 111,
+   "peaks": 3,
+   "wild": 13,
+   "campus": {
+    "name": "California State University - Sacramento",
+    "km": 9.6
+   }
+  },
+  "westminster-ca": {
+   "eat": 4,
+   "night": 3,
+   "culture": 11,
+   "play": 121,
+   "parks": 59,
+   "peaks": 17,
+   "wild": 49,
+   "campus": {
+    "name": "California State University, Long Beach",
+    "km": 11.5
+   }
+  },
+  "whittier-ca": {
+   "eat": 6,
+   "night": 0,
+   "culture": 7,
+   "play": 15,
+   "parks": 59,
+   "peaks": 28,
+   "wild": 101,
+   "campus": null
+  }
+ }
+}

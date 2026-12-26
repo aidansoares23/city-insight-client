@@ -1,3 +1,4 @@
+import { setDevUser } from "@/lib/devUser";
 import {
   createContext,
   useContext,
@@ -69,6 +70,8 @@ export function AuthProvider({ children }) {
    * dropped the session cookie (cookies blocked), so throw COOKIES_BLOCKED.
    */
   const loginWithGoogleIdToken = useCallback(async (googleIdToken) => {
+    // A leftover local dev sign-in would be sent with every request and win over this session.
+    if (import.meta.env.DEV) setDevUser(null);
     const res = await api.post("/auth/login", { idToken: googleIdToken });
     const user = await refreshSessionUser();
     if (!user) throw Object.assign(new Error("Session cookie was not kept"), { code: COOKIES_BLOCKED });
@@ -80,6 +83,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/auth/logout");
     } finally {
+      if (import.meta.env.DEV) setDevUser(null);
       clearAskSession();
       if (!didUnmountRef.current) setSessionUser(null);
     }

@@ -12,16 +12,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/Dialog.jsx";
-import { REPORT_NOTE_MAX, REPORT_REASONS, reportReview } from "@/lib/reactions";
+import { REPORT_NOTE_MAX, REPORT_REASONS } from "@/lib/reactions";
 import { loginState } from "@/lib/routing";
 import { errorText } from "@/lib/errors";
 
 /**
- * A quiet "Report" link on someone else's review. Signed-out visitors go to sign in
- * first. Opens a short form (reason + optional note); a report goes to the admins and
- * never hides the review by itself.
+ * A quiet "Report" link on someone else's post (a review, a question, an answer).
+ * Signed-out visitors go to sign in first, coming back to `returnHash`. Opens a short
+ * form (reason + optional note); `send({ reason, note })` files it. A report goes to
+ * the admins and never hides anything by itself.
  */
-export default function ReportButton({ reviewId, citySlug, currentUserId }) {
+export default function ReportButton({ what = "review", send, currentUserId, returnHash = "#reviews" }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export default function ReportButton({ reviewId, citySlug, currentUserId }) {
 
   const onOpen = () => {
     if (!currentUserId) {
-      navigate("/login", { state: loginState(location, { hash: "#reviews" }) });
+      navigate("/login", { state: loginState(location, { hash: returnHash }) });
       return;
     }
     setOpen(true);
@@ -54,7 +55,7 @@ export default function ReportButton({ reviewId, citySlug, currentUserId }) {
     setState("sending");
     setError("");
     try {
-      await reportReview(citySlug, reviewId, { reason, note });
+      await send({ reason, note });
       setState("sent");
     } catch (err) {
       setError(errorText(err, "Couldn't send the report. Please try again."));
@@ -71,18 +72,19 @@ export default function ReportButton({ reviewId, citySlug, currentUserId }) {
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-canvas hover:text-ink"
+        className="inline-flex min-h-9 min-w-9 items-center justify-center gap-1 rounded-full px-2 text-xs text-slate-500 transition-colors hover:bg-canvas hover:text-ink sm:min-h-8"
       >
-        <Flag className="h-3 w-3" aria-hidden="true" />
-        Report
+        <Flag className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+        {/* Icon only on phones, so the reactions and Report share one line. */}
+        <span className="sr-only sm:not-sr-only">Report</span>
       </button>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent>
           <form onSubmit={onSubmit} className="grid gap-4">
             <DialogHeader>
-              <DialogTitle>Report this review</DialogTitle>
+              <DialogTitle>Report this {what}</DialogTitle>
               <DialogDescription>
-                It goes to the people who run City Insight. Nothing is hidden until someone has looked at it.
+                It goes to the people who run City Insight. Nothing is removed until someone has looked at it.
               </DialogDescription>
             </DialogHeader>
             {error ? <ErrorMessage message={error} /> : null}

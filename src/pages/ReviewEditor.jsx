@@ -23,7 +23,7 @@ import {
   makeEmptyReviewForm,
   normalizeReviewToForm,
 } from "@/lib/ratings";
-import { fetchMyReview, upsertMyReview, deleteMyReview } from "@/lib/reviews";
+import { fetchMyReviewStatus, upsertMyReview, deleteMyReview } from "@/lib/reviews";
 import {
   ANSWER_MAX,
   CONNECTION_OPTIONS,
@@ -123,6 +123,8 @@ export default function ReviewEditor() {
   // Loading problems show above the form; save and delete problems show by the buttons,
   // where the person is looking when they press Post (the form is long).
   const [loadError, setLoadError] = useState("");
+  // A moderator took down this person's last review of the city: no form, just a note.
+  const [takenDown, setTakenDown] = useState(false);
   const [error, setError] = useState("");
   const commentBlocked = useBlockedWords(form.comment);
   const [isSaving, setIsSaving] = useState(false);
@@ -137,7 +139,7 @@ export default function ReviewEditor() {
   usePageTitle(pageTitle, { noindex: true });
 
   // Once the form is ready: whether this is a new review or an edit of one.
-  const startedFor = !authLoading && !isLoading && !loadError && slug ? `${slug}:${mode}` : "";
+  const startedFor = !authLoading && !isLoading && !loadError && !takenDown && slug ? `${slug}:${mode}` : "";
   useEffect(() => {
     if (!startedFor) return;
     const [city, startedMode] = startedFor.split(":");
@@ -153,6 +155,7 @@ export default function ReviewEditor() {
     setIsLoading(true);
     setError("");
     setLoadError("");
+    setTakenDown(false);
   }
 
   useEffect(() => {
@@ -160,9 +163,10 @@ export default function ReviewEditor() {
 
     let alive = true;
 
-    fetchMyReview(slug)
-      .then((review) => {
+    fetchMyReviewStatus(slug)
+      .then(({ review, takenDown: wasTakenDown }) => {
         if (!alive) return;
+        setTakenDown(wasTakenDown);
 
         if (!review) {
           setMode("create");
@@ -316,6 +320,18 @@ export default function ReviewEditor() {
           </p>
         </aside>
 
+        {takenDown ? (
+          <div className="min-w-0 max-w-xl" role="status">
+            <h2 className="text-2xl font-semibold text-ink">Your review of {cityLabel} was taken down</h2>
+            <p className="mt-3 leading-relaxed text-slate-600">
+              A moderator removed your last review of this city, so you can&apos;t post a new one here for now. If you
+              think that&apos;s a mistake, send us feedback from the link at the bottom of the page.
+            </p>
+            <Button type="button" variant="secondary" className="mt-6" onClick={() => navigate(returnTo)}>
+              Go back
+            </Button>
+          </div>
+        ) : (
         <form onSubmit={onSubmit} className="min-w-0">
           {loadError ? (
             <div className="mb-6">
@@ -488,6 +504,7 @@ export default function ReviewEditor() {
             </div>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

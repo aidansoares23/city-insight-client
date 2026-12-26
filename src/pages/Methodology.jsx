@@ -10,7 +10,7 @@ import PageSection from "@/components/layout/PageSection";
 
 // ─── Content ───────────────────────────────────────────────────────────────
 
-/** The five livability signals. Weights are the balanced priorities 9/6/3/2/3 (server: computeLivabilityFromNorms, v7). */
+/** The five livability signals. Weights are the balanced priorities 9/6/3/2/3 (server: computeLivabilityFromNorms, v6). */
 const SIGNALS = [
   { name: "What residents say", weight: 39, color: "#223446", detail: "The average overall rating from reviews, scored on the 1–10 scale itself (a 10 earns all the points). Reviews earn this weight as they come in: one review counts for about 7% of the score, five for about 20%, and it takes dozens to reach the full 39%, with public data carrying the rest. So a single review nudges a score rather than deciding it." },
   { name: "Safety", weight: 26, color: "#40576d", detail: "The crime-based safety score (0–10)." },
@@ -22,7 +22,7 @@ const SIGNALS = [
 const SOURCES = [
   {
     name: "U.S. Census Bureau",
-    gives: "Population, median rent and median household and family income (ACS 5-year estimates, tables B01003, B25064, B19013 and B19113). This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
+    gives: "Population, median rent and median household and family income (ACS 5-year estimates, tables B01003, B25064, B19013 and B19113).",
     href: "https://www.census.gov/programs-surveys/acs",
   },
   {
@@ -47,7 +47,7 @@ const SOURCES = [
   },
   {
     name: "OpenStreetMap",
-    gives: "Things to do: attractions, restaurants, outdoors and nightlife, © OpenStreetMap contributors (ODbL). Not used in any score.",
+    gives: "Things to do (attractions, restaurants, outdoors and nightlife) and the place counts City Match uses, © OpenStreetMap contributors (ODbL). Not used in the livability score.",
     href: "https://www.openstreetmap.org/copyright",
   },
   {
@@ -148,16 +148,6 @@ export default function Methodology() {
       <PageHero
         title="How it works"
         description="Every number on City Insight comes from public data or from people who live there. Here’s where each one comes from and how it’s put together."
-        nav={[
-          { href: "#glance", label: "The short version" },
-          { href: "#scores", label: "Livability" },
-          { href: "#city-match", label: "City Match" },
-          { href: "#calculator", label: "Try it" },
-          { href: "#metrics", label: "Each number" },
-          { href: "#sources", label: "Sources" },
-          { href: "#photo-credits", label: "Photo credits" },
-        ]}
-        navLabel=""
       />
 
       <div className="space-y-20">
@@ -209,15 +199,23 @@ export default function Methodology() {
         >
           <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-slate-600">
             <p>
-              Four questions are about what you want: a rent budget (against each city’s median rent), how close
-              to the ocean (miles to the open Pacific from the city center), the weather (comfortable days or summer
-              highs) and how everyday life feels (walkability and city size). Two are trade-offs: safety or air
-              quality against rent. “No preference” leaves that part out.
+              Six questions: where you are in life, a rent budget (against each city’s median rent), what a good
+              weekend looks like (up to two), the weather you’d pick, how an ordinary day should feel, and anything
+              that rules a city out: the bottom quarter on safety or air quality, the most car-dependent quarter, or
+              summer highs of 95°F or more. A city that fails one is left out, unless that would leave fewer than
+              five; then it moves down the list instead. Weekend
+              and pace answers use counts of places around each city’s center from OpenStreetMap: restaurants,
+              bars, museums and theaters, parks and playgrounds, nearby peaks and trails, and the closest major
+              university. Counting within a fixed distance of the center measures what’s near the middle of town,
+              not how big the city is. The beach answer uses miles to the open Pacific; warm weather aims for summer
+              highs in the upper 80s rather than the hottest city. “No preference” leaves that part out.
             </p>
             <p>
               Cities are compared by where they rank among all our cities rather than on a best-to-worst scale, so one
-              unusual city can’t bunch the rest together. Your answers set how much each part counts, and the results
-              keep to at most two cities from any one region. Each match says why it fits and what the catch is.
+              unusual city can’t bunch the rest together. You get a best fit, a nearly-as-good city that costs less
+              when there is one, and the best fit somewhere else in the state, then more to consider (at most two from
+              any one region, unless the next city from that region is clearly the better fit). Each says why it fits and one thing worth knowing. You can change any answer on the
+              results without starting over.
             </p>
           </div>
         </PageSection>
@@ -261,11 +259,7 @@ safety         = clamp(10 − crimeIndex / 2500 × 10, 0, 10)`}
             </Metric>
 
             <Metric name="Median rent" scale="$ per month">
-              The Census median gross rent (rent plus utilities) from the five-year American Community Survey:
-              half of renters pay more, half pay less. It covers everyone renting, including people who have
-              been in the same place for years, averaged over five years, so it runs below what a new lease
-              costs today, often well below in tight markets. Use it to compare cities with each other, not as
-              a quote for your budget. In livability it counts
+              The Census median gross rent: half of rentals cost more, half cost less. In livability it counts
               twice over: once as rent, and once as a share of the city’s median family income. We use family
               income because household income counts students and roommates as separate low-income households,
               which makes college towns like San Luis Obispo look far less affordable than they are.

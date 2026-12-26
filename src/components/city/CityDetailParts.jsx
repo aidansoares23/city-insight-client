@@ -8,14 +8,13 @@ import { placeSearchUrl } from "@/lib/maps";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
 import { formatMiles } from "@/lib/nearby";
 
-const FACT_GRIDS = {
-  traits: "sm:grid-cols-3 sm:divide-x",
-  figures: "grid-cols-2 lg:grid-cols-4 lg:divide-x",
-};
-
-/** The ruled row both "what it's like" and "the numbers" sit in, so they read as one family. */
-export function FactGrid({ kind, children }) {
-  return <dl className={cn("grid divide-line border-y border-line", FACT_GRIDS[kind])}>{children}</dl>;
+/** The ruled row "the numbers" sit in: two across on phones, one row of equal columns on wide screens. */
+export function FactGrid({ children }) {
+  return (
+    <dl className="grid grid-cols-2 divide-line border-y border-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
+      {children}
+    </dl>
+  );
 }
 
 /** One figure in the "numbers" row: label, value, a short note. */
@@ -31,15 +30,19 @@ export function Figure({ label, value, note }) {
   );
 }
 
-/** One trait in "What it's like": label, a few words, then the figures behind them. */
-export function Trait({ label, headline, detail, note }) {
+/**
+ * One quiet link that opens more detail in place (charts, breakdowns), so the page
+ * leads with the short version. `show` and `hide` are the link's two labels.
+ */
+export function Disclosure({ show, hide, className, children }) {
   return (
-    <div className="min-w-0 py-5 sm:px-6 sm:first:pl-0">
-      <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="mt-1.5 text-lg font-semibold text-ink sm:text-xl">{headline}</dd>
-      {detail ? <dd className="mt-1.5 text-sm text-slate-600">{detail}</dd> : null}
-      {note ? <dd className="mt-0.5 text-xs text-slate-500">{note}</dd> : null}
-    </div>
+    <details className={cn("group", className)}>
+      <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-white px-5 text-sm font-medium text-ink transition-colors hover:border-slate-300 hover:bg-canvas [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">{show}</span>
+        <span className="hidden group-open:inline">{hide}</span>
+      </summary>
+      <div className="mt-6">{children}</div>
+    </details>
   );
 }
 
@@ -118,14 +121,21 @@ const placeName = (p, group) => (group === "airports" ? `${p.name} (${p.short})`
 
 /**
  * "Getting away": the nearest of each kind of place, from `gettingAway()` in lib/nearby.
- * The section title and the straight-line note come from the page's PageSection.
- * The nearest one leads; the next ones sit underneath, smaller.
+ * The heading and the straight-line note come from the page. The nearest one leads;
+ * the next ones sit underneath, smaller. `coast` ({ headline, miles }) adds the ocean first.
  */
-export function GettingAway({ places }) {
+export function GettingAway({ places, coast = null }) {
   if (!places) return null;
   return (
     <div>
-      <dl className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
+      <dl className="grid grid-cols-2 divide-line border-y border-line lg:auto-cols-fr lg:grid-flow-col lg:divide-x">
+        {coast ? (
+          <div className="min-w-0 py-5 pr-4 lg:px-6 lg:first:pl-0">
+            <dt className="text-sm text-slate-500">The coast</dt>
+            <dd className="mt-1.5 text-lg font-semibold leading-snug text-ink">{coast.headline}</dd>
+            <dd className="text-sm tabular-nums text-slate-600">{formatMiles(coast.miles)}</dd>
+          </div>
+        ) : null}
         {GETAWAY_GROUPS.map(({ key, label }) => {
           const [first, ...rest] = places[key] ?? [];
           if (!first) return null;

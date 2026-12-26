@@ -1,6 +1,7 @@
 import api from "@/services/api";
 import { errorText as apiErrorText } from "@/lib/errors";
 import { apiPath } from "@/lib/apiPath";
+import { REPORT_REASONS } from "@/lib/reactions";
 
 export { timeAgo } from "@/lib/datetime";
 
@@ -13,6 +14,10 @@ export const adminApi = {
   deleteReview: (id) => api.delete(apiPath`/admin/reviews/${id}`).then((r) => r.data),
   reports: () => api.get("/admin/reports").then((r) => r.data?.reports ?? []),
   dismissReports: (id) => api.post(apiPath`/admin/reports/${id}/dismiss`).then((r) => r.data),
+  // Ask a local: `target` is { cityId, questionId, answerId } (answerId null for a question).
+  questionReports: () => api.get("/admin/question-reports").then((r) => r.data?.reports ?? []),
+  removeQuestionPost: (target) => api.post("/admin/question-reports/remove", target).then((r) => r.data),
+  dismissQuestionReports: (target) => api.post("/admin/question-reports/dismiss", target).then((r) => r.data),
   livability: (dryRun) => api.post("/admin/data/livability", { dryRun }).then((r) => r.data),
   reload: () => api.post("/admin/data/reload").then((r) => r.data),
   // These can be slow (OpenAQ retries, a model call, OpenStreetMap often 30–60s), so no client timeout.
@@ -28,6 +33,17 @@ export const adminApi = {
   suspend: (uid, suspended) =>
     api.post(apiPath`/admin/users/${uid}/suspend`, { suspended }).then((r) => r.data),
 };
+
+const REASON_LABELS = Object.fromEntries(REPORT_REASONS.map((r) => [r.key, r.label]));
+
+/** "2 reports: Spam or an ad (2), Hateful or harassing (1)" */
+export function reportSummary(report) {
+  const reasons = Object.entries(report.reasons ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, n]) => `${REASON_LABELS[key] ?? key}${n > 1 ? ` (${n})` : ""}`)
+    .join(", ");
+  return `${report.count} ${report.count === 1 ? "report" : "reports"}: ${reasons}`;
+}
 
 /** Dollars for small AI amounts: "$0", "<$0.01", "$0.43", "$12.50". */
 export function fmtUsd(n) {

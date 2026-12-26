@@ -22,15 +22,7 @@ export default function PrivacyPolicy() {
     <div className="animate-in fade-in duration-300">
       <PageHero
         title="Privacy"
-        description="Last updated December 11, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
-        nav={[
-          { href: "#short", label: "The short version" },
-          { href: "#collect", label: "What we keep" },
-          { href: "#others", label: "Who else sees it" },
-          { href: "#delete", label: "Deleting it" },
-          { href: "#contact", label: "Contact" },
-        ]}
-        navLabel=""
+        description="Last updated December 26, 2026. City Insight is an independent site, built and maintained by one person. Here’s what it keeps about you and why."
       />
 
       <div className="space-y-16">
@@ -63,12 +55,28 @@ export default function PrivacyPolicy() {
               photo, and they feed the city’s average ratings.
             </Item>
             <Item title="Saved cities and reactions">
-              The cities you save and the reviews you react to, so we can show them back to you and count
+              The cities you save (with the city’s review count and rent on the day you saved it, so we can
+              tell you what’s changed) and the reviews you react to, so we can show them back to you and count
               reactions.
             </Item>
+            <Item title="Questions and answers">
+              Questions you ask locals and answers you write, with how you know the city if you say. They appear
+              publicly on the city page without your name or photo. We keep that they came from your account so
+              you can see them on your account page and so the asker can be told about new answers.
+            </Item>
+            <Item title="Your city and interests">
+              The city you say you live in and the interests you pick, kept with your account to tailor day trips
+              and city pages. If you’re not signed in, they stay in your browser only, and move to your account if
+              you sign in.
+            </Item>
+            <Item title="Move plans">
+              What you tell the planner (where you live and work, your housing budget and rent, who’s moving,
+              your priorities and any notes) and the plan it makes. Only you can see your plans, on your
+              account page, and you can delete each one there.
+            </Item>
             <Item title="Reports">
-              If you report a review, we keep the reason, any note you add and that it came from your account,
-              so an admin can look at it. The review’s writer isn’t told who reported it. Reports are deleted once
+              If you report a review, question or answer, we keep the reason, any note you add and that it came from your account,
+              so an admin can look at it. The person who wrote it isn’t told who reported it. Reports are deleted once
               the review is handled.
             </Item>
             <Item title="Your priorities">
@@ -110,11 +118,12 @@ export default function PrivacyPolicy() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <span className="font-medium text-ink">Google</span> for sign-in, and Google Cloud Firestore,
-              where accounts, reviews and saved cities are stored.
+              where accounts and everything listed above are stored.
             </li>
             <li>
               <span className="font-medium text-ink">Anthropic</span> (Claude), which receives your Ask
-              questions to write the answers. We don’t send your name or email with them.
+              questions to write the answers, and your planner answers and notes to write your plan. We don’t
+              send your name or email with them.
             </li>
             <li>
               <span className="font-medium text-ink">Render and Vercel</span>, which host the site and its
@@ -138,8 +147,8 @@ export default function PrivacyPolicy() {
             >
               account page
             </Link>
-            . Deleting your account there removes your profile, reviews, saved cities, reactions, reports and Ask
-            conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
+            . Deleting your account there removes your profile, reviews, questions and answers, move plans, saved cities,
+            reactions, reports and Ask conversations, including the Ask log, straight away. Request logs kept by our hosts may stay for a
             while.
           </p>
           <p>

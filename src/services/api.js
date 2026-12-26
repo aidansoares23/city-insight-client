@@ -2,6 +2,7 @@ import axios from "axios";
 import { setApiStatus } from "@/state/apiStatus";
 import { createServerWake, GATEWAY_STATUSES } from "@/services/serverWake";
 import { addRefToAxiosError } from "@/lib/supportRef";
+import { getDevUser } from "@/lib/devUser";
 
 const api = axios.create({
   baseURL: "/api",
@@ -43,6 +44,10 @@ function canRetry(config, err) {
 // Requests wait for an in-flight wake instead of each timing out separately.
 api.interceptors.request.use(async (config) => {
   await serverWake.beforeRequest();
+  if (import.meta.env.DEV) {
+    const devUser = getDevUser();
+    if (devUser) config.headers["x-dev-user"] = devUser;
+  }
   return config;
 });
 

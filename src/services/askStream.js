@@ -1,4 +1,5 @@
 import { serverWake } from "@/services/api";
+import { getDevUser } from "@/lib/devUser";
 
 /**
  * Splits a stream of text chunks into lines of JSON (NDJSON) and calls `onLine`
@@ -41,36 +42,35 @@ export class AskError extends Error {
 }
 
 /**
- * Sends one Ask question and streams the reply.
- *
- * `onEvent` receives {type:"status"|"text"|"reset"} events while the answer is
- * worked out. Resolves with the final payload ({response, cities, compare,
- * sessionId, remainingToday}); rejects with AskError, or an AbortError when
- * `signal` stops it. Works with a server that only replies with JSON too.
+ * POSTs `body` to `url` and reads an NDJSON reply: progress events go to `onEvent`,
+ * and it resolves with the `{type:"done"}` line (or the JSON body, for a server that
+ * only replies with JSON). Rejects with AskError, or an AbortError when `signal` stops it.
  */
-export async function streamAsk({ query, sessionId, onEvent = () => {}, signal }) {
+export async function postNdjson(url, body, { onEvent = () => {}, signal } = {}) {
   await serverWake.beforeRequest();
 
-  const res = await fetch("/api/ai/query", {
+  const res = await fetch(url, {
     method: "POST",
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/x-ndjson, application/json",
       "X-Requested-With": "XMLHttpRequest",
+      // Local dev sign-in (the axios client adds this too); getDevUser is null outside dev.
+      ...(getDevUser() ? { "x-dev-user": getDevUser() } : {}),
     },
-    body: JSON.stringify({ query, sessionId }),
+    body: JSON.stringify(body),
     signal,
   });
   serverWake.markContact();
 
   const type = res.headers.get("content-type") || "";
   if (!res.ok) {
-    const body = type.includes("application/json") ? await res.json().catch(() => null) : null;
-    throw new AskError(body?.error?.message || body?.message || "", {
+    const err = type.includes("application/json") ? await res.json().catch(() => null) : null;
+    throw new AskError(err?.error?.message || err?.message || "", {
       status: res.status,
-      code: body?.error?.code,
-      requestId: body?.error?.requestId ?? res.headers.get("x-request-id"),
+      code: err?.error?.code,
+      requestId: err?.error?.requestId ?? res.headers.get("x-request-id"),
     });
   }
   if (!type.includes("application/x-ndjson") || !res.body) {
@@ -99,4 +99,16 @@ export async function streamAsk({ query, sessionId, onEvent = () => {}, signal }
   }
   if (!done) throw new AskError("", { status: 0, code: "INCOMPLETE" });
   return done;
+}
+
+/**
+ * Sends one Ask question and streams the reply.
+ *
+ * `onEvent` receives {type:"status"|"text"|"reset"} events while the answer is
+ * worked out. Resolves with the final payload ({response, cities, compare,
+ * sessionId, remainingToday}); rejects with AskError, or an AbortError when
+ * `signal` stops it. Works with a server that only replies with JSON too.
+ */
+export function streamAsk({ query, sessionId, onEvent = () => {}, signal }) {
+  return postNdjson("/api/ai/query", { query, sessionId }, { onEvent, signal });
 }

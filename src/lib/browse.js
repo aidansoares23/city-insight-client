@@ -8,18 +8,47 @@ import { REGION_INFO, regionForCounty } from "@/lib/regions";
 
 const MAX_SUGGESTIONS = 6;
 
-/** Cities whose name starts with the query first, then any that contain it. */
+/** Lowercase, periods dropped ("S.L.O." -> "slo"), other punctuation as spaces, trailing ", CA" removed. Same as the server's normalizeQuery. */
+export function normalizeQuery(raw) {
+  return String(raw ?? "")
+    .toLowerCase()
+    .replace(/\./g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+(ca|california)$/, "")
+    .trim();
+}
+
+/** The alias a city matched exactly ("slo"), or null. Aliases come from the server, already normalized. */
+export function matchedAlias(city, query) {
+  const q = normalizeQuery(query);
+  return (q && (city.aliases ?? []).find((a) => a === q)) || null;
+}
+
+/**
+ * How well a city matches a normalized query, matching the server's lib/citySearch.js:
+ * exact name or alias 4, name starts with it 3, a name word starts with it 2, contains it 1.
+ */
+function matchScore(city, q) {
+  const name = normalizeQuery(city.name);
+  if (name === q || String(city.slug || "") === q.replace(/ /g, "-")) return 4;
+  if ((city.aliases ?? []).includes(q)) return 4;
+  if (name.startsWith(q)) return 3;
+  if (name.split(" ").some((w) => w.startsWith(q))) return 2;
+  if (name.includes(q) || String(city.slug || "").includes(q.replace(/ /g, "-"))) return 1;
+  return 0;
+}
+
+/** Search suggestions: exact names and aliases ("SLO") first, then prefixes, then any that contain it. */
 export function matchCities(cities, query) {
-  const q = query.trim().toLowerCase();
+  const q = normalizeQuery(query);
   if (!q) return [];
-  const starts = [];
-  const contains = [];
-  for (const city of cities) {
-    const name = String(city.name || "").toLowerCase();
-    if (name.startsWith(q)) starts.push(city);
-    else if (name.includes(q) || String(city.slug || "").includes(q)) contains.push(city);
-  }
-  return [...starts, ...contains].slice(0, MAX_SUGGESTIONS);
+  return cities
+    .map((city) => ({ city, score: matchScore(city, q) }))
+    .filter((m) => m.score > 0)
+    .sort((a, b) => b.score - a.score || byName(a.city, b.city))
+    .slice(0, MAX_SUGGESTIONS)
+    .map((m) => m.city);
 }
 
 function toNum(value) {
@@ -105,7 +134,9 @@ export function filterAndSort(cities, query, sort, region = "") {
   const list = cities.filter(
     (c) =>
       (!region || regionOf(c) === region) &&
-      (!q || `${c.name || ""} ${regionOf(c)} ${c.slug || ""}`.toLowerCase().includes(q)),
+      (!q ||
+        `${c.name || ""} ${regionOf(c)} ${c.slug || ""}`.toLowerCase().includes(q) ||
+        (c.aliases ?? []).includes(normalizeQuery(q))),
   );
   const { compare } = SORTS.find((s) => s.value === sort) ?? SORTS[0];
   return [...list].sort((a, b) => compare(a, b) || byName(a, b));
