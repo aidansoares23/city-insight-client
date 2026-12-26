@@ -339,7 +339,6 @@ export default function CityDetail() {
       .filter((c) => c.value != null),
   })).filter((def) => def.cities.some((c) => c.slug === slug));
   const forYou = interestMatches(city && { ...metrics, lat: city.lat, lng: city.lng }, interests);
-  const otherCities = Math.max(0, (cityList.data?.length ?? 0) - 1);
   const chips = cityChips({ highlights: city.highlights, topTags: stats?.topTags, metrics });
   // The coast sits with the other "how far is it" places.
   const getawayGrid = <GettingAway places={getaways} coast={coast} />;
@@ -695,7 +694,7 @@ export default function CityDetail() {
           {strips.length > 0 && (
             <Disclosure
               className="mt-6"
-              show={`See where ${city.name} sits among ${otherCities ? `the other ${otherCities}` : "the other"} cities`}
+              show={`See how ${city.name} compares`}
               hide="Hide the comparison"
             >
               <p className="mb-6 max-w-2xl text-sm text-slate-600">
