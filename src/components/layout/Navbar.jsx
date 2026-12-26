@@ -222,7 +222,7 @@ export default function Navbar() {
           "absolute inset-x-0 top-full overflow-x-hidden border-line bg-white lg:hidden",
           "transition-[max-height,opacity] duration-400 ease-[cubic-bezier(0.32,0.72,0,1)]",
           open
-            ? "max-h-[min(28rem,calc(100dvh-4rem))] overflow-y-auto border-y opacity-100 shadow-xl shadow-slate-900/15"
+            ? "max-h-[calc(100dvh-4rem)] overflow-y-auto border-y opacity-100 shadow-xl shadow-slate-900/15"
             : "max-h-0 overflow-y-hidden opacity-0",
         )}
         aria-hidden={!open}

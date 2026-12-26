@@ -128,7 +128,7 @@ export default function Home() {
 
         <Link
           to="/cities"
-          className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-ink sm:hidden"
+          className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-ink sm:hidden"
         >
           See all cities <ArrowRight className="h-4 w-4" />
         </Link>

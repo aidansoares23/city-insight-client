@@ -158,9 +158,8 @@ export default function Methodology() {
               residents. City pages show both side by side so you can see where they agree.
             </Fact>
             <Fact title="One livability score">
-              The two are blended into a single 0–100 score. The public numbers compare each city with the
-              others we cover, so the score means “better or worse than the rest,” not “good or bad” in
-              absolute terms.
+              The two are blended into a single 0–100 score. Each public number is scored on a fixed scale that’s
+              the same for every city, so a city’s score moves only when its own data does.
             </Fact>
             <Fact title="How fresh it is">
               Resident ratings and livability update the moment a review is added, edited or removed. Public
