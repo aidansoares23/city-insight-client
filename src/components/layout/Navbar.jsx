@@ -45,7 +45,7 @@ function TopNavLink({ to, children }) {
       to={to}
       className={({ isActive }) =>
         cn(
-          "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200",
+          "whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200",
           "outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]",
           isActive ? "bg-sky-wash text-ink" : "text-slate-600 hover:text-ink",
         )
@@ -163,7 +163,7 @@ export default function Navbar() {
           <BarTitleButton className="xl:h-6 xl:rounded-none xl:border-l xl:border-line xl:pl-4 xl:text-base xl:font-medium" />
         </div>
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="ml-auto hidden shrink-0 items-center gap-1 md:flex">
           {navItems.map(({ to, label }) => (
             <TopNavLink key={to} to={to}>
               {label}
