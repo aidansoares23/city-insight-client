@@ -11,6 +11,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "optimize-images": "node scripts/optimize-images.js",
+    "banner-photos": "node scripts/make-banner-photos.mjs",
     "sync-cities": "node scripts/sync-city-list.mjs"
   },
   "dependencies": {

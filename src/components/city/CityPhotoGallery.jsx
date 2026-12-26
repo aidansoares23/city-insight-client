@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/Button.jsx";
 import { PhotoCredit } from "@/components/city/CityImage";
 
 const AUTO_SCROLL_MS = 4000;
+/**
+ * How far below the screen the gallery is when its photos start downloading. Keep it under
+ * about 500px: on a phone the gallery starts that close, until the sections above it load.
+ */
+const LOAD_AHEAD = "300px";
 
 /**
  * A city's photos as a slideshow. The slides are stacked in one spot, so the browser can't
@@ -17,6 +22,7 @@ export default function CityPhotoGallery({ slug }) {
   const [{ index, seen }, setSlide] = useState({ index: 0, seen: [0] });
   const frameRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [near, setNear] = useState(false);
   const [paused, setPaused] = useState(false);
   // Once someone picks a photo themselves, the slideshow stops for good. It never
   // starts for people who ask for reduced motion.
@@ -41,6 +47,24 @@ export default function CityPhotoGallery({ slug }) {
     change();
   };
 
+  // Photos wait until the visitor scrolls near. Browsers start `loading="lazy"` images thousands
+  // of pixels early on slow connections, where they held up the banner. Pages scroll inside
+  // Layout's own box, which scrollMargin covers (rootMargin doesn't); a browser without it
+  // loads them once the gallery is on screen.
+  useEffect(() => {
+    if (!frameRef.current) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { scrollMargin: LOAD_AHEAD },
+    );
+    observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   // Advance only while on screen: otherwise every photo would be "seen" (and download)
   // before the visitor scrolls down to the gallery.
   useEffect(() => {
@@ -60,7 +84,7 @@ export default function CityPhotoGallery({ slug }) {
   if (!photos.length) return null;
 
   const nextIndex = (index + 1) % photos.length;
-  const isRendered = (i) => i === index || i === nextIndex || seen.includes(i);
+  const isRendered = (i) => near && (i === index || i === nextIndex || seen.includes(i));
 
   return (
     <div>
@@ -82,7 +106,6 @@ export default function CityPhotoGallery({ slug }) {
               src={src}
               alt=""
               className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl"
-              loading={i === 0 ? "eager" : "lazy"}
               decoding="async"
             />
             <div className="absolute inset-0 bg-black/30" />
@@ -90,7 +113,6 @@ export default function CityPhotoGallery({ slug }) {
               src={src}
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
-              loading={i === 0 ? "eager" : "lazy"}
               decoding="async"
             />
           </div>

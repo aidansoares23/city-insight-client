@@ -72,6 +72,7 @@ The API is `city-insight-server` (its README has the endpoints, Firestore collec
 middleware.js                 # Vercel Routing Middleware: /api/* -> Render, adds the proxy secret, opts in to CDN caching
 vercel.json                   # Security headers (CSP etc.), the SPA fallback to index.html, no deploys for Dependabot branches
 scripts/optimize-images.js    # npm run optimize-images: resizes city photos
+scripts/make-banner-photos.mjs  # npm run banner-photos: phone-sized banner for new cities (-- --all after replacing a photo)
 docs/PROXY_SECRET.md          # Why and how the proxy secret was rolled out
 public/city-photos/, site-photos/  # Self-hosted Commons photos (credits in src/lib/city-photos.js, site-photos.js)
 src/

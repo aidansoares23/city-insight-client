@@ -7,7 +7,7 @@ import { cn } from "@/utils/utils";
  * A city's lead photo, or its <CityArt> skyline when there is no photo
  * (or the photo fails to load). Fills its parent; the parent sets the size.
  *
- * @param {"small"|"large"} size - which photo file to load (640px or 1600px wide)
+ * @param {"small"|"large"} size - which photo to load: 640px wide, or 1600px (1000px on phones)
  */
 export default function CityImage({ slug, name, size = "small", className, eager = false }) {
   const photo = getCityPhoto(slug);
@@ -17,15 +17,25 @@ export default function CityImage({ slug, name, size = "small", className, eager
     return <CityArt slug={slug} className={className} />;
   }
 
-  return (
+  const image = (
     <img
       src={size === "large" ? photo.src : photo.small}
       alt={name ? `${name}` : ""}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager && size === "large" ? "high" : undefined}
       decoding="async"
       onError={() => setFailed(true)}
       className={cn("h-full w-full object-cover", className)}
     />
+  );
+  if (size !== "large") return image;
+
+  // <picture>, not srcSet widths: a phone's sharp screen would make the browser pick 1600px anyway.
+  return (
+    <picture className="contents">
+      <source media="(max-width: 639px)" srcSet={photo.medium} />
+      {image}
+    </picture>
   );
 }
 
