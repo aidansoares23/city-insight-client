@@ -172,7 +172,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-xl max-md:has-[#mobile-nav:not([inert])]:bg-white">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-xl max-lg:has-[#mobile-nav:not([inert])]:bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-10">
         {/* Scrolled down a city page, the city's name takes the wordmark's place; wide screens fit both. */}
         <div className="flex min-w-0 items-center gap-2 xl:gap-4">
@@ -180,7 +180,7 @@ export default function Navbar() {
           <BarTitleButton className="xl:h-6 xl:rounded-none xl:border-l xl:border-line xl:pl-4 xl:text-base xl:font-medium" />
         </div>
 
-        <nav aria-label="Main" className="ml-auto hidden shrink-0 items-center gap-1 md:flex">
+        <nav aria-label="Main" className="ml-auto hidden shrink-0 items-center gap-1 lg:flex">
           {navItems.map(({ to, label }) => (
             <TopNavLink key={to} to={to}>
               {label}
@@ -188,7 +188,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           {loading ? (
             <div className="h-9 w-9" />
           ) : user ? (
@@ -204,7 +204,7 @@ export default function Navbar() {
           ref={toggleRef}
           variant="ghost"
           size="icon"
-          className="ml-auto md:hidden"
+          className="ml-auto lg:hidden"
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -219,7 +219,7 @@ export default function Navbar() {
       <div
         id="mobile-nav"
         className={cn(
-          "absolute inset-x-0 top-full overflow-x-hidden border-line bg-white md:hidden",
+          "absolute inset-x-0 top-full overflow-x-hidden border-line bg-white lg:hidden",
           "transition-[max-height,opacity] duration-400 ease-[cubic-bezier(0.32,0.72,0,1)]",
           open
             ? "max-h-[min(28rem,calc(100dvh-4rem))] overflow-y-auto border-y opacity-100 shadow-xl shadow-slate-900/15"
@@ -282,7 +282,7 @@ export default function Navbar() {
           aria-hidden="true"
           onClick={() => setOpen(false)}
           className={cn(
-            "fixed inset-0 z-[45] bg-ink/40 transition-opacity duration-300 motion-reduce:transition-none md:hidden",
+            "fixed inset-0 z-[45] bg-ink/40 transition-opacity duration-300 motion-reduce:transition-none lg:hidden",
             open ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         />,
