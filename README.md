@@ -228,6 +228,7 @@ The browser only ever calls its own origin, so the session cookie is first-party
 
 - **Production:** `middleware.js` (Vercel Routing Middleware, matcher `/api/:path*`) rewrites each request to the Render API and adds `X-CI-Proxy-Secret`. The server trusts the visitor IP from Vercel only when that secret is present, so rate limits can't be dodged by forging headers ([`docs/PROXY_SECRET.md`](docs/PROXY_SECRET.md)).
 - **CDN caching:** the middleware also sends `x-vercel-enable-rewrite-caching: 1` (needed because this Vercel project predates April 2026). With that, Vercel caches public city responses that the server marks with `Vercel-CDN-Cache-Control` (city list, details, summary, things to do, livability ranges). Reviews and anything per-user are never cached.
+- **Static files (`vercel.json`):** browsers keep `/assets/*` for a year (file names change with their content) and photos for a week, then refresh them in the background. A photo replaced under the same file name can look old to returning visitors for a week or more; give it a new name if that matters. The HTML is always re-checked, so deploys show up at once.
 - **Development:** Vite's proxy sends `/api` and `/health` to `localhost:3000`.
 
 ---
