@@ -29,6 +29,7 @@ import { fmtMoney, fmtOutOf10, safeNumOrNull, stripSummaryHeader } from "@/lib/f
 import { fmtDateTime } from "@/lib/datetime";
 import { fetchMyReview, deleteMyReview as deleteMyReviewApi } from "@/lib/reviews";
 import { fetchIsFavorite, addFavorite, removeFavorite } from "@/lib/favorites";
+import { BarTitle } from "@/components/layout/BarTitle";
 import FavoriteButton from "@/components/city/FavoriteButton";
 import { SAFE_MARKDOWN } from "@/lib/safeMarkdown";
 import PageSection from "@/components/layout/PageSection";
@@ -382,6 +383,7 @@ export default function CityDetail() {
               </span>
             )}
           </h1>
+          <BarTitle title={city.state ? `${city.name}, ${city.state}` : city.name} />
           {city.tagline ? (
             <p className="mt-2 max-w-2xl text-base text-slate-500 sm:text-lg">
               {city.tagline}
