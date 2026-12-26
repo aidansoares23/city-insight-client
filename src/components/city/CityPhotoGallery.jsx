@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCityPhotos } from "@/lib/city-photos";
 import { Button } from "@/components/ui/Button.jsx";
@@ -6,9 +6,17 @@ import { PhotoCredit } from "@/components/city/CityImage";
 
 const AUTO_SCROLL_MS = 4000;
 
+/**
+ * A city's photos as a slideshow. The slides are stacked in one spot, so the browser can't
+ * lazy-load the hidden ones: only slides already shown, the current one and the next are
+ * rendered, and each photo downloads when it's about to be needed.
+ */
 export default function CityPhotoGallery({ slug }) {
   const photos = getCityPhotos(slug);
-  const [index, setIndex] = useState(0);
+  // `seen` slides stay rendered so they can fade out.
+  const [{ index, seen }, setSlide] = useState({ index: 0, seen: [0] });
+  const frameRef = useRef(null);
+  const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
   // Once someone picks a photo themselves, the slideshow stops for good. It never
   // starts for people who ask for reduced motion.
@@ -16,34 +24,55 @@ export default function CityPhotoGallery({ slug }) {
     Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches),
   );
 
+  const goTo = useCallback(
+    (pick) =>
+      setSlide((s) => {
+        const next = pick(s.index);
+        return { index: next, seen: s.seen.includes(next) ? s.seen : [...s.seen, next] };
+      }),
+    [],
+  );
   const step = useCallback(
-    (by) => setIndex((i) => (i + by + photos.length) % photos.length),
-    [photos.length],
+    (by) => goTo((i) => (i + by + photos.length) % photos.length),
+    [goTo, photos.length],
   );
   const choose = (change) => {
     setStopped(true);
     change();
   };
 
+  // Advance only while on screen: otherwise every photo would be "seen" (and download)
+  // before the visitor scrolls down to the gallery.
   useEffect(() => {
-    if (paused || stopped || photos.length <= 1) return;
+    if (!frameRef.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || paused || stopped || photos.length <= 1) return;
     const id = setInterval(() => step(1), AUTO_SCROLL_MS);
     return () => clearInterval(id);
-  }, [paused, stopped, step, photos.length]);
+  }, [visible, paused, stopped, step, photos.length]);
 
   // CityDetail only renders the gallery for cities that have photos.
   if (!photos.length) return null;
 
+  const nextIndex = (index + 1) % photos.length;
+  const isRendered = (i) => i === index || i === nextIndex || seen.includes(i);
+
   return (
     <div>
       <div
+        ref={frameRef}
         className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-ink sm:aspect-[16/9]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        {photos.map(({ src }, i) => (
+        {photos.map(({ src }, i) => isRendered(i) && (
           <div
             key={src}
             className="absolute inset-0 transition-opacity duration-700"
@@ -106,7 +135,7 @@ export default function CityPhotoGallery({ slug }) {
                   i === index ? "w-5 bg-white" : "w-1.5 bg-white/50",
                 ].join(" ")}
                 type="button"
-                onClick={() => choose(() => setIndex(i))}
+                onClick={() => choose(() => goTo(() => i))}
                 aria-label={`Go to photo ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
               />
