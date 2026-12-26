@@ -8,10 +8,6 @@ import { placeSearchUrl } from "@/lib/maps";
 import PrioritiesButton from "@/components/account/PrioritiesButton";
 import { formatMiles } from "@/lib/nearby";
 
-/** A full-width row link at the foot of the livability card. */
-const PANEL_LINK =
-  "flex min-h-11 items-center justify-between gap-3 text-sm font-medium text-ink transition-colors hover:text-sky-deep";
-
 const FACT_GRIDS = {
   traits: "sm:grid-cols-3 sm:divide-x",
   figures: "grid-cols-2 lg:grid-cols-4 lg:divide-x",
@@ -216,6 +212,10 @@ export function AttractionCard({ place, cityName, number, active = false, onActi
 }
 
 /** The one place the livability score lives: number, word, and how it's made. */
+/** A full-width row link at the foot of the livability card. */
+const PANEL_LINK =
+  "flex min-h-11 items-center justify-between gap-3 text-sm font-medium text-ink transition-colors hover:text-sky-deep";
+
 /**
  * The livability score; with personal priorities (`fit` set), the person's fit leads
  * and the site's balanced score sits underneath.
